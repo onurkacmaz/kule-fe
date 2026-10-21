@@ -1,34 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Uptime Monitor — web app
 
-## Getting Started
+The web interface of [uptime-monitor](https://github.com/onurkacmaz/uptime-monitor): monitors, incidents,
+public status pages, team and billing settings. It is a Next.js app that talks to the uptime-monitor API.
 
-First, run the development server:
+- English and Turkish, chosen from the browser and switchable anywhere.
+- Light and dark themes, phone to desktop.
+- The API token never reaches the browser: it lives in an `httpOnly` cookie and requests go through this
+  app's server.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run it locally
+
+You need Node.js 22 and a running uptime-monitor API.
+
+1. Start the API. In its `.env`, set `FRONTEND_URL=http://localhost:3000` so the links in its e-mails
+   (invitations, password resets, e-mail verification, billing) open this app.
+2. Install and start this app:
+
+   ```bash
+   cp .env.example .env.local   # BACKEND_URL points at the API
+   npm ci
+   npm run dev
+   ```
+
+3. Open http://localhost:3000 and create an account. Every new account gets an organization on the Free plan.
+
+## Scripts
+
+| Command                       | What it does                                |
+| ----------------------------- | ------------------------------------------- |
+| `npm run dev`                 | Development server on port 3000             |
+| `npm run build` / `npm start` | Production build and server                 |
+| `npm run lint`                | ESLint                                      |
+| `npm run typecheck`           | Generates route types, then runs TypeScript |
+| `npm test`                    | Unit tests (Vitest)                         |
+| `npm run format`              | Prettier, with Tailwind class sorting       |
+
+CI runs lint, typecheck, format check, tests and the build on every push.
+
+## How it works
+
+**Sessions.** `/api/auth/*` route handlers sign in against the API and keep its token in the `um_session`
+cookie (`httpOnly`, `SameSite=Lax`, `Secure` in production). A pending two-factor challenge is kept the
+same way for five minutes. `src/proxy.ts` sends signed-out visitors to the login page and signed-in ones
+away from it.
+
+**API calls.** The browser calls `/api/backend/<path>`, which forwards to `BACKEND_URL/api/v1/<path>`
+with the token, the organization (`X-Organization-Id`), the language, and the person's browser and address
+for the audit log. Server components call the API directly with `backend()` from `src/lib/api/server.ts`.
+Data on the client is fetched with TanStack Query; query keys include the organization, so switching
+organizations never shows another tenant's data.
+
+**Organizations and permissions.** The current organization is kept in the `um_org` cookie. The session
+(`src/lib/session.ts`) loads the user, their organizations, their role and its permissions; screens hide
+what the role cannot do, and the API enforces it either way.
+
+**Public status pages.** `/status/<slug>` renders on the server from the anonymous API endpoint, is cached
+for 30 seconds, and refreshes itself every minute while open.
+
+**Translations.** Messages are in `messages/en.json` and `messages/tr.json`, typed through
+`src/global.d.ts`. A test checks that both files have the same keys and the same ICU arguments. The
+language comes from the `NEXT_LOCALE` cookie or the browser; times are shown in the browser's time zone.
+
+## Project layout
+
+```
+messages/             translations
+src/app/(auth)/       sign-in, sign-up, password reset, invitations, onboarding
+src/app/(app)/        the signed-in app: dashboard, monitors, incidents, status pages, settings
+src/app/status/       public status pages
+src/app/api/          session and API proxy route handlers
+src/components/ui/    shadcn/ui components
+src/components/       feature components, one folder per area
+src/lib/              API client, session, queries and helpers
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Notes for the API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Trust the proxy in front of Laravel (`trustProxies`), so the `X-Forwarded-For` this app sends becomes the
+  request IP in sign-in records and the audit log.
+- There is no endpoint to change a user's name or e-mail yet, so the account page shows them read only.
