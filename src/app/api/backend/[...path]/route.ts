@@ -52,6 +52,7 @@ async function forward(request: NextRequest, context: RouteContext<"/api/backend
   for (const name of [
     "content-type",
     "content-disposition",
+    "cache-control",
     "retry-after",
     "x-ratelimit-limit",
     "x-ratelimit-remaining",

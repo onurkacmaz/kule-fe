@@ -1080,5 +1080,48 @@
       "confirmTitle": "Sign out everywhere?",
       "confirmDescription": "Every device is signed out, this one too. You will need to sign in again."
     }
+  },
+  "privacy": {
+    "export": {
+      "title": "Your data",
+      "description": "Download everything we store about you as a JSON file.",
+      "note": "The file is made when you download it.",
+      "action": "Download my data",
+      "includes": {
+        "profile": "Profile and sign-in details",
+        "organizations": "Organizations and roles",
+        "subscriptions": "Subscriptions of your organizations",
+        "monitoring": "Monitors and incidents you can see",
+        "activity": "Your activity in the audit log",
+        "tokens": "Devices signed in with your account"
+      }
+    },
+    "delete": {
+      "title": "Delete account",
+      "description": "Remove your account and personal data. Request it to keep a waiting period in which you can change your mind, or delete right away.",
+      "schedule": "Request deletion",
+      "now": "Delete now",
+      "cancel": "Keep my account",
+      "canceled": "Deletion canceled. Your account stays.",
+      "effects": {
+        "organizations": "Organizations you own pass to another admin, or are deleted with their monitors when they have none.",
+        "memberships": "You leave every organization you belong to.",
+        "signOut": "You are signed out everywhere and your personal data is removed."
+      },
+      "scheduleTitle": "Request account deletion?",
+      "scheduleDescription": "Your account stays usable during a waiting period, then it is deleted. You can cancel until then.",
+      "scheduledTitle": "Your account will be deleted on {date}",
+      "scheduledHelp": "Until then everything works as usual. Choose \"Keep my account\" to cancel.",
+      "requestedTitle": "Account deletion requested",
+      "requestedHelp": "You asked to delete your account on {date}. It is deleted when the waiting period ends, unless you keep it.",
+      "nowDialog": {
+        "title": "Delete your account now?",
+        "description": "This cannot be undone. Enter your password to confirm.",
+        "password": "Password",
+        "required": "Enter your password.",
+        "wrong": "This is not your password.",
+        "submit": "Delete my account"
+      }
+    }
   }
 }

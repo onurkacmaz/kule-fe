@@ -1080,5 +1080,48 @@
       "confirmTitle": "Her yerden çıkış yapılsın mı?",
       "confirmDescription": "Bu cihaz dahil tüm cihazlardaki oturumlar kapanır. Yeniden giriş yapmanız gerekir."
     }
+  },
+  "privacy": {
+    "export": {
+      "title": "Verileriniz",
+      "description": "Hakkınızda sakladığımız her şeyi bir JSON dosyası olarak indirin.",
+      "note": "Dosya indirdiğiniz anda hazırlanır.",
+      "action": "Verilerimi indir",
+      "includes": {
+        "profile": "Profil ve giriş bilgileri",
+        "organizations": "Organizasyonlar ve roller",
+        "subscriptions": "Organizasyonlarınızın abonelikleri",
+        "monitoring": "Görebildiğiniz monitörler ve olaylar",
+        "activity": "Denetim kaydındaki işlemleriniz",
+        "tokens": "Hesabınızla giriş yapılmış cihazlar"
+      }
+    },
+    "delete": {
+      "title": "Hesabı sil",
+      "description": "Hesabınızı ve kişisel verilerinizi kaldırın. Fikrinizi değiştirebileceğiniz bir bekleme süresi için silme talebinde bulunun ya da hemen silin.",
+      "schedule": "Silme talep et",
+      "now": "Hemen sil",
+      "cancel": "Hesabımı koru",
+      "canceled": "Silme iptal edildi. Hesabınız duruyor.",
+      "effects": {
+        "organizations": "Sahibi olduğunuz organizasyonlar başka bir yöneticiye geçer; yönetici yoksa monitörleriyle birlikte silinir.",
+        "memberships": "Üyesi olduğunuz tüm organizasyonlardan ayrılırsınız.",
+        "signOut": "Her yerden çıkış yapılır ve kişisel verileriniz silinir."
+      },
+      "scheduleTitle": "Hesap silme talep edilsin mi?",
+      "scheduleDescription": "Hesabınız bekleme süresi boyunca kullanılabilir kalır, sonra silinir. O zamana kadar iptal edebilirsiniz.",
+      "scheduledTitle": "Hesabınız {date} tarihinde silinecek",
+      "scheduledHelp": "O güne kadar her şey her zamanki gibi çalışır. İptal etmek için \"Hesabımı koru\"yu seçin.",
+      "requestedTitle": "Hesap silme talep edildi",
+      "requestedHelp": "Hesabınızın silinmesini {date} tarihinde talep ettiniz. Hesabı korumazsanız bekleme süresi bitince silinir.",
+      "nowDialog": {
+        "title": "Hesabınız şimdi silinsin mi?",
+        "description": "Bu işlem geri alınamaz. Onaylamak için şifrenizi girin.",
+        "password": "Şifre",
+        "required": "Şifrenizi girin.",
+        "wrong": "Şifreniz bu değil.",
+        "submit": "Hesabımı sil"
+      }
+    }
   }
 }
