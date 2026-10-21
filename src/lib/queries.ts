@@ -4,6 +4,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { useSession } from "@/components/app/session-provider";
 import { api } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/errors";
 import type {
   AuditLog,
   Envelope,
@@ -207,8 +208,14 @@ export function useSubscription() {
 
   return useQuery({
     queryKey: keys.subscription(org),
+    // No active subscription answers 404.
     queryFn: ({ signal }) =>
-      api<Envelope<Subscription | null>>("/subscriptions", { signal }).then((result) => result.data),
+      api<Envelope<Subscription>>("/subscriptions", { signal })
+        .then((result): Subscription | null => result.data)
+        .catch((error: unknown) => {
+          if (error instanceof ApiError && error.isNotFound) return null;
+          throw error;
+        }),
     staleTime: 60_000,
   });
 }

@@ -25,6 +25,7 @@ export function ConfirmDialog({
   description,
   confirmLabel,
   onConfirm,
+  confirmDisabled = false,
   children,
 }: {
   open: boolean;
@@ -33,6 +34,8 @@ export function ConfirmDialog({
   description?: React.ReactNode;
   confirmLabel: React.ReactNode;
   onConfirm: () => Promise<unknown>;
+  /** Keeps the confirm button off, e.g. until the user types the name of what they delete. */
+  confirmDisabled?: boolean;
   children?: React.ReactNode;
 }) {
   const t = useTranslations("common.actions");
@@ -50,7 +53,7 @@ export function ConfirmDialog({
           <AlertDialogCancel disabled={pending}>{t("cancel")}</AlertDialogCancel>
           <Button
             variant="destructive"
-            disabled={pending}
+            disabled={pending || confirmDisabled}
             onClick={async () => {
               setPending(true);
               try {

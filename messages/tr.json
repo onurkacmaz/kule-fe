@@ -536,5 +536,66 @@
     "notFoundDescription": "Bu durum sayfası yok ya da herkese açık değil.",
     "incidentTitle": "{monitor} kesintisi",
     "startedAgo": "{duration} önce başladı"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "description": "Organizasyonunuz, ekibiniz ve hesabınız.",
+    "nav": {
+      "label": "Ayarlar",
+      "organization": "Organizasyon",
+      "account": "Hesap",
+      "general": "Genel",
+      "members": "Üyeler",
+      "roles": "Roller",
+      "billing": "Faturalama",
+      "webhooks": "Webhooklar",
+      "auditLog": "Denetim kaydı",
+      "security": "Güvenlik",
+      "privacy": "Gizlilik"
+    },
+    "general": {
+      "organization": {
+        "title": "Organizasyon",
+        "description": "Ekibinizin uygulamada ve e-postalarda gördüğü ad.",
+        "name": "Ad",
+        "nameRequired": "Bir ad girin.",
+        "about": "Açıklama",
+        "aboutHelp": "İsteğe bağlı. Yalnızca üyeler görür.",
+        "saved": "Organizasyon kaydedildi.",
+        "adminOnly": "Bunu yalnızca yöneticiler değiştirebilir."
+      },
+      "alerts": {
+        "title": "Uyarılar ve saat",
+        "description": "Uyarı e-postalarının nasıl gönderileceği ve saatleri nasıl göstereceği.",
+        "email": "E-posta uyarıları",
+        "emailHelp": "Bir monitör çöktüğünde ya da düzeldiğinde olaylarla ilgilenen herkese e-posta gönderilir.",
+        "timezone": "Saat dilimi",
+        "timezoneHelp": "Uyarı e-postalarında, günlük erişilebilirlik çubuklarında ve durum sayfalarında kullanılır.",
+        "dateFormat": "Tarih biçimi",
+        "timeFormat": "Saat biçimi",
+        "preview": "Uyarı e-postalarında saatler <sample></sample> şeklinde görünür.",
+        "saved": "Uyarı ayarları kaydedildi.",
+        "adminOnly": "Bunu yalnızca yöneticiler değiştirebilir."
+      },
+      "timezone": {
+        "search": "Saat dilimi ara",
+        "empty": "Saat dilimi bulunamadı."
+      },
+      "branding": {
+        "title": "Özel marka",
+        "description": "Herkese açık durum sayfalarında logonuzu ve marka renginizi gösterin. Her sayfa kendi logosunu ve rengini belirler.",
+        "enabled": "Özel marka açıldı.",
+        "disabled": "Özel marka kapatıldı.",
+        "notIncluded": "Planınız durum sayfası markalamayı içermiyor; sayfalar varsayılan görünümde kalır."
+      },
+      "delete": {
+        "title": "Organizasyonu sil",
+        "description": "Monitörleri, olayları, durum sayfalarını ve webhookları siler, aboneliği iptal eder. Geri alınamaz.",
+        "action": "Organizasyonu sil",
+        "confirmTitle": "{name} silinsin mi?",
+        "confirmDescription": "Tüm üyelerin erişimi hemen kalkar. İzleme durur, herkese açık durum sayfaları yayından kalkar.",
+        "typeName": "Onaylamak için <name></name> yazın"
+      }
+    }
   }
 }

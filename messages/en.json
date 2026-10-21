@@ -536,5 +536,66 @@
     "notFoundDescription": "This status page does not exist or is not public.",
     "incidentTitle": "{monitor} outage",
     "startedAgo": "Started {duration} ago"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Your organization, your team and your account.",
+    "nav": {
+      "label": "Settings",
+      "organization": "Organization",
+      "account": "Account",
+      "general": "General",
+      "members": "Members",
+      "roles": "Roles",
+      "billing": "Billing",
+      "webhooks": "Webhooks",
+      "auditLog": "Audit log",
+      "security": "Security",
+      "privacy": "Privacy"
+    },
+    "general": {
+      "organization": {
+        "title": "Organization",
+        "description": "The name your team sees in the app and in e-mails.",
+        "name": "Name",
+        "nameRequired": "Enter a name.",
+        "about": "Description",
+        "aboutHelp": "Optional. Only members see it.",
+        "saved": "Organization saved.",
+        "adminOnly": "Only admins can change this."
+      },
+      "alerts": {
+        "title": "Alerts and time",
+        "description": "How alert e-mails are sent and how they show times.",
+        "email": "E-mail alerts",
+        "emailHelp": "When a monitor goes down or recovers, e-mail everyone who handles incidents.",
+        "timezone": "Time zone",
+        "timezoneHelp": "Used for alert e-mails, daily uptime bars and status pages.",
+        "dateFormat": "Date format",
+        "timeFormat": "Time format",
+        "preview": "Alert e-mails show times like <sample></sample>.",
+        "saved": "Alert settings saved.",
+        "adminOnly": "Only admins can change this."
+      },
+      "timezone": {
+        "search": "Search time zones",
+        "empty": "No time zone found."
+      },
+      "branding": {
+        "title": "Custom branding",
+        "description": "Show your logo and accent color on public status pages. Each page sets its own logo and color.",
+        "enabled": "Custom branding is on.",
+        "disabled": "Custom branding is off.",
+        "notIncluded": "Your plan does not include status page branding, so pages keep the default look."
+      },
+      "delete": {
+        "title": "Delete organization",
+        "description": "Deletes its monitors, incidents, status pages and webhooks, and cancels its subscription. This cannot be undone.",
+        "action": "Delete organization",
+        "confirmTitle": "Delete {name}?",
+        "confirmDescription": "Every member loses access right away. Monitoring stops and public status pages go offline.",
+        "typeName": "Type <name></name> to confirm"
+      }
+    }
   }
 }

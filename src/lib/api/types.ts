@@ -109,7 +109,7 @@ export interface Invitation {
   created_at: string;
 }
 
-export type PlanInterval = "monthly" | "yearly";
+export type PlanInterval = "monthly" | "yearly" | "lifetime";
 
 export interface Plan {
   id: Id;
@@ -131,8 +131,8 @@ export interface Subscription {
   id: Id;
   organization_id: Id;
   plan: Plan | null;
-  status: string;
-  stripe_status: string;
+  status: "active" | "trialing" | "past_due" | "canceled" | "expired";
+  stripe_status: string | null;
   quantity: number | null;
   cancel_at_period_end: boolean;
   cancel_at: string | null;
@@ -143,6 +143,8 @@ export interface Subscription {
   is_active: boolean;
   is_trialing: boolean;
   is_canceled: boolean;
+  is_expired: boolean;
+  on_grace_period: boolean;
 }
 
 export interface UsageEntry {
