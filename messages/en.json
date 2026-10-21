@@ -1000,5 +1000,85 @@
       "recoveryCodesRegenerated": "Recovery codes regenerated",
       "passwordChanged": "Password changed"
     }
+  },
+  "security": {
+    "account": {
+      "title": "Account",
+      "description": "The person signed in.",
+      "verified": "Verified",
+      "unverified": "Not verified",
+      "unverifiedHelp": "Verify your e-mail address so alerts reach you.",
+      "since": "Member since {date}"
+    },
+    "password": {
+      "title": "Password",
+      "description": "Change the password you sign in with.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "rules": "At least 8 characters.",
+      "currentRequired": "Enter your current password.",
+      "tooShort": "Use at least 8 characters.",
+      "mismatch": "The passwords do not match.",
+      "same": "Choose a password different from the current one.",
+      "wrong": "This is not your current password.",
+      "note": "Other devices are signed out when you change it.",
+      "submit": "Change password",
+      "changed": "Password changed. Other devices were signed out."
+    },
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "description": "Ask for a code from an authenticator app after the password when signing in.",
+      "on": "On",
+      "off": "Off",
+      "onHelp": "Keep your recovery codes somewhere safe.",
+      "offHelp": "Works with apps such as 1Password, Google Authenticator and Authy.",
+      "enable": "Turn on",
+      "disable": "Turn off",
+      "showCodes": "Recovery codes",
+      "codesTitle": "Recovery codes",
+      "codesDescription": "Each code signs you in once if you lose your phone.",
+      "regenerate": "Make new codes",
+      "regenerateTitle": "Make new recovery codes?",
+      "regenerateDescription": "Your current codes stop working right away.",
+      "regenerated": "New recovery codes made.",
+      "setup": {
+        "title": "Turn on two-factor authentication",
+        "description": "Scan the code with your authenticator app, then enter the 6-digit code it shows.",
+        "qr": "QR code for your authenticator app",
+        "manual": "Or enter this key in the app",
+        "copyKey": "Copy key",
+        "code": "Code from the app",
+        "incomplete": "Enter all 6 digits.",
+        "invalid": "That code did not work. Check the time on your phone and try the next code.",
+        "submit": "Turn on",
+        "doneTitle": "Two-factor authentication is on",
+        "doneDescription": "Save these recovery codes now. You will need one if you lose your phone.",
+        "saved": "I saved them"
+      },
+      "codes": {
+        "help": "Each code works once. Store them in a password manager.",
+        "copy": "Copy",
+        "download": "Download",
+        "copied": "Recovery codes copied.",
+        "copyFailed": "Could not copy. Select the codes and copy them instead."
+      },
+      "disableDialog": {
+        "title": "Turn off two-factor authentication?",
+        "description": "Signing in will only need your password. Enter it to confirm.",
+        "password": "Password",
+        "required": "Enter your password.",
+        "wrong": "This is not your password.",
+        "submit": "Turn off",
+        "done": "Two-factor authentication is off."
+      }
+    },
+    "sessions": {
+      "title": "Sessions",
+      "description": "Sign out on every browser and device, including this one. Use it if you lost a device or signed in somewhere shared.",
+      "action": "Sign out everywhere",
+      "confirmTitle": "Sign out everywhere?",
+      "confirmDescription": "Every device is signed out, this one too. You will need to sign in again."
+    }
   }
 }
