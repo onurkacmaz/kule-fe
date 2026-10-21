@@ -30,5 +30,5 @@ export function negotiateLocale(acceptLanguage: string | null | undefined): Loca
     .filter((entry) => entry.language && !Number.isNaN(entry.q))
     .sort((a, b) => b.q - a.q);
 
-  return ranked.find((entry) => isLocale(entry.language))?.language as Locale | undefined ?? defaultLocale;
+  return (ranked.find((entry) => isLocale(entry.language))?.language as Locale | undefined) ?? defaultLocale;
 }

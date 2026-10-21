@@ -121,7 +121,9 @@ export function DashboardView() {
     down: list.filter((monitor) => monitorState(monitor) === "down").length,
     paused: list.filter((monitor) => monitorState(monitor) === "paused").length,
   };
-  const sorted = [...list].sort((a, b) => ORDER[monitorState(a)] - ORDER[monitorState(b)] || a.name.localeCompare(b.name));
+  const sorted = [...list].sort(
+    (a, b) => ORDER[monitorState(a)] - ORDER[monitorState(b)] || a.name.localeCompare(b.name),
+  );
 
   return (
     <>
@@ -131,7 +133,11 @@ export function DashboardView() {
         {monitors.isPending ? <Skeleton className="h-[74px] rounded-xl" /> : <Summary monitors={list} />}
 
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Stat label={t("stats.up")} tone="up" value={monitors.isPending ? <Skeleton className="h-8 w-10" /> : counts.up} />
+          <Stat
+            label={t("stats.up")}
+            tone="up"
+            value={monitors.isPending ? <Skeleton className="h-8 w-10" /> : counts.up}
+          />
           <Stat
             label={t("stats.down")}
             tone="down"
@@ -143,7 +149,9 @@ export function DashboardView() {
           />
           <Stat
             label={t("stats.checksThisMonth")}
-            value={usage.isPending ? <Skeleton className="h-8 w-16" /> : format.number(usage.data?.checks_this_month ?? 0)}
+            value={
+              usage.isPending ? <Skeleton className="h-8 w-16" /> : format.number(usage.data?.checks_this_month ?? 0)
+            }
           />
         </div>
 

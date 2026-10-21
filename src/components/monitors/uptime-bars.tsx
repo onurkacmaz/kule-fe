@@ -67,7 +67,10 @@ export function UptimeBars({
             </TooltipTrigger>
             <TooltipContent side="top" className="grid gap-0.5 text-left">
               <span className="font-medium">
-                {format.dateTime(new Date(`${day.date}T12:00:00Z`), { dateStyle: "medium", timeZone: timeZone ?? "UTC" })}
+                {format.dateTime(new Date(`${day.date}T12:00:00Z`), {
+                  dateStyle: "medium",
+                  timeZone: timeZone ?? "UTC",
+                })}
               </span>
               <span>
                 {day.uptime_percentage === null
@@ -80,7 +83,11 @@ export function UptimeBars({
             </TooltipContent>
           </Tooltip>
         ) : (
-          <span key={`empty-${index}`} role="listitem" className={cn("min-w-0 flex-1 rounded-[2px] bg-muted", barClassName)} />
+          <span
+            key={`empty-${index}`}
+            role="listitem"
+            className={cn("min-w-0 flex-1 rounded-[2px] bg-muted", barClassName)}
+          />
         ),
       )}
     </div>

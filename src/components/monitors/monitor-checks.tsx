@@ -74,9 +74,16 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
                           {t(`status.${check.status}`)}
                         </span>
                       </TableCell>
-                      <TableCell className="hidden font-mono text-xs sm:table-cell">{check.status_code ?? "—"}</TableCell>
-                      <TableCell className="text-right tabular-nums">{formatMs(check.response_time_ms, locale)}</TableCell>
-                      <TableCell className="hidden max-w-xs truncate pr-4 text-muted-foreground md:table-cell" title={check.error ?? undefined}>
+                      <TableCell className="hidden font-mono text-xs sm:table-cell">
+                        {check.status_code ?? "—"}
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatMs(check.response_time_ms, locale)}
+                      </TableCell>
+                      <TableCell
+                        className="hidden max-w-xs truncate pr-4 text-muted-foreground md:table-cell"
+                        title={check.error ?? undefined}
+                      >
                         {check.error ?? "—"}
                       </TableCell>
                     </TableRow>

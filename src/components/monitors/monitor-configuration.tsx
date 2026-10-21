@@ -60,7 +60,11 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
         <span className="font-mono text-xs">{monitor.method}</span>
       </Row>
       <Row label={t("expectedStatus")}>
-        {monitor.expected_status ? <span className="font-mono text-xs">{monitor.expected_status}</span> : t("anySuccess")}
+        {monitor.expected_status ? (
+          <span className="font-mono text-xs">{monitor.expected_status}</span>
+        ) : (
+          t("anySuccess")
+        )}
       </Row>
       <Row label={t("keyword")}>{monitor.keyword ? <code className="text-xs">{monitor.keyword}</code> : t("none")}</Row>
       <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>

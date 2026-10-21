@@ -63,7 +63,7 @@ export function OrgSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger
         disabled={pending}
-        className="flex w-full items-center gap-2.5 rounded-md p-2 text-left outline-none hover:bg-sidebar-accent focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 data-[state=open]:bg-sidebar-accent disabled:opacity-60"
+        className="flex w-full items-center gap-2.5 rounded-md p-2 text-left outline-none hover:bg-sidebar-accent focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 disabled:opacity-60 data-[state=open]:bg-sidebar-accent"
         aria-label={t("switcher")}
       >
         <OrganizationAvatar name={organization.name} />

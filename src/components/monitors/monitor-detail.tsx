@@ -64,7 +64,7 @@ function StatusMeta({ monitor }: { monitor: Monitor }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
       <MonitorStatusBadge state={state} />
-      <span className="flex min-w-0 max-w-full">
+      <span className="flex max-w-full min-w-0">
         <MonitorSubtitle monitor={monitor} />
       </span>
       {monitor.last_status_change_at && state !== "pending" ? (
@@ -140,7 +140,9 @@ export function MonitorDetail({ id }: { id: string }) {
         <Card className="gap-4">
           <CardHeader>
             <CardTitle>{t("detail.history")}</CardTitle>
-            <CardDescription>{t("detail.historyDescription", { timezone: uptime.data?.timezone ?? "UTC" })}</CardDescription>
+            <CardDescription>
+              {t("detail.historyDescription", { timezone: uptime.data?.timezone ?? "UTC" })}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {uptime.data ? (

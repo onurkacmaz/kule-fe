@@ -66,7 +66,11 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col gap-2 bg-sidebar text-sidebar-foreground">
       <div className="flex h-14 items-center gap-2 px-4">
-        <Link href="/dashboard" onClick={onNavigate} className="flex items-center gap-2 rounded-md font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50">
+        <Link
+          href="/dashboard"
+          onClick={onNavigate}
+          className="flex items-center gap-2 rounded-md font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50"
+        >
           <BrandMark className="size-6" />
           <span>{tc("appName")}</span>
         </Link>

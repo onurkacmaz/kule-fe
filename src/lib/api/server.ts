@@ -52,7 +52,9 @@ export async function backend<T>(path: string, request: BackendRequest = {}): Pr
     method: request.method ?? "GET",
     headers,
     body: request.body === undefined ? undefined : JSON.stringify(request.body),
-    ...(request.revalidate === undefined ? { cache: "no-store" as const } : { next: { revalidate: request.revalidate } }),
+    ...(request.revalidate === undefined
+      ? { cache: "no-store" as const }
+      : { next: { revalidate: request.revalidate } }),
   });
 
   const text = await response.text();

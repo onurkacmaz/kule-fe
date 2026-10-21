@@ -10,7 +10,10 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-dvh flex-col bg-muted/40">
       <header className="flex h-16 items-center justify-between px-4 sm:px-6">
-        <Link href="/login" className="rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+        <Link
+          href="/login"
+          className="rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
           <Brand name={t("appName")} />
         </Link>
         <div className="flex items-center gap-1">

@@ -31,3 +31,39 @@ export function formatMs(value: number | null | undefined, locale: string): stri
 
   return `${new Intl.NumberFormat(locale).format(Math.round(value))} ms`;
 }
+
+type DurationUnit = "shortSeconds" | "shortMinutes" | "shortHours" | "shortDays";
+
+/**
+ * A number of seconds as a compact duration: "45s", "12m", "3h 20m", "2d 4h".
+ * `unit` renders one unit, normally `t` scoped to `common.time`.
+ */
+export function formatDuration(totalSeconds: number, unit: (key: DurationUnit, values: { count: number }) => string) {
+  const seconds = Math.max(0, Math.round(totalSeconds));
+
+  if (seconds < 60) {
+    return unit("shortSeconds", { count: seconds });
+  }
+
+  const minutes = Math.floor(seconds / 60);
+
+  if (minutes < 60) {
+    return unit("shortMinutes", { count: minutes });
+  }
+
+  const hours = Math.floor(minutes / 60);
+
+  if (hours < 24) {
+    const rest = minutes % 60;
+    return rest
+      ? `${unit("shortHours", { count: hours })} ${unit("shortMinutes", { count: rest })}`
+      : unit("shortHours", { count: hours });
+  }
+
+  const days = Math.floor(hours / 24);
+  const rest = hours % 24;
+
+  return rest
+    ? `${unit("shortDays", { count: days })} ${unit("shortHours", { count: rest })}`
+    : unit("shortDays", { count: days });
+}

@@ -16,7 +16,11 @@ export function RelativeTime({ value, className }: { value: string | null | unde
   const seconds = Math.abs(now.getTime() - date.getTime()) / 1000;
 
   return (
-    <time dateTime={value} title={format.dateTime(date, { dateStyle: "medium", timeStyle: "medium" })} className={className}>
+    <time
+      dateTime={value}
+      title={format.dateTime(date, { dateStyle: "medium", timeStyle: "medium" })}
+      className={className}
+    >
       {seconds < 45 ? t("justNow") : format.relativeTime(date, now)}
     </time>
   );

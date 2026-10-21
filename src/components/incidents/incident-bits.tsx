@@ -24,7 +24,9 @@ export function IncidentStatusBadge({ status, className }: { status: Incident["s
 }
 
 /** The incident's length; ongoing incidents keep counting. */
-export function useIncidentSeconds(incident: Pick<Incident, "status" | "started_at" | "resolved_at" | "duration_seconds">) {
+export function useIncidentSeconds(
+  incident: Pick<Incident, "status" | "started_at" | "resolved_at" | "duration_seconds">,
+) {
   const now = useNow({ updateInterval: 30_000 });
 
   if (incident.status === "open") {
@@ -50,5 +52,7 @@ export function IncidentDuration({
     return <span className="tabular-nums">{value}</span>;
   }
 
-  return <span>{incident.status === "open" ? t("ongoingFor", { duration: value }) : t("lasted", { duration: value })}</span>;
+  return (
+    <span>{incident.status === "open" ? t("ongoingFor", { duration: value }) : t("lasted", { duration: value })}</span>
+  );
 }

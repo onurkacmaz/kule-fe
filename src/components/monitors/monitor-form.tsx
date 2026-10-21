@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -168,7 +168,11 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       }
       for (const entry of values.allowed_ips.split(/\s+/).filter(Boolean)) {
         if (!isIpOrCidr(entry)) {
-          context.addIssue({ code: "custom", path: ["allowed_ips"], message: t("form.validation.ipInvalid", { value: entry }) });
+          context.addIssue({
+            code: "custom",
+            path: ["allowed_ips"],
+            message: t("form.validation.ipInvalid", { value: entry }),
+          });
           break;
         }
       }
@@ -193,7 +197,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
     },
   });
 
-  const type = form.watch("type") as MonitorType;
+  const type = useWatch({ control: form.control, name: "type" }) as MonitorType;
   const intervals = (type === "http" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
     (seconds) => seconds >= minInterval || seconds === monitor?.interval_seconds,
   );
@@ -277,7 +281,9 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   });
 
   const { errors } = form.formState;
-  const back = monitor ? { href: `/monitors/${monitor.id}`, label: monitor.name } : { href: "/monitors", label: t("title") };
+  const back = monitor
+    ? { href: `/monitors/${monitor.id}`, label: monitor.name }
+    : { href: "/monitors", label: t("title") };
 
   return (
     <>
@@ -327,7 +333,9 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         }}
                         icon={HeartPulseIcon}
                         title={t("form.typeHeartbeat")}
-                        description={heartbeatAllowed ? t("form.typeHeartbeatDescription") : t("form.heartbeatNeedsPro")}
+                        description={
+                          heartbeatAllowed ? t("form.typeHeartbeatDescription") : t("form.heartbeatNeedsPro")
+                        }
                         badge={heartbeatAllowed ? undefined : t("form.proFeature")}
                       />
                     </div>
@@ -381,7 +389,11 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         <Input inputMode="numeric" placeholder="200" {...form.register("expected_status")} />
                       </Field>
                     </div>
-                    <Field label={t("form.keyword")} error={errors.keyword?.message} description={t("form.keywordHelp")}>
+                    <Field
+                      label={t("form.keyword")}
+                      error={errors.keyword?.message}
+                      description={t("form.keywordHelp")}
+                    >
                       <Input {...form.register("keyword")} />
                     </Field>
                   </>
@@ -396,7 +408,9 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     label={type === "http" ? t("form.interval") : t("form.heartbeatInterval")}
                     error={errors.interval_seconds?.message}
                     description={
-                      type === "http" ? t("form.intervalHelp", { min: secondsLabel(minInterval) }) : t("form.heartbeatIntervalHelp")
+                      type === "http"
+                        ? t("form.intervalHelp", { min: secondsLabel(minInterval) })
+                        : t("form.heartbeatIntervalHelp")
                     }
                   >
                     <Controller
@@ -486,8 +500,18 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                 </Field>
 
                 {type === "heartbeat" ? (
-                  <Field label={t("form.allowedIps")} error={errors.allowed_ips?.message} description={t("form.allowedIpsHelp")}>
-                    <Textarea rows={3} spellCheck={false} className="font-mono text-sm" placeholder="203.0.113.10&#10;10.0.0.0/8" {...form.register("allowed_ips")} />
+                  <Field
+                    label={t("form.allowedIps")}
+                    error={errors.allowed_ips?.message}
+                    description={t("form.allowedIpsHelp")}
+                  >
+                    <Textarea
+                      rows={3}
+                      spellCheck={false}
+                      className="font-mono text-sm"
+                      placeholder="203.0.113.10&#10;10.0.0.0/8"
+                      {...form.register("allowed_ips")}
+                    />
                   </Field>
                 ) : null}
               </Section>

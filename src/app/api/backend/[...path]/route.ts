@@ -46,7 +46,13 @@ async function forward(request: NextRequest, context: RouteContext<"/api/backend
 
   const responseHeaders = new Headers();
 
-  for (const name of ["content-type", "content-disposition", "retry-after", "x-ratelimit-limit", "x-ratelimit-remaining"]) {
+  for (const name of [
+    "content-type",
+    "content-disposition",
+    "retry-after",
+    "x-ratelimit-limit",
+    "x-ratelimit-remaining",
+  ]) {
     const value = upstream.headers.get(name);
     if (value) responseHeaders.set(name, value);
   }
@@ -61,10 +67,4 @@ async function forward(request: NextRequest, context: RouteContext<"/api/backend
   return response;
 }
 
-export {
-  forward as GET,
-  forward as POST,
-  forward as PUT,
-  forward as PATCH,
-  forward as DELETE,
-};
+export { forward as GET, forward as POST, forward as PUT, forward as PATCH, forward as DELETE };

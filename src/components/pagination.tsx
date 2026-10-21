@@ -15,7 +15,9 @@ export function Pagination({ meta, onPageChange }: { meta: PaginationMeta; onPag
 
   return (
     <div className="flex items-center justify-between gap-4 pt-4 text-sm text-muted-foreground">
-      <span className="tabular-nums">{t("summary", { from: meta.from ?? 0, to: meta.to ?? 0, total: meta.total })}</span>
+      <span className="tabular-nums">
+        {t("summary", { from: meta.from ?? 0, to: meta.to ?? 0, total: meta.total })}
+      </span>
       {meta.last_page > 1 ? (
         <div className="flex items-center gap-2">
           <Button

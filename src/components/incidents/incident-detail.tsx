@@ -114,7 +114,9 @@ export function IncidentDetail({ id }: { id: string }) {
               {data.acknowledged_at ? (
                 <TimelineItem
                   tone="neutral"
-                  title={acknowledger ? `${t("detail.acknowledgedBy")} · ${acknowledger.name}` : t("detail.acknowledgedBy")}
+                  title={
+                    acknowledger ? `${t("detail.acknowledgedBy")} · ${acknowledger.name}` : t("detail.acknowledgedBy")
+                  }
                   time={data.acknowledged_at}
                   last={data.status === "open"}
                 >
@@ -126,11 +128,7 @@ export function IncidentDetail({ id }: { id: string }) {
               {data.status === "resolved" ? (
                 <TimelineItem tone="up" title={t("detail.resolved")} time={data.resolved_at} last />
               ) : !data.acknowledged_at ? (
-                <TimelineItem
-                  tone="neutral"
-                  title={t("status.open")}
-                  last
-                >
+                <TimelineItem tone="neutral" title={t("status.open")} last>
                   {monitor.data ? t("detail.stillDown", { interval: interval(monitor.data.interval_seconds) }) : null}
                 </TimelineItem>
               ) : null}
@@ -144,7 +142,9 @@ export function IncidentDetail({ id }: { id: string }) {
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">{t("detail.monitor")}</dt>
                 <dd className="font-medium">{data.monitor?.name ?? "—"}</dd>
-                {data.monitor?.url ? <dd className="truncate font-mono text-xs text-muted-foreground">{data.monitor.url}</dd> : null}
+                {data.monitor?.url ? (
+                  <dd className="truncate font-mono text-xs text-muted-foreground">{data.monitor.url}</dd>
+                ) : null}
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">{t("detail.cause")}</dt>

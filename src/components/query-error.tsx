@@ -7,7 +7,15 @@ import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api/errors";
 import { cn } from "@/lib/utils";
 
-export function QueryError({ error, onRetry, className }: { error: unknown; onRetry?: () => void; className?: string }) {
+export function QueryError({
+  error,
+  onRetry,
+  className,
+}: {
+  error: unknown;
+  onRetry?: () => void;
+  className?: string;
+}) {
   const t = useTranslations("common");
   const message =
     error instanceof ApiError && error.status === 403
@@ -19,7 +27,10 @@ export function QueryError({ error, onRetry, className }: { error: unknown; onRe
           : t("errors.loadFailed");
 
   return (
-    <div className={cn("flex flex-col items-center gap-3 rounded-xl border px-6 py-10 text-center", className)} role="alert">
+    <div
+      className={cn("flex flex-col items-center gap-3 rounded-xl border px-6 py-10 text-center", className)}
+      role="alert"
+    >
       <CircleAlertIcon className="size-5 text-destructive" aria-hidden="true" />
       <p className="text-sm text-muted-foreground">{message}</p>
       {onRetry && !(error instanceof ApiError && [403, 404].includes(error.status)) ? (

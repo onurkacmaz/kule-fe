@@ -4,7 +4,9 @@ import { toast } from "sonner";
 
 import { ApiError } from "@/lib/api/errors";
 
-type Translate = (key: "errors.generic" | "errors.forbidden" | "errors.notFound" | "errors.upgradeRequired" | "errors.rateLimited") => string;
+type Translate = (
+  key: "errors.generic" | "errors.forbidden" | "errors.notFound" | "errors.upgradeRequired" | "errors.rateLimited",
+) => string;
 
 /** Shows a failed request as a toast with a message the user can act on. */
 export function toastError(error: unknown, t: Translate) {

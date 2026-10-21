@@ -35,8 +35,10 @@ export const keys = {
   monitors: (org: string) => ["org", org, "monitors"] as const,
   monitorList: (org: string, filters: object) => ["org", org, "monitors", "list", filters] as const,
   monitor: (org: string, id: string) => ["org", org, "monitors", "detail", id] as const,
-  monitorChecks: (org: string, id: string, filters: object) => ["org", org, "monitors", "detail", id, "checks", filters] as const,
-  monitorUptime: (org: string, id: string, days: number) => ["org", org, "monitors", "detail", id, "uptime", days] as const,
+  monitorChecks: (org: string, id: string, filters: object) =>
+    ["org", org, "monitors", "detail", id, "checks", filters] as const,
+  monitorUptime: (org: string, id: string, days: number) =>
+    ["org", org, "monitors", "detail", id, "uptime", days] as const,
   incidents: (org: string) => ["org", org, "incidents"] as const,
   incidentList: (org: string, filters: object) => ["org", org, "incidents", "list", filters] as const,
   incident: (org: string, id: string) => ["org", org, "incidents", "detail", id] as const,
@@ -52,7 +54,8 @@ export const keys = {
   invitations: (org: string) => ["org", org, "invitations"] as const,
   webhooks: (org: string) => ["org", org, "webhooks"] as const,
   webhook: (org: string, id: string) => ["org", org, "webhooks", id] as const,
-  webhookDeliveries: (org: string, id: string, page: number) => ["org", org, "webhooks", id, "deliveries", page] as const,
+  webhookDeliveries: (org: string, id: string, page: number) =>
+    ["org", org, "webhooks", id, "deliveries", page] as const,
   webhookEvents: (org: string) => ["org", org, "webhook-events"] as const,
   auditLogs: (org: string, filters: object) => ["org", org, "audit-logs", filters] as const,
   auditEvents: (org: string) => ["org", org, "audit-events"] as const,
@@ -224,7 +227,8 @@ export function useOrganization() {
 
   return useQuery({
     queryKey: keys.organization(org),
-    queryFn: ({ signal }) => api<Envelope<Organization>>(`/organizations/${org}`, { signal }).then((result) => result.data),
+    queryFn: ({ signal }) =>
+      api<Envelope<Organization>>(`/organizations/${org}`, { signal }).then((result) => result.data),
   });
 }
 

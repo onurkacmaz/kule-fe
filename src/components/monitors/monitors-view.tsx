@@ -63,7 +63,9 @@ export function MonitorsView() {
   const params = useSearchParams();
 
   const [search, setSearch] = useState(params.get("search") ?? "");
-  const state = (STATES as readonly string[]).includes(params.get("state") ?? "") ? (params.get("state") as StateFilter) : "all";
+  const state = (STATES as readonly string[]).includes(params.get("state") ?? "")
+    ? (params.get("state") as StateFilter)
+    : "all";
   const type = params.get("type") ?? "all";
   const page = Math.max(1, Number(params.get("page") ?? 1) || 1);
   const debouncedSearch = useDebouncedValue(search);
@@ -178,7 +180,9 @@ export function MonitorsView() {
                     <TableHead className="pl-4">{t("list.columns.monitor")}</TableHead>
                     <TableHead className="w-32">{t("list.columns.status")}</TableHead>
                     <TableHead className="hidden w-[38%] md:table-cell">{t("list.columns.uptime")}</TableHead>
-                    <TableHead className="hidden w-36 pr-4 text-right sm:table-cell">{t("list.columns.lastCheck")}</TableHead>
+                    <TableHead className="hidden w-36 pr-4 text-right sm:table-cell">
+                      {t("list.columns.lastCheck")}
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -202,7 +206,8 @@ export function MonitorsView() {
                       ))
                     : monitors.data.data.map((monitor) => {
                         const monitorStatus = monitorState(monitor);
-                        const lastActivity = monitor.type === "heartbeat" ? monitor.heartbeat?.last_received_at : monitor.last_checked_at;
+                        const lastActivity =
+                          monitor.type === "heartbeat" ? monitor.heartbeat?.last_received_at : monitor.last_checked_at;
 
                         return (
                           <TableRow
@@ -239,7 +244,9 @@ export function MonitorsView() {
                               {lastActivity ? (
                                 <RelativeTime value={lastActivity} />
                               ) : (
-                                <span>{monitor.type === "heartbeat" ? t("list.noPingYet") : t("list.notCheckedYet")}</span>
+                                <span>
+                                  {monitor.type === "heartbeat" ? t("list.noPingYet") : t("list.notCheckedYet")}
+                                </span>
                               )}
                             </TableCell>
                           </TableRow>

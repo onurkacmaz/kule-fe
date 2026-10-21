@@ -17,7 +17,10 @@ export function IncidentsView() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const status = params.get("status") === "open" || params.get("status") === "resolved" ? (params.get("status") as "open" | "resolved") : undefined;
+  const status =
+    params.get("status") === "open" || params.get("status") === "resolved"
+      ? (params.get("status") as "open" | "resolved")
+      : undefined;
   const page = Math.max(1, Number(params.get("page") ?? 1) || 1);
   const incidents = useIncidents({ status, page, per_page: 25 });
 
@@ -52,9 +55,15 @@ export function IncidentsView() {
           {incidents.isError ? (
             <QueryError error={incidents.error} onRetry={() => incidents.refetch()} />
           ) : (
-            <IncidentsTable incidents={incidents.data?.data} loading={incidents.isPending} emptyMessage={t("noResults")} />
+            <IncidentsTable
+              incidents={incidents.data?.data}
+              loading={incidents.isPending}
+              emptyMessage={t("noResults")}
+            />
           )}
-          {incidents.data ? <Pagination meta={incidents.data.meta} onPageChange={(next) => update({ page: next })} /> : null}
+          {incidents.data ? (
+            <Pagination meta={incidents.data.meta} onPageChange={(next) => update({ page: next })} />
+          ) : null}
         </div>
       )}
     </>
