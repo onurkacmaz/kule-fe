@@ -601,6 +601,10 @@
         "confirmDescription": "Every member loses access right away. Monitoring stops and public status pages go offline.",
         "typeName": "Type <name></name> to confirm"
       }
+    },
+    "adminOnly": {
+      "title": "Only admins can see this",
+      "description": "Ask an owner or admin of this organization if you need something changed here."
     }
   },
   "members": {
@@ -642,6 +646,57 @@
       "cancelTitle": "Cancel the invitation to {email}?",
       "cancelDescription": "The link in their e-mail stops working.",
       "canceled": "Invitation to {email} canceled."
+    }
+  },
+  "roles": {
+    "title": "Roles",
+    "description": "What each role can do. Built-in roles cannot be changed; create a role to grant specific permissions.",
+    "create": "Create role",
+    "builtIn": "Built-in",
+    "memberCount": "{count, plural, =0 {no members} one {# member} other {# members}}",
+    "noDescription": "No description.",
+    "noPermissions": "View only",
+    "actions": "Actions for {name}",
+    "system": {
+      "owner": "Everything, including billing and deleting the organization. Each organization has one owner.",
+      "admin": "Everything except deleting the organization: members, roles, billing, webhooks and the audit log.",
+      "member": "Sees monitors, incidents and status pages but cannot change them."
+    },
+    "permissions": {
+      "monitorsManage": {
+        "name": "Manage monitors",
+        "description": "Create, edit, pause and delete monitors."
+      },
+      "incidentsManage": {
+        "name": "Handle incidents",
+        "description": "Acknowledge incidents and add notes."
+      },
+      "statusPagesManage": {
+        "name": "Manage status pages",
+        "description": "Create, edit, publish and delete status pages."
+      }
+    },
+    "form": {
+      "createTitle": "Create role",
+      "editTitle": "Edit role",
+      "description": "Members with this role can view everything, and do what you allow below.",
+      "name": "Name",
+      "namePlaceholder": "On-call engineer",
+      "nameRequired": "Enter a name.",
+      "nameTaken": "A role with this name already exists.",
+      "about": "Description",
+      "permissions": "Permissions",
+      "viewNote": "Members, billing, webhooks and the audit log stay with owners and admins.",
+      "submit": "Create role",
+      "created": "{name} created.",
+      "updated": "{name} saved."
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "The role is removed for good.",
+      "confirm": "Delete role",
+      "inUse": "Members or pending invitations still have this role. Give them another role first.",
+      "done": "{name} deleted."
     }
   }
 }

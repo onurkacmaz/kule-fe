@@ -601,6 +601,10 @@
         "confirmDescription": "Tüm üyelerin erişimi hemen kalkar. İzleme durur, herkese açık durum sayfaları yayından kalkar.",
         "typeName": "Onaylamak için <name></name> yazın"
       }
+    },
+    "adminOnly": {
+      "title": "Bunu yalnızca yöneticiler görebilir",
+      "description": "Burada bir değişiklik gerekiyorsa organizasyonun sahibine ya da bir yöneticiye başvurun."
     }
   },
   "members": {
@@ -642,6 +646,57 @@
       "cancelTitle": "{email} adresine giden davet iptal edilsin mi?",
       "cancelDescription": "E-postadaki bağlantı artık çalışmaz.",
       "canceled": "{email} adresine giden davet iptal edildi."
+    }
+  },
+  "roles": {
+    "title": "Roller",
+    "description": "Her rolün neler yapabildiği. Yerleşik roller değiştirilemez; belirli izinler vermek için yeni bir rol oluşturun.",
+    "create": "Rol oluştur",
+    "builtIn": "Yerleşik",
+    "memberCount": "{count, plural, =0 {üye yok} other {# üye}}",
+    "noDescription": "Açıklama yok.",
+    "noPermissions": "Yalnızca görüntüleme",
+    "actions": "{name} işlemleri",
+    "system": {
+      "owner": "Faturalama ve organizasyonu silme dahil her şey. Her organizasyonun bir sahibi olur.",
+      "admin": "Organizasyonu silmek dışında her şey: üyeler, roller, faturalama, webhooklar ve denetim kaydı.",
+      "member": "Monitörleri, olayları ve durum sayfalarını görür ama değiştiremez."
+    },
+    "permissions": {
+      "monitorsManage": {
+        "name": "Monitörleri yönetme",
+        "description": "Monitör ekleme, düzenleme, duraklatma ve silme."
+      },
+      "incidentsManage": {
+        "name": "Olaylarla ilgilenme",
+        "description": "Olayları üstlenme ve not ekleme."
+      },
+      "statusPagesManage": {
+        "name": "Durum sayfalarını yönetme",
+        "description": "Durum sayfası ekleme, düzenleme, yayınlama ve silme."
+      }
+    },
+    "form": {
+      "createTitle": "Rol oluştur",
+      "editTitle": "Rolü düzenle",
+      "description": "Bu roldeki üyeler her şeyi görebilir ve aşağıda izin verdiklerinizi yapabilir.",
+      "name": "Ad",
+      "namePlaceholder": "Nöbetçi mühendis",
+      "nameRequired": "Bir ad girin.",
+      "nameTaken": "Bu adla bir rol zaten var.",
+      "about": "Açıklama",
+      "permissions": "İzinler",
+      "viewNote": "Üyeler, faturalama, webhooklar ve denetim kaydı sahip ve yöneticilerde kalır.",
+      "submit": "Rol oluştur",
+      "created": "{name} oluşturuldu.",
+      "updated": "{name} kaydedildi."
+    },
+    "delete": {
+      "title": "{name} silinsin mi?",
+      "description": "Rol kalıcı olarak silinir.",
+      "confirm": "Rolü sil",
+      "inUse": "Bu rol hâlâ üyelerde ya da bekleyen davetlerde kullanılıyor. Önce onlara başka bir rol verin.",
+      "done": "{name} silindi."
     }
   }
 }
