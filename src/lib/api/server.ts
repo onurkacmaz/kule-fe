@@ -1,6 +1,6 @@
 import "server-only";
 
-import { cookies } from "next/headers";
+import { cookies, headers as requestHeaders } from "next/headers";
 
 import { LOCALE_COOKIE } from "@/i18n/config";
 import { ORGANIZATION_COOKIE, SESSION_COOKIE } from "@/lib/config";
@@ -20,6 +20,8 @@ export interface BackendRequest {
   locale?: string | null;
   /** Revalidation window for public, cacheable reads. */
   revalidate?: number;
+  /** Pass the person's address and browser on (default). Off for shared, cached reads. */
+  forwardClient?: boolean;
 }
 
 /**
@@ -34,6 +36,19 @@ export async function backend<T>(path: string, request: BackendRequest = {}): Pr
   const locale = request.locale === undefined ? store.get(LOCALE_COOKIE)?.value : request.locale;
 
   const headers: Record<string, string> = { Accept: "application/json" };
+  // Sign-ins and audit entries record the person's address and browser, not this server's.
+  if (request.forwardClient ?? true) {
+    const incoming = await requestHeaders();
+    const forwardedFor = incoming.get("x-forwarded-for");
+    const userAgent = incoming.get("user-agent");
+
+    if (forwardedFor) {
+      headers["X-Forwarded-For"] = forwardedFor;
+    }
+    if (userAgent) {
+      headers["User-Agent"] = userAgent;
+    }
+  }
 
   if (request.body !== undefined) {
     headers["Content-Type"] = "application/json";

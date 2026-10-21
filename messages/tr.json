@@ -922,5 +922,83 @@
         "pending": "Bekliyor"
       }
     }
+  },
+  "audit": {
+    "title": "Denetim kaydı",
+    "description": "Bu organizasyonda kimin neyi ne zaman değiştirdiği.",
+    "system": "Sistem",
+    "empty": "Henüz kayıt yok",
+    "emptyHelp": "Monitörlerde, üyelerde, faturalamada ve ayarlarda yapılan değişiklikler burada görünür.",
+    "emptyFiltered": "Bu filtrelere uyan kayıt yok",
+    "filters": {
+      "event": "İşlem",
+      "allEvents": "Tüm işlemler",
+      "user": "Üye",
+      "everyone": "Herkes",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "reset": "Filtreleri temizle"
+    },
+    "columns": {
+      "action": "İşlem",
+      "user": "Yapan",
+      "ip": "IP adresi",
+      "time": "Zaman"
+    },
+    "detail": {
+      "user": "Yapan",
+      "system": "Sistem",
+      "event": "Olay",
+      "ip": "IP adresi",
+      "target": "Hedef",
+      "copyId": "Kimliği kopyala",
+      "userAgent": "Tarayıcı ya da istemci",
+      "changes": "Değişiklikler",
+      "field": "Alan",
+      "before": "Önce",
+      "after": "Sonra",
+      "metadata": "Ayrıntılar"
+    },
+    "events": {
+      "monitorDown": "Monitör çöktü",
+      "monitorUp": "Monitör düzeldi",
+      "monitorPausedByPlan": "Monitör plan değişikliğiyle duraklatıldı",
+      "monitorCreated": "Monitör eklendi",
+      "monitorUpdated": "Monitör güncellendi",
+      "monitorDeleted": "Monitör silindi",
+      "monitorPaused": "Monitör duraklatıldı",
+      "monitorResumed": "Monitör devam ettirildi",
+      "incidentAcknowledged": "Olay üstlenildi",
+      "statusPageCreated": "Durum sayfası eklendi",
+      "statusPageUpdated": "Durum sayfası güncellendi",
+      "statusPageDeleted": "Durum sayfası silindi",
+      "organizationUpdated": "Organizasyon güncellendi",
+      "organizationDeleted": "Organizasyon silindi",
+      "settingsUpdated": "Ayarlar güncellendi",
+      "memberAdded": "Üye eklendi",
+      "memberRemoved": "Üye çıkarıldı",
+      "memberRoleChanged": "Üyenin rolü değişti",
+      "invitationSent": "Davet gönderildi",
+      "invitationCanceled": "Davet iptal edildi",
+      "invitationAccepted": "Davet kabul edildi",
+      "invitationDeclined": "Davet reddedildi",
+      "roleCreated": "Rol oluşturuldu",
+      "roleUpdated": "Rol güncellendi",
+      "roleDeleted": "Rol silindi",
+      "permissionGranted": "Bir role izin verildi",
+      "permissionRevoked": "Bir rolden izin kaldırıldı",
+      "roleAssigned": "Rol atandı",
+      "roleUnassigned": "Rol kaldırıldı",
+      "planChanged": "Plan değişti",
+      "subscriptionCanceled": "Abonelik iptal edildi",
+      "webhookCreated": "Webhook eklendi",
+      "webhookUpdated": "Webhook güncellendi",
+      "webhookDeleted": "Webhook silindi",
+      "twoFactorStarted": "İki adımlı doğrulama kurulumu başladı",
+      "twoFactorEnabled": "İki adımlı doğrulama açıldı",
+      "twoFactorDisabled": "İki adımlı doğrulama kapatıldı",
+      "recoveryCodesRegenerated": "Kurtarma kodları yenilendi",
+      "passwordChanged": "Şifre değiştirildi"
+    }
   }
 }

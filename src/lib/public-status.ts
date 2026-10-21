@@ -17,6 +17,7 @@ export const getPublicStatusPage = cache(async (slug: string, locale: string): P
       organizationId: null,
       locale,
       revalidate: 30,
+      forwardClient: false,
     });
 
     return response.data;

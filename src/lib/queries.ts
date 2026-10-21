@@ -320,6 +320,10 @@ export function useWebhookEvents() {
 
 export interface AuditFilters {
   event?: string;
+  user_id?: string;
+  /** ISO instants; the API compares them with each entry's time. */
+  from?: string;
+  to?: string;
   page?: number;
   per_page?: number;
 }

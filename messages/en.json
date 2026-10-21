@@ -922,5 +922,83 @@
         "pending": "Pending"
       }
     }
+  },
+  "audit": {
+    "title": "Audit log",
+    "description": "Who changed what in this organization, and when.",
+    "system": "System",
+    "empty": "Nothing recorded yet",
+    "emptyHelp": "Changes to monitors, members, billing and settings show up here.",
+    "emptyFiltered": "No entries match these filters",
+    "filters": {
+      "event": "Action",
+      "allEvents": "All actions",
+      "user": "Member",
+      "everyone": "Everyone",
+      "from": "From",
+      "to": "To",
+      "reset": "Clear filters"
+    },
+    "columns": {
+      "action": "Action",
+      "user": "By",
+      "ip": "IP address",
+      "time": "Time"
+    },
+    "detail": {
+      "user": "By",
+      "system": "System",
+      "event": "Event",
+      "ip": "IP address",
+      "target": "Target",
+      "copyId": "Copy ID",
+      "userAgent": "Browser or client",
+      "changes": "Changes",
+      "field": "Field",
+      "before": "Before",
+      "after": "After",
+      "metadata": "Details"
+    },
+    "events": {
+      "monitorDown": "Monitor went down",
+      "monitorUp": "Monitor recovered",
+      "monitorPausedByPlan": "Monitor paused by plan change",
+      "monitorCreated": "Monitor created",
+      "monitorUpdated": "Monitor updated",
+      "monitorDeleted": "Monitor deleted",
+      "monitorPaused": "Monitor paused",
+      "monitorResumed": "Monitor resumed",
+      "incidentAcknowledged": "Incident acknowledged",
+      "statusPageCreated": "Status page created",
+      "statusPageUpdated": "Status page updated",
+      "statusPageDeleted": "Status page deleted",
+      "organizationUpdated": "Organization updated",
+      "organizationDeleted": "Organization deleted",
+      "settingsUpdated": "Settings updated",
+      "memberAdded": "Member added",
+      "memberRemoved": "Member removed",
+      "memberRoleChanged": "Member role changed",
+      "invitationSent": "Invitation sent",
+      "invitationCanceled": "Invitation canceled",
+      "invitationAccepted": "Invitation accepted",
+      "invitationDeclined": "Invitation declined",
+      "roleCreated": "Role created",
+      "roleUpdated": "Role updated",
+      "roleDeleted": "Role deleted",
+      "permissionGranted": "Permission granted to a role",
+      "permissionRevoked": "Permission removed from a role",
+      "roleAssigned": "Role assigned",
+      "roleUnassigned": "Role unassigned",
+      "planChanged": "Plan changed",
+      "subscriptionCanceled": "Subscription canceled",
+      "webhookCreated": "Webhook created",
+      "webhookUpdated": "Webhook updated",
+      "webhookDeleted": "Webhook deleted",
+      "twoFactorStarted": "Two-factor setup started",
+      "twoFactorEnabled": "Two-factor authentication turned on",
+      "twoFactorDisabled": "Two-factor authentication turned off",
+      "recoveryCodesRegenerated": "Recovery codes regenerated",
+      "passwordChanged": "Password changed"
+    }
   }
 }

@@ -21,12 +21,15 @@ async function forward(request: NextRequest, context: RouteContext<"/api/backend
     request.headers.get("x-organization-id") ?? request.cookies.get(ORGANIZATION_COOKIE)?.value ?? null;
   const locale = request.cookies.get(LOCALE_COOKIE)?.value;
   const forwardedFor = request.headers.get("x-forwarded-for");
+  const userAgent = request.headers.get("user-agent");
 
   if (contentType) headers.set("Content-Type", contentType);
   if (token) headers.set("Authorization", `Bearer ${token}`);
   if (organizationId) headers.set("X-Organization-Id", organizationId);
   if (locale) headers.set("Accept-Language", locale);
   if (forwardedFor) headers.set("X-Forwarded-For", forwardedFor);
+  // The audit log records the person's browser, not this server.
+  if (userAgent) headers.set("User-Agent", userAgent);
 
   const hasBody = !["GET", "HEAD"].includes(request.method);
 
