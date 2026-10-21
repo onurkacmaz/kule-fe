@@ -698,5 +698,88 @@
       "inUse": "Bu rol hâlâ üyelerde ya da bekleyen davetlerde kullanılıyor. Önce onlara başka bir rol verin.",
       "done": "{name} silindi."
     }
+  },
+  "billing": {
+    "per": {
+      "monthly": "/ ay",
+      "yearly": "/ yıl"
+    },
+    "status": {
+      "active": "Etkin",
+      "trialing": "Deneme",
+      "past_due": "Ödeme bekliyor",
+      "canceled": "İptal edildi",
+      "expired": "Süresi doldu",
+      "ending": "Sona eriyor"
+    },
+    "plan": {
+      "title": "Plan",
+      "description": "Planınız kaç monitör ve durum sayfanız olabileceğini ve ne sıklıkla kontrol edileceklerini belirler.",
+      "since": "{date} tarihinden beri etkin.",
+      "ends": "{date} tarihinde sona eriyor. O güne kadar plan sizde kalır.",
+      "trialEnds": "Deneme süresi {date} tarihinde bitiyor.",
+      "pastDue": "Son ödeme alınamadı. Planı korumak için ödeme sayfasından kartınızı güncelleyin.",
+      "none": "Etkin plan yok.",
+      "noneHelp": "Bu organizasyonun etkin bir planı yok. İzlemeye devam etmek için bir plan seçin.",
+      "change": "Planı değiştir",
+      "upgrade": "Yükselt"
+    },
+    "cancel": {
+      "action": "Aboneliği iptal et",
+      "title": "Abonelik iptal edilsin mi?",
+      "description": "Ödediğiniz dönemin sonuna kadar etkin kalır; istediğiniz zaman yeniden bir plan seçebilirsiniz.",
+      "confirm": "Aboneliği iptal et",
+      "done": "Abonelik iptal edildi. Dönem sonuna kadar etkin kalacak."
+    },
+    "usage": {
+      "title": "Kullanım",
+      "description": "Bu organizasyonun planından ne kadar kullandığı.",
+      "monitors": "Monitörler",
+      "statusPages": "Durum sayfaları",
+      "members": "Üyeler",
+      "checks": "Bu ay yapılan kontroller",
+      "of": "{current} / {limit}",
+      "unlimited": "{current}, sınırsız"
+    },
+    "features": {
+      "monitors": "{count} monitör",
+      "monitorsUnlimited": "Sınırsız monitör",
+      "statusPages": "{count} durum sayfası",
+      "statusPagesUnlimited": "Sınırsız durum sayfası",
+      "interval": "En sık {interval} aralıkla kontrol",
+      "retention": "{count} günlük kontrol geçmişi",
+      "members": "{count} üye",
+      "membersUnlimited": "Sınırsız üye",
+      "heartbeat": "Zamanlanmış görevler için heartbeat monitörleri",
+      "branding": "Durum sayfalarında logonuz ve renginiz",
+      "prioritySupport": "Öncelikli destek",
+      "notIncluded": "dahil değil"
+    },
+    "plans": {
+      "title": "Planlar",
+      "description": "Planınızı istediğiniz zaman değiştirebilirsiniz. Ücretli planlar Stripe üzerinden faturalanır.",
+      "back": "Faturalama",
+      "monthly": "Aylık",
+      "yearly": "Yıllık",
+      "current": "Mevcut plan",
+      "choose": "{plan} planına geç",
+      "redirecting": "Ödeme sayfası açılıyor…",
+      "checkoutFailed": "Ödeme sayfası açılamadı. Birkaç dakika sonra tekrar deneyin.",
+      "adminOnly": "Planı yalnızca sahip ve yöneticiler değiştirebilir.",
+      "downgradeTitle": "{plan} planına geçilsin mi?",
+      "downgradeDescription": "Yeni planın sınırlarını aşan monitörler en yeniden başlayarak duraklatılır, alt sınırın altındaki kontrol aralıkları yükseltilir. Hiçbir şey silinmez; eski plana dönünce yeniden başlatabilirsiniz.",
+      "downgradeConfirm": "Planı değiştir"
+    },
+    "checkout": {
+      "successTitle": "Plan güncellendi",
+      "successDescription": "Bu organizasyon artık {plan} planında.",
+      "successPending": "Ödemeniz alındı.",
+      "successNote": "Yeni sınırlar henüz görünmüyorsa Stripe ödemeyi onaylıyordur. Birkaç saniye sürer.",
+      "cancelTitle": "Ödeme iptal edildi",
+      "cancelDescription": "Ücret alınmadı ve planınız değişmedi.",
+      "billing": "Faturalama",
+      "dashboard": "Panel",
+      "plans": "Planları gör"
+    }
   }
 }

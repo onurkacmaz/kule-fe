@@ -698,5 +698,88 @@
       "inUse": "Members or pending invitations still have this role. Give them another role first.",
       "done": "{name} deleted."
     }
+  },
+  "billing": {
+    "per": {
+      "monthly": "/ month",
+      "yearly": "/ year"
+    },
+    "status": {
+      "active": "Active",
+      "trialing": "Trial",
+      "past_due": "Payment due",
+      "canceled": "Canceled",
+      "expired": "Expired",
+      "ending": "Ending"
+    },
+    "plan": {
+      "title": "Plan",
+      "description": "Your plan sets how many monitors and status pages you can have and how often they are checked.",
+      "since": "Active since {date}.",
+      "ends": "Ends on {date}. You keep the plan until then.",
+      "trialEnds": "The trial ends on {date}.",
+      "pastDue": "The last payment failed. Update your card in checkout to keep the plan.",
+      "none": "No active plan.",
+      "noneHelp": "This organization has no active plan. Choose one to keep monitoring.",
+      "change": "Change plan",
+      "upgrade": "Upgrade"
+    },
+    "cancel": {
+      "action": "Cancel subscription",
+      "title": "Cancel the subscription?",
+      "description": "It stays active until the end of the period you paid for, and you can choose a plan again at any time.",
+      "confirm": "Cancel subscription",
+      "done": "Subscription canceled. It stays active until the end of the period."
+    },
+    "usage": {
+      "title": "Usage",
+      "description": "What this organization uses of its plan.",
+      "monitors": "Monitors",
+      "statusPages": "Status pages",
+      "members": "Members",
+      "checks": "Checks this month",
+      "of": "{current} of {limit}",
+      "unlimited": "{current}, no limit"
+    },
+    "features": {
+      "monitors": "{count, plural, one {# monitor} other {# monitors}}",
+      "monitorsUnlimited": "Unlimited monitors",
+      "statusPages": "{count, plural, one {# status page} other {# status pages}}",
+      "statusPagesUnlimited": "Unlimited status pages",
+      "interval": "Checks as often as every {interval}",
+      "retention": "{count, plural, one {# day} other {# days}} of check history",
+      "members": "{count, plural, one {# member} other {# members}}",
+      "membersUnlimited": "Unlimited members",
+      "heartbeat": "Heartbeat monitors for cron jobs",
+      "branding": "Your logo and color on status pages",
+      "prioritySupport": "Priority support",
+      "notIncluded": "not included"
+    },
+    "plans": {
+      "title": "Plans",
+      "description": "Change plans at any time. Paid plans are billed through Stripe.",
+      "back": "Billing",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "current": "Current plan",
+      "choose": "Switch to {plan}",
+      "redirecting": "Opening checkout…",
+      "checkoutFailed": "Checkout could not be opened. Try again in a few minutes.",
+      "adminOnly": "Only owners and admins can change the plan.",
+      "downgradeTitle": "Switch to {plan}?",
+      "downgradeDescription": "Monitors above the new plan's limits are paused, newest first, and check intervals below its minimum are raised. Nothing is deleted; switch back to resume them.",
+      "downgradeConfirm": "Switch plan"
+    },
+    "checkout": {
+      "successTitle": "Plan updated",
+      "successDescription": "This organization is now on {plan}.",
+      "successPending": "Your payment went through.",
+      "successNote": "If the new limits do not show yet, Stripe is still confirming the payment. It takes a few seconds.",
+      "cancelTitle": "Checkout canceled",
+      "cancelDescription": "Nothing was charged and your plan did not change.",
+      "billing": "Billing",
+      "dashboard": "Dashboard",
+      "plans": "See plans"
+    }
   }
 }

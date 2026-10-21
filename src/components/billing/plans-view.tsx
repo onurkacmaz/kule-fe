@@ -1,0 +1,202 @@
+"use client";
+
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { useSession } from "@/components/app/session-provider";
+import { formatPlanPrice, PlanFeatures, samePackage } from "@/components/billing/plan-features";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { PageHeader } from "@/components/page-header";
+import { QueryError } from "@/components/query-error";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { api } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/errors";
+import type { Envelope, Plan } from "@/lib/api/types";
+import { keys, useMonitoringUsage, usePlans, useSubscription } from "@/lib/queries";
+import { toastError } from "@/lib/toast-error";
+import { cn } from "@/lib/utils";
+
+type Interval = "monthly" | "yearly";
+
+interface Checkout {
+  session_id: string;
+  checkout_url: string;
+}
+
+export function PlansView() {
+  const t = useTranslations("billing");
+  const tc = useTranslations("common");
+  const locale = useLocale();
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const { isAdmin, organization } = useSession();
+  const plans = usePlans();
+  const subscription = useSubscription();
+  const usage = useMonitoringUsage();
+  const currentPlan = subscription.data?.plan ?? null;
+  const [interval, setBillingInterval] = useState<Interval>(currentPlan?.interval === "yearly" ? "yearly" : "monthly");
+  const [downgrade, setDowngrade] = useState<Plan | null>(null);
+
+  const all = plans.data ?? [];
+  const hasYearly = all.some((plan) => plan.interval === "yearly");
+  const shown = all.filter((plan) => plan.price === 0 || plan.interval === interval || plan.interval === "lifetime");
+
+  /** The monthly plan a yearly one bills for, so both show the same name. */
+  const monthlyOf = (plan: Plan) =>
+    plan.interval === "yearly"
+      ? all.find((other) => other.interval === "monthly" && samePackage(other, plan))
+      : undefined;
+  const displayName = (plan: Plan) => monthlyOf(plan)?.name ?? plan.name;
+  const savings = (() => {
+    const pairs = all
+      .filter((plan) => plan.interval === "yearly")
+      .map((plan) => [plan, monthlyOf(plan)] as const)
+      .filter((pair): pair is readonly [Plan, Plan] => pair[1] !== undefined && pair[1].price > 0);
+    if (pairs.length === 0) return 0;
+    return Math.max(...pairs.map(([yearly, monthly]) => Math.round((1 - yearly.price / (monthly.price * 12)) * 100)));
+  })();
+
+  const subscribe = useMutation({
+    mutationFn: (plan: Plan) =>
+      api<Envelope<Checkout>>("/subscriptions", { method: "POST", body: { plan_id: plan.id } }).then(
+        (result) => result.data,
+      ),
+    onSuccess: async (checkout) => {
+      const url = new URL(checkout.checkout_url, window.location.origin);
+      if (url.origin === window.location.origin) {
+        // Free plans switch at once and come back here.
+        await queryClient.invalidateQueries({ queryKey: keys.all(organization.id) });
+        router.push(`${url.pathname}${url.search}`);
+      } else {
+        window.location.assign(url.toString());
+      }
+    },
+    onError: (error) => {
+      if (error instanceof ApiError && error.status === 422 && error.fieldErrors.plan_id) {
+        return toast.error(error.fieldErrors.plan_id[0]);
+      }
+      if (error instanceof ApiError && error.status >= 500) {
+        return toast.error(t("plans.checkoutFailed"));
+      }
+      toastError(error, tc);
+    },
+  });
+
+  const choose = (plan: Plan) => {
+    const monitors = usage.data?.monitors.current ?? 0;
+    const limit = plan.limits.monitors ?? 0;
+    const losesHeartbeat =
+      !plan.features.includes("heartbeat-monitors") && currentPlan?.features.includes("heartbeat-monitors");
+
+    if ((limit >= 0 && monitors > limit) || losesHeartbeat || (currentPlan && plan.price < currentPlan.price)) {
+      setDowngrade(plan);
+      return;
+    }
+    subscribe.mutate(plan);
+  };
+
+  return (
+    <>
+      <PageHeader
+        title={t("plans.title")}
+        description={t("plans.description")}
+        back={isAdmin ? { href: "/settings/billing", label: t("plans.back") } : undefined}
+        actions={
+          hasYearly ? (
+            <Tabs value={interval} onValueChange={(value) => setBillingInterval(value as Interval)}>
+              <TabsList>
+                <TabsTrigger value="monthly">{t("plans.monthly")}</TabsTrigger>
+                <TabsTrigger value="yearly">
+                  {t("plans.yearly")}
+                  {savings > 0 ? (
+                    <span className="ml-1.5 rounded-sm bg-up/15 px-1 text-[11px] font-semibold text-up">
+                      −{savings}%
+                    </span>
+                  ) : null}
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          ) : undefined
+        }
+      />
+
+      {plans.isError ? (
+        <QueryError error={plans.error} onRetry={() => plans.refetch()} />
+      ) : plans.isPending || subscription.isPending ? (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <Skeleton className="h-112 rounded-xl" />
+          <Skeleton className="h-112 rounded-xl" />
+        </div>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2 lg:max-w-4xl">
+          {shown.map((plan) => {
+            const current = currentPlan?.id === plan.id;
+            const pending = subscribe.isPending && subscribe.variables?.id === plan.id;
+
+            return (
+              <section
+                key={plan.id}
+                className={cn(
+                  "flex flex-col gap-6 rounded-xl border bg-card p-6 shadow-xs",
+                  current && "border-foreground/25 ring-1 ring-foreground/10",
+                )}
+                aria-labelledby={`plan-${plan.id}`}
+              >
+                <div className="grid gap-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 id={`plan-${plan.id}`} className="text-lg font-semibold tracking-tight">
+                      {displayName(plan)}
+                    </h2>
+                    {current ? (
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                        {t("plans.current")}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+                <p className="flex items-baseline gap-1.5">
+                  <span className="text-3xl font-semibold tracking-tight tabular-nums">
+                    {formatPlanPrice(plan, locale)}
+                  </span>
+                  {plan.interval !== "lifetime" ? (
+                    <span className="text-sm text-muted-foreground">{t(`per.${plan.interval}`)}</span>
+                  ) : null}
+                </p>
+                <PlanFeatures plan={plan} className="flex-1" />
+                <Button
+                  variant={current ? "outline" : "default"}
+                  disabled={current || !isAdmin || subscribe.isPending}
+                  onClick={() => choose(plan)}
+                >
+                  {current
+                    ? t("plans.current")
+                    : pending
+                      ? t("plans.redirecting")
+                      : t("plans.choose", { plan: displayName(plan) })}
+                </Button>
+              </section>
+            );
+          })}
+        </div>
+      )}
+
+      {!isAdmin ? <p className="mt-6 text-sm text-muted-foreground">{t("plans.adminOnly")}</p> : null}
+
+      <ConfirmDialog
+        open={downgrade !== null}
+        onOpenChange={(open) => !open && setDowngrade(null)}
+        title={t("plans.downgradeTitle", { plan: downgrade ? displayName(downgrade) : "" })}
+        description={t("plans.downgradeDescription")}
+        confirmLabel={t("plans.downgradeConfirm")}
+        onConfirm={async () => {
+          if (downgrade) await subscribe.mutateAsync(downgrade);
+        }}
+      />
+    </>
+  );
+}
