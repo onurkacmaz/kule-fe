@@ -35,7 +35,7 @@ export function IncidentsTable({
             {showMonitor ? <TableHead className="pl-4">{t("columns.monitor")}</TableHead> : null}
             <TableHead className={showMonitor ? undefined : "pl-4"}>{t("columns.status")}</TableHead>
             <TableHead className="hidden md:table-cell">{t("columns.cause")}</TableHead>
-            <TableHead>{t("columns.started")}</TableHead>
+            <TableHead className={showMonitor ? "hidden sm:table-cell" : undefined}>{t("columns.started")}</TableHead>
             <TableHead className="pr-4 text-right">{t("columns.duration")}</TableHead>
           </TableRow>
         </TableHeader>
@@ -62,6 +62,10 @@ export function IncidentsTable({
                       <Link href={`/incidents/${incident.id}`} className="block truncate font-medium hover:underline">
                         {incident.monitor?.name ?? "—"}
                       </Link>
+                      {/* Phones have no start column; the start time goes under the name. */}
+                      <span className="block text-xs text-muted-foreground tabular-nums sm:hidden">
+                        {format.dateTime(new Date(incident.started_at), { dateStyle: "medium", timeStyle: "short" })}
+                      </span>
                     </TableCell>
                   ) : null}
                   <TableCell className={showMonitor ? undefined : "pl-4"}>
@@ -80,7 +84,7 @@ export function IncidentsTable({
                   <TableCell className="hidden max-w-64 truncate text-muted-foreground md:table-cell">
                     {incident.cause ?? "—"}
                   </TableCell>
-                  <TableCell className="tabular-nums">
+                  <TableCell className={showMonitor ? "hidden tabular-nums sm:table-cell" : "tabular-nums"}>
                     {format.dateTime(new Date(incident.started_at), { dateStyle: "medium", timeStyle: "short" })}
                   </TableCell>
                   <TableCell className="pr-4 text-right">

@@ -86,7 +86,7 @@ export function WebhooksList() {
                     </Badge>
                   ) : null}
                 </div>
-                <span className="w-36 text-right text-sm text-muted-foreground">
+                <span className="text-sm text-muted-foreground sm:w-36 sm:text-right">
                   {webhook.last_triggered_at ? <RelativeTime value={webhook.last_triggered_at} /> : t("neverTriggered")}
                 </span>
               </Link>

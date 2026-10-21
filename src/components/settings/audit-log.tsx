@@ -201,9 +201,9 @@ export function AuditLog() {
             <TableHeader>
               <TableRow>
                 <TableHead className="pl-6">{t("columns.action")}</TableHead>
-                <TableHead>{t("columns.user")}</TableHead>
+                <TableHead className="pr-6 sm:pr-2">{t("columns.user")}</TableHead>
                 <TableHead className="hidden lg:table-cell">{t("columns.ip")}</TableHead>
-                <TableHead className="pr-6 text-right">{t("columns.time")}</TableHead>
+                <TableHead className="hidden pr-6 text-right sm:table-cell">{t("columns.time")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody className={logs.isPlaceholderData ? "opacity-60" : undefined}>
@@ -224,15 +224,19 @@ export function AuditLog() {
                     <span className="grid">
                       <span className="text-sm">{label(entry.event)}</span>
                       <code className="font-mono text-xs text-muted-foreground">{entry.event}</code>
+                      {/* Phones have no time column; the time goes under the action. */}
+                      <time dateTime={entry.created_at} className="text-xs text-muted-foreground sm:hidden">
+                        {format.dateTime(new Date(entry.created_at), { dateStyle: "medium", timeStyle: "short" })}
+                      </time>
                     </span>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="pr-6 sm:pr-2">
                     <Actor entry={entry} />
                   </TableCell>
                   <TableCell className="hidden font-mono text-xs text-muted-foreground lg:table-cell">
                     {entry.ip_address ?? "—"}
                   </TableCell>
-                  <TableCell className="pr-6 text-right text-sm whitespace-nowrap text-muted-foreground">
+                  <TableCell className="hidden pr-6 text-right text-sm whitespace-nowrap text-muted-foreground sm:table-cell">
                     <time dateTime={entry.created_at}>
                       {format.dateTime(new Date(entry.created_at), { dateStyle: "medium", timeStyle: "short" })}
                     </time>

@@ -382,7 +382,7 @@ function InvitationsCard() {
                   </span>
                   <div className="grid min-w-0">
                     <span className="truncate text-sm font-medium">{invitation.email}</span>
-                    <span className="truncate text-sm text-muted-foreground">
+                    <span className="text-sm text-pretty text-muted-foreground">
                       {[
                         (() => {
                           const role = roles.data?.find((candidate) => candidate.id === invitation.role_id);
