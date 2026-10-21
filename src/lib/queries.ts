@@ -55,8 +55,8 @@ export const keys = {
   invitations: (org: string) => ["org", org, "invitations"] as const,
   webhooks: (org: string) => ["org", org, "webhooks"] as const,
   webhook: (org: string, id: string) => ["org", org, "webhooks", id] as const,
-  webhookDeliveries: (org: string, id: string, page: number) =>
-    ["org", org, "webhooks", id, "deliveries", page] as const,
+  webhookDeliveries: (org: string, id: string, filters: object) =>
+    ["org", org, "webhooks", id, "deliveries", filters] as const,
   webhookEvents: (org: string) => ["org", org, "webhook-events"] as const,
   auditLogs: (org: string, filters: object) => ["org", org, "audit-logs", filters] as const,
   auditEvents: (org: string) => ["org", org, "audit-events"] as const,
@@ -288,13 +288,22 @@ export function useWebhooks() {
   });
 }
 
-export function useWebhookDeliveries(id: string, page: number) {
+export function useWebhook(id: string) {
   const org = useOrg();
 
   return useQuery({
-    queryKey: keys.webhookDeliveries(org, id, page),
+    queryKey: keys.webhook(org, id),
+    queryFn: ({ signal }) => api<Envelope<Webhook>>(`/webhooks/${id}`, { signal }).then((result) => result.data),
+  });
+}
+
+export function useWebhookDeliveries(id: string, filters: { page: number; status?: WebhookDelivery["status"] }) {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.webhookDeliveries(org, id, filters),
     queryFn: ({ signal }) =>
-      api<Paginated<WebhookDelivery>>(`/webhooks/${id}/deliveries`, { signal, query: { page, per_page: 20 } }),
+      api<Paginated<WebhookDelivery>>(`/webhooks/${id}/deliveries`, { signal, query: { ...filters, per_page: 20 } }),
     placeholderData: keepPreviousData,
   });
 }

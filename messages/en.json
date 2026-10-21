@@ -781,5 +781,146 @@
       "dashboard": "Dashboard",
       "plans": "See plans"
     }
+  },
+  "webhooks": {
+    "title": "Webhooks",
+    "description": "Send events to your own systems, such as a chat bot or an on-call tool, as signed HTTP requests.",
+    "create": "Add webhook",
+    "active": "Active",
+    "paused": "Paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "resumed": "Webhook resumed.",
+    "pausedToast": "Webhook paused. Events are not sent until you resume it.",
+    "moreActions": "More actions",
+    "moreEvents": "+{count}",
+    "neverTriggered": "Never sent",
+    "empty": {
+      "title": "No webhooks yet",
+      "description": "Add one to get a request at your URL when a monitor goes down or recovers."
+    },
+    "tabs": {
+      "deliveries": "Deliveries",
+      "settings": "Settings"
+    },
+    "delete": {
+      "action": "Delete webhook",
+      "title": "Delete {name}?",
+      "description": "Events stop being sent and its delivery history is removed.",
+      "done": "{name} deleted."
+    },
+    "events": {
+      "all": "All events",
+      "allInGroup": "{group}: all events",
+      "groups": {
+        "monitor": "Monitors",
+        "incident": "Incidents",
+        "member": "Members",
+        "invitation": "Invitations",
+        "organization": "Organization",
+        "subscription": "Subscription",
+        "payment": "Payments"
+      },
+      "names": {
+        "monitorDown": "Monitor down",
+        "monitorUp": "Monitor recovered",
+        "incidentAcknowledged": "Incident acknowledged",
+        "memberAdded": "Member added",
+        "memberRemoved": "Member removed",
+        "memberRoleUpdated": "Member role changed",
+        "invitationSent": "Invitation sent",
+        "invitationAccepted": "Invitation accepted",
+        "invitationRejected": "Invitation declined",
+        "invitationCanceled": "Invitation canceled",
+        "organizationUpdated": "Organization updated",
+        "organizationDeleted": "Organization deleted",
+        "subscriptionCreated": "Subscription started",
+        "subscriptionUpdated": "Subscription changed",
+        "subscriptionCanceled": "Subscription canceled",
+        "paymentSucceeded": "Payment succeeded",
+        "paymentFailed": "Payment failed"
+      }
+    },
+    "form": {
+      "createTitle": "Add webhook",
+      "editTitle": "Webhook settings",
+      "description": "We send a POST request with a JSON body to this URL for each event you choose.",
+      "name": "Name",
+      "namePlaceholder": "Slack alerts",
+      "url": "Endpoint URL",
+      "urlHelp": "Must be reachable from the internet. Redirects are not followed.",
+      "events": "Events",
+      "eventsHelp": "Choosing a whole group also sends events added to it later.",
+      "allEvents": "All events",
+      "active": "Active",
+      "activeHelp": "Paused webhooks keep their settings but send nothing.",
+      "advanced": "Advanced",
+      "timeout": "Timeout (seconds)",
+      "timeoutHelp": "Between 1 and 60.",
+      "retries": "Retries",
+      "retriesHelp": "Failed deliveries are retried up to this many times.",
+      "headers": "Custom headers",
+      "headersHelp": "Sent with every request, for example to authenticate with your endpoint.",
+      "headerName": "Header name",
+      "headerValue": "Header value",
+      "addHeader": "Add header",
+      "removeHeader": "Remove header",
+      "submit": "Add webhook",
+      "saved": "Webhook saved.",
+      "createdTitle": "Webhook added",
+      "createdDescription": "This is the signing secret. Copy it now and store it with your endpoint's settings.",
+      "copySecret": "Copy secret",
+      "verifyTitle": "Verify each request",
+      "verifyDescription": "Compute an HMAC-SHA256 of the X-Webhook-Timestamp header, a dot and the raw body with this secret, and compare it with X-Webhook-Signature.",
+      "done": "Done",
+      "validation": {
+        "nameRequired": "Enter a name.",
+        "urlInvalid": "Enter a full URL that starts with https:// or http://.",
+        "urlNotPublic": "This address is private or internal. Use a URL that is reachable from the internet.",
+        "eventsRequired": "Choose at least one event.",
+        "timeout": "Enter a number between 1 and 60.",
+        "retries": "Enter a number between 0 and 10.",
+        "headerName": "Use letters, digits and dashes only.",
+        "headerValue": "Line breaks are not allowed."
+      }
+    },
+    "secret": {
+      "title": "Signing secret",
+      "description": "Each request carries <code>X-Webhook-Signature</code>: an HMAC-SHA256 of <code>X-Webhook-Timestamp</code>, a dot and the body, made with this secret.",
+      "show": "Show secret",
+      "hide": "Hide secret",
+      "copy": "Copy secret",
+      "rotate": "Rotate secret",
+      "rotateTitle": "Rotate the signing secret?",
+      "rotateDescription": "A new secret is made right away. Requests signed with the old one will fail verification until your endpoint uses the new one.",
+      "rotated": "New secret made. Update your endpoint.",
+      "ownerOnly": "Only the organization owner can see and rotate the secret."
+    },
+    "deliveries": {
+      "title": "Deliveries",
+      "description": "Every request sent to this webhook, newest first.",
+      "filter": {
+        "all": "All",
+        "failed": "Failed"
+      },
+      "empty": "Nothing sent yet",
+      "emptyHelp": "Deliveries show up here when one of the chosen events happens.",
+      "emptyFailed": "No failed deliveries",
+      "event": "Event",
+      "result": "Result",
+      "response": "Response",
+      "attempt": "Attempt",
+      "time": "Sent",
+      "deliveryId": "Delivery ID",
+      "error": "Error",
+      "payload": "Payload",
+      "copyPayload": "Copy payload",
+      "responseBody": "Response body",
+      "status": {
+        "success": "Delivered",
+        "failed": "Failed",
+        "pending": "Pending"
+      }
+    }
   }
 }

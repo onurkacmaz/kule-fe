@@ -781,5 +781,146 @@
       "dashboard": "Panel",
       "plans": "Planları gör"
     }
+  },
+  "webhooks": {
+    "title": "Webhooklar",
+    "description": "Olayları sohbet botu ya da nöbet aracı gibi kendi sistemlerinize imzalı HTTP istekleri olarak gönderin.",
+    "create": "Webhook ekle",
+    "active": "Etkin",
+    "paused": "Duraklatıldı",
+    "pause": "Duraklat",
+    "resume": "Devam ettir",
+    "resumed": "Webhook yeniden etkin.",
+    "pausedToast": "Webhook duraklatıldı. Devam ettirene kadar olay gönderilmez.",
+    "moreActions": "Diğer işlemler",
+    "moreEvents": "+{count}",
+    "neverTriggered": "Hiç gönderilmedi",
+    "empty": {
+      "title": "Henüz webhook yok",
+      "description": "Bir monitör çöktüğünde ya da düzeldiğinde adresinize istek gelmesi için bir webhook ekleyin."
+    },
+    "tabs": {
+      "deliveries": "Gönderimler",
+      "settings": "Ayarlar"
+    },
+    "delete": {
+      "action": "Webhooku sil",
+      "title": "{name} silinsin mi?",
+      "description": "Olay gönderimi durur ve gönderim geçmişi silinir.",
+      "done": "{name} silindi."
+    },
+    "events": {
+      "all": "Tüm olaylar",
+      "allInGroup": "{group}: tüm olaylar",
+      "groups": {
+        "monitor": "Monitörler",
+        "incident": "Olaylar",
+        "member": "Üyeler",
+        "invitation": "Davetler",
+        "organization": "Organizasyon",
+        "subscription": "Abonelik",
+        "payment": "Ödemeler"
+      },
+      "names": {
+        "monitorDown": "Monitör çöktü",
+        "monitorUp": "Monitör düzeldi",
+        "incidentAcknowledged": "Olay üstlenildi",
+        "memberAdded": "Üye eklendi",
+        "memberRemoved": "Üye çıkarıldı",
+        "memberRoleUpdated": "Üyenin rolü değişti",
+        "invitationSent": "Davet gönderildi",
+        "invitationAccepted": "Davet kabul edildi",
+        "invitationRejected": "Davet reddedildi",
+        "invitationCanceled": "Davet iptal edildi",
+        "organizationUpdated": "Organizasyon güncellendi",
+        "organizationDeleted": "Organizasyon silindi",
+        "subscriptionCreated": "Abonelik başladı",
+        "subscriptionUpdated": "Abonelik değişti",
+        "subscriptionCanceled": "Abonelik iptal edildi",
+        "paymentSucceeded": "Ödeme alındı",
+        "paymentFailed": "Ödeme başarısız"
+      }
+    },
+    "form": {
+      "createTitle": "Webhook ekle",
+      "editTitle": "Webhook ayarları",
+      "description": "Seçtiğiniz her olay için bu adrese JSON gövdeli bir POST isteği gönderilir.",
+      "name": "Ad",
+      "namePlaceholder": "Slack uyarıları",
+      "url": "Uç nokta adresi",
+      "urlHelp": "İnternetten erişilebilir olmalı. Yönlendirmeler izlenmez.",
+      "events": "Olaylar",
+      "eventsHelp": "Bir grubun tamamını seçerseniz gruba sonradan eklenen olaylar da gönderilir.",
+      "allEvents": "Tüm olaylar",
+      "active": "Etkin",
+      "activeHelp": "Duraklatılan webhooklar ayarlarını korur ama hiçbir şey göndermez.",
+      "advanced": "Gelişmiş",
+      "timeout": "Zaman aşımı (saniye)",
+      "timeoutHelp": "1 ile 60 arasında.",
+      "retries": "Yeniden deneme",
+      "retriesHelp": "Başarısız gönderimler en fazla bu kadar yeniden denenir.",
+      "headers": "Özel başlıklar",
+      "headersHelp": "Her istekle gönderilir; örneğin uç noktanızda kimlik doğrulamak için.",
+      "headerName": "Başlık adı",
+      "headerValue": "Başlık değeri",
+      "addHeader": "Başlık ekle",
+      "removeHeader": "Başlığı kaldır",
+      "submit": "Webhook ekle",
+      "saved": "Webhook kaydedildi.",
+      "createdTitle": "Webhook eklendi",
+      "createdDescription": "Bu, imzalama anahtarı. Şimdi kopyalayın ve uç noktanızın ayarlarında saklayın.",
+      "copySecret": "Anahtarı kopyala",
+      "verifyTitle": "Her isteği doğrulayın",
+      "verifyDescription": "X-Webhook-Timestamp başlığı, bir nokta ve ham gövdeden bu anahtarla HMAC-SHA256 hesaplayıp X-Webhook-Signature ile karşılaştırın.",
+      "done": "Tamam",
+      "validation": {
+        "nameRequired": "Bir ad girin.",
+        "urlInvalid": "https:// ya da http:// ile başlayan tam bir adres girin.",
+        "urlNotPublic": "Bu adres özel ya da iç ağda. İnternetten erişilebilen bir adres kullanın.",
+        "eventsRequired": "En az bir olay seçin.",
+        "timeout": "1 ile 60 arasında bir sayı girin.",
+        "retries": "0 ile 10 arasında bir sayı girin.",
+        "headerName": "Yalnızca harf, rakam ve tire kullanın.",
+        "headerValue": "Satır sonu kullanılamaz."
+      }
+    },
+    "secret": {
+      "title": "İmzalama anahtarı",
+      "description": "Her istek <code>X-Webhook-Signature</code> taşır: <code>X-Webhook-Timestamp</code>, bir nokta ve gövdeden bu anahtarla üretilen HMAC-SHA256.",
+      "show": "Anahtarı göster",
+      "hide": "Anahtarı gizle",
+      "copy": "Anahtarı kopyala",
+      "rotate": "Anahtarı yenile",
+      "rotateTitle": "İmzalama anahtarı yenilensin mi?",
+      "rotateDescription": "Hemen yeni bir anahtar üretilir. Uç noktanız yeni anahtarı kullanana kadar istekler doğrulamadan geçemez.",
+      "rotated": "Yeni anahtar üretildi. Uç noktanızı güncelleyin.",
+      "ownerOnly": "Anahtarı yalnızca organizasyon sahibi görebilir ve yenileyebilir."
+    },
+    "deliveries": {
+      "title": "Gönderimler",
+      "description": "Bu webhooka gönderilen tüm istekler, en yenisi üstte.",
+      "filter": {
+        "all": "Tümü",
+        "failed": "Başarısız"
+      },
+      "empty": "Henüz bir şey gönderilmedi",
+      "emptyHelp": "Seçilen olaylardan biri gerçekleşince gönderimler burada görünür.",
+      "emptyFailed": "Başarısız gönderim yok",
+      "event": "Olay",
+      "result": "Sonuç",
+      "response": "Yanıt",
+      "attempt": "Deneme",
+      "time": "Gönderildi",
+      "deliveryId": "Gönderim kimliği",
+      "error": "Hata",
+      "payload": "Gövde",
+      "copyPayload": "Gövdeyi kopyala",
+      "responseBody": "Yanıt gövdesi",
+      "status": {
+        "success": "İletildi",
+        "failed": "Başarısız",
+        "pending": "Bekliyor"
+      }
+    }
   }
 }

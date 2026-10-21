@@ -313,7 +313,8 @@ export interface Webhook {
   name: string;
   url: string;
   events: string[];
-  secret: string;
+  /** Only in the create response, and for the organization owner. */
+  secret?: string;
   is_active: boolean;
   headers: Record<string, string> | null;
   timeout: number;
