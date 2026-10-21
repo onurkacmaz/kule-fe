@@ -78,6 +78,11 @@
     "error": {
       "title": "Something went wrong",
       "description": "An unexpected error occurred. You can try again, or come back later."
+    },
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member"
     }
   },
   "auth": {
@@ -596,6 +601,47 @@
         "confirmDescription": "Every member loses access right away. Monitoring stops and public status pages go offline.",
         "typeName": "Type <name></name> to confirm"
       }
+    }
+  },
+  "members": {
+    "title": "Members",
+    "description": "People in this organization and what they can do.",
+    "you": "You",
+    "joined": "Joined {date}",
+    "roleOf": "Role of {name}",
+    "roleChanged": "{name} is now {role}.",
+    "remove": {
+      "action": "Remove {name}",
+      "tooltip": "Remove from organization",
+      "title": "Remove {name}?",
+      "description": "They lose access to this organization right away. Their account stays, and you can invite them again.",
+      "confirm": "Remove member",
+      "done": "{name} was removed."
+    },
+    "invite": {
+      "action": "Invite member",
+      "title": "Invite a member",
+      "description": "We e-mail them a link that is valid for 7 days. They can sign up with it if they have no account yet.",
+      "email": "E-mail",
+      "emailInvalid": "Enter a valid e-mail address.",
+      "role": "Role",
+      "roleRequired": "Choose a role.",
+      "submit": "Send invitation",
+      "sent": "Invitation sent to {email}.",
+      "alreadyMember": "This person is already a member.",
+      "alreadyInvited": "An invitation to this address is already waiting.",
+      "yourself": "You cannot invite yourself."
+    },
+    "invitations": {
+      "title": "Pending invitations",
+      "description": "Invitations that have not been accepted yet.",
+      "empty": "No invitations are waiting.",
+      "invitedBy": "invited by {name}",
+      "expires": "expires {time}",
+      "cancel": "Cancel invitation",
+      "cancelTitle": "Cancel the invitation to {email}?",
+      "cancelDescription": "The link in their e-mail stops working.",
+      "canceled": "Invitation to {email} canceled."
     }
   }
 }

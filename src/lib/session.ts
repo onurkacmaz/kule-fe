@@ -15,7 +15,7 @@ export interface Session {
   /** The organization on screen, with its members. */
   organization: Organization;
   /** The current user's membership role in it. */
-  role: Pick<Role, "id" | "name" | "slug"> | null;
+  role: Pick<Role, "id" | "name" | "slug" | "organization_id"> | null;
   /** Permission slugs granted by that role. */
   permissions: string[];
   isOwner: boolean;
@@ -68,7 +68,7 @@ export const getSession = cache(async (returnTo = "/dashboard"): Promise<Session
     user,
     organizations,
     organization,
-    role: role ? { id: role.id, name: role.name, slug: role.slug } : null,
+    role: role ? { id: role.id, name: role.name, slug: role.slug, organization_id: role.organization_id } : null,
     permissions: (role?.permissions ?? []).map((permission) => permission.slug),
     isOwner,
     isAdmin,

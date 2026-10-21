@@ -273,7 +273,8 @@ export function useInvitations(options: { enabled?: boolean } = {}) {
 
   return useQuery({
     queryKey: keys.invitations(org),
-    queryFn: ({ signal }) => api<Paginated<Invitation>>("/invitations", { signal, query: { per_page: 100 } }),
+    queryFn: ({ signal }) =>
+      api<Paginated<Invitation>>("/invitations", { signal, query: { status: "pending", per_page: 100 } }),
     enabled: options.enabled ?? true,
   });
 }

@@ -78,6 +78,11 @@
     "error": {
       "title": "Bir şeyler ters gitti",
       "description": "Beklenmeyen bir hata oluştu. Tekrar deneyebilir ya da daha sonra gelebilirsiniz."
+    },
+    "roles": {
+      "owner": "Sahip",
+      "admin": "Yönetici",
+      "member": "Üye"
     }
   },
   "auth": {
@@ -596,6 +601,47 @@
         "confirmDescription": "Tüm üyelerin erişimi hemen kalkar. İzleme durur, herkese açık durum sayfaları yayından kalkar.",
         "typeName": "Onaylamak için <name></name> yazın"
       }
+    }
+  },
+  "members": {
+    "title": "Üyeler",
+    "description": "Bu organizasyondaki kişiler ve yapabildikleri.",
+    "you": "Siz",
+    "joined": "{date} tarihinde katıldı",
+    "roleOf": "{name} kişisinin rolü",
+    "roleChanged": "{name} kişisinin rolü artık {role}.",
+    "remove": {
+      "action": "{name} kişisini çıkar",
+      "tooltip": "Organizasyondan çıkar",
+      "title": "{name} çıkarılsın mı?",
+      "description": "Bu organizasyona erişimi hemen kalkar. Hesabı silinmez, tekrar davet edebilirsiniz.",
+      "confirm": "Üyeyi çıkar",
+      "done": "{name} çıkarıldı."
+    },
+    "invite": {
+      "action": "Üye davet et",
+      "title": "Üye davet edin",
+      "description": "7 gün geçerli bir bağlantı e-postayla gönderilir. Hesabı yoksa bu bağlantıyla kaydolabilir.",
+      "email": "E-posta",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "role": "Rol",
+      "roleRequired": "Bir rol seçin.",
+      "submit": "Davet gönder",
+      "sent": "Davet {email} adresine gönderildi.",
+      "alreadyMember": "Bu kişi zaten üye.",
+      "alreadyInvited": "Bu adrese gönderilmiş, bekleyen bir davet var.",
+      "yourself": "Kendinizi davet edemezsiniz."
+    },
+    "invitations": {
+      "title": "Bekleyen davetler",
+      "description": "Henüz kabul edilmemiş davetler.",
+      "empty": "Bekleyen davet yok.",
+      "invitedBy": "davet eden: {name}",
+      "expires": "süresi {time} doluyor",
+      "cancel": "Daveti iptal et",
+      "cancelTitle": "{email} adresine giden davet iptal edilsin mi?",
+      "cancelDescription": "E-postadaki bağlantı artık çalışmaz.",
+      "canceled": "{email} adresine giden davet iptal edildi."
     }
   }
 }

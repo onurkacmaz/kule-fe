@@ -17,6 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useRoleName } from "@/hooks/use-role-name";
 import { initials } from "@/lib/format";
 import { switchOrganization } from "@/lib/session-client";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,7 @@ function OrganizationAvatar({ name, className }: { name: string; className?: str
 export function OrgSwitcher() {
   const t = useTranslations("shell.organization");
   const { organization, organizations, role } = useSession();
+  const roleName = useRoleName();
   const router = useRouter();
   const queryClient = useQueryClient();
   const [pending, startTransition] = useTransition();
@@ -69,7 +71,7 @@ export function OrgSwitcher() {
         <OrganizationAvatar name={organization.name} />
         <span className="grid min-w-0 flex-1 leading-tight">
           <span className="truncate text-sm font-medium">{organization.name}</span>
-          {role ? <span className="truncate text-xs text-muted-foreground">{role.name}</span> : null}
+          {role ? <span className="truncate text-xs text-muted-foreground">{roleName(role)}</span> : null}
         </span>
         <ChevronsUpDownIcon className="size-4 shrink-0 text-muted-foreground" />
       </DropdownMenuTrigger>
