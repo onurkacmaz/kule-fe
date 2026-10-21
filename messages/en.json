@@ -1123,5 +1123,28 @@
         "submit": "Delete my account"
       }
     }
+  },
+  "organizations": {
+    "form": {
+      "name": "Organization name",
+      "nameHelp": "Usually your company or team. You can change it later.",
+      "namePlaceholder": "Acme Inc.",
+      "nameRequired": "Enter a name.",
+      "about": "Description",
+      "aboutHelp": "Optional.",
+      "submit": "Create organization"
+    },
+    "new": {
+      "title": "New organization",
+      "description": "Each organization has its own monitors, members and plan. It starts on the Free plan."
+    },
+    "onboarding": {
+      "title": "Welcome, {name}",
+      "description": "Create an organization to start monitoring. It starts on the Free plan.",
+      "invited": "Did a teammate invite you? Open the link in their e-mail instead.",
+      "signedInAs": "Signed in as {email}.",
+      "signOut": "Sign out",
+      "pageTitle": "Get started"
+    }
   }
 }

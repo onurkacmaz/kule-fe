@@ -1123,5 +1123,28 @@
         "submit": "Hesabımı sil"
       }
     }
+  },
+  "organizations": {
+    "form": {
+      "name": "Organizasyon adı",
+      "nameHelp": "Genellikle şirketinizin ya da ekibinizin adı. Sonra değiştirebilirsiniz.",
+      "namePlaceholder": "Acme A.Ş.",
+      "nameRequired": "Bir ad girin.",
+      "about": "Açıklama",
+      "aboutHelp": "İsteğe bağlı.",
+      "submit": "Organizasyon oluştur"
+    },
+    "new": {
+      "title": "Yeni organizasyon",
+      "description": "Her organizasyonun kendi monitörleri, üyeleri ve planı olur. Ücretsiz planla başlar."
+    },
+    "onboarding": {
+      "title": "Hoş geldiniz, {name}",
+      "description": "İzlemeye başlamak için bir organizasyon oluşturun. Ücretsiz planla başlar.",
+      "invited": "Bir ekip arkadaşınız sizi davet etti mi? Onun e-postasındaki bağlantıyı açın.",
+      "signedInAs": "{email} olarak giriş yapıldı.",
+      "signOut": "Çıkış yap",
+      "pageTitle": "Başlayın"
+    }
   }
 }
