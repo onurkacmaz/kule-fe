@@ -1,0 +1,452 @@
+{
+  "common": {
+    "appName": "Uptime Monitor",
+    "appDescription": "Web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi izleyin, durum sayfaları yayınlayın.",
+    "actions": {
+      "save": "Kaydet",
+      "saveChanges": "Değişiklikleri kaydet",
+      "cancel": "Vazgeç",
+      "delete": "Sil",
+      "edit": "Düzenle",
+      "create": "Oluştur",
+      "back": "Geri",
+      "close": "Kapat",
+      "continue": "Devam et",
+      "retry": "Tekrar dene",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "reveal": "Göster",
+      "hide": "Gizle",
+      "search": "Ara",
+      "clearFilters": "Filtreleri temizle",
+      "openMenu": "Menüyü aç",
+      "more": "Diğer işlemler",
+      "learnMore": "Daha fazla bilgi",
+      "upgrade": "Planı yükselt",
+      "viewAll": "Tümünü gör"
+    },
+    "states": {
+      "loading": "Yükleniyor…",
+      "saving": "Kaydediliyor…",
+      "saved": "Değişiklikler kaydedildi",
+      "deleted": "Silindi",
+      "empty": "Henüz bir şey yok"
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+      "network": "Servise ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
+      "forbidden": "Bu işlem için yetkiniz yok.",
+      "notFound": "Bu sayfa yok ya da kaldırılmış.",
+      "upgradeRequired": "Planınız bunu içermiyor.",
+      "rateLimited": "Çok fazla istek gönderildi. Biraz bekleyip tekrar deneyin.",
+      "loadFailed": "Bu veriler yüklenemedi."
+    },
+    "pagination": {
+      "summary": "{total} kayıttan {from}–{to}",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "page": "Sayfa {page} / {pages}"
+    },
+    "time": {
+      "never": "Hiç",
+      "justNow": "Az önce",
+      "seconds": "{count} saniye",
+      "minutes": "{count} dakika",
+      "hours": "{count} saat",
+      "days": "{count} gün",
+      "shortSeconds": "{count} sn",
+      "shortMinutes": "{count} dk",
+      "shortHours": "{count} sa",
+      "shortDays": "{count} g"
+    },
+    "theme": {
+      "label": "Tema",
+      "light": "Açık",
+      "dark": "Koyu",
+      "system": "Sistem"
+    },
+    "language": {
+      "label": "Dil",
+      "en": "English",
+      "tr": "Türkçe"
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı",
+      "description": "Aradığınız sayfa yok ya da taşınmış.",
+      "home": "Panele dön"
+    },
+    "error": {
+      "title": "Bir şeyler ters gitti",
+      "description": "Beklenmeyen bir hata oluştu. Tekrar deneyebilir ya da daha sonra gelebilirsiniz."
+    }
+  },
+  "auth": {
+    "fields": {
+      "name": "Ad soyad",
+      "email": "E-posta",
+      "password": "Şifre",
+      "passwordConfirmation": "Şifre tekrarı",
+      "newPassword": "Yeni şifre",
+      "currentPassword": "Mevcut şifre"
+    },
+    "validation": {
+      "nameRequired": "Adınızı girin.",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "passwordRequired": "Şifrenizi girin.",
+      "passwordMin": "En az 8 karakter kullanın.",
+      "passwordMismatch": "Şifreler eşleşmiyor.",
+      "codeInvalid": "6 haneli kodu girin.",
+      "recoveryCodeRequired": "Bir kurtarma kodu girin."
+    },
+    "login": {
+      "title": "Giriş yap",
+      "description": "Devam etmek için e-posta adresinizi ve şifrenizi girin.",
+      "submit": "Giriş yap",
+      "submitting": "Giriş yapılıyor…",
+      "forgotPassword": "Şifrenizi mi unuttunuz?",
+      "noAccount": "Uptime Monitor'da yeni misiniz?",
+      "createAccount": "Hesap oluşturun",
+      "invalidCredentials": "E-posta adresi ya da şifre hatalı.",
+      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin.",
+      "sessionExpired": "Oturumunuz sona erdi. Tekrar giriş yapın."
+    },
+    "twoFactor": {
+      "title": "İki adımlı doğrulama",
+      "description": "Doğrulama uygulamanızdaki 6 haneli kodu girin.",
+      "recoveryDescription": "İki adımlı doğrulamayı açarken kaydettiğiniz kurtarma kodlarından birini girin.",
+      "code": "Doğrulama kodu",
+      "recoveryCode": "Kurtarma kodu",
+      "submit": "Doğrula",
+      "submitting": "Doğrulanıyor…",
+      "useRecoveryCode": "Bunun yerine kurtarma kodu kullan",
+      "useCode": "Bunun yerine doğrulama uygulamasını kullan",
+      "invalid": "Bu kod geçerli değil. Uygulamanızı kontrol edip tekrar deneyin.",
+      "expired": "Giriş denemesinin süresi doldu. Tekrar giriş yapın.",
+      "backToLogin": "Girişe dön"
+    },
+    "register": {
+      "title": "Hesabınızı oluşturun",
+      "description": "Birkaç dakikada izlemeye başlayın. Ücretsiz plan üç monitör ve bir durum sayfası içerir.",
+      "submit": "Hesap oluştur",
+      "submitting": "Hesap oluşturuluyor…",
+      "haveAccount": "Zaten hesabınız var mı?",
+      "signIn": "Giriş yapın",
+      "passwordHint": "En az 8 karakter.",
+      "emailTaken": "Bu e-posta adresiyle kayıtlı bir hesap zaten var."
+    },
+    "forgotPassword": {
+      "title": "Şifrenizi sıfırlayın",
+      "description": "Hesabınızın e-posta adresini girin; yeni şifre belirlemeniz için bir bağlantı gönderelim.",
+      "submit": "Sıfırlama bağlantısı gönder",
+      "submitting": "Gönderiliyor…",
+      "sentTitle": "E-postanızı kontrol edin",
+      "sent": "{email} adresine ait bir hesap varsa şifre sıfırlama bağlantısı gönderilecek. Bağlantı 60 dakika geçerlidir.",
+      "backToLogin": "Girişe dön"
+    },
+    "resetPassword": {
+      "title": "Yeni şifre belirleyin",
+      "description": "{email} için yeni bir şifre girin.",
+      "descriptionNoEmail": "Hesabınız için yeni bir şifre girin.",
+      "submit": "Şifreyi sıfırla",
+      "submitting": "Sıfırlanıyor…",
+      "success": "Şifreniz değiştirildi. Yeni şifrenizle giriş yapın.",
+      "invalidLink": "Bu sıfırlama bağlantısı geçersiz ya da süresi dolmuş. Yeni bir bağlantı isteyin.",
+      "requestNew": "Yeni bağlantı iste"
+    },
+    "verifyEmail": {
+      "title": "E-postanızı doğrulayın",
+      "verifying": "E-posta adresiniz doğrulanıyor…",
+      "success": "E-posta adresiniz doğrulandı.",
+      "failed": "Bu doğrulama bağlantısı geçersiz ya da süresi dolmuş.",
+      "resend": "Yeni bağlantı gönder",
+      "resent": "Yeni doğrulama bağlantısı gönderildi.",
+      "continue": "Panele devam et"
+    },
+    "invitation": {
+      "title": "{organization} ekibine katılın",
+      "titleGeneric": "Davet edildiniz",
+      "description": "Uptime Monitor'da {organization} ekibine davet edildiniz.",
+      "descriptionGeneric": "Daveti görmek ve kabul etmek için giriş yapın ya da davet edilen e-posta adresiyle hesap oluşturun.",
+      "accept": "Daveti kabul et",
+      "accepting": "Katılınıyor…",
+      "decline": "Reddet",
+      "declined": "Daveti reddettiniz.",
+      "accepted": "{organization} ekibine katıldınız.",
+      "expired": "Bu davetin süresi dolmuş. Bir yöneticiden yeni davet göndermesini isteyin.",
+      "unavailable": "Bu davet artık geçerli değil.",
+      "wrongAccount": "Bu davet {email} adresine gönderildi. Kabul etmek için o hesapla giriş yapın.",
+      "signIn": "Giriş yap",
+      "createAccount": "Hesap oluştur",
+      "expires": "Son geçerlilik: {date}"
+    },
+    "logout": "Çıkış yap",
+    "logoutEverywhere": "Tüm cihazlarda çıkış yap"
+  },
+  "shell": {
+    "nav": {
+      "main": "Ana menü",
+      "dashboard": "Panel",
+      "monitors": "Monitörler",
+      "incidents": "Olaylar",
+      "statusPages": "Durum sayfaları",
+      "settings": "Ayarlar",
+      "openIncidents": "{count} açık olay"
+    },
+    "organization": {
+      "switcher": "Organizasyon değiştir",
+      "list": "Organizasyonlar",
+      "create": "Organizasyon oluştur",
+      "switchFailed": "Bu organizasyona geçilemedi."
+    },
+    "user": {
+      "menu": "Hesap menüsü",
+      "security": "Hesap ve güvenlik",
+      "signedInAs": "Giriş yapan"
+    },
+    "plan": {
+      "label": "{plan} planı",
+      "monitors": "{limit} monitörden {current} tanesi kullanılıyor",
+      "monitorsUnlimited": "{current} monitör",
+      "upgrade": "Yükselt",
+      "manage": "Planı yönet"
+    },
+    "verifyBanner": {
+      "message": "Uyarıların size ulaşması için e-posta adresinizi doğrulayın. {email} adresine bir bağlantı gönderdik.",
+      "resend": "Bağlantıyı tekrar gönder"
+    },
+    "mobileMenu": "Menüyü aç"
+  },
+  "monitors": {
+    "title": "Monitörler",
+    "description": "Web siteleri, API'ler ve zamanlanmış işler gece gündüz kontrol edilir.",
+    "new": "Yeni monitör",
+    "status": {
+      "up": "Çalışıyor",
+      "down": "Çalışmıyor",
+      "pending": "Bekliyor",
+      "paused": "Duraklatıldı"
+    },
+    "type": {
+      "http": "HTTP",
+      "heartbeat": "Heartbeat"
+    },
+    "interval": {
+      "seconds": "her {count} saniyede",
+      "minutes": "her {count, plural, one {dakika} other {# dakikada}}",
+      "hours": "her {count, plural, one {saat} other {# saatte}}",
+      "days": "her {count, plural, one {gün} other {# günde}}"
+    },
+    "list": {
+      "searchPlaceholder": "Ad ya da URL ile ara",
+      "allStatuses": "Tüm durumlar",
+      "allTypes": "Tüm türler",
+      "columns": {
+        "monitor": "Monitör",
+        "status": "Durum",
+        "uptime": "Son 30 gün",
+        "responseTime": "Yanıt",
+        "lastCheck": "Son kontrol"
+      },
+      "uptime30": "{value} erişilebilirlik",
+      "noData": "Veri yok",
+      "checkedAgo": "{time} kontrol edildi",
+      "notCheckedYet": "Henüz kontrol edilmedi",
+      "lastPing": "Son sinyal {time}",
+      "noPingYet": "Henüz sinyal yok",
+      "emptyTitle": "İlk monitörünüzü oluşturun",
+      "emptyDescription": "Birkaç dakikada bir kontrol edilmesi için bir URL ekleyin ya da zamanlanmış bir işi izlemek için heartbeat oluşturun. Bir şey çöktüğü anda e-posta alırsınız.",
+      "noResults": "Bu filtrelere uyan monitör yok."
+    },
+    "day": {
+      "noData": "Veri yok",
+      "uptime": "{value} erişilebilirlik",
+      "checks": "{count} kontrol, {failed} başarısız"
+    },
+    "detail": {
+      "overview": "Genel bakış",
+      "checks": "Kontroller",
+      "incidents": "Olaylar",
+      "settings": "Ayarlar",
+      "uptime24h": "Erişilebilirlik, 24 saat",
+      "uptime7d": "Erişilebilirlik, 7 gün",
+      "uptime30d": "Erişilebilirlik, 30 gün",
+      "avgResponse": "Ort. yanıt, 24 saat",
+      "responseTime": "Yanıt süresi",
+      "responseTimeDescription": "Son 30 günün günlük ortalaması",
+      "history": "Erişilebilirlik geçmişi",
+      "historyDescription": "Her çubuk {timezone} saat dilimine göre bir gün",
+      "currentStatus": "Mevcut durum",
+      "since": "{time} beri",
+      "nextCheck": "Sonraki kontrol {time}",
+      "configuration": "Yapılandırma",
+      "url": "URL",
+      "method": "Metot",
+      "expectedStatus": "Beklenen durum kodu",
+      "anySuccess": "Herhangi bir 2xx ya da 3xx",
+      "keyword": "Anahtar kelime",
+      "none": "Yok",
+      "checkInterval": "Kontrol aralığı",
+      "timeout": "Zaman aşımı",
+      "failureThreshold": "Çalışmıyor sayılması için",
+      "failures": "art arda {count} başarısız kontrol",
+      "heartbeatUrl": "Heartbeat URL'si",
+      "heartbeatHelp": "Her çalışmanın sonunda bu URL'ye GET, POST ya da HEAD isteği gönderin; örneğin cron'dan:",
+      "grace": "Tolerans süresi",
+      "allowedIps": "İzin verilen IP'ler",
+      "anyIp": "Herhangi bir adres",
+      "lastPing": "Son sinyal",
+      "noChecks": "Henüz kontrol yok. İlk kontrol bir dakika içinde yapılır.",
+      "allChecks": "Tüm kontroller",
+      "failedOnly": "Yalnızca başarısızlar",
+      "checkColumns": {
+        "time": "Zaman",
+        "result": "Sonuç",
+        "statusCode": "Durum kodu",
+        "responseTime": "Yanıt süresi",
+        "error": "Hata"
+      },
+      "noIncidents": "Olay yok. Bu monitör sorunsuz çalışıyor."
+    },
+    "actions": {
+      "pause": "Duraklat",
+      "resume": "Devam ettir",
+      "edit": "Düzenle",
+      "delete": "Monitörü sil",
+      "paused": "Monitör duraklatıldı",
+      "resumed": "Monitör devam ediyor",
+      "deleted": "Monitör silindi",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteDescription": "Kontrol geçmişi ve olayları da silinir. Durum sayfalarında artık görünmez. Bu işlem geri alınamaz.",
+      "copyHeartbeat": "Heartbeat URL'sini kopyala"
+    },
+    "form": {
+      "createTitle": "Yeni monitör",
+      "createDescription": "Neyi izleyeceğinizi seçin. Tür dışındaki her şeyi daha sonra değiştirebilirsiniz.",
+      "editTitle": "Monitörü düzenle",
+      "typeLabel": "Monitör türü",
+      "typeHttp": "HTTP isteği",
+      "typeHttpDescription": "Bir URL'ye istek atar ve yanıtı kontrol eder.",
+      "typeHeartbeat": "Heartbeat",
+      "typeHeartbeatDescription": "İşinizin zamanında bir URL'yi çağırmasını bekler.",
+      "proFeature": "Pro",
+      "name": "Ad",
+      "namePlaceholder": "Tanıtım sitesi",
+      "url": "URL",
+      "urlPlaceholder": "https://example.com/health",
+      "urlHelp": "Herkese açık bir http(s) adresi olmalı. Yönlendirmeler takip edilmez.",
+      "method": "Metot",
+      "expectedStatus": "Beklenen durum kodu",
+      "expectedStatusHelp": "Herhangi bir 2xx ya da 3xx yanıtı kabul etmek için boş bırakın.",
+      "keyword": "Anahtar kelime",
+      "keywordHelp": "İsteğe bağlı. Yanıt gövdesi bunu içermezse kontrol başarısız olur.",
+      "interval": "Kontrol aralığı",
+      "intervalHelp": "Planınız en sık {min} bir kontrole izin veriyor.",
+      "heartbeatInterval": "Beklenen sıklık",
+      "heartbeatIntervalHelp": "İşinizin ne sıklıkla çalıştığı.",
+      "grace": "Tolerans süresi",
+      "graceHelp": "Geciken bir sinyalin kaçırılmış sayılmasından önceki ek süre.",
+      "timeout": "Zaman aşımı",
+      "failureThreshold": "Çalışmıyor sayılması için",
+      "failureThresholdHelp": "Bir olay açılıp uyarı gönderilmeden önceki art arda başarısız kontrol sayısı.",
+      "allowedIps": "İzin verilen IP adresleri",
+      "allowedIpsHelp": "İsteğe bağlı. Her satıra bir adres ya da CIDR aralığı. Her göndericiyi kabul etmek için boş bırakın.",
+      "advanced": "Gelişmiş",
+      "seconds": "{count} saniye",
+      "minutes": "{count} dakika",
+      "hours": "{count} saat",
+      "checks": "{count} başarısız kontrol",
+      "create": "Monitör oluştur",
+      "creating": "Oluşturuluyor…",
+      "save": "Değişiklikleri kaydet",
+      "saving": "Kaydediliyor…",
+      "created": "Monitör oluşturuldu",
+      "saved": "Monitör güncellendi",
+      "heartbeatNeedsPro": "Heartbeat monitörleri Pro planına dahildir.",
+      "limitReached": "Planınızdaki {limit} monitörün tamamını kullandınız. Daha fazlası için planınızı yükseltin.",
+      "validation": {
+        "nameRequired": "Bir ad girin.",
+        "urlInvalid": "http:// ya da https:// ile başlayan tam bir URL girin.",
+        "urlNotPublic": "Bu adres özel ya da yerel bir ağda. Monitörler yalnızca herkese açık adreslere ulaşabilir.",
+        "statusRange": "100 ile 599 arasında bir durum kodu girin.",
+        "ipInvalid": "\"{value}\" bir IP adresi ya da CIDR aralığı değil.",
+        "intervalTooShort": "Planınız en sık {min} bir kontrole izin veriyor."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Panel",
+    "allOperational": "Tüm monitörler çalışıyor",
+    "allOperationalDescription": "{count} monitör normal yanıt veriyor.",
+    "someDown": "{count} monitör çalışmıyor",
+    "someDownDescription": "Olaylarla ilgilenen herkese uyarı gönderildi.",
+    "nothingYet": "Henüz izlenen bir şey yok",
+    "stats": {
+      "up": "Çalışıyor",
+      "down": "Çalışmıyor",
+      "paused": "Duraklatıldı",
+      "openIncidents": "Açık olaylar",
+      "checksThisMonth": "Bu ayki kontroller"
+    },
+    "monitors": "Monitörler",
+    "monitorsDescription": "Son 30 gündeki erişilebilirlik",
+    "incidents": "Son olaylar",
+    "incidentsDescription": "Monitörlerinizdeki en son kesintiler",
+    "noIncidents": "Henüz olay yok.",
+    "getStarted": {
+      "title": "Bir dakikada izlemeye başlayın",
+      "description": "Web sitenizin ya da API'nizin URL'sini ekleyin. Bundan sonra kontrol eder, yanıt vermeyi bıraktığı anda size e-posta göndeririz.",
+      "action": "Monitör oluştur"
+    }
+  },
+  "incidents": {
+    "title": "Olaylar",
+    "description": "Monitörlerinizin tespit ettiği kesintiler, ilk başarısız kontrolden düzelmeye kadar.",
+    "status": {
+      "open": "Devam ediyor",
+      "resolved": "Çözüldü"
+    },
+    "filters": {
+      "all": "Tüm olaylar",
+      "open": "Devam edenler",
+      "resolved": "Çözülenler"
+    },
+    "columns": {
+      "monitor": "Monitör",
+      "status": "Durum",
+      "cause": "Neden",
+      "started": "Başlangıç",
+      "duration": "Süre"
+    },
+    "ongoingFor": "{duration} sürüyor",
+    "lasted": "{duration} sürdü",
+    "acknowledged": "Üstlenildi",
+    "emptyTitle": "Olay yok",
+    "emptyDescription": "Bir monitör çöktüğünde kesinti, nedeni ve süresiyle burada görünür.",
+    "noResults": "Bu filtreye uyan olay yok.",
+    "detail": {
+      "title": "Olay",
+      "timeline": "Zaman çizelgesi",
+      "started": "Çöktü",
+      "resolved": "Düzeldi",
+      "acknowledgedBy": "Üstlenildi",
+      "stillDown": "Hâlâ çalışmıyor. Kontroller {interval} devam ediyor.",
+      "cause": "Neden",
+      "duration": "Süre",
+      "monitor": "Monitör",
+      "note": "Not",
+      "noNote": "Not yok.",
+      "viewMonitor": "Monitörü gör"
+    },
+    "acknowledge": {
+      "action": "Üstlen",
+      "title": "Olayı üstlen",
+      "description": "Ekibinize birinin ilgilendiğini bildirin. Webhook'lar incident.acknowledged olayını alır.",
+      "note": "Not",
+      "notePlaceholder": "Veritabanı bağlantı havuzunu inceliyoruz.",
+      "noteHelp": "İsteğe bağlı. Yalnızca ekibiniz görür.",
+      "submit": "Üstlen",
+      "submitting": "Kaydediliyor…",
+      "done": "Olay üstlenildi"
+    }
+  }
+}

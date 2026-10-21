@@ -1,0 +1,243 @@
+"use client";
+
+import { ActivityIcon, ArrowRightIcon, CircleCheckIcon, PlusIcon, TriangleAlertIcon } from "lucide-react";
+import Link from "next/link";
+import { useFormatter, useTranslations } from "next-intl";
+
+import { useCan, useSession } from "@/components/app/session-provider";
+import { EmptyState } from "@/components/empty-state";
+import { IncidentDuration, IncidentStatusBadge } from "@/components/incidents/incident-bits";
+import { MonitorRowUptime } from "@/components/monitors/monitor-row-uptime";
+import { monitorState, StatusDot } from "@/components/monitors/status";
+import { PageHeader } from "@/components/page-header";
+import { QueryError } from "@/components/query-error";
+import { RelativeTime } from "@/components/relative-time";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { Monitor } from "@/lib/api/types";
+import { useIncidents, useMonitoringUsage, useMonitors, useOpenIncidentCount } from "@/lib/queries";
+import { cn } from "@/lib/utils";
+
+const ORDER: Record<string, number> = { down: 0, pending: 1, up: 2, paused: 3 };
+
+function Stat({ label, value, tone }: { label: string; value: React.ReactNode; tone?: "up" | "down" | "paused" }) {
+  return (
+    <Card className="gap-1 px-5 py-4">
+      <span className="flex items-center gap-2 text-sm text-muted-foreground">
+        {tone ? (
+          <span
+            className={cn("size-2 rounded-full", tone === "up" ? "bg-up" : tone === "down" ? "bg-down" : "bg-paused")}
+            aria-hidden="true"
+          />
+        ) : null}
+        {label}
+      </span>
+      <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
+    </Card>
+  );
+}
+
+function Summary({ monitors }: { monitors: Monitor[] }) {
+  const t = useTranslations("dashboard");
+  const active = monitors.filter((monitor) => !monitor.is_paused);
+  const down = active.filter((monitor) => monitor.status === "down").length;
+
+  if (active.length === 0) {
+    return null;
+  }
+
+  return (
+    <div
+      className={cn(
+        "flex items-start gap-3 rounded-xl border px-5 py-4",
+        down > 0 ? "border-down/30 bg-down/5" : "border-up/30 bg-up/5",
+      )}
+    >
+      {down > 0 ? (
+        <TriangleAlertIcon className="mt-0.5 size-5 shrink-0 text-down" aria-hidden="true" />
+      ) : (
+        <CircleCheckIcon className="mt-0.5 size-5 shrink-0 text-up" aria-hidden="true" />
+      )}
+      <div className="grid gap-0.5">
+        <p className="font-medium">{down > 0 ? t("someDown", { count: down }) : t("allOperational")}</p>
+        <p className="text-sm text-muted-foreground">
+          {down > 0 ? t("someDownDescription") : t("allOperationalDescription", { count: active.length })}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function DashboardView() {
+  const t = useTranslations("dashboard");
+  const tm = useTranslations("monitors");
+  const tc = useTranslations("common");
+  const format = useFormatter();
+  const { organization } = useSession();
+  const can = useCan();
+
+  const monitors = useMonitors({ per_page: 100 });
+  const incidents = useIncidents({ per_page: 6 });
+  const openIncidents = useOpenIncidentCount();
+  const usage = useMonitoringUsage();
+
+  if (monitors.isError) {
+    return (
+      <>
+        <PageHeader title={t("title")} description={organization.name} />
+        <QueryError error={monitors.error} onRetry={() => monitors.refetch()} />
+      </>
+    );
+  }
+
+  const list = monitors.data?.data ?? [];
+
+  if (monitors.data && list.length === 0) {
+    return (
+      <>
+        <PageHeader title={t("title")} description={organization.name} />
+        <EmptyState
+          icon={ActivityIcon}
+          title={t("getStarted.title")}
+          description={t("getStarted.description")}
+          action={
+            can("monitors.manage") ? (
+              <Button asChild>
+                <Link href="/monitors/new">
+                  <PlusIcon />
+                  {t("getStarted.action")}
+                </Link>
+              </Button>
+            ) : null
+          }
+        />
+      </>
+    );
+  }
+
+  const counts = {
+    up: list.filter((monitor) => monitorState(monitor) === "up").length,
+    down: list.filter((monitor) => monitorState(monitor) === "down").length,
+    paused: list.filter((monitor) => monitorState(monitor) === "paused").length,
+  };
+  const sorted = [...list].sort((a, b) => ORDER[monitorState(a)] - ORDER[monitorState(b)] || a.name.localeCompare(b.name));
+
+  return (
+    <>
+      <PageHeader title={t("title")} description={organization.name} />
+
+      <div className="grid gap-6">
+        {monitors.isPending ? <Skeleton className="h-[74px] rounded-xl" /> : <Summary monitors={list} />}
+
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <Stat label={t("stats.up")} tone="up" value={monitors.isPending ? <Skeleton className="h-8 w-10" /> : counts.up} />
+          <Stat
+            label={t("stats.down")}
+            tone="down"
+            value={monitors.isPending ? <Skeleton className="h-8 w-10" /> : counts.down}
+          />
+          <Stat
+            label={t("stats.openIncidents")}
+            value={openIncidents.isPending ? <Skeleton className="h-8 w-10" /> : (openIncidents.data ?? 0)}
+          />
+          <Stat
+            label={t("stats.checksThisMonth")}
+            value={usage.isPending ? <Skeleton className="h-8 w-16" /> : format.number(usage.data?.checks_this_month ?? 0)}
+          />
+        </div>
+
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <Card className="gap-4">
+            <CardHeader>
+              <CardTitle>{t("monitors")}</CardTitle>
+              <CardDescription>{t("monitorsDescription")}</CardDescription>
+              <CardAction>
+                <Button asChild variant="ghost" size="sm">
+                  <Link href="/monitors">
+                    {tc("actions.viewAll")}
+                    <ArrowRightIcon />
+                  </Link>
+                </Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent className="px-2">
+              <ul className="grid">
+                {monitors.isPending
+                  ? Array.from({ length: 5 }, (_, index) => (
+                      <li key={index} className="flex items-center gap-3 px-4 py-3">
+                        <Skeleton className="h-4 w-32" />
+                        <Skeleton className="h-5 flex-1" />
+                      </li>
+                    ))
+                  : sorted.slice(0, 8).map((monitor) => (
+                      <li key={monitor.id}>
+                        <Link
+                          href={`/monitors/${monitor.id}`}
+                          className="grid items-center gap-x-4 gap-y-2 rounded-md px-4 py-2.5 outline-none hover:bg-muted/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:grid-cols-[minmax(0,11rem)_1fr]"
+                        >
+                          <span className="flex min-w-0 items-center gap-2.5">
+                            <StatusDot state={monitorState(monitor)} />
+                            <span className="truncate text-sm font-medium">{monitor.name}</span>
+                          </span>
+                          {monitor.is_paused ? (
+                            <span className="text-sm text-muted-foreground">{tm("status.paused")}</span>
+                          ) : (
+                            <MonitorRowUptime monitorId={monitor.id} />
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card className="gap-4">
+            <CardHeader>
+              <CardTitle>{t("incidents")}</CardTitle>
+              <CardDescription>{t("incidentsDescription")}</CardDescription>
+              <CardAction>
+                <Button asChild variant="ghost" size="sm">
+                  <Link href="/incidents">
+                    {tc("actions.viewAll")}
+                    <ArrowRightIcon />
+                  </Link>
+                </Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent className="px-2">
+              {incidents.isPending ? (
+                <div className="grid gap-3 px-4">
+                  {Array.from({ length: 4 }, (_, index) => (
+                    <Skeleton key={index} className="h-10" />
+                  ))}
+                </div>
+              ) : incidents.data && incidents.data.data.length > 0 ? (
+                <ul className="grid">
+                  {incidents.data.data.map((incident) => (
+                    <li key={incident.id}>
+                      <Link
+                        href={`/incidents/${incident.id}`}
+                        className="flex items-center justify-between gap-3 rounded-md px-4 py-2.5 outline-none hover:bg-muted/60 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      >
+                        <span className="grid min-w-0 gap-0.5">
+                          <span className="truncate text-sm font-medium">{incident.monitor?.name ?? "—"}</span>
+                          <span className="truncate text-xs text-muted-foreground">
+                            <RelativeTime value={incident.started_at} /> · <IncidentDuration incident={incident} />
+                          </span>
+                        </span>
+                        <IncidentStatusBadge status={incident.status} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="px-4 py-6 text-center text-sm text-muted-foreground">{t("noIncidents")}</p>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+}

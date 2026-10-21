@@ -1,0 +1,452 @@
+{
+  "common": {
+    "appName": "Uptime Monitor",
+    "appDescription": "Monitor your websites, APIs and cron jobs, and publish status pages.",
+    "actions": {
+      "save": "Save",
+      "saveChanges": "Save changes",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "create": "Create",
+      "back": "Back",
+      "close": "Close",
+      "continue": "Continue",
+      "retry": "Try again",
+      "copy": "Copy",
+      "copied": "Copied",
+      "reveal": "Show",
+      "hide": "Hide",
+      "search": "Search",
+      "clearFilters": "Clear filters",
+      "openMenu": "Open menu",
+      "more": "More actions",
+      "learnMore": "Learn more",
+      "upgrade": "Upgrade plan",
+      "viewAll": "View all"
+    },
+    "states": {
+      "loading": "Loading…",
+      "saving": "Saving…",
+      "saved": "Changes saved",
+      "deleted": "Deleted",
+      "empty": "Nothing here yet"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "network": "The service is not reachable. Check your connection and try again.",
+      "forbidden": "You do not have permission to do this.",
+      "notFound": "This page does not exist or was removed.",
+      "upgradeRequired": "Your plan does not include this.",
+      "rateLimited": "Too many requests. Wait a moment and try again.",
+      "loadFailed": "Could not load this data."
+    },
+    "pagination": {
+      "summary": "{from}–{to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages}"
+    },
+    "time": {
+      "never": "Never",
+      "justNow": "Just now",
+      "seconds": "{count, plural, one {# second} other {# seconds}}",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "shortSeconds": "{count}s",
+      "shortMinutes": "{count}m",
+      "shortHours": "{count}h",
+      "shortDays": "{count}d"
+    },
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "label": "Language",
+      "en": "English",
+      "tr": "Türkçe"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or was moved.",
+      "home": "Go to dashboard"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred. You can try again, or come back later."
+    }
+  },
+  "auth": {
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirmation": "Confirm password",
+      "newPassword": "New password",
+      "currentPassword": "Current password"
+    },
+    "validation": {
+      "nameRequired": "Enter your name.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "passwordMin": "Use at least 8 characters.",
+      "passwordMismatch": "The passwords do not match.",
+      "codeInvalid": "Enter the 6-digit code.",
+      "recoveryCodeRequired": "Enter a recovery code."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Enter your email and password to continue.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgotPassword": "Forgot your password?",
+      "noAccount": "New to Uptime Monitor?",
+      "createAccount": "Create an account",
+      "invalidCredentials": "The email or password is incorrect.",
+      "throttled": "Too many attempts. Try again in a minute.",
+      "sessionExpired": "Your session has ended. Sign in again."
+    },
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "description": "Enter the 6-digit code from your authenticator app.",
+      "recoveryDescription": "Enter one of the recovery codes you saved when you turned on two-factor authentication.",
+      "code": "Authentication code",
+      "recoveryCode": "Recovery code",
+      "submit": "Verify",
+      "submitting": "Verifying…",
+      "useRecoveryCode": "Use a recovery code instead",
+      "useCode": "Use the authenticator app instead",
+      "invalid": "This code is not valid. Check your app and try again.",
+      "expired": "The sign-in attempt expired. Sign in again.",
+      "backToLogin": "Back to sign in"
+    },
+    "register": {
+      "title": "Create your account",
+      "description": "Start monitoring in a few minutes. The free plan includes three monitors and a status page.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "passwordHint": "At least 8 characters.",
+      "emailTaken": "An account with this email already exists."
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "description": "Enter the email address of your account and we will send you a link to choose a new password.",
+      "submit": "Send reset link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your email",
+      "sent": "If an account exists for {email}, it will receive a link to reset the password. The link expires in 60 minutes.",
+      "backToLogin": "Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Choose a new password",
+      "description": "Enter a new password for {email}.",
+      "descriptionNoEmail": "Enter a new password for your account.",
+      "submit": "Reset password",
+      "submitting": "Resetting…",
+      "success": "Your password was changed. Sign in with the new password.",
+      "invalidLink": "This reset link is not valid or has expired. Request a new one.",
+      "requestNew": "Request a new link"
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "verifying": "Verifying your email address…",
+      "success": "Your email address is verified.",
+      "failed": "This verification link is not valid or has expired.",
+      "resend": "Send a new link",
+      "resent": "A new verification link is on its way.",
+      "continue": "Continue to dashboard"
+    },
+    "invitation": {
+      "title": "Join {organization}",
+      "titleGeneric": "You have been invited",
+      "description": "You were invited to join {organization} on Uptime Monitor.",
+      "descriptionGeneric": "Sign in, or create an account with the invited email address, to see and accept the invitation.",
+      "accept": "Accept invitation",
+      "accepting": "Joining…",
+      "decline": "Decline",
+      "declined": "You declined the invitation.",
+      "accepted": "You joined {organization}.",
+      "expired": "This invitation has expired. Ask an administrator to send a new one.",
+      "unavailable": "This invitation is no longer available.",
+      "wrongAccount": "This invitation was sent to {email}. Sign in with that account to accept it.",
+      "signIn": "Sign in",
+      "createAccount": "Create an account",
+      "expires": "Expires {date}"
+    },
+    "logout": "Sign out",
+    "logoutEverywhere": "Sign out on all devices"
+  },
+  "shell": {
+    "nav": {
+      "main": "Main navigation",
+      "dashboard": "Dashboard",
+      "monitors": "Monitors",
+      "incidents": "Incidents",
+      "statusPages": "Status pages",
+      "settings": "Settings",
+      "openIncidents": "{count, plural, one {# open incident} other {# open incidents}}"
+    },
+    "organization": {
+      "switcher": "Switch organization",
+      "list": "Organizations",
+      "create": "Create organization",
+      "switchFailed": "Could not switch to this organization."
+    },
+    "user": {
+      "menu": "Account menu",
+      "security": "Account & security",
+      "signedInAs": "Signed in as"
+    },
+    "plan": {
+      "label": "{plan} plan",
+      "monitors": "{current} of {limit} monitors",
+      "monitorsUnlimited": "{current} monitors",
+      "upgrade": "Upgrade",
+      "manage": "Manage plan"
+    },
+    "verifyBanner": {
+      "message": "Verify your email address to make sure alerts reach you. We sent a link to {email}.",
+      "resend": "Resend link"
+    },
+    "mobileMenu": "Open navigation"
+  },
+  "monitors": {
+    "title": "Monitors",
+    "description": "Websites, APIs and scheduled jobs checked around the clock.",
+    "new": "New monitor",
+    "status": {
+      "up": "Up",
+      "down": "Down",
+      "pending": "Pending",
+      "paused": "Paused"
+    },
+    "type": {
+      "http": "HTTP",
+      "heartbeat": "Heartbeat"
+    },
+    "interval": {
+      "seconds": "every {count, plural, one {second} other {# seconds}}",
+      "minutes": "every {count, plural, one {minute} other {# minutes}}",
+      "hours": "every {count, plural, one {hour} other {# hours}}",
+      "days": "every {count, plural, one {day} other {# days}}"
+    },
+    "list": {
+      "searchPlaceholder": "Search by name or URL",
+      "allStatuses": "All statuses",
+      "allTypes": "All types",
+      "columns": {
+        "monitor": "Monitor",
+        "status": "Status",
+        "uptime": "Last 30 days",
+        "responseTime": "Response",
+        "lastCheck": "Last check"
+      },
+      "uptime30": "{value} uptime",
+      "noData": "No data",
+      "checkedAgo": "Checked {time}",
+      "notCheckedYet": "Not checked yet",
+      "lastPing": "Last ping {time}",
+      "noPingYet": "No ping yet",
+      "emptyTitle": "Create your first monitor",
+      "emptyDescription": "Add a URL to check it every few minutes, or a heartbeat to watch a scheduled job. You will get an e-mail the moment something goes down.",
+      "noResults": "No monitors match these filters."
+    },
+    "day": {
+      "noData": "No data",
+      "uptime": "{value} uptime",
+      "checks": "{count, plural, one {# check} other {# checks}}, {failed} failed"
+    },
+    "detail": {
+      "overview": "Overview",
+      "checks": "Checks",
+      "incidents": "Incidents",
+      "settings": "Settings",
+      "uptime24h": "Uptime, 24 hours",
+      "uptime7d": "Uptime, 7 days",
+      "uptime30d": "Uptime, 30 days",
+      "avgResponse": "Avg. response, 24 hours",
+      "responseTime": "Response time",
+      "responseTimeDescription": "Daily average over the last 30 days",
+      "history": "Uptime history",
+      "historyDescription": "Each bar is one day in {timezone}",
+      "currentStatus": "Current status",
+      "since": "since {time}",
+      "nextCheck": "Next check {time}",
+      "configuration": "Configuration",
+      "url": "URL",
+      "method": "Method",
+      "expectedStatus": "Expected status",
+      "anySuccess": "Any 2xx or 3xx",
+      "keyword": "Keyword",
+      "none": "None",
+      "checkInterval": "Check interval",
+      "timeout": "Timeout",
+      "failureThreshold": "Down after",
+      "failures": "{count, plural, one {# failed check} other {# consecutive failed checks}}",
+      "heartbeatUrl": "Heartbeat URL",
+      "heartbeatHelp": "Send a GET, POST or HEAD request to this URL at the end of every run, e.g. from cron:",
+      "grace": "Grace period",
+      "allowedIps": "Allowed IPs",
+      "anyIp": "Any address",
+      "lastPing": "Last ping",
+      "noChecks": "No checks yet. The first check runs within a minute.",
+      "allChecks": "All checks",
+      "failedOnly": "Failed only",
+      "checkColumns": {
+        "time": "Time",
+        "result": "Result",
+        "statusCode": "Status code",
+        "responseTime": "Response time",
+        "error": "Error"
+      },
+      "noIncidents": "No incidents. This monitor has been reliable."
+    },
+    "actions": {
+      "pause": "Pause",
+      "resume": "Resume",
+      "edit": "Edit",
+      "delete": "Delete monitor",
+      "paused": "Monitor paused",
+      "resumed": "Monitor resumed",
+      "deleted": "Monitor deleted",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "Its check history and incidents are deleted with it. Status pages stop showing it. This cannot be undone.",
+      "copyHeartbeat": "Copy heartbeat URL"
+    },
+    "form": {
+      "createTitle": "New monitor",
+      "createDescription": "Choose what to watch. You can change everything except the type later.",
+      "editTitle": "Edit monitor",
+      "typeLabel": "Monitor type",
+      "typeHttp": "HTTP request",
+      "typeHttpDescription": "Requests a URL and checks the response.",
+      "typeHeartbeat": "Heartbeat",
+      "typeHeartbeatDescription": "Waits for your job to call a URL on schedule.",
+      "proFeature": "Pro",
+      "name": "Name",
+      "namePlaceholder": "Marketing site",
+      "url": "URL",
+      "urlPlaceholder": "https://example.com/health",
+      "urlHelp": "Must be a public http(s) address. Redirects are not followed.",
+      "method": "Method",
+      "expectedStatus": "Expected status code",
+      "expectedStatusHelp": "Leave empty to accept any 2xx or 3xx response.",
+      "keyword": "Keyword",
+      "keywordHelp": "Optional. The check fails when the response body does not contain it.",
+      "interval": "Check interval",
+      "intervalHelp": "Your plan allows checks every {min} at most.",
+      "heartbeatInterval": "Expected every",
+      "heartbeatIntervalHelp": "How often your job runs.",
+      "grace": "Grace period",
+      "graceHelp": "Extra time before a late heartbeat counts as missed.",
+      "timeout": "Timeout",
+      "failureThreshold": "Mark as down after",
+      "failureThresholdHelp": "Consecutive failed checks before an incident opens and alerts go out.",
+      "allowedIps": "Allowed IP addresses",
+      "allowedIpsHelp": "Optional. One address or CIDR range per line. Leave empty to accept any sender.",
+      "advanced": "Advanced",
+      "seconds": "{count, plural, one {# second} other {# seconds}}",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "checks": "{count, plural, one {# failed check} other {# failed checks}}",
+      "create": "Create monitor",
+      "creating": "Creating…",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "created": "Monitor created",
+      "saved": "Monitor updated",
+      "heartbeatNeedsPro": "Heartbeat monitors are part of the Pro plan.",
+      "limitReached": "You have used all {limit} monitors in your plan. Upgrade to add more.",
+      "validation": {
+        "nameRequired": "Enter a name.",
+        "urlInvalid": "Enter a full URL starting with http:// or https://.",
+        "urlNotPublic": "This address is private or local. Monitors can only reach public addresses.",
+        "statusRange": "Enter a status code between 100 and 599.",
+        "ipInvalid": "\"{value}\" is not an IP address or CIDR range.",
+        "intervalTooShort": "Your plan allows checks every {min} at most."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "allOperational": "All monitors are up",
+    "allOperationalDescription": "{count, plural, one {# monitor is} other {# monitors are}} responding normally.",
+    "someDown": "{count, plural, one {# monitor is down} other {# monitors are down}}",
+    "someDownDescription": "Alerts were sent to everyone who handles incidents.",
+    "nothingYet": "Nothing to monitor yet",
+    "stats": {
+      "up": "Up",
+      "down": "Down",
+      "paused": "Paused",
+      "openIncidents": "Open incidents",
+      "checksThisMonth": "Checks this month"
+    },
+    "monitors": "Monitors",
+    "monitorsDescription": "Availability over the last 30 days",
+    "incidents": "Recent incidents",
+    "incidentsDescription": "The latest outages across your monitors",
+    "noIncidents": "No incidents yet.",
+    "getStarted": {
+      "title": "Start monitoring in a minute",
+      "description": "Add the URL of your website or API. We check it from now on and e-mail you as soon as it stops responding.",
+      "action": "Create a monitor"
+    }
+  },
+  "incidents": {
+    "title": "Incidents",
+    "description": "Outages detected by your monitors, from the first failed check to recovery.",
+    "status": {
+      "open": "Ongoing",
+      "resolved": "Resolved"
+    },
+    "filters": {
+      "all": "All incidents",
+      "open": "Ongoing",
+      "resolved": "Resolved"
+    },
+    "columns": {
+      "monitor": "Monitor",
+      "status": "Status",
+      "cause": "Cause",
+      "started": "Started",
+      "duration": "Duration"
+    },
+    "ongoingFor": "Ongoing for {duration}",
+    "lasted": "Lasted {duration}",
+    "acknowledged": "Acknowledged",
+    "emptyTitle": "No incidents",
+    "emptyDescription": "When a monitor goes down, the outage shows up here with its cause and duration.",
+    "noResults": "No incidents match this filter.",
+    "detail": {
+      "title": "Incident",
+      "timeline": "Timeline",
+      "started": "Went down",
+      "resolved": "Recovered",
+      "acknowledgedBy": "Acknowledged",
+      "stillDown": "Still down. Checks continue every {interval}.",
+      "cause": "Cause",
+      "duration": "Duration",
+      "monitor": "Monitor",
+      "note": "Note",
+      "noNote": "No note.",
+      "viewMonitor": "View monitor"
+    },
+    "acknowledge": {
+      "action": "Acknowledge",
+      "title": "Acknowledge incident",
+      "description": "Let your team know someone is on it. Webhooks receive an incident.acknowledged event.",
+      "note": "Note",
+      "notePlaceholder": "Investigating the database connection pool.",
+      "noteHelp": "Optional. Visible to your team only.",
+      "submit": "Acknowledge",
+      "submitting": "Saving…",
+      "done": "Incident acknowledged"
+    }
+  }
+}

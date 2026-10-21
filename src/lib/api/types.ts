@@ -1,0 +1,356 @@
+/**
+ * Shapes of the backend's JSON resources, written against its real responses.
+ * Timestamps are ISO 8601 strings.
+ */
+
+export type Id = string;
+
+export interface Envelope<T> {
+  data: T;
+  status?: "success";
+  message?: string;
+}
+
+export interface PaginationMeta {
+  current_page: number;
+  from: number | null;
+  last_page: number;
+  per_page: number;
+  to: number | null;
+  total: number;
+}
+
+export interface Paginated<T> {
+  data: T[];
+  meta: PaginationMeta;
+}
+
+export interface User {
+  id: Id;
+  name: string;
+  email: string;
+  email_verified_at: string | null;
+  two_factor_enabled: boolean;
+  two_factor_verified: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrganizationMember extends User {
+  role_id: Id | null;
+  joined_at: string | null;
+}
+
+export interface Organization {
+  id: Id;
+  name: string;
+  slug: string;
+  description: string | null;
+  owner_id: Id;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  owner?: User;
+  users_count?: number;
+  users?: OrganizationMember[];
+}
+
+export interface OrganizationSettings {
+  id: Id;
+  organization_id: Id;
+  timezone: string;
+  locale: string;
+  date_format: string;
+  time_format: string;
+  currency: string;
+  notification_preferences: { email?: boolean; push?: boolean; sms?: boolean } | null;
+  feature_flags: Record<string, boolean> | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Permission {
+  id: Id;
+  name: string;
+  slug: string;
+  description: string | null;
+  organization_id: Id | null;
+  created_at: string;
+  updated_at: string;
+  roles?: Role[];
+}
+
+export interface Role {
+  id: Id;
+  name: string;
+  slug: string;
+  description: string | null;
+  is_default: boolean;
+  organization_id: Id | null;
+  created_at: string;
+  updated_at: string;
+  permissions?: Permission[];
+}
+
+export interface Invitation {
+  id: Id;
+  organization_id: Id;
+  organization?: Pick<Organization, "id" | "name" | "slug">;
+  email: string;
+  invited_by: Id | null;
+  role_id: Id | null;
+  status: "pending" | "accepted" | "rejected" | "canceled" | "expired";
+  token?: string;
+  expires_at: string | null;
+  accepted_at: string | null;
+  is_pending: boolean;
+  is_expired: boolean;
+  can_be_accepted: boolean;
+  created_at: string;
+}
+
+export type PlanInterval = "monthly" | "yearly";
+
+export interface Plan {
+  id: Id;
+  name: string;
+  slug: string;
+  description: string | null;
+  price: number;
+  formatted_price: string;
+  currency: string;
+  interval: PlanInterval;
+  trial_days: number;
+  is_active: boolean;
+  features: string[];
+  limits: Record<string, number>;
+  created_at: string;
+}
+
+export interface Subscription {
+  id: Id;
+  organization_id: Id;
+  plan: Plan | null;
+  status: string;
+  stripe_status: string;
+  quantity: number | null;
+  cancel_at_period_end: boolean;
+  cancel_at: string | null;
+  trial_ends_at: string | null;
+  starts_at: string | null;
+  ends_at: string | null;
+  canceled_at: string | null;
+  is_active: boolean;
+  is_trialing: boolean;
+  is_canceled: boolean;
+}
+
+export interface UsageEntry {
+  current: number;
+  limit: number;
+  remaining: number;
+  percentage: number;
+  can_add: boolean;
+}
+
+export type Usage = Record<string, UsageEntry>;
+
+export interface QuotaSummary {
+  current: number;
+  limit: number;
+  remaining: number;
+}
+
+export interface MonitoringUsage {
+  monitors: QuotaSummary;
+  status_pages: QuotaSummary;
+  checks_this_month: number;
+  min_interval_seconds: number;
+  check_retention_days: number;
+  features: {
+    heartbeat_monitors: boolean;
+    status_page_branding: boolean;
+  };
+}
+
+export type MonitorType = "http" | "heartbeat";
+export type MonitorStatus = "pending" | "up" | "down";
+export type HttpMethod = "GET" | "HEAD" | "POST";
+
+export interface MonitorStats {
+  checks: number;
+  failed: number;
+  uptime_percentage: number | null;
+  avg_response_time_ms: number | null;
+}
+
+export interface Monitor {
+  id: Id;
+  organization_id: Id;
+  name: string;
+  type: MonitorType;
+  url: string | null;
+  method: HttpMethod;
+  expected_status: number | null;
+  keyword: string | null;
+  timeout_seconds: number;
+  interval_seconds: number;
+  failure_threshold: number;
+  heartbeat?: {
+    url: string;
+    grace_seconds: number;
+    allowed_ips: string[];
+    last_received_at: string | null;
+  };
+  status: MonitorStatus;
+  is_paused: boolean;
+  consecutive_failures: number;
+  last_checked_at: string | null;
+  next_check_at: string | null;
+  last_status_change_at: string | null;
+  created_by: Id | null;
+  stats?: {
+    last_24h: MonitorStats;
+    last_7d: MonitorStats;
+    last_30d: MonitorStats;
+  };
+  created_at: string;
+  updated_at: string;
+}
+
+export interface MonitorCheck {
+  id: Id;
+  monitor_id: Id;
+  status: "up" | "down";
+  status_code: number | null;
+  response_time_ms: number | null;
+  error: string | null;
+  checked_at: string;
+}
+
+export interface UptimeDay {
+  date: string;
+  checks: number;
+  failed: number;
+  uptime_percentage: number | null;
+  avg_response_time_ms: number | null;
+}
+
+export interface Uptime {
+  monitor_id: Id;
+  timezone: string;
+  uptime_percentage: number | null;
+  checks: number;
+  failed: number;
+  days: UptimeDay[];
+}
+
+export type IncidentStatus = "open" | "resolved";
+
+export interface Incident {
+  id: Id;
+  organization_id: Id;
+  monitor: { id: Id; name: string; url: string | null } | null;
+  monitor_id: Id;
+  status: IncidentStatus;
+  cause: string | null;
+  started_at: string;
+  resolved_at: string | null;
+  duration_seconds: number;
+  acknowledged_by: Id | null;
+  acknowledged_at: string | null;
+  acknowledgement_note: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface StatusPage {
+  id: Id;
+  organization_id: Id;
+  title: string;
+  slug: string;
+  description: string | null;
+  is_public: boolean;
+  public_url: string;
+  branding: { logo_url: string | null; accent_color: string | null };
+  monitors: { id: Id; name: string; sort_order: number }[];
+  created_at: string;
+  updated_at: string;
+}
+
+export type PublicOverallStatus = "operational" | "partial_outage" | "major_outage" | "unknown";
+export type PublicMonitorStatus = "operational" | "outage" | "unknown";
+
+export interface PublicStatusPage {
+  title: string;
+  slug: string;
+  description: string | null;
+  status: PublicOverallStatus;
+  branding: { logo_url: string | null; accent_color: string | null } | null;
+  timezone: string;
+  monitors: {
+    id: Id;
+    name: string;
+    status: PublicMonitorStatus;
+    uptime_percentage: number | null;
+    history: { date: string; uptime_percentage: number | null }[];
+  }[];
+  incidents: {
+    monitor: string;
+    status: IncidentStatus;
+    started_at: string;
+    resolved_at: string | null;
+    duration_seconds: number;
+  }[];
+  generated_at: string;
+}
+
+export interface Webhook {
+  id: Id;
+  organization_id: Id;
+  name: string;
+  url: string;
+  events: string[];
+  secret: string;
+  is_active: boolean;
+  headers: Record<string, string> | null;
+  timeout: number;
+  retry_limit: number;
+  last_triggered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WebhookDelivery {
+  id: Id;
+  webhook_id: Id;
+  event_name: string;
+  payload: unknown;
+  status: "pending" | "success" | "failed";
+  status_code: number | null;
+  response_body: string | null;
+  error_message: string | null;
+  attempt: number;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AuditLog {
+  id: Id;
+  event: string;
+  description: string | null;
+  user: Pick<User, "id" | "name" | "email"> | null;
+  organization: Pick<Organization, "id" | "name"> | null;
+  auditable: { type: string; id: Id } | null;
+  changes: Record<string, { old: unknown; new: unknown }> | unknown[];
+  metadata: Record<string, unknown> | null;
+  ip_address: string | null;
+  user_agent: string | null;
+  created_at: string;
+}
+
+export interface TwoFactorSetup {
+  secret: string;
+  totp_uri: string;
+}

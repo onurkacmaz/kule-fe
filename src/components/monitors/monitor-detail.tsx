@@ -1,0 +1,187 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+
+import { useCan } from "@/components/app/session-provider";
+import { IncidentsTable } from "@/components/incidents/incidents-table";
+import { MonitorActions } from "@/components/monitors/monitor-actions";
+import { MonitorChecks } from "@/components/monitors/monitor-checks";
+import { MonitorConfiguration } from "@/components/monitors/monitor-configuration";
+import { MonitorSubtitle } from "@/components/monitors/monitors-view";
+import { ResponseTimeChart } from "@/components/monitors/response-time-chart";
+import { MonitorStatusBadge, monitorState } from "@/components/monitors/status";
+import { UptimeBars, UptimeBarsSkeleton } from "@/components/monitors/uptime-bars";
+import { PageHeader } from "@/components/page-header";
+import { Pagination } from "@/components/pagination";
+import { QueryError } from "@/components/query-error";
+import { RelativeTime } from "@/components/relative-time";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { Monitor } from "@/lib/api/types";
+import { formatMs, formatUptime } from "@/lib/format";
+import { useIncidents, useMonitor, useMonitorUptime } from "@/lib/queries";
+
+function StatCard({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <Card className="gap-1 px-5 py-4">
+      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
+    </Card>
+  );
+}
+
+function MonitorIncidents({ monitorId }: { monitorId: string }) {
+  const t = useTranslations("monitors.detail");
+  const [page, setPage] = useState(1);
+  const incidents = useIncidents({ monitor_id: monitorId, page, per_page: 20 });
+
+  if (incidents.isError) {
+    return <QueryError error={incidents.error} onRetry={() => incidents.refetch()} />;
+  }
+
+  return (
+    <div className="grid gap-4">
+      <IncidentsTable
+        incidents={incidents.data?.data}
+        loading={incidents.isPending}
+        showMonitor={false}
+        emptyMessage={t("noIncidents")}
+      />
+      {incidents.data ? <Pagination meta={incidents.data.meta} onPageChange={setPage} /> : null}
+    </div>
+  );
+}
+
+function StatusMeta({ monitor }: { monitor: Monitor }) {
+  const state = monitorState(monitor);
+
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+      <MonitorStatusBadge state={state} />
+      <span className="flex min-w-0 max-w-full">
+        <MonitorSubtitle monitor={monitor} />
+      </span>
+      {monitor.last_status_change_at && state !== "pending" ? (
+        <RelativeTime value={monitor.last_status_change_at} />
+      ) : null}
+    </div>
+  );
+}
+
+export function MonitorDetail({ id }: { id: string }) {
+  const t = useTranslations("monitors");
+  const locale = useLocale();
+  const can = useCan();
+  const monitor = useMonitor(id);
+  const uptime = useMonitorUptime(id, 30);
+
+  if (monitor.isError) {
+    return (
+      <>
+        <PageHeader title={t("title")} back={{ href: "/monitors", label: t("title") }} />
+        <QueryError error={monitor.error} onRetry={() => monitor.refetch()} />
+      </>
+    );
+  }
+
+  if (monitor.isPending) {
+    return (
+      <div className="grid gap-6">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-8 w-64" />
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {Array.from({ length: 4 }, (_, index) => (
+            <Skeleton key={index} className="h-[86px] rounded-xl" />
+          ))}
+        </div>
+        <Skeleton className="h-40 rounded-xl" />
+      </div>
+    );
+  }
+
+  const data = monitor.data;
+  const stats = data.stats;
+  const isHttp = data.type === "http";
+
+  return (
+    <>
+      <PageHeader
+        back={{ href: "/monitors", label: t("title") }}
+        title={data.name}
+        meta={<StatusMeta monitor={data} />}
+        actions={can("monitors.manage") ? <MonitorActions monitor={data} /> : null}
+      />
+
+      <div className="grid gap-6">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <StatCard label={t("detail.uptime24h")} value={formatUptime(stats?.last_24h.uptime_percentage, locale)} />
+          <StatCard label={t("detail.uptime7d")} value={formatUptime(stats?.last_7d.uptime_percentage, locale)} />
+          <StatCard label={t("detail.uptime30d")} value={formatUptime(stats?.last_30d.uptime_percentage, locale)} />
+          {isHttp ? (
+            <StatCard label={t("detail.avgResponse")} value={formatMs(stats?.last_24h.avg_response_time_ms, locale)} />
+          ) : (
+            <StatCard
+              label={t("detail.lastPing")}
+              value={<RelativeTime value={data.heartbeat?.last_received_at} className="text-base font-medium" />}
+            />
+          )}
+        </div>
+
+        <Card className="gap-4">
+          <CardHeader>
+            <CardTitle>{t("detail.history")}</CardTitle>
+            <CardDescription>{t("detail.historyDescription", { timezone: uptime.data?.timezone ?? "UTC" })}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {uptime.data ? (
+              <UptimeBars days={uptime.data.days} className="h-10" timeZone={uptime.data.timezone} />
+            ) : (
+              <UptimeBarsSkeleton className="h-10" />
+            )}
+          </CardContent>
+        </Card>
+
+        {isHttp ? (
+          <Card className="gap-4">
+            <CardHeader>
+              <CardTitle>{t("detail.responseTime")}</CardTitle>
+              <CardDescription>{t("detail.responseTimeDescription")}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {uptime.data ? (
+                <ResponseTimeChart days={uptime.data.days} timeZone={uptime.data.timezone} />
+              ) : (
+                <Skeleton className="h-56" />
+              )}
+            </CardContent>
+          </Card>
+        ) : null}
+
+        <Tabs defaultValue={isHttp ? "checks" : "configuration"} className="gap-4">
+          <TabsList>
+            {isHttp ? <TabsTrigger value="checks">{t("detail.checks")}</TabsTrigger> : null}
+            <TabsTrigger value="incidents">{t("detail.incidents")}</TabsTrigger>
+            <TabsTrigger value="configuration">{t("detail.configuration")}</TabsTrigger>
+          </TabsList>
+          {isHttp ? (
+            <TabsContent value="checks">
+              <MonitorChecks monitorId={data.id} />
+            </TabsContent>
+          ) : null}
+          <TabsContent value="incidents">
+            <MonitorIncidents monitorId={data.id} />
+          </TabsContent>
+          <TabsContent value="configuration">
+            <Card className="py-2">
+              <CardContent>
+                <MonitorConfiguration monitor={data} />
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </>
+  );
+}
