@@ -12,7 +12,7 @@ import { z } from "zod";
 
 import { useSession } from "@/components/app/session-provider";
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { Field, FormError } from "@/components/form/field";
+import { Field } from "@/components/form/field";
 import { QueryError } from "@/components/query-error";
 import { SettingsCard } from "@/components/settings/settings-card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -244,7 +244,6 @@ function InviteDialog({
   const tc = useTranslations("common");
   const queryClient = useQueryClient();
   const session = useSession();
-  const [formError, setFormError] = useState<string | null>(null);
   const roleName = useRoleName();
   const options = assignable(roles).filter((role) => session.isOwner || role.slug !== "admin");
   const defaultRole = options.find((role) => role.is_default) ?? options.find((role) => role.slug === "member");
@@ -270,38 +269,23 @@ function InviteDialog({
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 422) {
-        const message = error.message.toLowerCase();
-        if (message.includes("already a member")) return form.setError("email", { message: t("alreadyMember") });
-        if (message.includes("already pending")) return form.setError("email", { message: t("alreadyInvited") });
-        if (message.includes("yourself")) return form.setError("email", { message: t("yourself") });
-        return setFormError(error.message);
+        const fields = error.fieldErrors;
+        if (fields.role_id) return form.setError("role_id", { message: fields.role_id[0] });
+        // The other refusals (a member already, invited already, yourself) are about the address.
+        return form.setError("email", { message: fields.email?.[0] ?? error.message });
       }
       toastError(error, tc);
     },
   });
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        onOpenChange(next);
-        if (!next) setFormError(null);
-      }}
-    >
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent closeLabel={tc("actions.close")}>
-        <form
-          onSubmit={form.handleSubmit((values) => {
-            setFormError(null);
-            invite.mutate(values);
-          })}
-          noValidate
-          className="grid gap-5"
-        >
+        <form onSubmit={form.handleSubmit((values) => invite.mutate(values))} noValidate className="grid gap-5">
           <DialogHeader>
             <DialogTitle>{t("title")}</DialogTitle>
             <DialogDescription>{t("description")}</DialogDescription>
           </DialogHeader>
-          <FormError message={formError} />
           <Field label={t("email")} error={form.formState.errors.email?.message}>
             <Input type="email" autoComplete="off" placeholder="name@company.com" {...form.register("email")} />
           </Field>

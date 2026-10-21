@@ -504,7 +504,6 @@
       "deleteDescription": "The page stops working immediately. Its address stays reserved and cannot be reused.",
       "deleted": "Status page deleted",
       "limitReached": "You have used all {limit} status pages in your plan. Upgrade to add more.",
-      "publishLimit": "Your plan does not allow more public status pages.",
       "validation": {
         "titleRequired": "Enter a title.",
         "slugInvalid": "Use lowercase letters, numbers and single hyphens.",
@@ -631,10 +630,7 @@
       "role": "Role",
       "roleRequired": "Choose a role.",
       "submit": "Send invitation",
-      "sent": "Invitation sent to {email}.",
-      "alreadyMember": "This person is already a member.",
-      "alreadyInvited": "An invitation to this address is already waiting.",
-      "yourself": "You cannot invite yourself."
+      "sent": "Invitation sent to {email}."
     },
     "invitations": {
       "title": "Pending invitations",
@@ -1004,11 +1000,20 @@
   "security": {
     "account": {
       "title": "Account",
-      "description": "The person signed in.",
+      "description": "Your name and the e-mail address you sign in with.",
       "verified": "Verified",
       "unverified": "Not verified",
       "unverifiedHelp": "Verify your e-mail address so alerts reach you.",
-      "since": "Member since {date}"
+      "since": "Member since {date}",
+      "name": "Name",
+      "email": "E-mail address",
+      "emailChangeHelp": "We will send a verification link to the new address and let the current one know.",
+      "password": "Current password",
+      "passwordHelp": "Needed to change your e-mail address.",
+      "nameRequired": "Enter your name.",
+      "emailInvalid": "Enter a valid e-mail address.",
+      "passwordRequired": "Enter your current password.",
+      "passwordWrong": "This is not your current password."
     },
     "password": {
       "title": "Password",

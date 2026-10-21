@@ -33,12 +33,15 @@ export async function backend<T>(path: string, request: BackendRequest = {}): Pr
   const token = request.token === undefined ? store.get(SESSION_COOKIE)?.value : request.token;
   const organizationId =
     request.organizationId === undefined ? store.get(ORGANIZATION_COOKIE)?.value : request.organizationId;
-  const locale = request.locale === undefined ? store.get(LOCALE_COOKIE)?.value : request.locale;
+  const incoming = await requestHeaders();
+  const locale =
+    request.locale === undefined
+      ? (store.get(LOCALE_COOKIE)?.value ?? incoming.get("accept-language"))
+      : request.locale;
 
   const headers: Record<string, string> = { Accept: "application/json" };
   // Sign-ins and audit entries record the person's address and browser, not this server's.
   if (request.forwardClient ?? true) {
-    const incoming = await requestHeaders();
     const forwardedFor = incoming.get("x-forwarded-for");
     const userAgent = incoming.get("user-agent");
 

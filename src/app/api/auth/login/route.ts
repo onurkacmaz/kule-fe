@@ -3,7 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { ApiError } from "@/lib/api/errors";
 import { backend } from "@/lib/api/server";
 import type { Envelope, User } from "@/lib/api/types";
-import { setChallengeCookie, setSessionCookie } from "@/lib/session-cookies";
+import { adoptAccountLocale, setChallengeCookie, setSessionCookie } from "@/lib/session-cookies";
 
 type LoginResult = Envelope<User & { token: string; two_factor_required: boolean }>;
 
@@ -30,6 +30,7 @@ export async function POST(request: NextRequest) {
 
     const response = NextResponse.json({ status: "authenticated" });
     setSessionCookie(response, result.data.token);
+    adoptAccountLocale(request, response, result.data);
     return response;
   } catch (error) {
     if (error instanceof ApiError) {

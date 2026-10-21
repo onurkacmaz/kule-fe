@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrcode.react";
 import { useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -30,10 +30,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
-import type { Envelope, TwoFactorSetup } from "@/lib/api/types";
+import type { Envelope, TwoFactorSetup, User } from "@/lib/api/types";
 import { initials } from "@/lib/format";
 import { logout } from "@/lib/session-client";
 import { toastError } from "@/lib/toast-error";
@@ -51,41 +52,128 @@ export function SecuritySettings() {
 
 function AccountCard() {
   const t = useTranslations("security.account");
+  const tc = useTranslations("common");
   const format = useFormatter();
+  const router = useRouter();
   const { user } = useSession();
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const schema = z
+    .object({
+      name: z.string().trim().min(1, t("nameRequired")).max(255),
+      email: z
+        .string()
+        .trim()
+        .toLowerCase()
+        .pipe(z.email(t("emailInvalid"))),
+      current_password: z.string(),
+    })
+    .refine((values) => values.email === user.email || values.current_password !== "", {
+      path: ["current_password"],
+      message: t("passwordRequired"),
+    });
+  type Values = z.input<typeof schema>;
+
+  const form = useForm<Values, unknown, z.output<typeof schema>>({
+    resolver: zodResolver(schema),
+    defaultValues: { name: user.name, email: user.email, current_password: "" },
+  });
+  const changesEmail = useWatch({ control: form.control, name: "email" }).trim().toLowerCase() !== user.email;
+
+  const save = useMutation({
+    mutationFn: ({ current_password, ...values }: z.output<typeof schema>) =>
+      api<Envelope<User> & { message: string }>("/auth/profile", {
+        method: "PUT",
+        organizationId: null,
+        body: values.email === user.email ? { name: values.name } : { ...values, current_password },
+      }),
+    onSuccess: (result) => {
+      form.reset({ name: result.data.name, email: result.data.email, current_password: "" });
+      toast.success(result.message);
+      router.refresh();
+    },
+    onError: (error) => {
+      if (error instanceof ApiError && error.status === 422) {
+        const fields = error.fieldErrors;
+        if (fields.current_password) return form.setError("current_password", { message: t("passwordWrong") });
+        if (fields.email) return form.setError("email", { message: fields.email[0] });
+        if (fields.name) return form.setError("name", { message: fields.name[0] });
+        return setFormError(error.message);
+      }
+      toastError(error, tc);
+    },
+  });
 
   return (
-    <SettingsCard
-      title={t("title")}
-      description={t("description")}
-      footerNote={user.email_verified_at ? undefined : t("unverifiedHelp")}
-      footer={user.email_verified_at ? undefined : <ResendVerificationButton variant="outline" className="h-8" />}
+    <form
+      onSubmit={form.handleSubmit((values) => {
+        setFormError(null);
+        save.mutate(values);
+      })}
+      noValidate
     >
-      <div className="flex items-center gap-4">
-        <Avatar className="size-12">
-          <AvatarFallback>{initials(user.name)}</AvatarFallback>
-        </Avatar>
-        <div className="grid min-w-0 gap-0.5">
-          <span className="truncate font-medium">{user.name}</span>
-          <span className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <span className="truncate">{user.email}</span>
-            {user.email_verified_at ? (
-              <Badge variant="outline" className="gap-1 font-normal">
-                <ShieldCheckIcon className="text-up" />
-                {t("verified")}
-              </Badge>
-            ) : (
-              <Badge variant="outline" className="border-paused/40 font-normal text-paused">
-                {t("unverified")}
-              </Badge>
-            )}
-          </span>
-          <span className="text-sm text-muted-foreground">
-            {t("since", { date: format.dateTime(new Date(user.created_at), { dateStyle: "long" }) })}
-          </span>
+      <SettingsCard
+        title={t("title")}
+        description={t("description")}
+        footerNote={user.email_verified_at ? undefined : t("unverifiedHelp")}
+        footer={
+          <>
+            {user.email_verified_at ? null : <ResendVerificationButton variant="outline" className="h-8" />}
+            <Button type="submit" size="sm" disabled={save.isPending || !form.formState.isDirty}>
+              {tc("actions.save")}
+            </Button>
+          </>
+        }
+      >
+        <div className="grid gap-6">
+          <div className="flex items-center gap-4">
+            <Avatar className="size-12">
+              <AvatarFallback>{initials(user.name)}</AvatarFallback>
+            </Avatar>
+            <div className="grid min-w-0 gap-0.5">
+              <span className="flex flex-wrap items-center gap-2">
+                <span className="truncate font-medium">{user.name}</span>
+                {user.email_verified_at ? (
+                  <Badge variant="outline" className="gap-1 font-normal">
+                    <ShieldCheckIcon className="text-up" />
+                    {t("verified")}
+                  </Badge>
+                ) : (
+                  <Badge variant="outline" className="border-paused/40 font-normal text-paused">
+                    {t("unverified")}
+                  </Badge>
+                )}
+              </span>
+              <span className="text-sm text-muted-foreground">
+                {t("since", { date: format.dateTime(new Date(user.created_at), { dateStyle: "long" }) })}
+              </span>
+            </div>
+          </div>
+          <div className="grid gap-5 md:max-w-lg">
+            <FormError message={formError} />
+            <Field label={t("name")} error={form.formState.errors.name?.message}>
+              <Input autoComplete="name" {...form.register("name")} />
+            </Field>
+            <Field
+              label={t("email")}
+              description={changesEmail ? t("emailChangeHelp") : undefined}
+              error={form.formState.errors.email?.message}
+            >
+              <Input type="email" autoComplete="email" spellCheck={false} {...form.register("email")} />
+            </Field>
+            {changesEmail ? (
+              <Field
+                label={t("password")}
+                description={t("passwordHelp")}
+                error={form.formState.errors.current_password?.message}
+              >
+                <PasswordInput autoComplete="current-password" {...form.register("current_password")} />
+              </Field>
+            ) : null}
+          </div>
         </div>
-      </div>
-    </SettingsCard>
+      </SettingsCard>
+    </form>
   );
 }
 

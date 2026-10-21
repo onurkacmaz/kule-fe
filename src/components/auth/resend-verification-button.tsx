@@ -26,7 +26,13 @@ export function ResendVerificationButton({
   });
 
   return (
-    <Button variant={variant} className={className} disabled={resend.isPending} onClick={() => resend.mutate()}>
+    <Button
+      type="button"
+      variant={variant}
+      className={className}
+      disabled={resend.isPending}
+      onClick={() => resend.mutate()}
+    >
       {t("resend")}
     </Button>
   );

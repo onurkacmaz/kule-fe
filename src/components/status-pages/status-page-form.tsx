@@ -155,7 +155,7 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
         return;
       }
       if (error.status === 402) {
-        setFormError(error.message.includes("public") ? t("form.publishLimit") : t("form.brandingNeedsPro"));
+        setFormError(error.message);
         return;
       }
       if (error.status === 429 && error.upgradeRequired) {

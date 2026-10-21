@@ -60,6 +60,9 @@ for 30 seconds, and refreshes itself every minute while open.
 **Translations.** Messages are in `messages/en.json` and `messages/tr.json`, typed through
 `src/global.d.ts`. A test checks that both files have the same keys and the same ICU arguments. The
 language comes from the `NEXT_LOCALE` cookie or the browser; times are shown in the browser's time zone.
+The API gets the same language in `Accept-Language` and answers in it, so its messages are shown as they
+come. Changing the language while signed in also saves it on the account (e-mails follow it), and signing
+in on a new browser picks up the saved one.
 
 ## Project layout
 
@@ -76,6 +79,5 @@ src/lib/              API client, session, queries and helpers
 
 ## Notes for the API
 
-- Trust the proxy in front of Laravel (`trustProxies`), so the `X-Forwarded-For` this app sends becomes the
-  request IP in sign-in records and the audit log.
-- There is no endpoint to change a user's name or e-mail yet, so the account page shows them read only.
+- Set `TRUSTED_PROXIES` on the API to the address of this app's server, so the `X-Forwarded-For` it sends
+  becomes the request IP in sign-in records and the audit log.

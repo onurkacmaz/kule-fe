@@ -1,7 +1,9 @@
 import "server-only";
 
-import type { NextResponse } from "next/server";
+import type { NextRequest, NextResponse } from "next/server";
 
+import { isLocale, LOCALE_COOKIE } from "@/i18n/config";
+import type { User } from "@/lib/api/types";
 import { CHALLENGE_COOKIE, ORGANIZATION_COOKIE, SESSION_COOKIE, SESSION_MAX_AGE } from "@/lib/config";
 
 const secure = process.env.NODE_ENV === "production";
@@ -36,6 +38,24 @@ export function setOrganizationCookie(response: NextResponse, organizationId: st
     path: "/",
     maxAge: SESSION_MAX_AGE,
   });
+}
+
+export function setLocaleCookie(response: NextResponse, locale: string) {
+  response.cookies.set(LOCALE_COOKIE, locale, {
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+  });
+}
+
+/**
+ * Signing in on a browser that has no language chosen yet: use the one saved
+ * on the account, so the person sees the language they picked elsewhere.
+ */
+export function adoptAccountLocale(request: NextRequest, response: NextResponse, user: Pick<User, "locale">) {
+  if (!request.cookies.has(LOCALE_COOKIE) && isLocale(user.locale)) {
+    setLocaleCookie(response, user.locale);
+  }
 }
 
 export function clearSessionCookies(response: NextResponse) {

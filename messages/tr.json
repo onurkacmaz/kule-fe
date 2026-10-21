@@ -504,7 +504,6 @@
       "deleteDescription": "Sayfa hemen çalışmayı durdurur. Adresi ayrılmış kalır ve tekrar kullanılamaz.",
       "deleted": "Durum sayfası silindi",
       "limitReached": "Planınızdaki {limit} durum sayfasının tamamını kullandınız. Daha fazlası için planınızı yükseltin.",
-      "publishLimit": "Planınız daha fazla herkese açık durum sayfasına izin vermiyor.",
       "validation": {
         "titleRequired": "Bir başlık girin.",
         "slugInvalid": "Küçük harf, rakam ve tek tire kullanın.",
@@ -631,10 +630,7 @@
       "role": "Rol",
       "roleRequired": "Bir rol seçin.",
       "submit": "Davet gönder",
-      "sent": "Davet {email} adresine gönderildi.",
-      "alreadyMember": "Bu kişi zaten üye.",
-      "alreadyInvited": "Bu adrese gönderilmiş, bekleyen bir davet var.",
-      "yourself": "Kendinizi davet edemezsiniz."
+      "sent": "Davet {email} adresine gönderildi."
     },
     "invitations": {
       "title": "Bekleyen davetler",
@@ -1004,11 +1000,20 @@
   "security": {
     "account": {
       "title": "Hesap",
-      "description": "Oturum açmış kişi.",
+      "description": "Adınız ve oturum açtığınız e-posta adresi.",
       "verified": "Doğrulandı",
       "unverified": "Doğrulanmadı",
       "unverifiedHelp": "Uyarıların size ulaşması için e-posta adresinizi doğrulayın.",
-      "since": "{date} tarihinden beri üye"
+      "since": "{date} tarihinden beri üye",
+      "name": "Ad",
+      "email": "E-posta adresi",
+      "emailChangeHelp": "Yeni adrese bir doğrulama bağlantısı gönderilir ve mevcut adres bilgilendirilir.",
+      "password": "Mevcut şifre",
+      "passwordHelp": "E-posta adresinizi değiştirmek için gerekli.",
+      "nameRequired": "Adınızı girin.",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "passwordRequired": "Mevcut şifrenizi girin.",
+      "passwordWrong": "Bu sizin mevcut şifreniz değil."
     },
     "password": {
       "title": "Şifre",

@@ -19,7 +19,8 @@ async function forward(request: NextRequest, context: RouteContext<"/api/backend
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const organizationId =
     request.headers.get("x-organization-id") ?? request.cookies.get(ORGANIZATION_COOKIE)?.value ?? null;
-  const locale = request.cookies.get(LOCALE_COOKIE)?.value;
+  // The language the interface is shown in: the chosen one, else the browser's.
+  const locale = request.cookies.get(LOCALE_COOKIE)?.value ?? request.headers.get("accept-language");
   const forwardedFor = request.headers.get("x-forwarded-for");
   const userAgent = request.headers.get("user-agent");
 
