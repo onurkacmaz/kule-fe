@@ -276,7 +276,7 @@
       "history": "Uptime history",
       "historyDescription": "Each bar is one day in {timezone}",
       "currentStatus": "Current status",
-      "since": "since {time}",
+      "since": "for {duration}",
       "nextCheck": "Next check {time}",
       "configuration": "Configuration",
       "url": "URL",
@@ -296,7 +296,6 @@
       "anyIp": "Any address",
       "lastPing": "Last ping",
       "noChecks": "No checks yet. The first check runs within a minute.",
-      "allChecks": "All checks",
       "failedOnly": "Failed only",
       "checkColumns": {
         "time": "Time",
@@ -340,7 +339,7 @@
       "keyword": "Keyword",
       "keywordHelp": "Optional. The check fails when the response body does not contain it.",
       "interval": "Check interval",
-      "intervalHelp": "Your plan allows checks every {min} at most.",
+      "intervalHelp": "Your plan allows intervals down to {min}.",
       "heartbeatInterval": "Expected every",
       "heartbeatIntervalHelp": "How often your job runs.",
       "grace": "Grace period",
@@ -369,7 +368,7 @@
         "urlNotPublic": "This address is private or local. Monitors can only reach public addresses.",
         "statusRange": "Enter a status code between 100 and 599.",
         "ipInvalid": "\"{value}\" is not an IP address or CIDR range.",
-        "intervalTooShort": "Your plan allows checks every {min} at most."
+        "intervalTooShort": "Your plan allows intervals down to {min}."
       }
     }
   },
@@ -429,7 +428,7 @@
       "started": "Went down",
       "resolved": "Recovered",
       "acknowledgedBy": "Acknowledged",
-      "stillDown": "Still down. Checks continue every {interval}.",
+      "stillDown": "Still down. Checks continue {interval}.",
       "cause": "Cause",
       "duration": "Duration",
       "monitor": "Monitor",

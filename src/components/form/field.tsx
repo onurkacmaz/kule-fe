@@ -27,7 +27,7 @@ export function Field({ label, description, error, labelAction, className, child
   const message = error ?? description;
 
   return (
-    <div className={cn("grid gap-2", className)} data-invalid={error ? true : undefined}>
+    <div className={cn("grid content-start gap-2", className)} data-invalid={error ? true : undefined}>
       <div className="flex items-center justify-between gap-2">
         <Label htmlFor={controlId}>{label}</Label>
         {labelAction}

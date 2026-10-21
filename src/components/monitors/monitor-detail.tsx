@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useNow, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { useCan } from "@/components/app/session-provider";
@@ -13,6 +13,7 @@ import { ResponseTimeChart } from "@/components/monitors/response-time-chart";
 import { MonitorStatusBadge, monitorState } from "@/components/monitors/status";
 import { UptimeBars, UptimeBarsSkeleton } from "@/components/monitors/uptime-bars";
 import { PageHeader } from "@/components/page-header";
+import { useDuration } from "@/hooks/use-duration";
 import { Pagination } from "@/components/pagination";
 import { QueryError } from "@/components/query-error";
 import { RelativeTime } from "@/components/relative-time";
@@ -55,6 +56,9 @@ function MonitorIncidents({ monitorId }: { monitorId: string }) {
 }
 
 function StatusMeta({ monitor }: { monitor: Monitor }) {
+  const t = useTranslations("monitors.detail");
+  const duration = useDuration();
+  const now = useNow({ updateInterval: 30_000 });
   const state = monitorState(monitor);
 
   return (
@@ -64,7 +68,11 @@ function StatusMeta({ monitor }: { monitor: Monitor }) {
         <MonitorSubtitle monitor={monitor} />
       </span>
       {monitor.last_status_change_at && state !== "pending" ? (
-        <RelativeTime value={monitor.last_status_change_at} />
+        <time dateTime={monitor.last_status_change_at}>
+          {t("since", {
+            duration: duration((now.getTime() - new Date(monitor.last_status_change_at).getTime()) / 1000),
+          })}
+        </time>
       ) : null}
     </div>
   );

@@ -1,0 +1,515 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ActivityIcon, HeartPulseIcon, TriangleAlertIcon } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
+
+import { useSession } from "@/components/app/session-provider";
+import { Field, FormError } from "@/components/form/field";
+import { PageHeader } from "@/components/page-header";
+import { QueryError } from "@/components/query-error";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Textarea } from "@/components/ui/textarea";
+import { api } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/errors";
+import type { Envelope, Monitor, MonitorType } from "@/lib/api/types";
+import { isIpOrCidr } from "@/lib/ip";
+import { keys, useMonitor, useMonitoringUsage } from "@/lib/queries";
+import { cn } from "@/lib/utils";
+
+const HTTP_INTERVALS = [30, 60, 120, 300, 600, 900, 1800, 3600, 21600, 43200, 86400];
+const HEARTBEAT_INTERVALS = [60, 300, 600, 900, 1800, 3600, 7200, 21600, 43200, 86400];
+const GRACE_PERIODS = [0, 60, 300, 600, 1800, 3600, 7200];
+const TIMEOUTS = [5, 10, 15, 20, 30];
+const THRESHOLDS = [1, 2, 3, 4, 5, 10];
+const METHODS = ["GET", "HEAD", "POST"] as const;
+
+function useSecondsLabel() {
+  const t = useTranslations("monitors.form");
+
+  return (seconds: number) => {
+    if (seconds >= 3600 && seconds % 3600 === 0) return t("hours", { count: seconds / 3600 });
+    if (seconds >= 60 && seconds % 60 === 0) return t("minutes", { count: seconds / 60 });
+    return t("seconds", { count: seconds });
+  };
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-5 md:grid-cols-[14rem_1fr] md:gap-10">
+      <h2 className="text-sm font-medium">{title}</h2>
+      <div className="grid gap-5">{children}</div>
+    </section>
+  );
+}
+
+function TypeOption({
+  selected,
+  disabled,
+  onSelect,
+  icon: Icon,
+  title,
+  description,
+  badge,
+}: {
+  selected: boolean;
+  disabled?: boolean;
+  onSelect: () => void;
+  icon: typeof ActivityIcon;
+  title: string;
+  description: string;
+  badge?: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      disabled={disabled}
+      onClick={onSelect}
+      className={cn(
+        "flex gap-3 rounded-lg border p-4 text-left transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60",
+        selected ? "border-primary bg-primary/[0.03] ring-1 ring-primary" : "hover:bg-muted/50",
+      )}
+    >
+      <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <span className="grid gap-1">
+        <span className="flex items-center gap-2 text-sm font-medium">
+          {title}
+          {badge ? <Badge variant="secondary">{badge}</Badge> : null}
+        </span>
+        <span className="text-sm text-muted-foreground">{description}</span>
+      </span>
+    </button>
+  );
+}
+
+export function EditMonitor({ id }: { id: string }) {
+  const monitor = useMonitor(id);
+
+  if (monitor.isError) {
+    return <QueryError error={monitor.error} onRetry={() => monitor.refetch()} />;
+  }
+
+  if (monitor.isPending) {
+    return (
+      <div className="grid gap-6">
+        <Skeleton className="h-8 w-64" />
+        <Skeleton className="h-96 rounded-xl" />
+      </div>
+    );
+  }
+
+  return <MonitorForm monitor={monitor.data} />;
+}
+
+export function MonitorForm({ monitor }: { monitor?: Monitor }) {
+  const t = useTranslations("monitors");
+  const tc = useTranslations("common");
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const { organization, isAdmin } = useSession();
+  const usage = useMonitoringUsage();
+  const secondsLabel = useSecondsLabel();
+  const [formError, setFormError] = useState<string | null>(null);
+  const editing = Boolean(monitor);
+
+  const minInterval = usage.data?.min_interval_seconds ?? 300;
+  const heartbeatAllowed = usage.data?.features.heartbeat_monitors ?? false;
+  const quota = usage.data?.monitors;
+  const quotaReached = !editing && quota !== undefined && quota.limit >= 0 && quota.current >= quota.limit;
+
+  const schema = z
+    .object({
+      type: z.enum(["http", "heartbeat"]),
+      name: z.string().trim().min(1, t("form.validation.nameRequired")).max(255),
+      url: z.string().trim(),
+      method: z.enum(METHODS),
+      expected_status: z.string().trim(),
+      keyword: z.string().max(255),
+      interval_seconds: z.number().int(),
+      timeout_seconds: z.number().int().min(1).max(30),
+      failure_threshold: z.number().int().min(1).max(10),
+      heartbeat_grace_seconds: z.number().int().min(0).max(86400),
+      allowed_ips: z.string(),
+    })
+    .superRefine((values, context) => {
+      if (values.type === "http") {
+        let valid = false;
+        try {
+          const parsed = new URL(values.url);
+          valid = ["http:", "https:"].includes(parsed.protocol) && parsed.hostname !== "";
+        } catch {
+          valid = false;
+        }
+        if (!valid) {
+          context.addIssue({ code: "custom", path: ["url"], message: t("form.validation.urlInvalid") });
+        }
+        if (values.expected_status !== "") {
+          const status = Number(values.expected_status);
+          if (!Number.isInteger(status) || status < 100 || status > 599) {
+            context.addIssue({ code: "custom", path: ["expected_status"], message: t("form.validation.statusRange") });
+          }
+        }
+      }
+      for (const entry of values.allowed_ips.split(/\s+/).filter(Boolean)) {
+        if (!isIpOrCidr(entry)) {
+          context.addIssue({ code: "custom", path: ["allowed_ips"], message: t("form.validation.ipInvalid", { value: entry }) });
+          break;
+        }
+      }
+    });
+
+  type Values = z.infer<typeof schema>;
+
+  const form = useForm<Values>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      type: monitor?.type ?? "http",
+      name: monitor?.name ?? "",
+      url: monitor?.url ?? "",
+      method: monitor?.method ?? "GET",
+      expected_status: monitor?.expected_status ? String(monitor.expected_status) : "",
+      keyword: monitor?.keyword ?? "",
+      interval_seconds: monitor?.interval_seconds ?? 300,
+      timeout_seconds: monitor?.timeout_seconds ?? 10,
+      failure_threshold: monitor?.failure_threshold ?? 2,
+      heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
+      allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
+    },
+  });
+
+  const type = form.watch("type") as MonitorType;
+  const intervals = (type === "http" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
+    (seconds) => seconds >= minInterval || seconds === monitor?.interval_seconds,
+  );
+
+  const save = useMutation({
+    mutationFn: (values: Values) => {
+      const body: Record<string, unknown> = {
+        name: values.name,
+        interval_seconds: values.interval_seconds,
+        failure_threshold: values.failure_threshold,
+      };
+
+      if (values.type === "http") {
+        Object.assign(body, {
+          url: values.url,
+          method: values.method,
+          expected_status: values.expected_status === "" ? null : Number(values.expected_status),
+          keyword: values.keyword.trim() === "" ? null : values.keyword,
+          timeout_seconds: values.timeout_seconds,
+        });
+      } else {
+        Object.assign(body, {
+          heartbeat_grace_seconds: values.heartbeat_grace_seconds,
+          allowed_ips: values.allowed_ips.split(/\s+/).filter(Boolean),
+        });
+      }
+
+      return monitor
+        ? api<Envelope<Monitor>>(`/monitors/${monitor.id}`, { method: "PUT", body })
+        : api<Envelope<Monitor>>("/monitors", { method: "POST", body: { ...body, type: values.type } });
+    },
+    onSuccess: async (result) => {
+      toast.success(editing ? t("form.saved") : t("form.created"));
+      await queryClient.invalidateQueries({ queryKey: keys.monitors(organization.id) });
+      await queryClient.invalidateQueries({ queryKey: keys.usage(organization.id) });
+      router.push(`/monitors/${result.data.id}`);
+    },
+    onError: (error) => {
+      if (!(error instanceof ApiError)) {
+        setFormError(tc("errors.generic"));
+        return;
+      }
+
+      if (error.status === 402) {
+        setFormError(t("form.heartbeatNeedsPro"));
+        return;
+      }
+      if (error.status === 429 && error.upgradeRequired) {
+        setFormError(t("form.limitReached", { limit: quota?.limit ?? 0 }));
+        return;
+      }
+      if (error.status === 422) {
+        const fields = error.fieldErrors;
+        let placed = false;
+
+        for (const [field, messages] of Object.entries(fields)) {
+          const name = field.split(".")[0] as keyof Values;
+          if (!(name in form.getValues())) continue;
+
+          const message =
+            name === "url" && /public/i.test(messages[0] ?? "")
+              ? t("form.validation.urlNotPublic")
+              : name === "interval_seconds"
+                ? t("form.validation.intervalTooShort", { min: secondsLabel(minInterval) })
+                : messages[0];
+          form.setError(name, { type: "server", message }, { shouldFocus: !placed });
+          placed = true;
+        }
+
+        if (!placed) setFormError(error.message);
+        return;
+      }
+
+      setFormError(error.status === 403 ? tc("errors.forbidden") : tc("errors.generic"));
+    },
+  });
+
+  const onSubmit = form.handleSubmit((values) => {
+    setFormError(null);
+    save.mutate(values);
+  });
+
+  const { errors } = form.formState;
+  const back = monitor ? { href: `/monitors/${monitor.id}`, label: monitor.name } : { href: "/monitors", label: t("title") };
+
+  return (
+    <>
+      <PageHeader
+        back={back}
+        title={editing ? t("form.editTitle") : t("form.createTitle")}
+        description={editing ? undefined : t("form.createDescription")}
+      />
+
+      {quotaReached ? (
+        <Alert className="mb-6">
+          <TriangleAlertIcon />
+          <AlertTitle>{t("form.limitReached", { limit: quota?.limit ?? 0 })}</AlertTitle>
+          {isAdmin ? (
+            <AlertDescription>
+              <Button asChild size="sm" className="mt-2">
+                <Link href="/plans">{tc("actions.upgrade")}</Link>
+              </Button>
+            </AlertDescription>
+          ) : null}
+        </Alert>
+      ) : null}
+
+      <form onSubmit={onSubmit} noValidate>
+        <fieldset disabled={quotaReached || save.isPending} className="grid gap-6">
+          <Card>
+            <CardContent className="grid gap-8">
+              <FormError message={formError} />
+
+              {!editing ? (
+                <>
+                  <Section title={t("form.typeLabel")}>
+                    <div role="radiogroup" aria-label={t("form.typeLabel")} className="grid gap-3 sm:grid-cols-2">
+                      <TypeOption
+                        selected={type === "http"}
+                        onSelect={() => form.setValue("type", "http")}
+                        icon={ActivityIcon}
+                        title={t("form.typeHttp")}
+                        description={t("form.typeHttpDescription")}
+                      />
+                      <TypeOption
+                        selected={type === "heartbeat"}
+                        disabled={!heartbeatAllowed}
+                        onSelect={() => {
+                          form.setValue("type", "heartbeat");
+                          if (form.getValues("interval_seconds") < 3600) form.setValue("interval_seconds", 3600);
+                        }}
+                        icon={HeartPulseIcon}
+                        title={t("form.typeHeartbeat")}
+                        description={heartbeatAllowed ? t("form.typeHeartbeatDescription") : t("form.heartbeatNeedsPro")}
+                        badge={heartbeatAllowed ? undefined : t("form.proFeature")}
+                      />
+                    </div>
+                  </Section>
+                  <Separator />
+                </>
+              ) : null}
+
+              <Section title={type === "http" ? t("form.typeHttp") : t("form.typeHeartbeat")}>
+                <Field label={t("form.name")} error={errors.name?.message}>
+                  <Input placeholder={t("form.namePlaceholder")} autoFocus={!editing} {...form.register("name")} />
+                </Field>
+
+                {type === "http" ? (
+                  <>
+                    <Field label={t("form.url")} error={errors.url?.message} description={t("form.urlHelp")}>
+                      <Input
+                        type="url"
+                        inputMode="url"
+                        placeholder={t("form.urlPlaceholder")}
+                        className="font-mono text-sm"
+                        {...form.register("url")}
+                      />
+                    </Field>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field label={t("form.method")}>
+                        <Controller
+                          control={form.control}
+                          name="method"
+                          render={({ field }) => (
+                            <Select value={field.value} onValueChange={field.onChange}>
+                              <SelectTrigger className="w-full">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {METHODS.map((method) => (
+                                  <SelectItem key={method} value={method}>
+                                    {method}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        />
+                      </Field>
+                      <Field
+                        label={t("form.expectedStatus")}
+                        error={errors.expected_status?.message}
+                        description={t("form.expectedStatusHelp")}
+                      >
+                        <Input inputMode="numeric" placeholder="200" {...form.register("expected_status")} />
+                      </Field>
+                    </div>
+                    <Field label={t("form.keyword")} error={errors.keyword?.message} description={t("form.keywordHelp")}>
+                      <Input {...form.register("keyword")} />
+                    </Field>
+                  </>
+                ) : null}
+              </Section>
+
+              <Separator />
+
+              <Section title={t("form.advanced")}>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field
+                    label={type === "http" ? t("form.interval") : t("form.heartbeatInterval")}
+                    error={errors.interval_seconds?.message}
+                    description={
+                      type === "http" ? t("form.intervalHelp", { min: secondsLabel(minInterval) }) : t("form.heartbeatIntervalHelp")
+                    }
+                  >
+                    <Controller
+                      control={form.control}
+                      name="interval_seconds"
+                      render={({ field }) => (
+                        <Select value={String(field.value)} onValueChange={(value) => field.onChange(Number(value))}>
+                          <SelectTrigger className="w-full">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {intervals.map((seconds) => (
+                              <SelectItem key={seconds} value={String(seconds)}>
+                                {secondsLabel(seconds)}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+
+                  {type === "http" ? (
+                    <Field label={t("form.timeout")}>
+                      <Controller
+                        control={form.control}
+                        name="timeout_seconds"
+                        render={({ field }) => (
+                          <Select value={String(field.value)} onValueChange={(value) => field.onChange(Number(value))}>
+                            <SelectTrigger className="w-full">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {TIMEOUTS.map((seconds) => (
+                                <SelectItem key={seconds} value={String(seconds)}>
+                                  {secondsLabel(seconds)}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        )}
+                      />
+                    </Field>
+                  ) : (
+                    <Field label={t("form.grace")} description={t("form.graceHelp")}>
+                      <Controller
+                        control={form.control}
+                        name="heartbeat_grace_seconds"
+                        render={({ field }) => (
+                          <Select value={String(field.value)} onValueChange={(value) => field.onChange(Number(value))}>
+                            <SelectTrigger className="w-full">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {GRACE_PERIODS.map((seconds) => (
+                                <SelectItem key={seconds} value={String(seconds)}>
+                                  {secondsLabel(seconds)}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        )}
+                      />
+                    </Field>
+                  )}
+                </div>
+
+                <Field label={t("form.failureThreshold")} description={t("form.failureThresholdHelp")}>
+                  <Controller
+                    control={form.control}
+                    name="failure_threshold"
+                    render={({ field }) => (
+                      <Select value={String(field.value)} onValueChange={(value) => field.onChange(Number(value))}>
+                        <SelectTrigger className="w-full sm:w-1/2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {THRESHOLDS.map((count) => (
+                            <SelectItem key={count} value={String(count)}>
+                              {t("form.checks", { count })}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  />
+                </Field>
+
+                {type === "heartbeat" ? (
+                  <Field label={t("form.allowedIps")} error={errors.allowed_ips?.message} description={t("form.allowedIpsHelp")}>
+                    <Textarea rows={3} spellCheck={false} className="font-mono text-sm" placeholder="203.0.113.10&#10;10.0.0.0/8" {...form.register("allowed_ips")} />
+                  </Field>
+                ) : null}
+              </Section>
+            </CardContent>
+          </Card>
+
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="outline" onClick={() => router.push(back.href)}>
+              {tc("actions.cancel")}
+            </Button>
+            <Button type="submit">
+              {save.isPending
+                ? editing
+                  ? t("form.saving")
+                  : t("form.creating")
+                : editing
+                  ? t("form.save")
+                  : t("form.create")}
+            </Button>
+          </div>
+        </fieldset>
+      </form>
+    </>
+  );
+}

@@ -276,7 +276,7 @@
       "history": "Erişilebilirlik geçmişi",
       "historyDescription": "Her çubuk {timezone} saat dilimine göre bir gün",
       "currentStatus": "Mevcut durum",
-      "since": "{time} beri",
+      "since": "{duration} süredir",
       "nextCheck": "Sonraki kontrol {time}",
       "configuration": "Yapılandırma",
       "url": "URL",
@@ -296,7 +296,6 @@
       "anyIp": "Herhangi bir adres",
       "lastPing": "Son sinyal",
       "noChecks": "Henüz kontrol yok. İlk kontrol bir dakika içinde yapılır.",
-      "allChecks": "Tüm kontroller",
       "failedOnly": "Yalnızca başarısızlar",
       "checkColumns": {
         "time": "Zaman",
@@ -340,7 +339,7 @@
       "keyword": "Anahtar kelime",
       "keywordHelp": "İsteğe bağlı. Yanıt gövdesi bunu içermezse kontrol başarısız olur.",
       "interval": "Kontrol aralığı",
-      "intervalHelp": "Planınız en sık {min} bir kontrole izin veriyor.",
+      "intervalHelp": "Planınız en kısa {min} aralığa izin veriyor.",
       "heartbeatInterval": "Beklenen sıklık",
       "heartbeatIntervalHelp": "İşinizin ne sıklıkla çalıştığı.",
       "grace": "Tolerans süresi",
@@ -369,7 +368,7 @@
         "urlNotPublic": "Bu adres özel ya da yerel bir ağda. Monitörler yalnızca herkese açık adreslere ulaşabilir.",
         "statusRange": "100 ile 599 arasında bir durum kodu girin.",
         "ipInvalid": "\"{value}\" bir IP adresi ya da CIDR aralığı değil.",
-        "intervalTooShort": "Planınız en sık {min} bir kontrole izin veriyor."
+        "intervalTooShort": "Planınız en kısa {min} aralığa izin veriyor."
       }
     }
   },

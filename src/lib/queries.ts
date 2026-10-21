@@ -95,6 +95,7 @@ export function useMonitor(id: string) {
     queryKey: keys.monitor(org, id),
     queryFn: ({ signal }) => api<Envelope<Monitor>>(`/monitors/${id}`, { signal }).then((result) => result.data),
     refetchInterval: 30_000,
+    enabled: id !== "",
   });
 }
 

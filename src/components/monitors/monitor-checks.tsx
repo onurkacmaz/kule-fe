@@ -7,7 +7,8 @@ import { Pagination } from "@/components/pagination";
 import { QueryError } from "@/components/query-error";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { formatMs } from "@/lib/format";
 import { useMonitorChecks } from "@/lib/queries";
 import { cn } from "@/lib/utils";
@@ -22,18 +23,19 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
 
   return (
     <div className="grid gap-4">
-      <Tabs
-        value={failedOnly ? "failed" : "all"}
-        onValueChange={(value) => {
-          setFailedOnly(value === "failed");
-          setPage(1);
-        }}
-      >
-        <TabsList>
-          <TabsTrigger value="all">{t("detail.allChecks")}</TabsTrigger>
-          <TabsTrigger value="failed">{t("detail.failedOnly")}</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      <div className="flex items-center justify-end gap-2">
+        <Switch
+          id="failed-only"
+          checked={failedOnly}
+          onCheckedChange={(checked) => {
+            setFailedOnly(checked);
+            setPage(1);
+          }}
+        />
+        <Label htmlFor="failed-only" className="font-normal">
+          {t("detail.failedOnly")}
+        </Label>
+      </div>
 
       {checks.isError ? (
         <QueryError error={checks.error} onRetry={() => checks.refetch()} />

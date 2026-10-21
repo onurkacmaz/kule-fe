@@ -41,7 +41,7 @@ export function ResponseTimeChart({ days, timeZone }: { days: UptimeDay[]; timeZ
         <YAxis
           tickLine={false}
           axisLine={false}
-          width={56}
+          width={68}
           tickFormatter={(value: number) => formatMs(value, locale)}
         />
         <ChartTooltip
