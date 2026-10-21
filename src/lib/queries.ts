@@ -75,6 +75,8 @@ export interface MonitorFilters {
   paused?: boolean;
   page?: number;
   per_page?: number;
+  /** Adds each monitor's 30-day uptime, instead of one request per row. */
+  include?: "uptime";
 }
 
 export function useMonitors(filters: MonitorFilters = {}, options: { refetchInterval?: number } = {}) {

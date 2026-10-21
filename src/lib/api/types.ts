@@ -30,6 +30,8 @@ export interface User {
   name: string;
   email: string;
   email_verified_at: string | null;
+  /** The language e-mails are written in; set from the interface language. */
+  locale?: string | null;
   two_factor_enabled: boolean;
   two_factor_verified: boolean;
   created_at: string;
@@ -186,6 +188,12 @@ export interface MonitorStats {
   avg_response_time_ms: number | null;
 }
 
+export interface MonitorUptimeSummary {
+  timezone: string;
+  uptime_percentage: number | null;
+  days: Pick<UptimeDay, "date" | "checks" | "failed" | "uptime_percentage">[];
+}
+
 export interface Monitor {
   id: Id;
   organization_id: Id;
@@ -211,6 +219,8 @@ export interface Monitor {
   next_check_at: string | null;
   last_status_change_at: string | null;
   created_by: Id | null;
+  /** Only with `include=uptime` on the list: the last 30 days in the organization's timezone. */
+  uptime?: MonitorUptimeSummary;
   stats?: {
     last_24h: MonitorStats;
     last_7d: MonitorStats;

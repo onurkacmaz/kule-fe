@@ -36,6 +36,7 @@ function filtersFrom(state: StateFilter, type: string, search: string, page: num
     paused: state === "paused" ? true : state === "all" ? undefined : false,
     page,
     per_page: 25,
+    include: "uptime",
   };
 }
 
@@ -238,7 +239,7 @@ export function MonitorsView() {
                               <MonitorStatusBadge state={monitorStatus} />
                             </TableCell>
                             <TableCell className="hidden md:table-cell">
-                              <MonitorRowUptime monitorId={monitor.id} />
+                              <MonitorRowUptime uptime={monitor.uptime} />
                             </TableCell>
                             <TableCell className="hidden pr-4 text-right text-muted-foreground sm:table-cell">
                               {lastActivity ? (

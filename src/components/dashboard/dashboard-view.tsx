@@ -77,7 +77,7 @@ export function DashboardView() {
   const { organization } = useSession();
   const can = useCan();
 
-  const monitors = useMonitors({ per_page: 100 });
+  const monitors = useMonitors({ per_page: 100, include: "uptime" });
   const incidents = useIncidents({ per_page: 6 });
   const openIncidents = useOpenIncidentCount();
   const usage = useMonitoringUsage();
@@ -191,7 +191,7 @@ export function DashboardView() {
                           {monitor.is_paused ? (
                             <span className="text-sm text-muted-foreground">{tm("status.paused")}</span>
                           ) : (
-                            <MonitorRowUptime monitorId={monitor.id} />
+                            <MonitorRowUptime uptime={monitor.uptime} />
                           )}
                         </Link>
                       </li>
