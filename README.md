@@ -77,6 +77,17 @@ src/components/       feature components, one folder per area
 src/lib/              API client, session, queries and helpers
 ```
 
+## Deployment
+
+The app runs on Laravel Cloud. After every push to `main`, the `deploy` job of the CI workflow calls the
+environment's deploy hook once lint, typecheck, tests and the build passed; a red check deploys nothing.
+
+1. In Laravel Cloud, copy the environment's deploy hook URL and turn off push-to-deploy, so a push is not
+   deployed twice (and not before CI).
+2. Add the URL as the `LARAVEL_CLOUD_DEPLOY_HOOK` repository secret. Without it the job fails, so a missed
+   deployment shows.
+3. Set `BACKEND_URL` to the API's address. Build with `npm ci && npm run build`, start with `npm run start`.
+
 ## Notes for the API
 
 - Set `TRUSTED_PROXIES` on the API to the address of this app's server, so the `X-Forwarded-For` it sends
