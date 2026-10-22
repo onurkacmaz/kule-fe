@@ -42,7 +42,7 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
 
   return (
     <div className="min-h-dvh bg-muted/30" style={accent ? ({ "--brand": accent } as React.CSSProperties) : undefined}>
-      <AutoRefresh seconds={60} generatedAt={page.generated_at} />
+      <AutoRefresh seconds={60} />
       {accent ? <div className="h-1 bg-(--brand)" aria-hidden="true" /> : null}
 
       <div className="mx-auto grid max-w-3xl gap-8 px-4 py-8 sm:px-6 sm:py-12">

@@ -8,7 +8,10 @@ import type { Envelope, PublicStatusPage } from "@/lib/api/types";
 
 /**
  * The public status page by slug, or null when it does not exist or is private.
- * Anonymous, cached for 30 seconds like the API itself.
+ *
+ * Not cached here: the API caches the page and forgets it as soon as a monitor
+ * on it changes, so an outage shows at once. A cache here would keep the old
+ * status, separately for each language.
  */
 export const getPublicStatusPage = cache(async (slug: string, locale: string): Promise<PublicStatusPage | null> => {
   try {
@@ -16,7 +19,6 @@ export const getPublicStatusPage = cache(async (slug: string, locale: string): P
       token: null,
       organizationId: null,
       locale,
-      revalidate: 30,
       forwardClient: false,
     });
 

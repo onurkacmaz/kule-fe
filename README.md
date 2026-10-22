@@ -54,8 +54,9 @@ organizations never shows another tenant's data.
 (`src/lib/session.ts`) loads the user, their organizations, their role and its permissions; screens hide
 what the role cannot do, and the API enforces it either way.
 
-**Public status pages.** `/status/<slug>` renders on the server from the anonymous API endpoint, is cached
-for 30 seconds, and refreshes itself every minute while open.
+**Public status pages.** `/status/<slug>` renders on the server from the anonymous API endpoint on every
+request (the API caches it and forgets it when a monitor changes, so outages show at once), and refreshes itself
+every minute while open.
 
 **Translations.** Messages are in `messages/en.json` and `messages/tr.json`, typed through
 `src/global.d.ts`. A test checks that both files have the same keys and the same ICU arguments. The

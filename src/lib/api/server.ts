@@ -18,9 +18,7 @@ export interface BackendRequest {
   token?: string | null;
   organizationId?: string | null;
   locale?: string | null;
-  /** Revalidation window for public, cacheable reads. */
-  revalidate?: number;
-  /** Pass the person's address and browser on (default). Off for shared, cached reads. */
+  /** Pass the person's address and browser on (default). Off for anonymous public reads. */
   forwardClient?: boolean;
 }
 
@@ -70,9 +68,7 @@ export async function backend<T>(path: string, request: BackendRequest = {}): Pr
     method: request.method ?? "GET",
     headers,
     body: request.body === undefined ? undefined : JSON.stringify(request.body),
-    ...(request.revalidate === undefined
-      ? { cache: "no-store" as const }
-      : { next: { revalidate: request.revalidate } }),
+    cache: "no-store",
   });
 
   const text = await response.text();
