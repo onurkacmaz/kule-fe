@@ -1151,5 +1151,264 @@
       "signOut": "Sign out",
       "pageTitle": "Get started"
     }
+  },
+  "marketing": {
+    "meta": {
+      "title": "Uptime Monitor — website and API monitoring with status pages",
+      "description": "Check your websites, APIs and cron jobs around the clock, get alerted the moment something breaks, and keep customers informed with a public status page."
+    },
+    "nav": {
+      "label": "Main",
+      "features": "Features",
+      "pricing": "Pricing",
+      "signIn": "Sign in",
+      "getStarted": "Get started",
+      "dashboard": "Open dashboard",
+      "openMenu": "Open menu",
+      "home": "Home"
+    },
+    "footer": {
+      "tagline": "Uptime checks, alerts and status pages for teams that ship.",
+      "product": "Product",
+      "account": "Account",
+      "createAccount": "Create an account",
+      "rights": "© {year} {app}. All rights reserved."
+    },
+    "hero": {
+      "badge": "Public status pages included on every plan",
+      "title": "Know it's down before your customers do.",
+      "description": "Uptime Monitor checks your websites, APIs and cron jobs around the clock, alerts your team the moment something breaks, and keeps customers in the loop with a public status page.",
+      "primary": "Start monitoring for free",
+      "secondary": "See pricing",
+      "note": "Free plan, no credit card. Set up in under a minute."
+    },
+    "preview": {
+      "label": "Preview of the monitors dashboard",
+      "title": "Monitors",
+      "summary": "3 up · 1 down",
+      "uptime": "Uptime",
+      "response": "Response",
+      "lastPingValue": "3h ago",
+      "down": "Down",
+      "monitors": {
+        "site": "Marketing site",
+        "api": "Public API",
+        "checkout": "Checkout",
+        "backup": "Nightly backup"
+      },
+      "incident": {
+        "title": "Checkout is down",
+        "body": "HTTP 503 Service Unavailable, confirmed by 3 checks in a row.",
+        "time": "2 min ago",
+        "notified": "Email and webhook sent to the on-call team"
+      }
+    },
+    "features": {
+      "eyebrow": "Monitoring",
+      "title": "Everything you need to stay ahead of outages",
+      "description": "One place for checks, alerts, incidents and the page your customers look at when things go wrong.",
+      "items": {
+        "http": {
+          "title": "HTTP checks",
+          "description": "Request any URL as often as every 30 seconds and check the status code, response time and timeout."
+        },
+        "keyword": {
+          "title": "Keyword checks",
+          "description": "A 200 is not always fine. Make sure the page actually contains the text you expect."
+        },
+        "heartbeat": {
+          "title": "Heartbeat monitors",
+          "description": "Cron jobs and workers ping a URL when they run. Silence past the grace period opens an incident."
+        },
+        "alerts": {
+          "title": "Instant alerts",
+          "description": "Email and signed webhooks go out on the first confirmed failure, and again when it recovers."
+        },
+        "incidents": {
+          "title": "Incidents",
+          "description": "Every outage becomes an incident with a timeline, its duration and who acknowledged it."
+        },
+        "statusPages": {
+          "title": "Status pages",
+          "description": "Publish a fast public page with 90 days of uptime, your logo and your colors."
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "From sign-up to your first alert in minutes",
+      "items": {
+        "add": {
+          "title": "Add a monitor",
+          "description": "Paste a URL or create a heartbeat for a scheduled job. Pick how often to check and what counts as up."
+        },
+        "alert": {
+          "title": "Get alerted",
+          "description": "After the number of failed checks you choose, your team gets an email and your tools get a webhook."
+        },
+        "share": {
+          "title": "Keep customers informed",
+          "description": "Add monitors to a status page and share its link. It updates on its own the moment something changes."
+        }
+      }
+    },
+    "statusPage": {
+      "eyebrow": "Status pages",
+      "title": "A status page that answers \"is it just me?\"",
+      "description": "Fewer support tickets during an outage, more trust the rest of the year. Every plan includes a public status page.",
+      "points": {
+        "live": "Updates the moment a monitor goes down or recovers",
+        "history": "90 days of daily uptime for every component",
+        "branding": "Your logo, your color and your own address"
+      },
+      "mock": {
+        "label": "Preview of a public status page",
+        "company": "Acme Inc.",
+        "operational": "All systems operational",
+        "updated": "Updated a few seconds ago",
+        "components": {
+          "website": "Website",
+          "api": "API",
+          "dashboard": "Dashboard"
+        },
+        "past": "90 days ago",
+        "today": "Today"
+      }
+    },
+    "security": {
+      "eyebrow": "For teams",
+      "title": "Built for the whole team, not just the on-call engineer",
+      "description": "Invite colleagues, give them the right access, and see who changed what.",
+      "items": {
+        "roles": {
+          "title": "Roles and permissions",
+          "description": "Owners, admins, members, or custom roles with exactly the permissions they need."
+        },
+        "organizations": {
+          "title": "Organizations",
+          "description": "Keep clients or products apart, each with its own monitors, members and plan."
+        },
+        "twoFactor": {
+          "title": "Two-factor sign-in",
+          "description": "Protect every account with an authenticator app and recovery codes."
+        },
+        "audit": {
+          "title": "Audit log",
+          "description": "Every change, with who made it, when and from where."
+        },
+        "privacy": {
+          "title": "Your data, your call",
+          "description": "Export everything we hold about you, or delete your account, at any time."
+        },
+        "languages": {
+          "title": "English and Turkish",
+          "description": "The app, e-mails and status pages speak your team's language."
+        }
+      }
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Simple pricing that grows with you",
+      "description": "Start for free and upgrade when you need more monitors, faster checks or your own branding.",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "popular": "Most popular",
+      "freeTagline": "For side projects and trying things out.",
+      "paidTagline": "For teams that run production services.",
+      "free": "Free forever",
+      "trial": "{days}-day free trial",
+      "start": "Start for free",
+      "startTrial": "Start your free trial",
+      "choose": "Choose a plan",
+      "unavailable": "Prices could not be loaded right now. You can still create an account and start on the free plan.",
+      "note": "Prices exclude taxes. Paid plans are billed securely through Stripe; cancel any time.",
+      "seeAll": "Compare all plans"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "card": {
+          "question": "Do I need a credit card to start?",
+          "answer": "No. Every new account starts on the free plan, and you only enter payment details when you choose a paid plan."
+        },
+        "interval": {
+          "question": "How often are my sites checked?",
+          "answer": "As often as your plan allows: every 5 minutes on the free plan and as often as every 30 seconds on paid plans. You can choose a longer interval for each monitor."
+        },
+        "falseAlarms": {
+          "question": "How do you avoid false alarms?",
+          "answer": "You choose how many failed checks in a row confirm an outage, so a single slow response does not wake anyone up."
+        },
+        "change": {
+          "question": "Can I change or cancel my plan later?",
+          "answer": "Yes, at any time. A canceled plan stays active until the end of the period you paid for. If you move to a smaller plan, monitors above its limits are paused, never deleted."
+        },
+        "heartbeat": {
+          "question": "What is a heartbeat monitor?",
+          "answer": "Instead of us calling your service, your cron job or worker calls a unique URL each time it runs. If the call does not arrive in time, we open an incident."
+        },
+        "team": {
+          "question": "Can my whole team use one account?",
+          "answer": "Yes. Invite members to your organization and give each one a role. Plans set how many members an organization can have."
+        }
+      }
+    },
+    "cta": {
+      "title": "Start monitoring in under a minute",
+      "description": "Create a free account, add your first URL, and we will tell you the moment it goes down.",
+      "primary": "Create a free account",
+      "secondary": "Explore all features"
+    },
+    "featuresPage": {
+      "title": "Features",
+      "description": "Checks, alerts, incidents, status pages and team tools, in one place.",
+      "sections": {
+        "monitoring": {
+          "title": "Monitoring that matches how your services fail",
+          "description": "Not every outage is a timeout. Check what matters for each service.",
+          "points": {
+            "status": "Expected status code, timeout and keyword per monitor",
+            "interval": "Check intervals from 30 seconds to 24 hours",
+            "threshold": "Confirm an outage after 1 to 10 failed checks in a row",
+            "heartbeat": "Heartbeat monitors with a grace period and an allowed IP list",
+            "history": "Response times and daily uptime for every monitor"
+          }
+        },
+        "alerting": {
+          "title": "Alerts that reach the right people",
+          "description": "When a monitor goes down, your team knows, and so do your tools.",
+          "points": {
+            "email": "E-mail alerts on outage and recovery",
+            "webhooks": "Signed webhooks for Slack, PagerDuty or your own tools",
+            "events": "Choose which events each webhook receives",
+            "acknowledge": "Acknowledge incidents so the team knows someone is on it"
+          }
+        },
+        "status": {
+          "title": "Status pages your customers will actually check",
+          "description": "Turn outages into a moment of trust instead of a flood of tickets.",
+          "points": {
+            "public": "A public page on its own address, fast and always up to date",
+            "components": "Pick and order the monitors it shows",
+            "uptime": "90 days of daily uptime for each component",
+            "branding": "Your logo and brand color on paid plans"
+          }
+        },
+        "team": {
+          "title": "Ready for teams and companies",
+          "description": "Everything you need to bring the whole team in safely.",
+          "points": {
+            "organizations": "Multiple organizations, each with its own plan",
+            "roles": "Built-in and custom roles with fine-grained permissions",
+            "security": "Two-factor sign-in and a full audit log",
+            "privacy": "Data export and account deletion on request"
+          }
+        }
+      }
+    },
+    "pricingPage": {
+      "title": "Pricing",
+      "description": "Start for free. Upgrade when you need more monitors, faster checks or your own branding."
+    }
   }
 }

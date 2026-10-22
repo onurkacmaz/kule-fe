@@ -1151,5 +1151,264 @@
       "signOut": "Çıkış yap",
       "pageTitle": "Başlayın"
     }
+  },
+  "marketing": {
+    "meta": {
+      "title": "Uptime Monitor — durum sayfalarıyla web sitesi ve API izleme",
+      "description": "Web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol edin, bir şey bozulduğu anda haberdar olun, müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirin."
+    },
+    "nav": {
+      "label": "Ana menü",
+      "features": "Özellikler",
+      "pricing": "Fiyatlar",
+      "signIn": "Giriş yap",
+      "getStarted": "Hemen başla",
+      "dashboard": "Panele git",
+      "openMenu": "Menüyü aç",
+      "home": "Ana sayfa"
+    },
+    "footer": {
+      "tagline": "Ürün çıkaran ekipler için çalışırlık kontrolleri, uyarılar ve durum sayfaları.",
+      "product": "Ürün",
+      "account": "Hesap",
+      "createAccount": "Hesap oluştur",
+      "rights": "© {year} {app}. Tüm hakları saklıdır."
+    },
+    "hero": {
+      "badge": "Her planda herkese açık durum sayfası",
+      "title": "Siteniz çöktüğünde müşterilerinizden önce siz bilin.",
+      "description": "Uptime Monitor web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol eder, bir şey bozulduğu anda ekibinizi uyarır ve müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirir.",
+      "primary": "Ücretsiz izlemeye başla",
+      "secondary": "Fiyatları gör",
+      "note": "Ücretsiz plan, kredi kartı gerekmez. Bir dakikada kurulur."
+    },
+    "preview": {
+      "label": "İzleyiciler panelinin önizlemesi",
+      "title": "İzleyiciler",
+      "summary": "3 çalışıyor · 1 çöktü",
+      "uptime": "Çalışırlık",
+      "response": "Yanıt",
+      "lastPingValue": "3 sa önce",
+      "down": "Çöktü",
+      "monitors": {
+        "site": "Tanıtım sitesi",
+        "api": "Herkese açık API",
+        "checkout": "Ödeme sayfası",
+        "backup": "Gece yedeği"
+      },
+      "incident": {
+        "title": "Ödeme sayfası çöktü",
+        "body": "HTTP 503 Service Unavailable, art arda 3 kontrolle doğrulandı.",
+        "time": "2 dk önce",
+        "notified": "Nöbetçi ekibe e-posta ve webhook gönderildi"
+      }
+    },
+    "features": {
+      "eyebrow": "İzleme",
+      "title": "Kesintilerin önüne geçmek için gereken her şey",
+      "description": "Kontroller, uyarılar, olaylar ve işler ters gittiğinde müşterilerinizin baktığı sayfa tek bir yerde.",
+      "items": {
+        "http": {
+          "title": "HTTP kontrolleri",
+          "description": "Herhangi bir adresi 30 saniyeye kadar sık aralıklarla isteyin; durum kodunu, yanıt süresini ve zaman aşımını kontrol edin."
+        },
+        "keyword": {
+          "title": "Anahtar kelime kontrolleri",
+          "description": "200 dönmesi her şeyin yolunda olduğu anlamına gelmez. Sayfanın beklediğiniz metni içerdiğinden emin olun."
+        },
+        "heartbeat": {
+          "title": "Heartbeat izleyicileri",
+          "description": "Zamanlanmış işler ve worker'lar çalıştıklarında bir adrese sinyal gönderir. Tolerans süresi aşılırsa olay açılır."
+        },
+        "alerts": {
+          "title": "Anında uyarılar",
+          "description": "İlk doğrulanmış hatada e-posta ve imzalı webhook gider; düzeldiğinde yeniden haber verilir."
+        },
+        "incidents": {
+          "title": "Olaylar",
+          "description": "Her kesinti; zaman çizelgesi, süresi ve kimin üstlendiği bilgisiyle bir olaya dönüşür."
+        },
+        "statusPages": {
+          "title": "Durum sayfaları",
+          "description": "90 günlük çalışırlık geçmişi, logonuz ve renklerinizle hızlı, herkese açık bir sayfa yayınlayın."
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Nasıl çalışır",
+      "title": "Kayıttan ilk uyarıya dakikalar içinde",
+      "items": {
+        "add": {
+          "title": "İzleyici ekleyin",
+          "description": "Bir adres yapıştırın ya da zamanlanmış bir iş için heartbeat oluşturun. Ne sıklıkla kontrol edileceğini ve neyin çalışıyor sayılacağını seçin."
+        },
+        "alert": {
+          "title": "Uyarı alın",
+          "description": "Seçtiğiniz sayıda başarısız kontrolden sonra ekibinize e-posta, araçlarınıza webhook gider."
+        },
+        "share": {
+          "title": "Müşterilerinizi bilgilendirin",
+          "description": "İzleyicileri bir durum sayfasına ekleyip bağlantısını paylaşın. Bir şey değiştiği anda kendiliğinden güncellenir."
+        }
+      }
+    },
+    "statusPage": {
+      "eyebrow": "Durum sayfaları",
+      "title": "\"Sorun bende mi?\" sorusunu yanıtlayan bir durum sayfası",
+      "description": "Kesinti sırasında daha az destek talebi, yılın geri kalanında daha fazla güven. Her plan herkese açık bir durum sayfası içerir.",
+      "points": {
+        "live": "Bir izleyici çöktüğü ya da düzeldiği anda güncellenir",
+        "history": "Her bileşen için 90 günlük günlük çalışırlık",
+        "branding": "Kendi logonuz, renginiz ve adresiniz"
+      },
+      "mock": {
+        "label": "Herkese açık bir durum sayfasının önizlemesi",
+        "company": "Acme A.Ş.",
+        "operational": "Tüm sistemler çalışıyor",
+        "updated": "Birkaç saniye önce güncellendi",
+        "components": {
+          "website": "Web sitesi",
+          "api": "API",
+          "dashboard": "Panel"
+        },
+        "past": "90 gün önce",
+        "today": "Bugün"
+      }
+    },
+    "security": {
+      "eyebrow": "Ekipler için",
+      "title": "Sadece nöbetçi mühendis için değil, bütün ekip için",
+      "description": "Çalışma arkadaşlarınızı davet edin, doğru yetkileri verin ve kimin neyi değiştirdiğini görün.",
+      "items": {
+        "roles": {
+          "title": "Roller ve yetkiler",
+          "description": "Sahip, yönetici, üye ya da tam ihtiyaç duyulan yetkilere sahip özel roller."
+        },
+        "organizations": {
+          "title": "Organizasyonlar",
+          "description": "Müşterileri ya da ürünleri ayrı tutun; her birinin kendi izleyicileri, üyeleri ve planı olsun."
+        },
+        "twoFactor": {
+          "title": "İki adımlı giriş",
+          "description": "Her hesabı doğrulama uygulaması ve kurtarma kodlarıyla koruyun."
+        },
+        "audit": {
+          "title": "Denetim kaydı",
+          "description": "Her değişiklik; kimin yaptığı, ne zaman ve nereden yapıldığıyla birlikte."
+        },
+        "privacy": {
+          "title": "Verileriniz sizin kontrolünüzde",
+          "description": "Hakkınızda tuttuğumuz her şeyi dışa aktarın ya da hesabınızı istediğiniz zaman silin."
+        },
+        "languages": {
+          "title": "Türkçe ve İngilizce",
+          "description": "Uygulama, e-postalar ve durum sayfaları ekibinizin dilini konuşur."
+        }
+      }
+    },
+    "pricing": {
+      "eyebrow": "Fiyatlar",
+      "title": "Sizinle birlikte büyüyen sade fiyatlar",
+      "description": "Ücretsiz başlayın; daha fazla izleyiciye, daha sık kontrole ya da kendi markanıza ihtiyaç duyduğunuzda yükseltin.",
+      "monthly": "Aylık",
+      "yearly": "Yıllık",
+      "popular": "En çok tercih edilen",
+      "freeTagline": "Yan projeler ve denemek için.",
+      "paidTagline": "Canlı servis işleten ekipler için.",
+      "free": "Her zaman ücretsiz",
+      "trial": "{days} gün ücretsiz deneme",
+      "start": "Ücretsiz başla",
+      "startTrial": "Ücretsiz denemeyi başlat",
+      "choose": "Plan seç",
+      "unavailable": "Fiyatlar şu anda yüklenemedi. Yine de hesap oluşturup ücretsiz planla başlayabilirsiniz.",
+      "note": "Fiyatlara vergiler dahil değildir. Ücretli planlar Stripe üzerinden güvenle faturalanır; istediğiniz zaman iptal edebilirsiniz.",
+      "seeAll": "Tüm planları karşılaştır"
+    },
+    "faq": {
+      "title": "Sıkça sorulan sorular",
+      "items": {
+        "card": {
+          "question": "Başlamak için kredi kartı gerekiyor mu?",
+          "answer": "Hayır. Her yeni hesap ücretsiz planla başlar; ödeme bilgilerini yalnızca ücretli bir plan seçtiğinizde girersiniz."
+        },
+        "interval": {
+          "question": "Sitelerim ne sıklıkla kontrol ediliyor?",
+          "answer": "Planınızın izin verdiği sıklıkta: ücretsiz planda 5 dakikada bir, ücretli planlarda 30 saniyeye kadar. Her izleyici için daha uzun bir aralık da seçebilirsiniz."
+        },
+        "falseAlarms": {
+          "question": "Yanlış alarmları nasıl önlüyorsunuz?",
+          "answer": "Bir kesintiyi kaç başarısız kontrolün art arda doğrulayacağını siz seçersiniz; tek bir yavaş yanıt kimseyi uyandırmaz."
+        },
+        "change": {
+          "question": "Planımı sonradan değiştirebilir ya da iptal edebilir miyim?",
+          "answer": "Evet, istediğiniz zaman. İptal edilen plan, ödediğiniz dönemin sonuna kadar etkin kalır. Daha küçük bir plana geçerseniz sınırı aşan izleyiciler duraklatılır, asla silinmez."
+        },
+        "heartbeat": {
+          "question": "Heartbeat izleyicisi nedir?",
+          "answer": "Servisinizi biz çağırmak yerine, zamanlanmış işiniz ya da worker'ınız her çalıştığında size özel bir adresi çağırır. Çağrı zamanında gelmezse olay açarız."
+        },
+        "team": {
+          "question": "Bütün ekibim tek bir hesabı kullanabilir mi?",
+          "answer": "Evet. Üyeleri organizasyonunuza davet edip her birine bir rol verin. Bir organizasyonun kaç üyesi olabileceğini plan belirler."
+        }
+      }
+    },
+    "cta": {
+      "title": "Bir dakikadan kısa sürede izlemeye başlayın",
+      "description": "Ücretsiz bir hesap oluşturun, ilk adresinizi ekleyin; çöktüğü anda size haber verelim.",
+      "primary": "Ücretsiz hesap oluştur",
+      "secondary": "Tüm özellikleri keşfet"
+    },
+    "featuresPage": {
+      "title": "Özellikler",
+      "description": "Kontroller, uyarılar, olaylar, durum sayfaları ve ekip araçları tek bir yerde.",
+      "sections": {
+        "monitoring": {
+          "title": "Servislerinizin bozulma şekline uyan izleme",
+          "description": "Her kesinti bir zaman aşımı değildir. Her servis için önemli olanı kontrol edin.",
+          "points": {
+            "status": "İzleyici başına beklenen durum kodu, zaman aşımı ve anahtar kelime",
+            "interval": "30 saniyeden 24 saate kadar kontrol aralıkları",
+            "threshold": "Kesintiyi art arda 1 ile 10 başarısız kontrolle doğrulama",
+            "heartbeat": "Tolerans süresi ve izin verilen IP listesiyle heartbeat izleyicileri",
+            "history": "Her izleyici için yanıt süreleri ve günlük çalışırlık"
+          }
+        },
+        "alerting": {
+          "title": "Doğru kişilere ulaşan uyarılar",
+          "description": "Bir izleyici çöktüğünde ekibiniz de araçlarınız da bunu bilir.",
+          "points": {
+            "email": "Kesinti ve düzelme için e-posta uyarıları",
+            "webhooks": "Slack, PagerDuty ya da kendi araçlarınız için imzalı webhook'lar",
+            "events": "Her webhook'un hangi olayları alacağını seçin",
+            "acknowledge": "Olayları üstlenin, ekip birinin ilgilendiğini bilsin"
+          }
+        },
+        "status": {
+          "title": "Müşterilerinizin gerçekten baktığı durum sayfaları",
+          "description": "Kesintileri bir destek talebi selinden bir güven anına dönüştürün.",
+          "points": {
+            "public": "Kendi adresinde, hızlı ve her zaman güncel herkese açık bir sayfa",
+            "components": "Gösterilecek izleyicileri seçin ve sıralayın",
+            "uptime": "Her bileşen için 90 günlük günlük çalışırlık",
+            "branding": "Ücretli planlarda logonuz ve marka renginiz"
+          }
+        },
+        "team": {
+          "title": "Ekiplere ve şirketlere hazır",
+          "description": "Bütün ekibi güvenle dahil etmek için gereken her şey.",
+          "points": {
+            "organizations": "Her birinin kendi planı olan birden fazla organizasyon",
+            "roles": "Ayrıntılı yetkilere sahip hazır ve özel roller",
+            "security": "İki adımlı giriş ve eksiksiz denetim kaydı",
+            "privacy": "İstek üzerine veri dışa aktarma ve hesap silme"
+          }
+        }
+      }
+    },
+    "pricingPage": {
+      "title": "Fiyatlar",
+      "description": "Ücretsiz başlayın. Daha fazla izleyiciye, daha sık kontrole ya da kendi markanıza ihtiyaç duyduğunuzda yükseltin."
+    }
   }
 }
