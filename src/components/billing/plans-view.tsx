@@ -7,7 +7,13 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/app/session-provider";
-import { formatPlanPrice, PlanFeatures, samePackage } from "@/components/billing/plan-features";
+import {
+  formatPlanPrice,
+  monthlyCounterpart,
+  PlanFeatures,
+  plansForInterval,
+  yearlySavings,
+} from "@/components/billing/plan-features";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { PageHeader } from "@/components/page-header";
 import { QueryError } from "@/components/query-error";
@@ -44,22 +50,9 @@ export function PlansView() {
 
   const all = plans.data ?? [];
   const hasYearly = all.some((plan) => plan.interval === "yearly");
-  const shown = all.filter((plan) => plan.price === 0 || plan.interval === interval || plan.interval === "lifetime");
-
-  /** The monthly plan a yearly one bills for, so both show the same name. */
-  const monthlyOf = (plan: Plan) =>
-    plan.interval === "yearly"
-      ? all.find((other) => other.interval === "monthly" && samePackage(other, plan))
-      : undefined;
-  const displayName = (plan: Plan) => monthlyOf(plan)?.name ?? plan.name;
-  const savings = (() => {
-    const pairs = all
-      .filter((plan) => plan.interval === "yearly")
-      .map((plan) => [plan, monthlyOf(plan)] as const)
-      .filter((pair): pair is readonly [Plan, Plan] => pair[1] !== undefined && pair[1].price > 0);
-    if (pairs.length === 0) return 0;
-    return Math.max(...pairs.map(([yearly, monthly]) => Math.round((1 - yearly.price / (monthly.price * 12)) * 100)));
-  })();
+  const shown = plansForInterval(all, interval);
+  const displayName = (plan: Plan) => monthlyCounterpart(all, plan)?.name ?? plan.name;
+  const savings = yearlySavings(all);
 
   const subscribe = useMutation({
     mutationFn: (plan: Plan) =>

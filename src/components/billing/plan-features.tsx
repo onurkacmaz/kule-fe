@@ -22,6 +22,28 @@ export function samePackage(a: Plan, b: Plan): boolean {
   return limits(a) === limits(b) && features(a) === features(b);
 }
 
+/** Plans listed for a billing interval; free and lifetime plans show under both. */
+export function plansForInterval(plans: Plan[], interval: "monthly" | "yearly"): Plan[] {
+  return plans.filter((plan) => plan.price === 0 || plan.interval === interval || plan.interval === "lifetime");
+}
+
+/** The monthly plan a yearly one bills for, so both show the same name. */
+export function monthlyCounterpart(plans: Plan[], plan: Plan): Plan | undefined {
+  return plan.interval === "yearly"
+    ? plans.find((other) => other.interval === "monthly" && samePackage(other, plan))
+    : undefined;
+}
+
+/** The largest saving, in percent, of paying yearly instead of monthly. */
+export function yearlySavings(plans: Plan[]): number {
+  const pairs = plans
+    .filter((plan) => plan.interval === "yearly")
+    .map((plan) => [plan, monthlyCounterpart(plans, plan)] as const)
+    .filter((pair): pair is readonly [Plan, Plan] => pair[1] !== undefined && pair[1].price > 0);
+  if (pairs.length === 0) return 0;
+  return Math.max(...pairs.map(([yearly, monthly]) => Math.round((1 - yearly.price / (monthly.price * 12)) * 100)));
+}
+
 export function PlanFeatures({ plan, className }: { plan: Plan; className?: string }) {
   const t = useTranslations("billing.features");
   const time = useTranslations("common.time");

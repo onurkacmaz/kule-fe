@@ -1,7 +1,8 @@
 # Uptime Monitor — web app
 
-The web interface of [uptime-monitor](https://github.com/onurkacmaz/uptime-monitor): monitors, incidents,
-public status pages, team and billing settings. It is a Next.js app that talks to the uptime-monitor API.
+The web interface of [uptime-monitor](https://github.com/onurkacmaz/uptime-monitor): the public landing,
+features and pricing pages, and the app itself: monitors, incidents, public status pages, team and billing
+settings. It is a Next.js app that talks to the uptime-monitor API.
 
 - English and Turkish, chosen from the browser and switchable anywhere.
 - Light and dark themes, phone to desktop.
@@ -54,6 +55,11 @@ organizations never shows another tenant's data.
 (`src/lib/session.ts`) loads the user, their organizations, their role and its permissions; screens hide
 what the role cannot do, and the API enforces it either way.
 
+**Marketing pages.** `/`, `/features` and `/pricing` are public. The pricing table reads the plan catalogue
+from the API's anonymous `/plans` endpoint on the server, so it always matches the real plans; when the API
+is unreachable the pages still render, with a note in place of the prices. Signed-in visitors of `/` go
+straight to the dashboard.
+
 **Public status pages.** `/status/<slug>` renders on the server from the anonymous API endpoint on every
 request (the API caches it and forgets it when a monitor changes, so outages show at once), and refreshes itself
 every minute while open.
@@ -69,6 +75,7 @@ in on a new browser picks up the saved one.
 
 ```
 messages/             translations
+src/app/(marketing)/  landing, features and pricing pages
 src/app/(auth)/       sign-in, sign-up, password reset, invitations, onboarding
 src/app/(app)/        the signed-in app: dashboard, monitors, incidents, status pages, settings
 src/app/status/       public status pages
