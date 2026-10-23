@@ -1,6 +1,5 @@
 {
   "common": {
-    "appName": "Uptime Monitor",
     "appDescription": "Web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi izleyin, durum sayfaları yayınlayın.",
     "actions": {
       "save": "Kaydet",
@@ -109,7 +108,7 @@
       "submit": "Giriş yap",
       "submitting": "Giriş yapılıyor…",
       "forgotPassword": "Şifrenizi mi unuttunuz?",
-      "noAccount": "Uptime Monitor'da yeni misiniz?",
+      "noAccount": "{app} hesabınız yok mu?",
       "createAccount": "Hesap oluşturun",
       "invalidCredentials": "E-posta adresi ya da şifre hatalı.",
       "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin.",
@@ -170,7 +169,7 @@
     "invitation": {
       "title": "{organization} ekibine katılın",
       "titleGeneric": "Davet edildiniz",
-      "description": "Uptime Monitor'da {organization} ekibine davet edildiniz.",
+      "description": "{app} üzerinde {organization} ekibine davet edildiniz.",
       "descriptionGeneric": "Daveti görmek ve kabul etmek için giriş yapın ya da davet edilen e-posta adresiyle hesap oluşturun.",
       "accept": "Daveti kabul et",
       "accepting": "Katılınıyor…",
@@ -1154,7 +1153,7 @@
   },
   "marketing": {
     "meta": {
-      "title": "Uptime Monitor — durum sayfalarıyla web sitesi ve API izleme",
+      "title": "{app} — durum sayfalarıyla web sitesi ve API izleme",
       "description": "Web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol edin, bir şey bozulduğu anda haberdar olun, müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirin."
     },
     "nav": {
@@ -1177,7 +1176,7 @@
     "hero": {
       "badge": "Her planda herkese açık durum sayfası",
       "title": "Siteniz çöktüğünde müşterilerinizden önce siz bilin.",
-      "description": "Uptime Monitor web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol eder, bir şey bozulduğu anda ekibinizi uyarır ve müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirir.",
+      "description": "{app}, web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol eder, bir şey bozulduğu anda ekibinizi uyarır ve müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirir.",
       "primary": "Ücretsiz izlemeye başla",
       "secondary": "Fiyatları gör",
       "note": "Ücretsiz plan, kredi kartı gerekmez. Bir dakikada kurulur."

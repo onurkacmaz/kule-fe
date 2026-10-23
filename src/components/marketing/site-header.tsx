@@ -13,7 +13,6 @@ const LINKS = [
 
 export async function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const t = await getTranslations("marketing.nav");
-  const tc = await getTranslations("common");
 
   return (
     <header className="sticky top-0 z-40 border-b border-transparent bg-background/80 backdrop-blur-md">
@@ -23,7 +22,7 @@ export async function SiteHeader({ signedIn }: { signedIn: boolean }) {
           aria-label={t("home")}
           className="rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
         >
-          <Brand name={tc("appName")} />
+          <Brand />
         </Link>
 
         <nav aria-label={t("label")} className="hidden items-center gap-1 md:flex">

@@ -1,3 +1,9 @@
+/**
+ * The product name, set with NEXT_PUBLIC_APP_NAME at build time. Keep it the
+ * same as the API's APP_NAME, which the e-mails use.
+ */
+export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME?.trim() || "Kule";
+
 /** Cookie holding the API token. httpOnly: never readable from the browser. */
 export const SESSION_COOKIE = "um_session";
 

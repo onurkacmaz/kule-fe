@@ -32,7 +32,7 @@ export function MobileNav({ signedIn }: { signedIn: boolean }) {
       <SheetContent side="right" className="w-72 gap-0" closeLabel={tc("actions.close")} aria-describedby={undefined}>
         <SheetHeader className="border-b">
           <SheetTitle>
-            <Brand name={tc("appName")} />
+            <Brand />
           </SheetTitle>
         </SheetHeader>
         <nav aria-label={t("label")} className="grid gap-1 p-4">

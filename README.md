@@ -1,4 +1,4 @@
-# Uptime Monitor — web app
+# Kule — web app
 
 The web interface of [uptime-monitor](https://github.com/onurkacmaz/uptime-monitor): the public landing,
 features and pricing pages, and the app itself: monitors, incidents, public status pages, team and billing
@@ -18,7 +18,7 @@ You need Node.js 22 and a running uptime-monitor API.
 2. Install and start this app:
 
    ```bash
-   cp .env.example .env.local   # BACKEND_URL points at the API
+   cp .env.example .env.local   # BACKEND_URL points at the API, NEXT_PUBLIC_APP_NAME names the product
    npm ci
    npm run dev
    ```
@@ -94,7 +94,8 @@ environment's deploy hook once lint, typecheck, tests and the build passed; a re
    deployed twice (and not before CI).
 2. Add the URL as the `LARAVEL_CLOUD_DEPLOY_HOOK` repository secret. Without it the job fails, so a missed
    deployment shows.
-3. Set `BACKEND_URL` to the API's address. Build with `npm ci && npm run build`, start with `npm run start`.
+3. Set `BACKEND_URL` to the API's address, and `NEXT_PUBLIC_APP_NAME` to the product name (the same as the
+   API's `APP_NAME`). The name is read at build time, so changing it needs a new build. Build with `npm ci && npm run build`, start with `npm run start`.
 
 ## Notes for the API
 
