@@ -1340,6 +1340,18 @@
         "today": "Bugün"
       }
     },
+    "customers": {
+      "eyebrow": "Canlıda",
+      "title": "{app} ile çalışan ürünler",
+      "description": "Servislerini izlemek ve bir şey bozulduğunda müşterilerine haber vermek için {app} kullanan ekipler.",
+      "statusPage": "{name} durum sayfası",
+      "items": {
+        "togul": {
+          "tagline": "Feature flag ve uzaktan yapılandırma platformu",
+          "description": "Togul, API'sini ve panelini {app} ile izliyor; müşterilerinin kesinti sırasında baktığı durum sayfası da bir {app} durum sayfası. Bu iş iki yönlü: {app} de kendi özelliklerini Togul flag'leriyle yayına alıyor."
+        }
+      }
+    },
     "security": {
       "eyebrow": "Ekipler için",
       "title": "Sadece nöbetçi mühendis için değil, bütün ekip için",

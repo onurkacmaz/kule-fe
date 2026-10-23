@@ -1340,6 +1340,18 @@
         "today": "Today"
       }
     },
+    "customers": {
+      "eyebrow": "In production",
+      "title": "Products that run on {app}",
+      "description": "Teams that trust {app} to watch over their services and to tell their customers when something breaks.",
+      "statusPage": "{name} status page",
+      "items": {
+        "togul": {
+          "tagline": "Feature flag and remote config platform",
+          "description": "Togul watches its API and dashboard with {app}, and the status page its customers check during an outage is a {app} status page. It goes both ways: {app} rolls out its own features behind Togul flags."
+        }
+      }
+    },
     "security": {
       "eyebrow": "For teams",
       "title": "Built for the whole team, not just the on-call engineer",
