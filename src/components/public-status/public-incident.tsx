@@ -136,7 +136,7 @@ export async function PublicIncident({ incident, timeZone }: { incident: PublicI
           </ol>
           {folded.length > 0 ? (
             <details className="group">
-              <summary className="relative cursor-pointer list-none py-3 pl-6 text-sm font-medium text-muted-foreground group-open:hidden hover:text-foreground focus-visible:rounded-sm focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+              <summary className="relative cursor-pointer list-none pt-0.5 pl-6 text-sm font-medium text-muted-foreground group-open:hidden hover:text-foreground focus-visible:rounded-sm focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                 <span className="absolute top-0 bottom-0 left-[5px] w-px border-l border-dashed" aria-hidden="true" />
                 {t("earlierUpdates", { count: folded.length })}
               </summary>
