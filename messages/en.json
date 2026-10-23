@@ -756,7 +756,7 @@
       "since": "Active since {date}.",
       "ends": "Ends on {date}. You keep the plan until then.",
       "trialEnds": "The trial ends on {date}.",
-      "pastDue": "The last payment failed. Update your card in checkout to keep the plan.",
+      "pastDue": "The last payment failed. Update your card in Manage billing to keep the plan.",
       "none": "No active plan.",
       "noneHelp": "This organization has no active plan. Choose one to keep monitoring.",
       "change": "Change plan",
@@ -768,6 +768,12 @@
       "description": "It stays active until the end of the period you paid for, and you can choose a plan again at any time.",
       "confirm": "Cancel subscription",
       "done": "Subscription canceled. It stays active until the end of the period."
+    },
+    "portal": {
+      "action": "Manage billing",
+      "opening": "Opening…",
+      "none": "There is no billing account yet. Choose a paid plan first.",
+      "failed": "The billing portal could not be opened. Try again in a few minutes."
     },
     "usage": {
       "title": "Usage",
@@ -806,7 +812,9 @@
       "adminOnly": "Only owners and admins can change the plan.",
       "downgradeTitle": "Switch to {plan}?",
       "downgradeDescription": "Monitors above the new plan's limits are paused, newest first, and check intervals below its minimum are raised. Nothing is deleted; switch back to resume them.",
-      "downgradeConfirm": "Switch plan"
+      "downgradeConfirm": "Switch plan",
+      "scheduled": "You keep your plan until the end of the period you paid for, then switch to Free.",
+      "downgradeScheduled": "You keep your plan until the end of the period you paid for. Then monitors above the free plan's limits are paused, newest first, and check intervals below its minimum are raised. Nothing is deleted; upgrade again to resume them."
     },
     "checkout": {
       "successTitle": "Plan updated",

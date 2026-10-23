@@ -32,6 +32,8 @@ type Interval = "monthly" | "yearly";
 interface Checkout {
   session_id: string;
   checkout_url: string;
+  /** checkout: pay on Stripe; activated: switched at once; scheduled: free plan at the end of the paid period. */
+  action?: "checkout" | "activated" | "scheduled";
 }
 
 export function PlansView() {
@@ -60,6 +62,14 @@ export function PlansView() {
         (result) => result.data,
       ),
     onSuccess: async (checkout) => {
+      if (checkout.action === "scheduled") {
+        // The paid plan runs to the end of its period; the billing page shows when.
+        await queryClient.invalidateQueries({ queryKey: keys.all(organization.id) });
+        toast.success(t("plans.scheduled"));
+        router.push("/settings/billing");
+        return;
+      }
+
       const url = new URL(checkout.checkout_url, window.location.origin);
       if (url.origin === window.location.origin) {
         // Free plans switch at once and come back here.
@@ -184,7 +194,11 @@ export function PlansView() {
         open={downgrade !== null}
         onOpenChange={(open) => !open && setDowngrade(null)}
         title={t("plans.downgradeTitle", { plan: downgrade ? displayName(downgrade) : "" })}
-        description={t("plans.downgradeDescription")}
+        description={
+          downgrade && downgrade.price === 0 && (currentPlan?.price ?? 0) > 0
+            ? t("plans.downgradeScheduled")
+            : t("plans.downgradeDescription")
+        }
         confirmLabel={t("plans.downgradeConfirm")}
         onConfirm={async () => {
           if (downgrade) await subscribe.mutateAsync(downgrade);
