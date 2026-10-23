@@ -5,10 +5,10 @@ import { BrandMark } from "@/components/brand";
 import { UptimeBars } from "@/components/monitors/uptime-bars";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { AutoRefresh } from "@/components/public-status/auto-refresh";
+import { PublicIncident } from "@/components/public-status/public-incident";
 import type { PublicStatusPage } from "@/lib/api/types";
 import { APP_NAME } from "@/lib/config";
-import { formatDuration, formatUptime } from "@/lib/format";
-import { incidentUpdateTones } from "@/lib/incident-updates";
+import { formatUptime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const HISTORY_DAYS = 30;
@@ -29,7 +29,6 @@ const monitorTones = {
 
 export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
   const t = await getTranslations("publicStatus");
-  const unit = await getTranslations("common.time");
   const format = await getFormatter();
   const locale = await getLocale();
 
@@ -38,8 +37,6 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
   const logo = page.branding?.logo_url?.startsWith("https://") ? page.branding.logo_url : null;
   const overall = overallStyles[page.status] ?? overallStyles.unknown;
   const OverallIcon = overall.icon;
-  const dateTime = (value: string) =>
-    format.dateTime(new Date(value), { dateStyle: "medium", timeStyle: "short", timeZone: page.timezone });
 
   return (
     <div className="min-h-dvh bg-muted/30" style={accent ? ({ "--brand": accent } as React.CSSProperties) : undefined}>
@@ -128,79 +125,15 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
               {t("noIncidents")}
             </p>
           ) : (
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-xs">
-              {page.incidents.map((incident) => {
-                const ongoing = incident.resolved_at === null;
-                // Absent while the API runs a version without incident updates.
-                const updates = incident.updates ?? [];
-                const duration = formatDuration(incident.duration_seconds, unit);
-
-                return (
-                  <li key={`${incident.monitor}-${incident.started_at}`} className="grid gap-4 px-5 py-4">
-                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                      <div className="grid min-w-0 gap-1">
-                        <p className="font-medium">
-                          {incident.title ?? t("incidentTitle", { monitor: incident.monitor })}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {incident.title ? <>{t("affects", { monitor: incident.monitor })} · </> : null}
-                          <time dateTime={incident.started_at}>{dateTime(incident.started_at)}</time>
-                          {incident.resolved_at ? (
-                            <>
-                              {" – "}
-                              <time dateTime={incident.resolved_at}>{dateTime(incident.resolved_at)}</time>
-                            </>
-                          ) : null}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm sm:grid sm:justify-items-end sm:gap-1">
-                        <span
-                          className={cn(
-                            "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset",
-                            ongoing
-                              ? "bg-down/10 text-down ring-down/25"
-                              : "bg-muted text-muted-foreground ring-border",
-                          )}
-                        >
-                          <span
-                            className={cn("size-1.5 rounded-full", ongoing ? "bg-down" : "bg-up")}
-                            aria-hidden="true"
-                          />
-                          {ongoing ? t("ongoing") : t("resolved")}
-                        </span>
-                        <span className="text-muted-foreground tabular-nums">
-                          {ongoing ? t("startedAgo", { duration }) : t("lasted", { duration })}
-                        </span>
-                      </div>
-                    </div>
-                    {updates.length > 0 ? (
-                      <ol className="grid gap-3 border-l-2 pl-4">
-                        {updates.map((update) => {
-                          const updateTone = incidentUpdateTones[update.status] ?? incidentUpdateTones.monitoring;
-
-                          return (
-                            <li key={`${update.created_at}-${update.status}`} className="grid gap-1">
-                              <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
-                                <span className={cn("inline-flex items-center gap-1.5 font-medium", updateTone.text)}>
-                                  <span className={cn("size-1.5 rounded-full", updateTone.dot)} aria-hidden="true" />
-                                  {t(`updateStatus.${update.status}`)}
-                                </span>
-                                <time dateTime={update.created_at} className="text-muted-foreground">
-                                  {dateTime(update.created_at)}
-                                </time>
-                              </p>
-                              <p className="text-sm break-words whitespace-pre-line text-foreground/90">
-                                {update.message}
-                              </p>
-                            </li>
-                          );
-                        })}
-                      </ol>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="grid gap-3">
+              {page.incidents.map((incident) => (
+                <PublicIncident
+                  key={`${incident.monitor}-${incident.started_at}`}
+                  incident={incident}
+                  timeZone={page.timezone}
+                />
+              ))}
+            </div>
           )}
         </section>
 

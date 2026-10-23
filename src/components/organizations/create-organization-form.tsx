@@ -8,6 +8,7 @@ import { z } from "zod";
 
 import { Field } from "@/components/form/field";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api/client";
@@ -16,8 +17,21 @@ import { switchOrganization } from "@/lib/session-client";
 import { toastError } from "@/lib/toast-error";
 import { cn } from "@/lib/utils";
 
-/** Creates an organization and opens its dashboard. */
-export function CreateOrganizationForm({ actions, className }: { actions?: React.ReactNode; className?: string }) {
+/**
+ * Creates an organization and opens its dashboard. `framed` puts it in a card
+ * whose footer holds the note and the buttons, for pages inside the app.
+ */
+export function CreateOrganizationForm({
+  actions,
+  footerNote,
+  framed = false,
+  className,
+}: {
+  actions?: React.ReactNode;
+  footerNote?: React.ReactNode;
+  framed?: boolean;
+  className?: string;
+}) {
   const t = useTranslations("organizations.form");
   const tc = useTranslations("common");
 
@@ -46,24 +60,44 @@ export function CreateOrganizationForm({ actions, className }: { actions?: React
     onError: (error) => toastError(error, tc),
   });
 
-  return (
-    <form
-      onSubmit={form.handleSubmit((values) => create.mutate(values))}
-      noValidate
-      className={cn("grid gap-5", className)}
-    >
+  const fields = (
+    <>
       <Field label={t("name")} description={t("nameHelp")} error={form.formState.errors.name?.message}>
         <Input autoComplete="organization" autoFocus placeholder={t("namePlaceholder")} {...form.register("name")} />
       </Field>
       <Field label={t("about")} description={t("aboutHelp")} error={form.formState.errors.description?.message}>
-        <Textarea rows={2} {...form.register("description")} />
+        <Textarea rows={3} placeholder={t("aboutPlaceholder")} {...form.register("description")} />
       </Field>
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        {actions}
-        <Button type="submit" disabled={create.isPending || create.isSuccess}>
-          {t("submit")}
-        </Button>
-      </div>
+    </>
+  );
+  const buttons = (
+    <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+      {actions}
+      <Button type="submit" disabled={create.isPending || create.isSuccess}>
+        {t("submit")}
+      </Button>
+    </div>
+  );
+  const submit = form.handleSubmit((values) => create.mutate(values));
+
+  if (framed) {
+    return (
+      <form onSubmit={submit} noValidate className={className}>
+        <Card className="gap-0 overflow-hidden py-0">
+          <CardContent className="grid gap-5 py-6">{fields}</CardContent>
+          <CardFooter className="flex-wrap justify-between gap-3 border-t bg-muted/40 py-3 [.border-t]:pt-3">
+            {footerNote ? <p className="text-sm text-muted-foreground">{footerNote}</p> : null}
+            {buttons}
+          </CardFooter>
+        </Card>
+      </form>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} noValidate className={cn("grid gap-5", className)}>
+      {fields}
+      {buttons}
     </form>
   );
 }
