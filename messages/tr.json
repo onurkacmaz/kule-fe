@@ -408,17 +408,23 @@
       "open": "Devam ediyor",
       "resolved": "Çözüldü"
     },
+    "updateStatus": {
+      "investigating": "İnceleniyor",
+      "identified": "Sorun bulundu",
+      "monitoring": "İzleniyor",
+      "resolved": "Çözüldü"
+    },
     "filters": {
       "all": "Tüm olaylar",
       "open": "Devam edenler",
       "resolved": "Çözülenler"
     },
     "columns": {
-      "monitor": "Monitör",
       "status": "Durum",
       "cause": "Neden",
       "started": "Başlangıç",
-      "duration": "Süre"
+      "duration": "Süre",
+      "incident": "Olay"
     },
     "ongoingFor": "{duration} sürüyor",
     "lasted": "{duration} sürdü",
@@ -450,6 +456,35 @@
       "submit": "Üstlen",
       "submitting": "Kaydediliyor…",
       "done": "Olay üstlenildi"
+    },
+    "rename": {
+      "action": "Yeniden adlandır",
+      "title": "Olayı yeniden adlandır",
+      "description": "Uygulamada ve durum sayfalarınızda monitörün adı yerine gösterilir.",
+      "label": "Başlık",
+      "placeholder": "Ödemeler başarısız oluyor",
+      "help": "Monitörün adını kullanmak için boş bırakın.",
+      "submitting": "Kaydediliyor…",
+      "done": "Olay yeniden adlandırıldı"
+    },
+    "updates": {
+      "title": "Güncellemeler",
+      "description": "Müşterilerinize neler olduğunu anlatın. Güncellemeler {monitor} monitörünü içeren durum sayfalarında görünür.",
+      "status": "Durum",
+      "message": "Mesaj",
+      "messagePlaceholder": "Başarısız ödemeleri inceliyoruz, 30 dakika içinde yeni bir güncelleme paylaşacağız.",
+      "post": "Güncelleme yayımla",
+      "posting": "Yayımlanıyor…",
+      "posted": "Güncelleme yayımlandı",
+      "edited": "Güncelleme kaydedildi",
+      "deleted": "Güncelleme silindi",
+      "empty": "Henüz güncelleme yok.",
+      "emptyReadOnly": "Bu olay için güncelleme yayımlanmadı.",
+      "by": "{name} tarafından",
+      "editedAt": "düzenlendi",
+      "deleteTitle": "Bu güncelleme silinsin mi?",
+      "deleteDescription": "Uygulamadan ve durum sayfalarınızdan kaldırılır.",
+      "statusHelp": "Kontrollerin ölçtüğü değil, sizin söylediğiniz durum: olay yine monitör düzeldiğinde kapanır."
     }
   },
   "statusPages": {
@@ -538,7 +573,14 @@
     "notFoundTitle": "Durum sayfası bulunamadı",
     "notFoundDescription": "Bu durum sayfası yok ya da herkese açık değil.",
     "incidentTitle": "{monitor} kesintisi",
-    "startedAgo": "{duration} önce başladı"
+    "startedAgo": "{duration} önce başladı",
+    "updateStatus": {
+      "investigating": "İnceleniyor",
+      "identified": "Sorun bulundu",
+      "monitoring": "İzleniyor",
+      "resolved": "Çözüldü"
+    },
+    "affects": "Etkilenen: {monitor}"
   },
   "settings": {
     "title": "Ayarlar",
@@ -664,7 +706,7 @@
       },
       "incidentsManage": {
         "name": "Olaylarla ilgilenme",
-        "description": "Olayları üstlenme ve not ekleme."
+        "description": "Olayları üstlenme, yeniden adlandırma ve durum sayfalarında güncelleme yayımlama."
       },
       "statusPagesManage": {
         "name": "Durum sayfalarını yönetme",
@@ -964,6 +1006,10 @@
       "monitorPaused": "Monitör duraklatıldı",
       "monitorResumed": "Monitör devam ettirildi",
       "incidentAcknowledged": "Olay üstlenildi",
+      "incidentRenamed": "Olay yeniden adlandırıldı",
+      "incidentUpdatePosted": "Olay güncellemesi yayımlandı",
+      "incidentUpdateEdited": "Olay güncellemesi düzenlendi",
+      "incidentUpdateDeleted": "Olay güncellemesi silindi",
       "statusPageCreated": "Durum sayfası eklendi",
       "statusPageUpdated": "Durum sayfası güncellendi",
       "statusPageDeleted": "Durum sayfası silindi",

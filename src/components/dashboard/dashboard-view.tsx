@@ -229,7 +229,9 @@ export function DashboardView() {
                         className="flex items-center justify-between gap-3 rounded-md px-4 py-2.5 outline-none hover:bg-muted/60 focus-visible:ring-[3px] focus-visible:ring-ring/50"
                       >
                         <span className="grid min-w-0 gap-0.5">
-                          <span className="truncate text-sm font-medium">{incident.monitor?.name ?? "—"}</span>
+                          <span className="truncate text-sm font-medium">
+                            {incident.title ?? incident.monitor?.name ?? "—"}
+                          </span>
                           <span className="truncate text-xs text-muted-foreground">
                             <RelativeTime value={incident.started_at} /> · <IncidentDuration incident={incident} />
                           </span>
