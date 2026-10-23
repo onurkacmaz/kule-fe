@@ -408,17 +408,23 @@
       "open": "Ongoing",
       "resolved": "Resolved"
     },
+    "updateStatus": {
+      "investigating": "Investigating",
+      "identified": "Identified",
+      "monitoring": "Monitoring",
+      "resolved": "Resolved"
+    },
     "filters": {
       "all": "All incidents",
       "open": "Ongoing",
       "resolved": "Resolved"
     },
     "columns": {
-      "monitor": "Monitor",
       "status": "Status",
       "cause": "Cause",
       "started": "Started",
-      "duration": "Duration"
+      "duration": "Duration",
+      "incident": "Incident"
     },
     "ongoingFor": "Ongoing for {duration}",
     "lasted": "Lasted {duration}",
@@ -450,6 +456,35 @@
       "submit": "Acknowledge",
       "submitting": "Saving…",
       "done": "Incident acknowledged"
+    },
+    "rename": {
+      "action": "Rename",
+      "title": "Rename incident",
+      "description": "Shown in the app and on your status pages instead of the monitor's name.",
+      "label": "Title",
+      "placeholder": "Payments are failing",
+      "help": "Leave empty to use the monitor's name.",
+      "submitting": "Saving…",
+      "done": "Incident renamed"
+    },
+    "updates": {
+      "title": "Updates",
+      "description": "Tell your customers what is going on. Updates show on the status pages that include {monitor}.",
+      "status": "Status",
+      "message": "Message",
+      "messagePlaceholder": "We are investigating failed payments and will post an update within 30 minutes.",
+      "post": "Post update",
+      "posting": "Posting…",
+      "posted": "Update posted",
+      "edited": "Update saved",
+      "deleted": "Update deleted",
+      "empty": "No updates yet.",
+      "emptyReadOnly": "No updates were posted on this incident.",
+      "by": "by {name}",
+      "editedAt": "edited",
+      "deleteTitle": "Delete this update?",
+      "deleteDescription": "It disappears from the app and from your status pages.",
+      "statusHelp": "What you say, not what the checks measure: the incident still ends when the monitor is back up."
     }
   },
   "statusPages": {
@@ -538,7 +573,14 @@
     "notFoundTitle": "Status page not found",
     "notFoundDescription": "This status page does not exist or is not public.",
     "incidentTitle": "{monitor} outage",
-    "startedAgo": "Started {duration} ago"
+    "startedAgo": "Started {duration} ago",
+    "updateStatus": {
+      "investigating": "Investigating",
+      "identified": "Identified",
+      "monitoring": "Monitoring",
+      "resolved": "Resolved"
+    },
+    "affects": "Affects {monitor}"
   },
   "settings": {
     "title": "Settings",
@@ -664,7 +706,7 @@
       },
       "incidentsManage": {
         "name": "Handle incidents",
-        "description": "Acknowledge incidents and add notes."
+        "description": "Acknowledge and rename incidents and post updates on your status pages."
       },
       "statusPagesManage": {
         "name": "Manage status pages",
@@ -964,6 +1006,10 @@
       "monitorPaused": "Monitor paused",
       "monitorResumed": "Monitor resumed",
       "incidentAcknowledged": "Incident acknowledged",
+      "incidentRenamed": "Incident renamed",
+      "incidentUpdatePosted": "Incident update posted",
+      "incidentUpdateEdited": "Incident update edited",
+      "incidentUpdateDeleted": "Incident update deleted",
       "statusPageCreated": "Status page created",
       "statusPageUpdated": "Status page updated",
       "statusPageDeleted": "Status page deleted",

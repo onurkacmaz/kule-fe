@@ -62,7 +62,8 @@ straight to the dashboard.
 
 **Public status pages.** `/status/<slug>` renders on the server from the anonymous API endpoint on every
 request (the API caches it and forgets it when a monitor changes, so outages show at once), and refreshes itself
-every minute while open.
+every minute while open. Each incident shows its title and the updates the team posted on it from the incident
+page (investigating, identified, monitoring, resolved), newest first.
 
 **Feature flags.** Flags come from [Togul](https://togul.io) and are evaluated on this app's server, so
 `TOGUL_API_KEY` never reaches the browser. Each flag is declared with its default in `src/lib/flags.ts`. The

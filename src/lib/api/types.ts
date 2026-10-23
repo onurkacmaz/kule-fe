@@ -259,11 +259,26 @@ export interface Uptime {
 
 export type IncidentStatus = "open" | "resolved";
 
+/** Where the team stands, as told to the status page visitors. */
+export type IncidentUpdateStatus = "investigating" | "identified" | "monitoring" | "resolved";
+
+export interface IncidentUpdate {
+  id: Id;
+  incident_id: Id;
+  status: IncidentUpdateStatus;
+  message: string;
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Incident {
   id: Id;
   organization_id: Id;
   monitor: { id: Id; name: string; url: string | null } | null;
   monitor_id: Id;
+  /** Shown instead of the monitor's name when set. */
+  title: string | null;
   status: IncidentStatus;
   cause: string | null;
   started_at: string;
@@ -272,6 +287,8 @@ export interface Incident {
   acknowledged_by: Id | null;
   acknowledged_at: string | null;
   acknowledgement_note: string | null;
+  /** Newest first; only on a single incident. */
+  updates?: IncidentUpdate[];
   created_at: string;
   updated_at: string;
 }
@@ -308,11 +325,14 @@ export interface PublicStatusPage {
     history: { date: string; uptime_percentage: number | null }[];
   }[];
   incidents: {
+    title: string | null;
     monitor: string;
     status: IncidentStatus;
     started_at: string;
     resolved_at: string | null;
     duration_seconds: number;
+    /** Newest first. */
+    updates: { status: IncidentUpdateStatus; message: string; created_at: string }[];
   }[];
   generated_at: string;
 }

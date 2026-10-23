@@ -32,7 +32,7 @@ export function IncidentsTable({
       <Table>
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            {showMonitor ? <TableHead className="pl-4">{t("columns.monitor")}</TableHead> : null}
+            {showMonitor ? <TableHead className="pl-4 md:w-[35%]">{t("columns.incident")}</TableHead> : null}
             <TableHead className={showMonitor ? undefined : "pl-4"}>{t("columns.status")}</TableHead>
             <TableHead className="hidden md:table-cell">{t("columns.cause")}</TableHead>
             <TableHead className={showMonitor ? "hidden sm:table-cell" : undefined}>{t("columns.started")}</TableHead>
@@ -60,8 +60,11 @@ export function IncidentsTable({
                   {showMonitor ? (
                     <TableCell className="max-w-0 pl-4">
                       <Link href={`/incidents/${incident.id}`} className="block truncate font-medium hover:underline">
-                        {incident.monitor?.name ?? "—"}
+                        {incident.title ?? incident.monitor?.name ?? "—"}
                       </Link>
+                      {incident.title && incident.monitor ? (
+                        <span className="block truncate text-xs text-muted-foreground">{incident.monitor.name}</span>
+                      ) : null}
                       {/* Phones have no start column; the start time goes under the name. */}
                       <span className="block text-xs text-muted-foreground tabular-nums sm:hidden">
                         {format.dateTime(new Date(incident.started_at), { dateStyle: "medium", timeStyle: "short" })}

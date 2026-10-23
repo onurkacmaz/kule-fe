@@ -8,6 +8,7 @@ import { AutoRefresh } from "@/components/public-status/auto-refresh";
 import type { PublicStatusPage } from "@/lib/api/types";
 import { APP_NAME } from "@/lib/config";
 import { formatDuration, formatUptime } from "@/lib/format";
+import { incidentUpdateTones } from "@/lib/incident-updates";
 import { cn } from "@/lib/utils";
 
 const HISTORY_DAYS = 30;
@@ -133,39 +134,67 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
                 const duration = formatDuration(incident.duration_seconds, unit);
 
                 return (
-                  <li
-                    key={`${incident.monitor}-${incident.started_at}`}
-                    className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-5 py-4"
-                  >
-                    <div className="grid min-w-0 gap-1">
-                      <p className="font-medium">{t("incidentTitle", { monitor: incident.monitor })}</p>
-                      <p className="text-sm text-muted-foreground">
-                        <time dateTime={incident.started_at}>{dateTime(incident.started_at)}</time>
-                        {incident.resolved_at ? (
-                          <>
-                            {" – "}
-                            <time dateTime={incident.resolved_at}>{dateTime(incident.resolved_at)}</time>
-                          </>
-                        ) : null}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm sm:grid sm:justify-items-end sm:gap-1">
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset",
-                          ongoing ? "bg-down/10 text-down ring-down/25" : "bg-muted text-muted-foreground ring-border",
-                        )}
-                      >
+                  <li key={`${incident.monitor}-${incident.started_at}`} className="grid gap-4 px-5 py-4">
+                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+                      <div className="grid min-w-0 gap-1">
+                        <p className="font-medium">
+                          {incident.title ?? t("incidentTitle", { monitor: incident.monitor })}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          {incident.title ? <>{t("affects", { monitor: incident.monitor })} · </> : null}
+                          <time dateTime={incident.started_at}>{dateTime(incident.started_at)}</time>
+                          {incident.resolved_at ? (
+                            <>
+                              {" – "}
+                              <time dateTime={incident.resolved_at}>{dateTime(incident.resolved_at)}</time>
+                            </>
+                          ) : null}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm sm:grid sm:justify-items-end sm:gap-1">
                         <span
-                          className={cn("size-1.5 rounded-full", ongoing ? "bg-down" : "bg-up")}
-                          aria-hidden="true"
-                        />
-                        {ongoing ? t("ongoing") : t("resolved")}
-                      </span>
-                      <span className="text-muted-foreground tabular-nums">
-                        {ongoing ? t("startedAgo", { duration }) : t("lasted", { duration })}
-                      </span>
+                          className={cn(
+                            "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset",
+                            ongoing
+                              ? "bg-down/10 text-down ring-down/25"
+                              : "bg-muted text-muted-foreground ring-border",
+                          )}
+                        >
+                          <span
+                            className={cn("size-1.5 rounded-full", ongoing ? "bg-down" : "bg-up")}
+                            aria-hidden="true"
+                          />
+                          {ongoing ? t("ongoing") : t("resolved")}
+                        </span>
+                        <span className="text-muted-foreground tabular-nums">
+                          {ongoing ? t("startedAgo", { duration }) : t("lasted", { duration })}
+                        </span>
+                      </div>
                     </div>
+                    {incident.updates.length > 0 ? (
+                      <ol className="grid gap-3 border-l-2 pl-4">
+                        {incident.updates.map((update) => {
+                          const updateTone = incidentUpdateTones[update.status] ?? incidentUpdateTones.monitoring;
+
+                          return (
+                            <li key={`${update.created_at}-${update.status}`} className="grid gap-1">
+                              <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+                                <span className={cn("inline-flex items-center gap-1.5 font-medium", updateTone.text)}>
+                                  <span className={cn("size-1.5 rounded-full", updateTone.dot)} aria-hidden="true" />
+                                  {t(`updateStatus.${update.status}`)}
+                                </span>
+                                <time dateTime={update.created_at} className="text-muted-foreground">
+                                  {dateTime(update.created_at)}
+                                </time>
+                              </p>
+                              <p className="text-sm break-words whitespace-pre-line text-foreground/90">
+                                {update.message}
+                              </p>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    ) : null}
                   </li>
                 );
               })}

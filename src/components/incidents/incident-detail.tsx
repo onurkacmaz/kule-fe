@@ -7,6 +7,8 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useCan, useSession } from "@/components/app/session-provider";
 import { AcknowledgeDialog } from "@/components/incidents/acknowledge-dialog";
 import { IncidentDuration, IncidentStatusBadge } from "@/components/incidents/incident-bits";
+import { IncidentUpdates } from "@/components/incidents/incident-updates";
+import { RenameIncidentDialog } from "@/components/incidents/rename-incident-dialog";
 import { PageHeader } from "@/components/page-header";
 import { QueryError } from "@/components/query-error";
 import { Button } from "@/components/ui/button";
@@ -85,56 +87,67 @@ export function IncidentDetail({ id }: { id: string }) {
 
   const data = incident.data;
   const acknowledger = organization.users?.find((user) => user.id === data.acknowledged_by);
-  const canAcknowledge = data.status === "open" && !data.acknowledged_at && can("incidents.manage");
+  const canManage = can("incidents.manage");
+  const canAcknowledge = data.status === "open" && !data.acknowledged_at && canManage;
 
   return (
     <>
       <PageHeader
         back={{ href: "/incidents", label: t("title") }}
-        title={data.monitor?.name ?? t("detail.title")}
+        title={data.title ?? data.monitor?.name ?? t("detail.title")}
         meta={
           <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <IncidentStatusBadge status={data.status} />
             <IncidentDuration incident={data} verbose />
           </div>
         }
-        actions={canAcknowledge ? <AcknowledgeDialog incident={data} /> : null}
+        actions={
+          canManage ? (
+            <>
+              <RenameIncidentDialog incident={data} />
+              {canAcknowledge ? <AcknowledgeDialog incident={data} /> : null}
+            </>
+          ) : null
+        }
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("detail.timeline")}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ol>
-              <TimelineItem tone="down" title={t("detail.started")} time={data.started_at}>
-                {data.cause}
-              </TimelineItem>
-              {data.acknowledged_at ? (
-                <TimelineItem
-                  tone="neutral"
-                  title={
-                    acknowledger ? `${t("detail.acknowledgedBy")} · ${acknowledger.name}` : t("detail.acknowledgedBy")
-                  }
-                  time={data.acknowledged_at}
-                  last={data.status === "open"}
-                >
-                  {data.acknowledgement_note ? (
-                    <p className="whitespace-pre-line text-foreground/90">{data.acknowledgement_note}</p>
-                  ) : null}
+        <div className="grid min-w-0 content-start gap-6">
+          <IncidentUpdates incident={data} />
+          <Card>
+            <CardHeader>
+              <CardTitle>{t("detail.timeline")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ol>
+                <TimelineItem tone="down" title={t("detail.started")} time={data.started_at}>
+                  {data.cause}
                 </TimelineItem>
-              ) : null}
-              {data.status === "resolved" ? (
-                <TimelineItem tone="up" title={t("detail.resolved")} time={data.resolved_at} last />
-              ) : !data.acknowledged_at ? (
-                <TimelineItem tone="neutral" title={t("status.open")} last>
-                  {monitor.data ? t("detail.stillDown", { interval: interval(monitor.data.interval_seconds) }) : null}
-                </TimelineItem>
-              ) : null}
-            </ol>
-          </CardContent>
-        </Card>
+                {data.acknowledged_at ? (
+                  <TimelineItem
+                    tone="neutral"
+                    title={
+                      acknowledger ? `${t("detail.acknowledgedBy")} · ${acknowledger.name}` : t("detail.acknowledgedBy")
+                    }
+                    time={data.acknowledged_at}
+                    last={data.status === "open"}
+                  >
+                    {data.acknowledgement_note ? (
+                      <p className="whitespace-pre-line text-foreground/90">{data.acknowledgement_note}</p>
+                    ) : null}
+                  </TimelineItem>
+                ) : null}
+                {data.status === "resolved" ? (
+                  <TimelineItem tone="up" title={t("detail.resolved")} time={data.resolved_at} last />
+                ) : !data.acknowledged_at ? (
+                  <TimelineItem tone="neutral" title={t("status.open")} last>
+                    {monitor.data ? t("detail.stillDown", { interval: interval(monitor.data.interval_seconds) }) : null}
+                  </TimelineItem>
+                ) : null}
+              </ol>
+            </CardContent>
+          </Card>
+        </div>
 
         <Card className="h-fit">
           <CardContent className="grid gap-4">
