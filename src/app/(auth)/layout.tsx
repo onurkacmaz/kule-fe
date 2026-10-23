@@ -1,12 +1,9 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 
 import { Brand } from "@/components/brand";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 
 export default async function AuthLayout({ children }: LayoutProps<"/">) {
-  const t = await getTranslations("common");
-
   return (
     <div className="flex min-h-dvh flex-col bg-muted/40">
       <header className="flex h-16 items-center justify-between px-4 sm:px-6">
@@ -14,7 +11,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
           href="/"
           className="rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
         >
-          <Brand name={t("appName")} />
+          <Brand />
         </Link>
         <div className="flex items-center gap-1">
           <LocaleSwitcher />

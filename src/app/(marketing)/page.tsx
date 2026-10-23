@@ -27,13 +27,13 @@ import { ProductPreview } from "@/components/marketing/product-preview";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { StatusPagePreview } from "@/components/marketing/status-page-preview";
 import { Button } from "@/components/ui/button";
-import { SESSION_COOKIE } from "@/lib/config";
+import { APP_NAME, SESSION_COOKIE } from "@/lib/config";
 import { getPublicPlans } from "@/lib/public-plans";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("marketing.meta");
 
-  return { title: { absolute: t("title") }, description: t("description") };
+  return { title: { absolute: t("title", { app: APP_NAME }) }, description: t("description") };
 }
 
 const FEATURES: { key: "http" | "keyword" | "heartbeat" | "alerts" | "incidents" | "statusPages"; icon: LucideIcon }[] =
@@ -88,7 +88,9 @@ export default async function LandingPage() {
             <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               {t("hero.title")}
             </h1>
-            <p className="max-w-2xl text-lg text-pretty text-muted-foreground">{t("hero.description")}</p>
+            <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
+              {t("hero.description", { app: APP_NAME })}
+            </p>
             <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
               <Button size="lg" asChild>
                 <Link href={signedIn ? "/dashboard" : "/register"}>

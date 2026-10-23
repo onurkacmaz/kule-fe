@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { AuthCard } from "@/components/auth/auth-card";
 import { LoginForm } from "@/components/auth/login-form";
+import { APP_NAME } from "@/lib/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("auth.login");
@@ -22,7 +23,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       description={t("description")}
       footer={
         <>
-          {t("noAccount")}{" "}
+          {t("noAccount", { app: APP_NAME })}{" "}
           <Link href={registerHref} className="font-medium text-foreground underline-offset-4 hover:underline">
             {t("createAccount")}
           </Link>

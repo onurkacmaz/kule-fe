@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { Providers } from "@/components/providers/providers";
+import { APP_NAME } from "@/lib/config";
 
 import "./globals.css";
 
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
 
   return {
-    title: { default: t("appName"), template: `%s · ${t("appName")}` },
+    title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
     description: t("appDescription"),
   };
 }

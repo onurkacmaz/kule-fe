@@ -2,10 +2,10 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { Brand } from "@/components/brand";
+import { APP_NAME } from "@/lib/config";
 
 export async function SiteFooter() {
   const t = await getTranslations("marketing");
-  const tc = await getTranslations("common");
 
   const columns = [
     {
@@ -32,7 +32,7 @@ export async function SiteFooter() {
             href="/"
             className="w-fit rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
           >
-            <Brand name={tc("appName")} />
+            <Brand />
           </Link>
           <p className="text-sm text-pretty text-muted-foreground">{t("footer.tagline")}</p>
         </div>
@@ -53,7 +53,7 @@ export async function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted-foreground sm:px-6">
-          {t("footer.rights", { year: new Date().getFullYear(), app: tc("appName") })}
+          {t("footer.rights", { year: new Date().getFullYear(), app: APP_NAME })}
         </p>
       </div>
     </footer>

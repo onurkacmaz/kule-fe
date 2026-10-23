@@ -6,7 +6,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { AuthCard } from "@/components/auth/auth-card";
 import { InvitationActions } from "@/components/auth/invitation-actions";
 import { Button } from "@/components/ui/button";
-import { SESSION_COOKIE } from "@/lib/config";
+import { APP_NAME, SESSION_COOKIE } from "@/lib/config";
 import { ApiError } from "@/lib/api/errors";
 import { backend } from "@/lib/api/server";
 import type { Envelope, Invitation, User } from "@/lib/api/types";
@@ -85,7 +85,7 @@ export default async function AcceptInvitationPage({ params }: PageProps<"/invit
   }
 
   return (
-    <AuthCard title={t("title", { organization })} description={t("description", { organization })}>
+    <AuthCard title={t("title", { organization })} description={t("description", { organization, app: APP_NAME })}>
       <div className="grid gap-4">
         {invitation.expires_at ? (
           <p className="text-sm text-muted-foreground">

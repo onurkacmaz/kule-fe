@@ -6,6 +6,7 @@ import { UptimeBars } from "@/components/monitors/uptime-bars";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { AutoRefresh } from "@/components/public-status/auto-refresh";
 import type { PublicStatusPage } from "@/lib/api/types";
+import { APP_NAME } from "@/lib/config";
 import { formatDuration, formatUptime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +28,6 @@ const monitorTones = {
 
 export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
   const t = await getTranslations("publicStatus");
-  const tc = await getTranslations("common");
   const unit = await getTranslations("common.time");
   const format = await getFormatter();
   const locale = await getLocale();
@@ -177,7 +177,7 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
           <span>{t("timezone", { timezone: page.timezone })}</span>
           <span className="flex items-center gap-1.5">
             <BrandMark className="size-3.5" />
-            {t("poweredBy", { app: tc("appName") })}
+            {t("poweredBy", { app: APP_NAME })}
           </span>
         </footer>
       </div>

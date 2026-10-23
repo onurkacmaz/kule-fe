@@ -1,6 +1,5 @@
 {
   "common": {
-    "appName": "Uptime Monitor",
     "appDescription": "Monitor your websites, APIs and cron jobs, and publish status pages.",
     "actions": {
       "save": "Save",
@@ -109,7 +108,7 @@
       "submit": "Sign in",
       "submitting": "Signing in…",
       "forgotPassword": "Forgot your password?",
-      "noAccount": "New to Uptime Monitor?",
+      "noAccount": "New to {app}?",
       "createAccount": "Create an account",
       "invalidCredentials": "The email or password is incorrect.",
       "throttled": "Too many attempts. Try again in a minute.",
@@ -170,7 +169,7 @@
     "invitation": {
       "title": "Join {organization}",
       "titleGeneric": "You have been invited",
-      "description": "You were invited to join {organization} on Uptime Monitor.",
+      "description": "You were invited to join {organization} on {app}.",
       "descriptionGeneric": "Sign in, or create an account with the invited email address, to see and accept the invitation.",
       "accept": "Accept invitation",
       "accepting": "Joining…",
@@ -1154,7 +1153,7 @@
   },
   "marketing": {
     "meta": {
-      "title": "Uptime Monitor — website and API monitoring with status pages",
+      "title": "{app} — website and API monitoring with status pages",
       "description": "Check your websites, APIs and cron jobs around the clock, get alerted the moment something breaks, and keep customers informed with a public status page."
     },
     "nav": {
@@ -1177,7 +1176,7 @@
     "hero": {
       "badge": "Public status pages included on every plan",
       "title": "Know it's down before your customers do.",
-      "description": "Uptime Monitor checks your websites, APIs and cron jobs around the clock, alerts your team the moment something breaks, and keeps customers in the loop with a public status page.",
+      "description": "{app} checks your websites, APIs and cron jobs around the clock, alerts your team the moment something breaks, and keeps customers in the loop with a public status page.",
       "primary": "Start monitoring for free",
       "secondary": "See pricing",
       "note": "Free plan, no credit card. Set up in under a minute."

@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 export function BrandMark({ className }: { className?: string }) {
@@ -16,11 +17,11 @@ export function BrandMark({ className }: { className?: string }) {
   );
 }
 
-export function Brand({ name, className }: { name: string; className?: string }) {
+export function Brand({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 font-semibold tracking-tight", className)}>
       <BrandMark />
-      <span>{name}</span>
+      <span>{APP_NAME}</span>
     </span>
   );
 }

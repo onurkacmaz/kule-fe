@@ -16,6 +16,7 @@ import { OrgSwitcher } from "@/components/app/org-switcher";
 import { PlanCard } from "@/components/app/plan-card";
 import { UserMenu } from "@/components/app/user-menu";
 import { BrandMark } from "@/components/brand";
+import { APP_NAME } from "@/lib/config";
 import { useOpenIncidentCount } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +54,6 @@ function NavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void 
 
 export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations("shell");
-  const tc = useTranslations("common");
   const openIncidents = useOpenIncidentCount();
 
   const main: NavItem[] = [
@@ -72,7 +72,7 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
           className="flex items-center gap-2 rounded-md font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50"
         >
           <BrandMark className="size-6" />
-          <span>{tc("appName")}</span>
+          <span>{APP_NAME}</span>
         </Link>
       </div>
       <div className="px-2">
