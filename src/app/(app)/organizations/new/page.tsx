@@ -23,9 +23,9 @@ export default async function NewOrganizationPage() {
   ];
 
   return (
-    <div className="max-w-4xl">
+    <>
       <PageHeader back={{ href: "/dashboard", label: t("back") }} title={t("title")} description={t("description")} />
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <CreateOrganizationForm
           framed
           footerNote={t("footerNote")}
@@ -35,7 +35,7 @@ export default async function NewOrganizationPage() {
             </Button>
           }
         />
-        <aside className="grid gap-5 rounded-xl border border-dashed p-5">
+        <aside className="grid gap-5 rounded-xl border bg-muted/30 p-5">
           <h2 className="text-sm font-medium">{t("asideTitle")}</h2>
           <ul className="grid gap-4">
             {separate.map(({ icon: Icon, title, description }) => (
@@ -53,6 +53,6 @@ export default async function NewOrganizationPage() {
           <p className="border-t pt-4 text-xs text-pretty text-muted-foreground">{t("switchHint")}</p>
         </aside>
       </div>
-    </div>
+    </>
   );
 }
