@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -15,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Subscription, UsageEntry } from "@/lib/api/types";
 import { keys, useMonitoringUsage, useSubscription, useUsage } from "@/lib/queries";
 import { toastError } from "@/lib/toast-error";
@@ -56,6 +58,18 @@ function PlanCard() {
     onError: (error) => toastError(error, tc),
   });
 
+  // Card, invoices and receipts live in the Stripe Customer Portal.
+  const portal = useMutation({
+    mutationFn: () =>
+      api<Envelope<{ url: string }>>("/subscriptions/portal", { method: "POST" }).then((result) => result.data.url),
+    onSuccess: (url) => window.location.assign(url),
+    onError: (error) => {
+      if (error instanceof ApiError && error.status === 404) return toast.error(t("portal.none"));
+      if (error instanceof ApiError && error.status >= 500) return toast.error(t("portal.failed"));
+      toastError(error, tc);
+    },
+  });
+
   if (subscription.isError) {
     return <QueryError error={subscription.error} onRetry={() => subscription.refetch()} />;
   }
@@ -88,6 +102,17 @@ function PlanCard() {
       footerNote={note}
       footer={
         <>
+          {paid ? (
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={portal.isPending || portal.isSuccess}
+              onClick={() => portal.mutate()}
+            >
+              {portal.isPending || portal.isSuccess ? t("portal.opening") : t("portal.action")}
+              <ExternalLinkIcon />
+            </Button>
+          ) : null}
           {paid && !ending ? (
             <Button variant="outline" size="sm" onClick={() => setConfirmCancel(true)}>
               {t("cancel.action")}
