@@ -131,6 +131,8 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
             <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-xs">
               {page.incidents.map((incident) => {
                 const ongoing = incident.resolved_at === null;
+                // Absent while the API runs a version without incident updates.
+                const updates = incident.updates ?? [];
                 const duration = formatDuration(incident.duration_seconds, unit);
 
                 return (
@@ -171,9 +173,9 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
                         </span>
                       </div>
                     </div>
-                    {incident.updates.length > 0 ? (
+                    {updates.length > 0 ? (
                       <ol className="grid gap-3 border-l-2 pl-4">
-                        {incident.updates.map((update) => {
+                        {updates.map((update) => {
                           const updateTone = incidentUpdateTones[update.status] ?? incidentUpdateTones.monitoring;
 
                           return (
