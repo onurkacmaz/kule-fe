@@ -64,6 +64,14 @@ straight to the dashboard.
 request (the API caches it and forgets it when a monitor changes, so outages show at once), and refreshes itself
 every minute while open.
 
+**Feature flags.** Flags come from [Togul](https://togul.io) and are evaluated on this app's server, so
+`TOGUL_API_KEY` never reaches the browser. Each flag is declared with its default in `src/lib/flags.ts`. The
+app, auth and marketing layouts evaluate them all (in the app with `user_id` and `organization_id`, and the
+`locale` everywhere, for targeting) and hand them down: client components read one with
+`useFlag("key")`, server components with `(await getFlags(userId, organizationId))["key"]` from
+`src/lib/flags-server.ts`. Results are cached for 30 seconds. A flag that is off, missing, of another type or
+cannot be evaluated within 1.5 seconds keeps its default, and without `TOGUL_API_KEY` every flag does.
+
 **Translations.** Messages are in `messages/en.json` and `messages/tr.json`, typed through
 `src/global.d.ts`. A test checks that both files have the same keys and the same ICU arguments. The
 language comes from the `NEXT_LOCALE` cookie or the browser; times are shown in the browser's time zone.
@@ -94,7 +102,8 @@ environment's deploy hook once lint, typecheck, tests and the build passed; a re
    deployed twice (and not before CI).
 2. Add the URL as the `LARAVEL_CLOUD_DEPLOY_HOOK` repository secret. Without it the job fails, so a missed
    deployment shows.
-3. Set `BACKEND_URL` to the API's address, and `NEXT_PUBLIC_APP_NAME` to the product name (the same as the
+3. Set `BACKEND_URL` to the API's address, `TOGUL_API_KEY` and `TOGUL_ENVIRONMENT` (`production`) for the
+   feature flags, and `NEXT_PUBLIC_APP_NAME` to the product name (the same as the
    API's `APP_NAME`). The name is read at build time, so changing it needs a new build. Build with `npm ci && npm run build`, start with `npm run start`.
 
 ## Notes for the API
