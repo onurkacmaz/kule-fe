@@ -20,7 +20,7 @@ export async function SiteHeader({ signedIn }: { signedIn: boolean }) {
         <Link
           href="/"
           aria-label={t("home")}
-          className="rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="flex items-center rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           <Brand />
         </Link>
