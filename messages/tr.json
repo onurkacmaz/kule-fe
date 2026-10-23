@@ -580,7 +580,8 @@
       "monitoring": "İzleniyor",
       "resolved": "Çözüldü"
     },
-    "affects": "Etkilenen: {monitor}"
+    "affects": "Etkilenen: {monitor}",
+    "earlierUpdates": "{count, plural, other {# önceki güncellemeyi göster}}"
   },
   "settings": {
     "title": "Ayarlar",
@@ -1182,11 +1183,22 @@
       "nameRequired": "Bir ad girin.",
       "about": "Açıklama",
       "aboutHelp": "İsteğe bağlı.",
+      "aboutPlaceholder": "Bu organizasyon ne için?",
       "submit": "Organizasyon oluştur"
     },
     "new": {
       "title": "Yeni organizasyon",
-      "description": "Her organizasyonun kendi monitörleri, üyeleri ve planı olur. Ücretsiz planla başlar."
+      "description": "Müşterileri, ürünleri veya ekipleri birbirinden ayrı tutun.",
+      "back": "Panel",
+      "footerNote": "Ücretsiz planla başlar. İstediğiniz zaman yükseltebilirsiniz.",
+      "asideTitle": "Her organizasyonun kendine ait",
+      "monitorsTitle": "Monitörleri ve durum sayfaları",
+      "monitorsDescription": "Kontroller, olaylar, uyarılar ve herkese açık sayfalar organizasyonun içinde kalır.",
+      "membersTitle": "Üyeleri ve rolleri",
+      "membersDescription": "Oluşturduktan sonra ekibinizi davet edin. Bir hesap birden fazla organizasyona üye olabilir.",
+      "planTitle": "Planı ve faturası",
+      "planDescription": "Her organizasyonun kendi aboneliği ve limitleri vardır.",
+      "switchHint": "Organizasyonlar arasında kenar çubuğunun üstündeki menüden geçiş yapabilirsiniz."
     },
     "onboarding": {
       "title": "Hoş geldiniz, {name}",

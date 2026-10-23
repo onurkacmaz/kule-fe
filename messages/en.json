@@ -580,7 +580,8 @@
       "monitoring": "Monitoring",
       "resolved": "Resolved"
     },
-    "affects": "Affects {monitor}"
+    "affects": "Affects {monitor}",
+    "earlierUpdates": "{count, plural, one {Show # earlier update} other {Show # earlier updates}}"
   },
   "settings": {
     "title": "Settings",
@@ -1182,11 +1183,22 @@
       "nameRequired": "Enter a name.",
       "about": "Description",
       "aboutHelp": "Optional.",
+      "aboutPlaceholder": "What is this organization for?",
       "submit": "Create organization"
     },
     "new": {
       "title": "New organization",
-      "description": "Each organization has its own monitors, members and plan. It starts on the Free plan."
+      "description": "Keep clients, products or teams apart.",
+      "back": "Dashboard",
+      "footerNote": "It starts on the Free plan. You can upgrade it at any time.",
+      "asideTitle": "Each organization has its own",
+      "monitorsTitle": "Monitors and status pages",
+      "monitorsDescription": "Checks, incidents, alerts and public pages stay inside the organization.",
+      "membersTitle": "Members and roles",
+      "membersDescription": "Invite your team once it is created. One account can belong to several organizations.",
+      "planTitle": "Plan and billing",
+      "planDescription": "Each organization has its own subscription and limits.",
+      "switchHint": "Switch between organizations from the menu at the top of the sidebar."
     },
     "onboarding": {
       "title": "Welcome, {name}",
