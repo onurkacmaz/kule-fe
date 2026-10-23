@@ -30,7 +30,13 @@ export async function Customers() {
               key={customer.key}
               className="grid content-start gap-5 rounded-2xl border bg-background p-6 shadow-xs sm:grid-cols-[auto_1fr] sm:gap-6 sm:p-8"
             >
-              <Image src={customer.logo} alt="" width={48} height={48} className="size-12 rounded-xl" />
+              <Image
+                src={customer.logo}
+                alt=""
+                width={48}
+                height={48}
+                className="size-12 rounded-xl ring-1 ring-border"
+              />
               <div className="grid gap-4">
                 <div className="grid gap-1">
                   <h3 className="text-lg font-semibold">{customer.name}</h3>
