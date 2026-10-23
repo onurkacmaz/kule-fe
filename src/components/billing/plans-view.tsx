@@ -140,6 +140,7 @@ export function PlansView() {
         <div className="grid gap-4 md:grid-cols-2 lg:max-w-4xl">
           {shown.map((plan) => {
             const current = currentPlan?.id === plan.id;
+            const comingSoon = plan.coming_soon === true && !current;
             const pending = subscribe.isPending && subscribe.variables?.id === plan.id;
 
             return (
@@ -156,9 +157,9 @@ export function PlansView() {
                     <h2 id={`plan-${plan.id}`} className="text-lg font-semibold tracking-tight">
                       {displayName(plan)}
                     </h2>
-                    {current ? (
+                    {current || comingSoon ? (
                       <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                        {t("plans.current")}
+                        {current ? t("plans.current") : t("plans.comingSoon")}
                       </span>
                     ) : null}
                   </div>
@@ -173,15 +174,17 @@ export function PlansView() {
                 </p>
                 <PlanFeatures plan={plan} className="flex-1" />
                 <Button
-                  variant={current ? "outline" : "default"}
-                  disabled={current || !isAdmin || subscribe.isPending}
+                  variant={current || comingSoon ? "outline" : "default"}
+                  disabled={current || comingSoon || !isAdmin || subscribe.isPending}
                   onClick={() => choose(plan)}
                 >
                   {current
                     ? t("plans.current")
-                    : pending
-                      ? t("plans.redirecting")
-                      : t("plans.choose", { plan: displayName(plan) })}
+                    : comingSoon
+                      ? t("plans.comingSoon")
+                      : pending
+                        ? t("plans.redirecting")
+                        : t("plans.choose", { plan: displayName(plan) })}
                 </Button>
               </section>
             );

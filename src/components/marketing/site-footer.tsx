@@ -22,11 +22,20 @@ export async function SiteFooter() {
         { href: "/register", label: t("footer.createAccount") },
       ],
     },
+    {
+      title: t("footer.legal"),
+      links: [
+        { href: "/terms", label: t("footer.terms") },
+        { href: "/privacy", label: t("footer.privacy") },
+        { href: "/refunds", label: t("footer.refunds") },
+        { href: "/contact", label: t("footer.contact") },
+      ],
+    },
   ];
 
   return (
     <footer className="border-t bg-muted/30">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto_auto] md:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto_auto_auto] md:gap-16">
         <div className="grid max-w-xs content-start gap-3">
           <Link
             href="/"

@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -87,6 +88,20 @@ export function RegisterForm({ next }: { next?: string }) {
       <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? t("register.submitting") : t("register.submit")}
       </Button>
+      <p className="text-center text-xs text-pretty text-muted-foreground">
+        {t.rich("register.agreement", {
+          terms: (chunks) => (
+            <Link href="/terms" className="underline underline-offset-4 hover:text-foreground">
+              {chunks}
+            </Link>
+          ),
+          privacy: (chunks) => (
+            <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
     </form>
   );
 }

@@ -14,3 +14,13 @@ export const CHALLENGE_COOKIE = "um_2fa";
 export const ORGANIZATION_COOKIE = "um_org";
 
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
+
+/**
+ * Who runs the service, shown on the legal and contact pages. Set them at
+ * build time; a detail left empty is left out of the pages.
+ */
+export const LEGAL = {
+  company: process.env.NEXT_PUBLIC_LEGAL_COMPANY?.trim() || APP_NAME,
+  address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS?.trim() || "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
+};
