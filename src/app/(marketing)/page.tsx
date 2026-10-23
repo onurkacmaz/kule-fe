@@ -21,6 +21,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { CallToAction } from "@/components/marketing/call-to-action";
+import { Customers } from "@/components/marketing/customers";
 import { Faq } from "@/components/marketing/faq";
 import { PricingTable } from "@/components/marketing/pricing-table";
 import { ProductPreview } from "@/components/marketing/product-preview";
@@ -172,6 +173,8 @@ export default async function LandingPage() {
           <StatusPagePreview />
         </div>
       </section>
+
+      <Customers />
 
       {/* Teams */}
       <section aria-labelledby="teams" className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24">
