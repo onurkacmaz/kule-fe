@@ -14,7 +14,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
         <header className="flex h-16 items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            className="rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="flex items-center rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             <Brand />
           </Link>

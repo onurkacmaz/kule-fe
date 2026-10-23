@@ -8,10 +8,9 @@ import { useState } from "react";
 import { AppSidebar } from "@/components/app/app-sidebar";
 import { useSession } from "@/components/app/session-provider";
 import { ResendVerificationButton } from "@/components/auth/resend-verification-button";
-import { BrandMark } from "@/components/brand";
+import { BrandMark, Wordmark } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import { APP_NAME } from "@/lib/config";
 
 function VerifyEmailBanner() {
   const t = useTranslations("shell.verifyBanner");
@@ -45,9 +44,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Button variant="ghost" size="icon-sm" onClick={() => setOpen(true)} aria-label={t("mobileMenu")}>
             <MenuIcon />
           </Button>
-          <Link href="/dashboard" className="flex items-center gap-2 font-semibold tracking-tight">
+          <Link href="/dashboard" className="flex items-center gap-2">
             <BrandMark className="size-6" />
-            {APP_NAME}
+            <Wordmark className="text-lg" />
           </Link>
         </header>
         <Sheet open={open} onOpenChange={setOpen}>

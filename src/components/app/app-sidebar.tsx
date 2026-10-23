@@ -15,8 +15,7 @@ import { useTranslations } from "next-intl";
 import { OrgSwitcher } from "@/components/app/org-switcher";
 import { PlanCard } from "@/components/app/plan-card";
 import { UserMenu } from "@/components/app/user-menu";
-import { BrandMark } from "@/components/brand";
-import { APP_NAME } from "@/lib/config";
+import { BrandMark, Wordmark } from "@/components/brand";
 import { useOpenIncidentCount } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -69,10 +68,10 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/dashboard"
           onClick={onNavigate}
-          className="flex items-center gap-2 rounded-md font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50"
+          className="flex items-center gap-2 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50"
         >
           <BrandMark className="size-6" />
-          <span>{APP_NAME}</span>
+          <Wordmark className="text-lg" />
         </Link>
       </div>
       <div className="px-2">
