@@ -136,7 +136,8 @@
       "haveAccount": "Zaten hesabınız var mı?",
       "signIn": "Giriş yapın",
       "passwordHint": "En az 8 karakter.",
-      "emailTaken": "Bu e-posta adresiyle kayıtlı bir hesap zaten var."
+      "emailTaken": "Bu e-posta adresiyle kayıtlı bir hesap zaten var.",
+      "agreement": "Hesap oluşturarak <terms>Kullanım Koşulları</terms>'nı ve <privacy>Gizlilik Politikası</privacy>'nı kabul etmiş olursunuz."
     },
     "forgotPassword": {
       "title": "Şifrenizi sıfırlayın",
@@ -814,7 +815,8 @@
       "downgradeDescription": "Yeni planın sınırlarını aşan monitörler en yeniden başlayarak duraklatılır, alt sınırın altındaki kontrol aralıkları yükseltilir. Hiçbir şey silinmez; eski plana dönünce yeniden başlatabilirsiniz.",
       "downgradeConfirm": "Planı değiştir",
       "scheduled": "Ödediğiniz dönemin sonuna kadar planınız sürer, ardından Ücretsiz plana geçersiniz.",
-      "downgradeScheduled": "Ödediğiniz dönemin sonuna kadar planınız sürer. Ardından ücretsiz planın sınırlarını aşan monitörler en yeniden başlayarak duraklatılır ve en kısa aralığın altındaki kontrol aralıkları yükseltilir. Hiçbir şey silinmez; yeniden yükselttiğinizde devam ederler."
+      "downgradeScheduled": "Ödediğiniz dönemin sonuna kadar planınız sürer. Ardından ücretsiz planın sınırlarını aşan monitörler en yeniden başlayarak duraklatılır ve en kısa aralığın altındaki kontrol aralıkları yükseltilir. Hiçbir şey silinmez; yeniden yükselttiğinizde devam ederler.",
+      "comingSoon": "Yakında"
     },
     "checkout": {
       "successTitle": "Plan güncellendi",
@@ -1237,7 +1239,12 @@
       "product": "Ürün",
       "account": "Hesap",
       "createAccount": "Hesap oluştur",
-      "rights": "© {year} {app}. Tüm hakları saklıdır."
+      "rights": "© {year} {app}. Tüm hakları saklıdır.",
+      "legal": "Yasal",
+      "terms": "Kullanım Koşulları",
+      "privacy": "Gizlilik Politikası",
+      "refunds": "İade ve İptal",
+      "contact": "İletişim"
     },
     "hero": {
       "badge": "Her planda herkese açık durum sayfası",
@@ -1399,7 +1406,9 @@
       "choose": "Plan seç",
       "unavailable": "Fiyatlar şu anda yüklenemedi. Yine de hesap oluşturup ücretsiz planla başlayabilirsiniz.",
       "note": "Fiyatlara vergiler dahil değildir. Ücretli planlar Stripe üzerinden güvenle faturalanır; istediğiniz zaman iptal edebilirsiniz.",
-      "seeAll": "Tüm planları karşılaştır"
+      "seeAll": "Tüm planları karşılaştır",
+      "comingSoon": "Yakında",
+      "comingSoonNote": "Ödemeler çok yakında açılıyor"
     },
     "faq": {
       "title": "Sıkça sorulan sorular",
@@ -1486,6 +1495,185 @@
     "pricingPage": {
       "title": "Fiyatlar",
       "description": "Ücretsiz başlayın. Daha fazla izleyiciye, daha sık kontrole ya da kendi markanıza ihtiyaç duyduğunuzda yükseltin."
+    }
+  },
+  "legal": {
+    "updated": "Son güncelleme: {date}",
+    "updatedDate": "23 Ekim 2026",
+    "terms": {
+      "title": "Kullanım Koşulları",
+      "description": "Hizmeti kullanırken geçerli olan koşullar.",
+      "intro": "Bu koşullar, {company} tarafından sunulan çalışırlık izleme, uyarı ve durum sayfası hizmetinin (\"Hizmet\") kullanımını düzenler. Hesap oluşturarak ya da Hizmeti kullanarak bu koşulları kabul etmiş olursunuz.",
+      "sections": {
+        "service": {
+          "title": "Hizmet",
+          "paragraphs": {
+            "p1": "Hizmet; web sitelerinizi, API'lerinizi ve zamanlanmış görevlerinizi belirlediğiniz aralıklarla kontrol eder, sorun algıladığında seçtiğiniz kanallardan uyarı gönderir ve ziyaretçilerinize açık durum sayfaları yayınlamanızı sağlar.",
+            "p2": "Hizmetin özellikleri zaman içinde geliştirilebilir veya değiştirilebilir. Ücretli bir planın temel özelliklerini kaldıran bir değişikliği önceden duyururuz."
+          }
+        },
+        "accounts": {
+          "title": "Hesaplar ve organizasyonlar",
+          "paragraphs": {
+            "p1": "Hesap oluştururken doğru bilgi vermeli ve giriş bilgilerinizi güvende tutmalısınız. Hesabınız üzerinden yapılan işlemlerden siz sorumlusunuz; iki adımlı doğrulamayı açmanızı öneririz.",
+            "p2": "Bir organizasyonun sahibi ve yöneticileri, organizasyona üye davet etmekten, planı yönetmekten ve organizasyon adına yapılan kullanımdan sorumludur."
+          }
+        },
+        "billing": {
+          "title": "Planlar, ödeme ve yenileme",
+          "paragraphs": {
+            "p1": "Ücretsiz plan süresiz olarak ücretsizdir. Ücretli planlar, fiyat sayfasında gösterilen tutar ve para birimiyle aylık ya da yıllık olarak peşin faturalanır. Ödemeler Stripe üzerinden alınır; kart bilgileriniz bizim sunucularımızda saklanmaz.",
+            "p2": "Ücretli abonelikler, siz iptal edene kadar her dönemin sonunda otomatik olarak yenilenir. Deneme süresi sunulan planlarda deneme bitmeden iptal ederseniz ücret alınmaz; aksi halde deneme sonunda ilk dönem faturalanır.",
+            "p3": "Fiyatlara, aksi belirtilmedikçe vergiler dahil değildir. Fiyat değişikliklerini en az 30 gün önceden e-postayla bildiririz; yeni fiyat bir sonraki yenilemeden itibaren geçerli olur.",
+            "p4": "Plan yükseltmelerinde kalan süre orantılı olarak hesaplanır. Ücretsiz plana geçiş, ödediğiniz dönemin sonunda gerçekleşir. İptal ve iadeler İade ve İptal Politikası'nda açıklanmıştır."
+          }
+        },
+        "use": {
+          "title": "Kabul edilebilir kullanım",
+          "paragraphs": {
+            "p1": "Hizmeti yalnızca size ait olan ya da izlemeye yetkili olduğunuz adresleri izlemek için kullanabilirsiniz. Hizmeti üçüncü kişilere aşırı yük bindirmek, saldırı veya tarama yapmak, yasa dışı ya da başkalarının haklarını ihlal eden içerik yayınlamak için kullanamazsınız.",
+            "p2": "Bu kuralları ihlal eden kullanımı durdurma, ilgili monitörleri duraklatma ya da hesabı askıya alma hakkımız saklıdır."
+          }
+        },
+        "availability": {
+          "title": "Hizmetin sürekliliği",
+          "paragraphs": {
+            "p1": "Hizmeti kesintisiz ve doğru çalıştırmak için makul özeni gösteririz; ancak hiçbir izleme sisteminin her kesintiyi anında yakalayacağını garanti edemeyiz. Kontroller ağ koşullarından, üçüncü taraf servislerden ve bakım çalışmalarından etkilenebilir.",
+            "p2": "Ayrı bir yazılı sözleşmede belirtilmedikçe Hizmet için bir çalışırlık taahhüdü (SLA) verilmez."
+          }
+        },
+        "data": {
+          "title": "Verileriniz",
+          "paragraphs": {
+            "p1": "Hizmete eklediğiniz monitörler, olaylar, durum sayfaları ve diğer içerikler size aittir. Bunları yalnızca Hizmeti sunmak için işleriz. Kişisel verilerin nasıl işlendiği Gizlilik Politikası'nda açıklanmıştır.",
+            "p2": "Verilerinizi istediğiniz zaman ayarlardan dışa aktarabilir, hesabınızı ve organizasyonunuzu silebilirsiniz."
+          }
+        },
+        "termination": {
+          "title": "Fesih",
+          "paragraphs": {
+            "p1": "Hesabınızı istediğiniz zaman silebilir ya da aboneliğinizi iptal edebilirsiniz. Bu koşulları ciddi biçimde ihlal etmeniz veya ödemenin alınamaması halinde hesabınızı askıya alabilir ya da kapatabiliriz."
+          }
+        },
+        "liability": {
+          "title": "Sorumluluğun sınırlandırılması",
+          "paragraphs": {
+            "p1": "Yasaların izin verdiği ölçüde, Hizmetin kullanımından ya da kullanılamamasından doğan dolaylı zararlardan, kâr veya veri kaybından sorumlu değiliz. Herhangi bir talepte toplam sorumluluğumuz, talepten önceki 12 ayda Hizmet için ödediğiniz tutarla sınırlıdır.",
+            "p2": "Bu sınırlama, yürürlükteki mevzuat gereği sınırlandırılamayan haklarınızı etkilemez."
+          }
+        },
+        "changes": {
+          "title": "Koşullardaki değişiklikler",
+          "paragraphs": {
+            "p1": "Bu koşulları güncelleyebiliriz. Önemli değişiklikleri yürürlüğe girmeden önce e-posta veya uygulama içi bildirimle duyururuz. Değişiklikten sonra Hizmeti kullanmaya devam etmeniz, güncel koşulları kabul ettiğiniz anlamına gelir."
+          }
+        }
+      }
+    },
+    "privacy": {
+      "title": "Gizlilik Politikası",
+      "description": "Hangi verileri neden topladığımız ve nasıl koruduğumuz.",
+      "intro": "Bu politika, {company} olarak Hizmeti kullanırken hangi kişisel verileri topladığımızı, neden işlediğimizi ve haklarınızı nasıl kullanabileceğinizi açıklar.",
+      "sections": {
+        "collect": {
+          "title": "Topladığımız veriler",
+          "paragraphs": {
+            "p1": "Hesap bilgileri: adınız, e-posta adresiniz, şifrenizin geri döndürülemez özeti ve iki adımlı doğrulama ayarlarınız.",
+            "p2": "Organizasyon ve kullanım verileri: organizasyon adı, üyeler ve rolleri, izlediğiniz adresler, kontrol sonuçları, olaylar, durum sayfaları, bildirim kanalları ve denetim kayıtları.",
+            "p3": "Fatura bilgileri: ücretli planlarda ödeme Stripe tarafından alınır. Kart numaranızı biz görmeyiz ve saklamayız; yalnızca Stripe müşteri kimliği, kartın türü ve son dört hanesi gibi bilgileri tutarız.",
+            "p4": "Teknik veriler: güvenlik ve hata ayıklama için IP adresi, tarayıcı bilgisi ve istek kayıtları."
+          }
+        },
+        "use": {
+          "title": "Verileri neden kullanıyoruz",
+          "paragraphs": {
+            "p1": "Verilerinizi Hizmeti sunmak, kontrolleri çalıştırıp uyarı göndermek, aboneliğinizi faturalamak, hesabınızı güvende tutmak, destek vermek ve Hizmetle ilgili zorunlu bildirimleri iletmek için kullanırız.",
+            "p2": "Verilerinizi satmayız ve reklam amacıyla kullanmayız."
+          }
+        },
+        "processors": {
+          "title": "Hizmet sağlayıcılar",
+          "paragraphs": {
+            "p1": "Hizmeti sunabilmek için verilerin bir kısmını, yalnızca bu amaçla ve sözleşmeyle bağlı olarak çalıştığımız sağlayıcılarla paylaşırız: ödemeler için Stripe, e-posta gönderimi için e-posta sağlayıcımız ve altyapı için barındırma sağlayıcımız.",
+            "p2": "Bu sağlayıcıların bazıları verileri Türkiye ya da Avrupa Ekonomik Alanı dışında işleyebilir; bu aktarımlar yürürlükteki mevzuatın öngördüğü güvencelerle yapılır."
+          }
+        },
+        "cookies": {
+          "title": "Çerezler",
+          "paragraphs": {
+            "p1": "Yalnızca oturumunuzu, seçtiğiniz organizasyonu ve dil tercihinizi hatırlamak için zorunlu çerezler kullanırız. Reklam veya üçüncü taraf izleme çerezi kullanmayız."
+          }
+        },
+        "retention": {
+          "title": "Saklama süresi",
+          "paragraphs": {
+            "p1": "Verilerinizi hesabınız açık olduğu sürece saklarız. Hesabınızı sildiğinizde kişisel verileriniz silinir ya da anonimleştirilir; yasal yükümlülükler gereği tutulması gereken fatura kayıtları ilgili süre boyunca saklanır."
+          }
+        },
+        "rights": {
+          "title": "Haklarınız",
+          "paragraphs": {
+            "p1": "KVKK ve GDPR kapsamında verilerinize erişme, düzeltilmesini, silinmesini veya taşınmasını isteme ve işlenmesine itiraz etme haklarına sahipsiniz.",
+            "p2": "Verilerinizi ayarlardaki gizlilik bölümünden dışa aktarabilir ve hesabınızı silebilirsiniz. Diğer talepleriniz için aşağıdaki iletişim bilgilerinden bize ulaşabilirsiniz."
+          }
+        },
+        "security": {
+          "title": "Güvenlik",
+          "paragraphs": {
+            "p1": "Veriler aktarım sırasında şifrelenir; şifreler geri döndürülemez biçimde saklanır, iki adımlı doğrulama ve denetim kayıtları sunulur. Hiçbir sistem tamamen güvenli olmasa da verilerinizi korumak için makul teknik ve idari önlemleri alırız."
+          }
+        }
+      }
+    },
+    "refunds": {
+      "title": "İade ve İptal Politikası",
+      "description": "Aboneliğinizi nasıl iptal edeceğiniz ve hangi durumlarda iade yapıldığı.",
+      "intro": "Bu politika, {company} ücretli planlarının iptalini ve iadelerini açıklar. Ücretsiz plan için ödeme alınmaz.",
+      "sections": {
+        "cancel": {
+          "title": "İptal",
+          "paragraphs": {
+            "p1": "Aboneliğinizi istediğiniz zaman, uygulamadaki Faturalama sayfasından ya da oradan açılan Stripe müşteri portalından iptal edebilirsiniz. İptal için bize yazmanız gerekmez.",
+            "p2": "İptal ettiğinizde ücretli planınız, ödediğiniz dönemin sonuna kadar kullanılabilir kalır; dönem sonunda Ücretsiz plana geçersiniz ve yeniden ücret alınmaz."
+          }
+        },
+        "trial": {
+          "title": "Deneme süresi",
+          "paragraphs": {
+            "p1": "Deneme süresi sunulan planlarda, deneme bitmeden iptal ederseniz hiçbir ücret alınmaz. Deneme her organizasyon için bir kez kullanılabilir."
+          }
+        },
+        "refunds": {
+          "title": "İadeler",
+          "paragraphs": {
+            "p1": "Abonelikler peşin faturalanır. Kullanılmayan süre için kısmi iade yapılmaz; iptal, bir sonraki yenilemeyi durdurur.",
+            "p2": "Hatalı ya da mükerrer bir ödeme alındıysa, ödeme tarihinden itibaren 14 gün içinde bize yazmanız halinde tutarın tamamını iade ederiz.",
+            "p3": "Hizmetin bizden kaynaklanan uzun süreli bir kesinti nedeniyle kullanılamadığı durumlarda, etkilenen süre için orantılı iade veya kredi talebinizi değerlendiririz."
+          }
+        },
+        "changes": {
+          "title": "Plan değişiklikleri",
+          "paragraphs": {
+            "p1": "Daha yüksek bir plana geçtiğinizde kalan süre orantılı olarak hesaplanır ve fark faturalanır. Daha düşük bir plana veya Ücretsiz plana geçiş, ödediğiniz dönemin sonunda gerçekleşir."
+          }
+        },
+        "process": {
+          "title": "İade süreci",
+          "paragraphs": {
+            "p1": "Onaylanan iadeler, ödemenin yapıldığı karta Stripe üzerinden yapılır. Tutarın hesabınıza yansıması bankanıza bağlı olarak 5–10 iş günü sürebilir.",
+            "p2": "Tüketici olarak yürürlükteki mevzuattan doğan haklarınız bu politikadan etkilenmez."
+          }
+        }
+      }
+    },
+    "contact": {
+      "title": "İletişim",
+      "description": "Destek, fatura ve yasal konular için bize ulaşın.",
+      "body": "Hesabınız, faturanız, iade talepleriniz veya kişisel verilerinizle ilgili sorularınız için bize e-postayla ulaşabilirsiniz. İş günlerinde genellikle bir gün içinde yanıt veririz.",
+      "detailsTitle": "İletişim bilgileri",
+      "company": "Şirket",
+      "address": "Adres",
+      "email": "E-posta"
     }
   }
 }

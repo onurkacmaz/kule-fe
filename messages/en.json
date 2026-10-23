@@ -136,7 +136,8 @@
       "haveAccount": "Already have an account?",
       "signIn": "Sign in",
       "passwordHint": "At least 8 characters.",
-      "emailTaken": "An account with this email already exists."
+      "emailTaken": "An account with this email already exists.",
+      "agreement": "By creating an account, you agree to the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>."
     },
     "forgotPassword": {
       "title": "Reset your password",
@@ -814,7 +815,8 @@
       "downgradeDescription": "Monitors above the new plan's limits are paused, newest first, and check intervals below its minimum are raised. Nothing is deleted; switch back to resume them.",
       "downgradeConfirm": "Switch plan",
       "scheduled": "You keep your plan until the end of the period you paid for, then switch to Free.",
-      "downgradeScheduled": "You keep your plan until the end of the period you paid for. Then monitors above the free plan's limits are paused, newest first, and check intervals below its minimum are raised. Nothing is deleted; upgrade again to resume them."
+      "downgradeScheduled": "You keep your plan until the end of the period you paid for. Then monitors above the free plan's limits are paused, newest first, and check intervals below its minimum are raised. Nothing is deleted; upgrade again to resume them.",
+      "comingSoon": "Coming soon"
     },
     "checkout": {
       "successTitle": "Plan updated",
@@ -1237,7 +1239,12 @@
       "product": "Product",
       "account": "Account",
       "createAccount": "Create an account",
-      "rights": "© {year} {app}. All rights reserved."
+      "rights": "© {year} {app}. All rights reserved.",
+      "legal": "Legal",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "refunds": "Refunds and cancellation",
+      "contact": "Contact"
     },
     "hero": {
       "badge": "Public status pages included on every plan",
@@ -1399,7 +1406,9 @@
       "choose": "Choose a plan",
       "unavailable": "Prices could not be loaded right now. You can still create an account and start on the free plan.",
       "note": "Prices exclude taxes. Paid plans are billed securely through Stripe; cancel any time.",
-      "seeAll": "Compare all plans"
+      "seeAll": "Compare all plans",
+      "comingSoon": "Coming soon",
+      "comingSoonNote": "Payments open soon"
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -1486,6 +1495,185 @@
     "pricingPage": {
       "title": "Pricing",
       "description": "Start for free. Upgrade when you need more monitors, faster checks or your own branding."
+    }
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "updatedDate": "October 23, 2026",
+    "terms": {
+      "title": "Terms of Service",
+      "description": "The terms that apply when you use the service.",
+      "intro": "These terms govern your use of the uptime monitoring, alerting and status page service provided by {company} (the \"Service\"). By creating an account or using the Service, you agree to them.",
+      "sections": {
+        "service": {
+          "title": "The Service",
+          "paragraphs": {
+            "p1": "The Service checks your websites, APIs and scheduled jobs at the intervals you choose, alerts you through the channels you pick when something goes wrong, and lets you publish status pages for your visitors.",
+            "p2": "We may improve or change features over time. We announce in advance any change that removes a core feature of a paid plan."
+          }
+        },
+        "accounts": {
+          "title": "Accounts and organizations",
+          "paragraphs": {
+            "p1": "You must give accurate information when you sign up and keep your credentials safe. You are responsible for what happens under your account; we recommend turning on two-factor authentication.",
+            "p2": "The owner and admins of an organization are responsible for inviting members, managing the plan and the use made on behalf of the organization."
+          }
+        },
+        "billing": {
+          "title": "Plans, payment and renewal",
+          "paragraphs": {
+            "p1": "The free plan is free forever. Paid plans are billed in advance, monthly or yearly, at the price and in the currency shown on the pricing page. Payments are processed by Stripe; your card details are never stored on our servers.",
+            "p2": "Paid subscriptions renew automatically at the end of each period until you cancel. On plans with a trial, you are not charged if you cancel before the trial ends; otherwise the first period is billed when the trial ends.",
+            "p3": "Unless stated otherwise, prices exclude taxes. We give at least 30 days' notice of a price change by e-mail; the new price applies from your next renewal.",
+            "p4": "Upgrades are prorated for the remaining time. Moving to the free plan takes effect at the end of the period you paid for. Cancellations and refunds are covered by the Refund and Cancellation Policy."
+          }
+        },
+        "use": {
+          "title": "Acceptable use",
+          "paragraphs": {
+            "p1": "You may only monitor addresses you own or are authorized to monitor. You may not use the Service to overload, attack or scan third parties, or to publish unlawful content or content that infringes the rights of others.",
+            "p2": "We may stop such use, pause the monitors involved or suspend the account."
+          }
+        },
+        "availability": {
+          "title": "Availability",
+          "paragraphs": {
+            "p1": "We take reasonable care to keep the Service running and accurate, but no monitoring system can promise to catch every outage instantly. Checks can be affected by network conditions, third-party services and maintenance.",
+            "p2": "Unless agreed in a separate written contract, the Service comes without an uptime commitment (SLA)."
+          }
+        },
+        "data": {
+          "title": "Your data",
+          "paragraphs": {
+            "p1": "The monitors, incidents, status pages and other content you add belong to you. We process them only to provide the Service. How personal data is handled is described in the Privacy Policy.",
+            "p2": "You can export your data from the settings and delete your account and organization at any time."
+          }
+        },
+        "termination": {
+          "title": "Termination",
+          "paragraphs": {
+            "p1": "You can delete your account or cancel your subscription at any time. We may suspend or close an account for a serious breach of these terms or when payment cannot be collected."
+          }
+        },
+        "liability": {
+          "title": "Limitation of liability",
+          "paragraphs": {
+            "p1": "To the extent permitted by law, we are not liable for indirect damages, lost profits or lost data arising from the use of, or inability to use, the Service. Our total liability for any claim is limited to the amount you paid for the Service in the 12 months before the claim.",
+            "p2": "This limitation does not affect rights that cannot be limited under applicable law."
+          }
+        },
+        "changes": {
+          "title": "Changes to these terms",
+          "paragraphs": {
+            "p1": "We may update these terms. We announce material changes by e-mail or in the app before they take effect. Continuing to use the Service after a change means you accept the updated terms."
+          }
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "What data we collect, why, and how we protect it.",
+      "intro": "This policy explains what personal data {company} collects when you use the Service, why we process it, and how you can exercise your rights.",
+      "sections": {
+        "collect": {
+          "title": "Data we collect",
+          "paragraphs": {
+            "p1": "Account data: your name, e-mail address, a one-way hash of your password and your two-factor authentication settings.",
+            "p2": "Organization and usage data: organization name, members and their roles, the addresses you monitor, check results, incidents, status pages, notification channels and audit logs.",
+            "p3": "Billing data: payments for paid plans are taken by Stripe. We never see or store your card number; we keep only details such as the Stripe customer ID, the card brand and its last four digits.",
+            "p4": "Technical data: IP address, browser details and request logs, for security and troubleshooting."
+          }
+        },
+        "use": {
+          "title": "Why we use it",
+          "paragraphs": {
+            "p1": "We use your data to provide the Service, run checks and send alerts, bill your subscription, keep your account secure, give support and send essential notices about the Service.",
+            "p2": "We do not sell your data or use it for advertising."
+          }
+        },
+        "processors": {
+          "title": "Service providers",
+          "paragraphs": {
+            "p1": "To run the Service we share some data, only for that purpose and under contract, with the providers we rely on: Stripe for payments, our e-mail provider for sending e-mails, and our hosting provider for infrastructure.",
+            "p2": "Some of these providers may process data outside Türkiye or the European Economic Area; such transfers are made with the safeguards applicable law requires."
+          }
+        },
+        "cookies": {
+          "title": "Cookies",
+          "paragraphs": {
+            "p1": "We only use essential cookies, to remember your session, the organization you work in and your language. We use no advertising or third-party tracking cookies."
+          }
+        },
+        "retention": {
+          "title": "Retention",
+          "paragraphs": {
+            "p1": "We keep your data for as long as your account is open. When you delete your account, your personal data is deleted or anonymized; billing records we must keep by law are kept for the required period."
+          }
+        },
+        "rights": {
+          "title": "Your rights",
+          "paragraphs": {
+            "p1": "Under the GDPR and Türkiye's KVKK you have the right to access your data, to have it corrected, deleted or ported, and to object to its processing.",
+            "p2": "You can export your data and delete your account from the privacy section of the settings. For any other request, reach us using the contact details below."
+          }
+        },
+        "security": {
+          "title": "Security",
+          "paragraphs": {
+            "p1": "Data is encrypted in transit, passwords are stored as one-way hashes, and two-factor authentication and audit logs are available. No system is perfectly secure, but we take reasonable technical and organizational measures to protect your data."
+          }
+        }
+      }
+    },
+    "refunds": {
+      "title": "Refund and Cancellation Policy",
+      "description": "How to cancel your subscription and when refunds are given.",
+      "intro": "This policy covers cancelling and refunding {company} paid plans. The free plan is never charged.",
+      "sections": {
+        "cancel": {
+          "title": "Cancelling",
+          "paragraphs": {
+            "p1": "You can cancel at any time from the Billing page in the app, or from the Stripe customer portal it opens. You do not need to write to us to cancel.",
+            "p2": "After you cancel, your paid plan stays available until the end of the period you paid for; then you move to the free plan and are not charged again."
+          }
+        },
+        "trial": {
+          "title": "Trials",
+          "paragraphs": {
+            "p1": "On plans with a trial, you are not charged if you cancel before the trial ends. Each organization can use a trial once."
+          }
+        },
+        "refunds": {
+          "title": "Refunds",
+          "paragraphs": {
+            "p1": "Subscriptions are billed in advance. Unused time is not refunded; cancelling stops the next renewal.",
+            "p2": "If you were charged by mistake or twice, write to us within 14 days of the payment and we refund it in full.",
+            "p3": "If the Service was unavailable for an extended period because of an outage on our side, we consider a prorated refund or credit for the affected time on request."
+          }
+        },
+        "changes": {
+          "title": "Plan changes",
+          "paragraphs": {
+            "p1": "When you upgrade, the remaining time is prorated and the difference is billed. Downgrades, including to the free plan, take effect at the end of the period you paid for."
+          }
+        },
+        "process": {
+          "title": "How refunds are paid",
+          "paragraphs": {
+            "p1": "Approved refunds are made through Stripe to the card that was charged. Depending on your bank, they can take 5–10 business days to appear.",
+            "p2": "Your statutory rights as a consumer are not affected by this policy."
+          }
+        }
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Reach us about support, billing and legal matters.",
+      "body": "For questions about your account, billing, refund requests or your personal data, e-mail us. We usually reply within one business day.",
+      "detailsTitle": "Contact details",
+      "company": "Company",
+      "address": "Address",
+      "email": "E-mail"
     }
   }
 }

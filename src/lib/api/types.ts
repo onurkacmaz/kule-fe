@@ -124,6 +124,8 @@ export interface Plan {
   interval: PlanInterval;
   trial_days: number;
   is_active: boolean;
+  /** A paid plan listed before payments open: it cannot be chosen yet. */
+  coming_soon?: boolean;
   features: string[];
   limits: Record<string, number>;
   created_at: string;

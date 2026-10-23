@@ -63,6 +63,7 @@ export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boo
           const highlighted = plan.id === featured?.id;
           const name = monthlyCounterpart(plans, plan)?.name ?? plan.name;
           const free = plan.price === 0;
+          const comingSoon = plan.coming_soon === true;
 
           return (
             <section
@@ -75,7 +76,7 @@ export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boo
             >
               {highlighted ? (
                 <span className="absolute -top-3 left-6 rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background sm:left-8">
-                  {t("popular")}
+                  {comingSoon ? t("comingSoon") : t("popular")}
                 </span>
               ) : null}
               <div className="grid gap-1.5">
@@ -94,15 +95,27 @@ export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boo
                   ) : null}
                 </p>
                 <p className="text-xs font-medium text-muted-foreground">
-                  {free ? t("free") : plan.trial_days > 0 ? t("trial", { days: plan.trial_days }) : " "}
+                  {free
+                    ? t("free")
+                    : comingSoon
+                      ? t("comingSoonNote")
+                      : plan.trial_days > 0
+                        ? t("trial", { days: plan.trial_days })
+                        : " "}
                 </p>
               </div>
-              <Button asChild size="lg" variant={highlighted ? "default" : "outline"}>
-                <Link href={href}>
-                  {signedIn ? t("choose") : free ? t("start") : plan.trial_days > 0 ? t("startTrial") : t("choose")}
-                  <ArrowRightIcon />
-                </Link>
-              </Button>
+              {comingSoon ? (
+                <Button size="lg" variant="outline" disabled>
+                  {t("comingSoon")}
+                </Button>
+              ) : (
+                <Button asChild size="lg" variant={highlighted ? "default" : "outline"}>
+                  <Link href={href}>
+                    {signedIn ? t("choose") : free ? t("start") : plan.trial_days > 0 ? t("startTrial") : t("choose")}
+                    <ArrowRightIcon />
+                  </Link>
+                </Button>
+              )}
               <PlanFeatures plan={plan} className="flex-1 border-t pt-6" />
             </section>
           );
