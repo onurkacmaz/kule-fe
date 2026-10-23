@@ -58,7 +58,8 @@ export function PlansView() {
 
   const subscribe = useMutation({
     mutationFn: (plan: Plan) =>
-      api<Envelope<Checkout>>("/subscriptions", { method: "POST", body: { plan_id: plan.id } }).then(
+      // The API grants the plan's trial only once per organization, so asking for it is always safe.
+      api<Envelope<Checkout>>("/subscriptions", { method: "POST", body: { plan_id: plan.id, use_trial: true } }).then(
         (result) => result.data,
       ),
     onSuccess: async (checkout) => {
