@@ -545,6 +545,46 @@
         "logoInvalid": "Enter an https:// URL.",
         "colorInvalid": "Use a hex color such as #2563eb."
       }
+    },
+    "domain": {
+      "title": "Custom domain",
+      "description": "Serve this page on your own domain, such as status.example.com.",
+      "needsPro": "Custom domains are part of the Pro plan.",
+      "domain": "Domain",
+      "domainHelp": "Use a subdomain you own. You will add two DNS records at your DNS provider next.",
+      "required": "Enter a domain.",
+      "add": "Add domain",
+      "adding": "Adding…",
+      "saved": "Domain added. Now create its DNS records.",
+      "open": "Open",
+      "check": "Check now",
+      "checking": "Checking…",
+      "activated": "Your domain is live.",
+      "notYet": "The DNS records are not complete yet. We keep checking every few minutes.",
+      "remove": "Remove domain",
+      "removeTitle": "Remove {domain}?",
+      "removeDescription": "The page stops answering on this domain at once. It stays available at its own address, and you can delete the DNS records.",
+      "removed": "Domain removed",
+      "instructions": "Create these records at your DNS provider. The page goes live on the domain once we find them and the certificate is issued.",
+      "recordType": "Type",
+      "recordName": "Name",
+      "recordValue": "Value",
+      "purpose": {
+        "ownership": "Proves you own the domain",
+        "routing": "Points the domain to your page",
+        "provider": "Asked for by our host"
+      },
+      "propagation": "DNS changes can take a few minutes, sometimes hours, to show up. We check every few minutes.",
+      "lastChecked": "Last checked: <time></time>. We check every few minutes.",
+      "activeHelp": "Live with HTTPS. Verified <time></time>.",
+      "suspended": "Your plan no longer includes custom domains, so the page is not served on this domain. Upgrade to bring it back.",
+      "status": {
+        "pending": "Waiting for DNS",
+        "provisioning": "Setting up",
+        "active": "Active",
+        "failed": "Failed",
+        "suspended": "Suspended"
+      }
     }
   },
   "publicStatus": {
@@ -796,6 +836,7 @@
       "membersUnlimited": "Unlimited members",
       "heartbeat": "Heartbeat monitors for cron jobs",
       "branding": "Your logo and color on status pages",
+      "customDomain": "Your own domain for status pages",
       "prioritySupport": "Priority support",
       "notIncluded": "not included"
     },
@@ -1468,7 +1509,8 @@
             "public": "A public page on its own address, fast and always up to date",
             "components": "Pick and order the monitors it shows",
             "uptime": "90 days of daily uptime for each component",
-            "branding": "Your logo and brand color on paid plans"
+            "branding": "Your logo and brand color on paid plans",
+            "customDomain": "Your own domain, such as status.example.com, on Pro"
           }
         },
         "team": {

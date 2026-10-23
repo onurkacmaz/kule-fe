@@ -545,6 +545,46 @@
         "logoInvalid": "https:// ile başlayan bir URL girin.",
         "colorInvalid": "#2563eb gibi bir hex renk kullanın."
       }
+    },
+    "domain": {
+      "title": "Özel alan adı",
+      "description": "Bu sayfayı status.example.com gibi kendi alan adınızda yayınlayın.",
+      "needsPro": "Özel alan adları Pro planına dahildir.",
+      "domain": "Alan adı",
+      "domainHelp": "Size ait bir alt alan adı kullanın. Ardından DNS sağlayıcınıza iki kayıt ekleyeceksiniz.",
+      "required": "Bir alan adı girin.",
+      "add": "Alan adı ekle",
+      "adding": "Ekleniyor…",
+      "saved": "Alan adı eklendi. Şimdi DNS kayıtlarını oluşturun.",
+      "open": "Aç",
+      "check": "Şimdi kontrol et",
+      "checking": "Kontrol ediliyor…",
+      "activated": "Alan adınız yayında.",
+      "notYet": "DNS kayıtları henüz tamamlanmadı. Birkaç dakikada bir kontrol etmeye devam ediyoruz.",
+      "remove": "Alan adını kaldır",
+      "removeTitle": "{domain} kaldırılsın mı?",
+      "removeDescription": "Sayfa bu alan adında hemen yanıt vermeyi bırakır. Kendi adresinde açık kalır; DNS kayıtlarını silebilirsiniz.",
+      "removed": "Alan adı kaldırıldı",
+      "instructions": "Bu kayıtları DNS sağlayıcınızda oluşturun. Kayıtları bulduğumuzda ve sertifika verildiğinde sayfa bu alan adında yayına girer.",
+      "recordType": "Tür",
+      "recordName": "Ad",
+      "recordValue": "Değer",
+      "purpose": {
+        "ownership": "Alan adının size ait olduğunu kanıtlar",
+        "routing": "Alan adını sayfanıza yönlendirir",
+        "provider": "Barındırma sağlayıcımızın istediği kayıt"
+      },
+      "propagation": "DNS değişikliklerinin görünmesi birkaç dakika, bazen saatler sürebilir. Birkaç dakikada bir kontrol ediyoruz.",
+      "lastChecked": "Son kontrol: <time></time>. Birkaç dakikada bir kontrol ediyoruz.",
+      "activeHelp": "HTTPS ile yayında. <time></time> doğrulandı.",
+      "suspended": "Planınız artık özel alan adlarını içermiyor; sayfa bu alan adında yayınlanmıyor. Geri getirmek için planınızı yükseltin.",
+      "status": {
+        "pending": "DNS bekleniyor",
+        "provisioning": "Kuruluyor",
+        "active": "Etkin",
+        "failed": "Başarısız",
+        "suspended": "Askıya alındı"
+      }
     }
   },
   "publicStatus": {
@@ -796,6 +836,7 @@
       "membersUnlimited": "Sınırsız üye",
       "heartbeat": "Zamanlanmış görevler için heartbeat monitörleri",
       "branding": "Durum sayfalarında logonuz ve renginiz",
+      "customDomain": "Durum sayfaları için kendi alan adınız",
       "prioritySupport": "Öncelikli destek",
       "notIncluded": "dahil değil"
     },
@@ -1468,7 +1509,8 @@
             "public": "Kendi adresinde, hızlı ve her zaman güncel herkese açık bir sayfa",
             "components": "Gösterilecek izleyicileri seçin ve sıralayın",
             "uptime": "Her bileşen için 90 günlük günlük çalışırlık",
-            "branding": "Ücretli planlarda logonuz ve marka renginiz"
+            "branding": "Ücretli planlarda logonuz ve marka renginiz",
+            "customDomain": "Pro planda status.example.com gibi kendi alan adınız"
           }
         },
         "team": {

@@ -16,6 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/status/[slug]">):
   return {
     title: { absolute: page.title },
     description: page.description ?? undefined,
+    // Search engines list the page under the customer's own domain.
+    alternates: page.custom_domain ? { canonical: `https://${page.custom_domain}` } : undefined,
   };
 }
 

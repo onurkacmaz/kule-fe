@@ -16,6 +16,8 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Field, FormError } from "@/components/form/field";
 import { PageHeader } from "@/components/page-header";
 import { QueryError } from "@/components/query-error";
+import { CustomDomainCard } from "@/components/status-pages/custom-domain-card";
+import { Section } from "@/components/status-pages/form-section";
 import { MonitorPicker } from "@/components/status-pages/monitor-picker";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -35,23 +37,12 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
+import { publicHref } from "@/lib/custom-domain";
 import type { Envelope, StatusPage } from "@/lib/api/types";
 import { keys, useMonitoringUsage, useMonitors, useOrganizationSettings, useStatusPage } from "@/lib/queries";
 import { SLUG_PATTERN, slugify } from "@/lib/slug";
 import { useOrigin } from "@/hooks/use-origin";
 import { toastError } from "@/lib/toast-error";
-
-function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
-  return (
-    <section className="grid gap-5 md:grid-cols-[14rem_1fr] md:gap-10">
-      <div className="grid content-start gap-1">
-        <h2 className="text-sm font-medium">{title}</h2>
-        {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
-      </div>
-      <div className="grid gap-5">{children}</div>
-    </section>
-  );
-}
 
 export function EditStatusPage({ id }: { id: string }) {
   const page = useStatusPage(id);
@@ -219,7 +210,7 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
             <>
               {page!.is_public ? (
                 <Button variant="outline" asChild>
-                  <a href={`/status/${page!.slug}`} target="_blank" rel="noreferrer">
+                  <a href={publicHref(page!)} target="_blank" rel="noreferrer">
                     <ExternalLinkIcon />
                     {t("open")}
                   </a>
@@ -387,6 +378,12 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
           ) : null}
         </fieldset>
       </form>
+
+      {page ? (
+        <div className="mt-6">
+          <CustomDomainCard page={page} />
+        </div>
+      ) : null}
 
       {page ? (
         <ConfirmDialog

@@ -7,15 +7,13 @@ import { backend } from "@/lib/api/server";
 import type { Envelope, PublicStatusPage } from "@/lib/api/types";
 
 /**
- * The public status page by slug, or null when it does not exist or is private.
- *
  * Not cached here: the API caches the page and forgets it as soon as a monitor
  * on it changes, so an outage shows at once. A cache here would keep the old
  * status, separately for each language.
  */
-export const getPublicStatusPage = cache(async (slug: string, locale: string): Promise<PublicStatusPage | null> => {
+async function fetchPublicStatusPage(path: string, locale: string): Promise<PublicStatusPage | null> {
   try {
-    const response = await backend<Envelope<PublicStatusPage>>(`/public/status-pages/${encodeURIComponent(slug)}`, {
+    const response = await backend<Envelope<PublicStatusPage>>(path, {
       token: null,
       organizationId: null,
       locale,
@@ -30,4 +28,14 @@ export const getPublicStatusPage = cache(async (slug: string, locale: string): P
 
     throw error;
   }
-});
+}
+
+/** The public status page by slug, or null when it does not exist or is private. */
+export const getPublicStatusPage = cache((slug: string, locale: string): Promise<PublicStatusPage | null> =>
+  fetchPublicStatusPage(`/public/status-pages/${encodeURIComponent(slug)}`, locale),
+);
+
+/** The public status page served on a custom domain, or null when no active domain matches. */
+export const getPublicStatusPageByDomain = cache((domain: string, locale: string): Promise<PublicStatusPage | null> =>
+  fetchPublicStatusPage(`/public/status-pages/domains/${encodeURIComponent(domain)}`, locale),
+);

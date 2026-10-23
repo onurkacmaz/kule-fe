@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 import { SESSION_COOKIE } from "@/lib/config";
+import { CUSTOM_DOMAIN_PATHS, CUSTOM_DOMAIN_ROUTE, customDomainOf } from "@/lib/custom-domain";
 
 /** Pages that need a signed-in user. */
 const PROTECTED = [
@@ -18,6 +19,9 @@ const PROTECTED = [
 /** Pages for signed-out users only. */
 const GUEST_ONLY = ["/login", "/register", "/forgot-password", "/two-factor"];
 
+/** Paths the routing below leaves alone on the app's own hosts. */
+const UNROUTED = ["/api", "/status"];
+
 function matches(pathname: string, prefixes: string[]) {
   return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
@@ -28,6 +32,21 @@ function matches(pathname: string, prefixes: string[]) {
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  const domain = customDomainOf(request.headers.get("host"));
+
+  if (domain) {
+    return customDomain(request, domain);
+  }
+
+  // Only reachable through a custom domain.
+  if (matches(pathname, [CUSTOM_DOMAIN_ROUTE])) {
+    return new NextResponse(null, { status: 404 });
+  }
+
+  if (matches(pathname, UNROUTED)) {
+    return NextResponse.next();
+  }
+
   const signedIn = request.cookies.has(SESSION_COOKIE);
 
   // Signed-out visitors see the landing page; signed-in ones go straight to work.
@@ -52,6 +71,28 @@ export function proxy(request: NextRequest) {
   return NextResponse.next({ request: { headers: forwarded } });
 }
 
+/**
+ * A customer's domain serves its status page and nothing else: no sign-in
+ * form or app page appears under a domain we do not control.
+ */
+function customDomain(request: NextRequest, domain: string) {
+  const { pathname } = request.nextUrl;
+
+  if (!CUSTOM_DOMAIN_PATHS.includes(pathname)) {
+    return new NextResponse(null, { status: 404 });
+  }
+
+  if (pathname !== "/") {
+    return NextResponse.next();
+  }
+
+  const url = request.nextUrl.clone();
+  url.pathname = `${CUSTOM_DOMAIN_ROUTE}/${encodeURIComponent(domain)}`;
+
+  return NextResponse.rewrite(url);
+}
+
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|icon.svg|status/).*)"],
+  // API routes and status pages run through too, so custom domains reach nothing else.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg).*)"],
 };
