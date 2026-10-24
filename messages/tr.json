@@ -235,7 +235,9 @@
     },
     "type": {
       "http": "HTTP",
-      "heartbeat": "Heartbeat"
+      "heartbeat": "Heartbeat",
+      "tcp": "TCP",
+      "dns": "DNS"
     },
     "interval": {
       "seconds": "her {count} saniyede",
@@ -325,7 +327,11 @@
       "responseHeaders": "Başlıklar",
       "responseBody": "Gövde",
       "emptyBody": "(boş)",
-      "responseBodyHelp": "İlk 4 KB; yalnızca başarısız kontroller için saklanır."
+      "responseBodyHelp": "İlk 4 KB; yalnızca başarısız kontroller için saklanır.",
+      "host": "Sunucu",
+      "port": "Port",
+      "recordType": "Kayıt türü",
+      "expectedValue": "Beklenen değer"
     },
     "actions": {
       "pause": "Duraklat",
@@ -389,7 +395,9 @@
         "urlNotPublic": "Bu adres özel ya da yerel bir ağda. Monitörler yalnızca herkese açık adreslere ulaşabilir.",
         "statusRange": "100 ile 599 arasında bir durum kodu girin.",
         "ipInvalid": "\"{value}\" bir IP adresi ya da CIDR aralığı değil.",
-        "intervalTooShort": "Planınız en kısa {min} aralığa izin veriyor."
+        "intervalTooShort": "Planınız en kısa {min} aralığa izin veriyor.",
+        "hostRequired": "Bir sunucu girin.",
+        "portRange": "1 ile 65535 arasında bir port girin."
       },
       "notifications": "Bildirimler",
       "notificationsHelp": "Olaylarla ilgilenen ekip üyeleri e-posta alır. Bu monitörün uyarılarını ayrıca alacak kanalları seçin.",
@@ -451,7 +459,18 @@
           "greater_than": "büyüktür",
           "exists": "vardır"
         }
-      }
+      },
+      "typeTcp": "TCP portu",
+      "typeTcpDescription": "Bir sunucu ve porta bağlantı açar; örneğin veritabanı, SMTP veya SSH.",
+      "typeDns": "DNS kaydı",
+      "typeDnsDescription": "Bir alan adının kaydını çözümler ve değerini kontrol eder.",
+      "host": "Sunucu",
+      "hostHelpTcp": "Herkese açık bir alan adı veya IP adresi.",
+      "hostHelpDns": "Kaydı çözümlenecek alan adı.",
+      "port": "Port",
+      "recordType": "Kayıt türü",
+      "expectedValue": "Beklenen değer",
+      "expectedValueHelp": "İsteğe bağlı. Kayıtlardan biri bunu içermelidir; örneğin bir IP adresi veya posta sunucusu."
     }
   },
   "dashboard": {

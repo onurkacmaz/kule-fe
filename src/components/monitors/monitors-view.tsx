@@ -52,6 +52,14 @@ export function MonitorSubtitle({ monitor }: { monitor: Monitor }) {
     );
   }
 
+  if (monitor.type === "tcp" && monitor.tcp) {
+    return <span className="truncate font-mono text-xs">{`${monitor.tcp.host}:${monitor.tcp.port}`}</span>;
+  }
+
+  if (monitor.type === "dns" && monitor.dns) {
+    return <span className="truncate font-mono text-xs">{`${monitor.dns.record_type} ${monitor.dns.host}`}</span>;
+  }
+
   return <span className="truncate font-mono text-xs">{monitor.url}</span>;
 }
 

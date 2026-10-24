@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ActivityIcon, HeartPulseIcon, TriangleAlertIcon } from "lucide-react";
+import { ActivityIcon, GlobeIcon, HeartPulseIcon, NetworkIcon, TriangleAlertIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -44,6 +44,7 @@ const GRACE_PERIODS = [0, 60, 300, 600, 1800, 3600, 7200];
 const TIMEOUTS = [5, 10, 15, 20, 30];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
 const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"] as const;
+const DNS_RECORD_TYPES = ["A", "AAAA", "CNAME", "MX", "TXT", "NS"] as const;
 const DEGRADED_THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000];
 const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
 const DOMAIN_ALERT_DAYS = [14, 30, 60, 90];
@@ -145,7 +146,11 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
 
   const schema = z
     .object({
-      type: z.enum(["http", "heartbeat"]),
+      type: z.enum(["http", "heartbeat", "tcp", "dns"]),
+      host: z.string().trim(),
+      port: z.string().trim(),
+      dns_record_type: z.enum(DNS_RECORD_TYPES),
+      dns_expected_value: z.string().trim().max(255),
       name: z.string().trim().min(1, t("form.validation.nameRequired")).max(255),
       url: z.string().trim(),
       method: z.enum(METHODS),
@@ -181,6 +186,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           }
         }
       }
+      if ((values.type === "tcp" || values.type === "dns") && values.host === "") {
+        context.addIssue({ code: "custom", path: ["host"], message: t("form.validation.hostRequired") });
+      }
+      if (values.type === "tcp") {
+        const port = Number(values.port);
+        if (!Number.isInteger(port) || port < 1 || port > 65535) {
+          context.addIssue({ code: "custom", path: ["port"], message: t("form.validation.portRange") });
+        }
+      }
       for (const entry of values.allowed_ips.split(/\s+/).filter(Boolean)) {
         if (!isIpOrCidr(entry)) {
           context.addIssue({
@@ -201,6 +215,10 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       type: monitor?.type ?? "http",
       name: monitor?.name ?? "",
       url: monitor?.url ?? "",
+      host: monitor?.tcp?.host ?? monitor?.dns?.host ?? "",
+      port: monitor?.tcp?.port ? String(monitor.tcp.port) : "",
+      dns_record_type: monitor?.dns?.record_type ?? "A",
+      dns_expected_value: monitor?.dns?.expected_value ?? "",
       method: monitor?.method ?? "GET",
       expected_status: monitor?.expected_status ? String(monitor.expected_status) : "",
       keyword: monitor?.keyword ?? "",
@@ -218,11 +236,17 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   });
 
   const type = useWatch({ control: form.control, name: "type" }) as MonitorType;
+  const TYPE_TITLES: Record<MonitorType, string> = {
+    http: t("form.typeHttp"),
+    heartbeat: t("form.typeHeartbeat"),
+    tcp: t("form.typeTcp"),
+    dns: t("form.typeDns"),
+  };
   const url = useWatch({ control: form.control, name: "url" });
   const method = useWatch({ control: form.control, name: "method" });
   const [requestErrors, setRequestErrors] = useState<Record<string, string>>({});
   const isHttps = type === "http" && url.trim().toLowerCase().startsWith("https://");
-  const intervals = (type === "http" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
+  const intervals = (type !== "heartbeat" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
     (seconds) => seconds >= minInterval || seconds === monitor?.interval_seconds,
   );
 
@@ -246,6 +270,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           degraded_threshold_ms: values.degraded_threshold_ms,
           certificate_alert_days: values.certificate_alert_days,
           domain_alert_days: values.domain_alert_days,
+        });
+      } else if (values.type === "tcp") {
+        Object.assign(body, { host: values.host, port: Number(values.port), timeout_seconds: values.timeout_seconds });
+      } else if (values.type === "dns") {
+        Object.assign(body, {
+          host: values.host,
+          dns_record_type: values.dns_record_type,
+          dns_expected_value: values.dns_expected_value === "" ? null : values.dns_expected_value,
+          timeout_seconds: values.timeout_seconds,
         });
       } else {
         Object.assign(body, {
@@ -376,16 +409,81 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         }
                         badge={heartbeatAllowed ? undefined : t("form.proFeature")}
                       />
+                      <TypeOption
+                        selected={type === "tcp"}
+                        onSelect={() => form.setValue("type", "tcp")}
+                        icon={NetworkIcon}
+                        title={t("form.typeTcp")}
+                        description={t("form.typeTcpDescription")}
+                      />
+                      <TypeOption
+                        selected={type === "dns"}
+                        onSelect={() => form.setValue("type", "dns")}
+                        icon={GlobeIcon}
+                        title={t("form.typeDns")}
+                        description={t("form.typeDnsDescription")}
+                      />
                     </div>
                   </Section>
                   <Separator />
                 </>
               ) : null}
 
-              <Section title={type === "http" ? t("form.typeHttp") : t("form.typeHeartbeat")}>
+              <Section title={TYPE_TITLES[type]}>
                 <Field label={t("form.name")} error={errors.name?.message}>
                   <Input placeholder={t("form.namePlaceholder")} autoFocus={!editing} {...form.register("name")} />
                 </Field>
+
+                {type === "tcp" || type === "dns" ? (
+                  <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
+                    <Field
+                      label={t("form.host")}
+                      error={errors.host?.message}
+                      description={t(type === "tcp" ? "form.hostHelpTcp" : "form.hostHelpDns")}
+                    >
+                      <Input
+                        placeholder={type === "tcp" ? "db.example.com" : "example.com"}
+                        className="font-mono text-sm"
+                        {...form.register("host")}
+                      />
+                    </Field>
+                    {type === "tcp" ? (
+                      <Field label={t("form.port")} error={errors.port?.message}>
+                        <Input inputMode="numeric" placeholder="5432" {...form.register("port")} />
+                      </Field>
+                    ) : (
+                      <Field label={t("form.recordType")}>
+                        <Controller
+                          control={form.control}
+                          name="dns_record_type"
+                          render={({ field }) => (
+                            <Select value={field.value} onValueChange={field.onChange}>
+                              <SelectTrigger className="w-full">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {DNS_RECORD_TYPES.map((record) => (
+                                  <SelectItem key={record} value={record}>
+                                    {record}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        />
+                      </Field>
+                    )}
+                    {type === "dns" ? (
+                      <Field
+                        label={t("form.expectedValue")}
+                        description={t("form.expectedValueHelp")}
+                        className="sm:col-span-2"
+                      >
+                        <Input className="font-mono text-sm" {...form.register("dns_expected_value")} />
+                      </Field>
+                    ) : null}
+                  </div>
+                ) : null}
 
                 {type === "http" ? (
                   <>
@@ -458,10 +556,10 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
               <Section title={t("form.advanced")}>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field
-                    label={type === "http" ? t("form.interval") : t("form.heartbeatInterval")}
+                    label={type !== "heartbeat" ? t("form.interval") : t("form.heartbeatInterval")}
                     error={errors.interval_seconds?.message}
                     description={
-                      type === "http"
+                      type !== "heartbeat"
                         ? t("form.intervalHelp", { min: secondsLabel(minInterval) })
                         : t("form.heartbeatIntervalHelp")
                     }
@@ -486,7 +584,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     />
                   </Field>
 
-                  {type === "http" ? (
+                  {type !== "heartbeat" ? (
                     <Field label={t("form.timeout")}>
                       <Controller
                         control={form.control}

@@ -72,6 +72,34 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
     );
   }
 
+  if ((monitor.type === "tcp" && monitor.tcp) || (monitor.type === "dns" && monitor.dns)) {
+    return (
+      <dl className="divide-y">
+        <Row label={t("host")}>
+          <span className="font-mono text-xs">{monitor.tcp?.host ?? monitor.dns?.host}</span>
+        </Row>
+        {monitor.tcp ? (
+          <Row label={t("port")}>
+            <span className="font-mono text-xs">{monitor.tcp.port}</span>
+          </Row>
+        ) : null}
+        {monitor.dns ? (
+          <>
+            <Row label={t("recordType")}>
+              <span className="font-mono text-xs">{monitor.dns.record_type}</span>
+            </Row>
+            <Row label={t("expectedValue")}>
+              {monitor.dns.expected_value ? <code className="text-xs">{monitor.dns.expected_value}</code> : t("none")}
+            </Row>
+          </>
+        ) : null}
+        <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>
+        <Row label={t("timeout")}>{duration(monitor.timeout_seconds)}</Row>
+        <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+      </dl>
+    );
+  }
+
   return (
     <dl className="divide-y">
       <Row label={t("url")}>

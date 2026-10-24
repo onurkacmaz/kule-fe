@@ -183,7 +183,7 @@ export interface MonitoringUsage {
   };
 }
 
-export type MonitorType = "http" | "heartbeat";
+export type MonitorType = "http" | "heartbeat" | "tcp" | "dns";
 export type MonitorStatus = "pending" | "up" | "degraded" | "down";
 export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "OPTIONS";
 
@@ -242,6 +242,8 @@ export interface Monitor {
   failure_threshold: number;
   /** HTTP monitors: responses slower than this make the monitor degraded; null turns it off. */
   degraded_threshold_ms?: number | null;
+  tcp?: { host: string; port: number };
+  dns?: { host: string; record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS"; expected_value: string | null };
   heartbeat?: {
     url: string;
     grace_seconds: number;
