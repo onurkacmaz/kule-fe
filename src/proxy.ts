@@ -9,6 +9,7 @@ const PROTECTED = [
   "/monitors",
   "/incidents",
   "/status-pages",
+  "/maintenance",
   "/settings",
   "/plans",
   "/subscriptions",

@@ -2,16 +2,23 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
+import { PasswordGate } from "@/components/public-status/password-gate";
 import { PublicStatusView } from "@/components/public-status/public-status-view";
 import { getPublicStatusPage } from "@/lib/public-status";
 
 export async function generateMetadata({ params }: PageProps<"/status/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const page = await getPublicStatusPage(slug, await getLocale());
+  const result = await getPublicStatusPage(slug, await getLocale());
 
-  if (!page) {
+  if (!result) {
     return {};
   }
+
+  if (result.kind === "locked") {
+    return { title: { absolute: result.title }, robots: { index: false } };
+  }
+
+  const page = result.page;
 
   return {
     title: { absolute: page.title },
@@ -23,11 +30,15 @@ export async function generateMetadata({ params }: PageProps<"/status/[slug]">):
 
 export default async function PublicStatusPage({ params }: PageProps<"/status/[slug]">) {
   const { slug } = await params;
-  const page = await getPublicStatusPage(slug, await getLocale());
+  const result = await getPublicStatusPage(slug, await getLocale());
 
-  if (!page) {
+  if (!result) {
     notFound();
   }
 
-  return <PublicStatusView page={page} />;
+  if (result.kind === "locked") {
+    return <PasswordGate slug={result.slug} title={result.title} />;
+  }
+
+  return <PublicStatusView page={result.page} />;
 }

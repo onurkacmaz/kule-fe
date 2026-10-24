@@ -6,6 +6,7 @@ import { UptimeBars } from "@/components/monitors/uptime-bars";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { AutoRefresh } from "@/components/public-status/auto-refresh";
 import { PublicIncident } from "@/components/public-status/public-incident";
+import { SubscribeForm } from "@/components/public-status/subscribe-form";
 import type { PublicStatusPage } from "@/lib/api/types";
 import { APP_NAME } from "@/lib/config";
 import { formatUptime } from "@/lib/format";
@@ -44,6 +45,14 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
     page.branding?.accent_color && HEX_COLOR.test(page.branding.accent_color) ? page.branding.accent_color : null;
   const logo = page.branding?.logo_url?.startsWith("https://") ? page.branding.logo_url : null;
   const overall = overallStyles[page.status] ?? overallStyles.unknown;
+  // Monitors under their headings, in page order; the ungrouped ones form a group without a name.
+  const groups: { name: string | null; monitors: PublicStatusPage["monitors"] }[] = [];
+  for (const monitor of page.monitors) {
+    const name = monitor.group ?? null;
+    const last = groups.at(-1);
+    if (last && last.name === name) last.monitors.push(monitor);
+    else groups.push({ name, monitors: [monitor] });
+  }
   const OverallIcon = overall.icon;
 
   return (
@@ -122,41 +131,50 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
         ) : null}
 
         {page.monitors.length > 0 ? (
-          <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
-            <ul className="divide-y">
-              {page.monitors.map((monitor) => {
-                const tone = monitorTones[monitor.status] ?? monitorTones.unknown;
+          <div className="grid gap-4">
+            {groups.map((group) => (
+              <section key={group.name ?? ""} className="grid gap-2">
+                {group.name ? <h2 className="text-sm font-semibold text-muted-foreground">{group.name}</h2> : null}
+                <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
+                  <ul className="divide-y">
+                    {group.monitors.map((monitor) => {
+                      const tone = monitorTones[monitor.status] ?? monitorTones.unknown;
 
-                return (
-                  <li key={monitor.id} className="grid gap-3 px-5 py-4">
-                    <div className="flex items-center justify-between gap-4">
-                      <h2 className="min-w-0 truncate font-medium">{monitor.name}</h2>
-                      <span className={cn("flex shrink-0 items-center gap-2 text-sm font-medium", tone.text)}>
-                        <span className={cn("size-2 rounded-full", tone.dot)} aria-hidden="true" />
-                        {t(`monitor.${monitor.status}`)}
-                      </span>
-                    </div>
-                    <UptimeBars
-                      days={monitor.history}
-                      count={HISTORY_DAYS}
-                      timeZone={page.timezone}
-                      className="h-8 gap-0.5"
-                    />
-                    <div className="flex items-center justify-between gap-4 text-xs text-muted-foreground">
-                      <span>{t("daysAgo", { count: HISTORY_DAYS })}</span>
-                      <span className="font-medium text-foreground tabular-nums">
-                        {monitor.uptime_percentage === null
-                          ? t("monitor.unknown")
-                          : t("uptime", { value: formatUptime(monitor.uptime_percentage, locale) })}
-                      </span>
-                      <span>{t("today")}</span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+                      return (
+                        <li key={monitor.id} className="grid gap-3 px-5 py-4">
+                          <div className="flex items-center justify-between gap-4">
+                            <h2 className="min-w-0 truncate font-medium">{monitor.name}</h2>
+                            <span className={cn("flex shrink-0 items-center gap-2 text-sm font-medium", tone.text)}>
+                              <span className={cn("size-2 rounded-full", tone.dot)} aria-hidden="true" />
+                              {t(`monitor.${monitor.status}`)}
+                            </span>
+                          </div>
+                          <UptimeBars
+                            days={monitor.history}
+                            count={HISTORY_DAYS}
+                            timeZone={page.timezone}
+                            className="h-8 gap-0.5"
+                          />
+                          <div className="flex items-center justify-between gap-4 text-xs text-muted-foreground">
+                            <span>{t("daysAgo", { count: HISTORY_DAYS })}</span>
+                            <span className="font-medium text-foreground tabular-nums">
+                              {monitor.uptime_percentage === null
+                                ? t("monitor.unknown")
+                                : t("uptime", { value: formatUptime(monitor.uptime_percentage, locale) })}
+                            </span>
+                            <span>{t("today")}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </section>
+            ))}
+          </div>
         ) : null}
+
+        {page.subscriptions_enabled ? <SubscribeForm slug={page.slug} /> : null}
 
         <section className="grid gap-3">
           <h2 className="text-base font-semibold tracking-tight">{t("incidents")}</h2>

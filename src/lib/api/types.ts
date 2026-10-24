@@ -182,6 +182,8 @@ export interface MonitoringUsage {
     status_page_custom_domain: boolean;
     /** PagerDuty, Opsgenie and SMS channels. */
     advanced_alert_channels: boolean;
+    status_page_subscribers?: boolean;
+    status_page_private?: boolean;
   };
 }
 
@@ -372,9 +374,12 @@ export interface StatusPage {
   description: string | null;
   is_public: boolean;
   public_url: string;
+  /** Visitors must enter a password. */
+  is_private?: boolean;
+  subscribers_count?: number;
   branding: { logo_url: string | null; accent_color: string | null };
   custom_domain: CustomDomain | null;
-  monitors: { id: Id; name: string; sort_order: number }[];
+  monitors: { id: Id; name: string; sort_order: number; group?: string | null }[];
   created_at: string;
   updated_at: string;
 }
@@ -392,9 +397,13 @@ export interface PublicStatusPage {
   status: PublicOverallStatus;
   branding: { logo_url: string | null; accent_color: string | null } | null;
   timezone: string;
+  /** Whether visitors can subscribe by e-mail. */
+  subscriptions_enabled?: boolean;
   monitors: {
     id: Id;
     name: string;
+    /** The heading the monitor is shown under, if any. */
+    group?: string | null;
     status: PublicMonitorStatus;
     uptime_percentage: number | null;
     history: { date: string; uptime_percentage: number | null }[];

@@ -17,6 +17,7 @@ import { Field, FormError } from "@/components/form/field";
 import { PageHeader } from "@/components/page-header";
 import { QueryError } from "@/components/query-error";
 import { CustomDomainCard } from "@/components/status-pages/custom-domain-card";
+import { PageExtrasCard } from "@/components/status-pages/page-extras-card";
 import { Section } from "@/components/status-pages/form-section";
 import { MonitorPicker } from "@/components/status-pages/monitor-picker";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -91,6 +92,9 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
     description: z.string().max(2000),
     is_public: z.boolean(),
     monitor_ids: z.array(z.string()).max(100),
+    groups: z.record(z.string(), z.string()),
+    protect: z.boolean(),
+    password: z.string().max(100),
     logo_url: z.union([z.literal(""), z.url({ protocol: /^https$/, message: t("form.validation.logoInvalid") })]),
     accent_color: z.union([z.literal(""), z.string().regex(/^#[0-9a-fA-F]{6}$/, t("form.validation.colorInvalid"))]),
   });
@@ -105,12 +109,18 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
       description: page?.description ?? "",
       is_public: page?.is_public ?? true,
       monitor_ids: page?.monitors.map((monitor) => monitor.id) ?? [],
+      groups: Object.fromEntries((page?.monitors ?? []).map((monitor) => [monitor.id, monitor.group ?? ""])),
+      protect: page?.is_private ?? false,
+      password: "",
       logo_url: page?.branding.logo_url ?? "",
       accent_color: page?.branding.accent_color ?? "",
     },
   });
 
   const slug = useWatch({ control: form.control, name: "slug" });
+  const protect = useWatch({ control: form.control, name: "protect" });
+  const monitorIds = useWatch({ control: form.control, name: "monitor_ids" });
+  const privateAllowed = usage.data?.features.status_page_private ?? false;
   const accent = useWatch({ control: form.control, name: "accent_color" });
 
   const save = useMutation({
@@ -120,8 +130,24 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
         slug: values.slug,
         description: values.description.trim() === "" ? null : values.description,
         is_public: values.is_public,
-        monitor_ids: values.monitor_ids,
       };
+
+      // Consecutive monitors with the same group name are shown under one heading.
+      if (values.monitor_ids.some((id) => (values.groups[id] ?? "").trim() !== "")) {
+        const groups: { name: string | null; monitor_ids: string[] }[] = [];
+        for (const id of values.monitor_ids) {
+          const name = (values.groups[id] ?? "").trim() || null;
+          const last = groups.at(-1);
+          if (last && last.name === name) last.monitor_ids.push(id);
+          else groups.push({ name, monitor_ids: [id] });
+        }
+        body.groups = groups;
+      } else {
+        body.monitor_ids = values.monitor_ids;
+      }
+
+      if (!values.protect && page?.is_private) body.password = null;
+      if (values.protect && values.password !== "") body.password = values.password;
 
       if (brandingAllowed) {
         body.branding = {
@@ -317,6 +343,57 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
                 )}
               </Section>
 
+              <Section title={t("form.groups")} description={t("form.groupsHelp")}>
+                <Controller
+                  control={form.control}
+                  name="groups"
+                  render={({ field }) => (
+                    <GroupNames
+                      monitorIds={monitorIds}
+                      names={Object.fromEntries(
+                        (monitors.data?.data ?? []).map((monitor) => [monitor.id, monitor.name]),
+                      )}
+                      value={field.value}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              </Section>
+
+              <Separator />
+
+              <Section title={t("form.password")} description={t("form.passwordHelp")}>
+                {!privateAllowed && !page?.is_private ? (
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Badge variant="secondary">Pro</Badge>
+                    {t("form.passwordNeedsPro")}
+                  </div>
+                ) : (
+                  <div className="grid gap-3">
+                    <Controller
+                      control={form.control}
+                      name="protect"
+                      render={({ field }) => (
+                        <label className="flex items-center gap-2 text-sm">
+                          <Switch checked={field.value} onCheckedChange={field.onChange} />
+                          {t("form.protect")}
+                        </label>
+                      )}
+                    />
+                    {protect ? (
+                      <Input
+                        type="password"
+                        autoComplete="new-password"
+                        aria-label={t("form.password")}
+                        placeholder={page?.is_private ? t("form.passwordKept") : t("form.passwordPlaceholder")}
+                        className="sm:max-w-xs"
+                        {...form.register("password")}
+                      />
+                    ) : null}
+                  </div>
+                )}
+              </Section>
+
               <Separator />
 
               <Section title={t("form.branding")} description={t("form.brandingHelp")}>
@@ -386,6 +463,12 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
       ) : null}
 
       {page ? (
+        <div className="mt-6">
+          <PageExtrasCard page={page} />
+        </div>
+      ) : null}
+
+      {page ? (
         <ConfirmDialog
           open={confirmDelete}
           onOpenChange={setConfirmDelete}
@@ -396,5 +479,47 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
         />
       ) : null}
     </>
+  );
+}
+
+/** A group name for each monitor of the page; consecutive monitors with the same name share a heading. */
+function GroupNames({
+  monitorIds,
+  names,
+  value,
+  onChange,
+}: {
+  monitorIds: string[];
+  names: Record<string, string>;
+  value: Record<string, string>;
+  onChange: (value: Record<string, string>) => void;
+}) {
+  const t = useTranslations("statusPages.form");
+  const existing = [...new Set(Object.values(value).filter(Boolean))];
+
+  if (monitorIds.length === 0) {
+    return <p className="text-sm text-muted-foreground">{t("groupsEmpty")}</p>;
+  }
+
+  return (
+    <div className="grid gap-2">
+      <datalist id="status-page-groups">
+        {existing.map((name) => (
+          <option key={name} value={name} />
+        ))}
+      </datalist>
+      {monitorIds.map((id) => (
+        <div key={id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3">
+          <span className="truncate text-sm">{names[id] ?? id}</span>
+          <Input
+            list="status-page-groups"
+            aria-label={t("groupOf", { monitor: names[id] ?? id })}
+            placeholder={t("groupPlaceholder")}
+            value={value[id] ?? ""}
+            onChange={(event) => onChange({ ...value, [id]: event.target.value })}
+          />
+        </div>
+      ))}
+    </div>
   );
 }

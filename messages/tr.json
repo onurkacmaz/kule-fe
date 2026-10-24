@@ -658,7 +658,18 @@
         "slugTaken": "Bu adres zaten kullanılıyor.",
         "logoInvalid": "https:// ile başlayan bir URL girin.",
         "colorInvalid": "#2563eb gibi bir hex renk kullanın."
-      }
+      },
+      "groups": "Gruplar",
+      "groupsHelp": "“Web sitesi” veya “API” gibi isteğe bağlı başlıklar. Aynı adı taşıyan ardışık monitörler tek başlık altında gösterilir; sıralamayı yukarıdan değiştirin.",
+      "groupsEmpty": "Önce monitör ekleyin.",
+      "groupOf": "{monitor} grubu",
+      "groupPlaceholder": "Grup yok",
+      "password": "Parola",
+      "passwordHelp": "Sayfayı yalnızca parolayı bilen ziyaretçiler görebilir. Rozetler kapatılır.",
+      "passwordNeedsPro": "Parolayla korunan sayfalar Pro plana dahildir.",
+      "protect": "Parolayla koru",
+      "passwordKept": "Ayarlı; değiştirmek için yenisini yazın",
+      "passwordPlaceholder": "En az 6 karakter"
     },
     "domain": {
       "title": "Özel alan adı",
@@ -699,6 +710,18 @@
         "failed": "Başarısız",
         "suspended": "Askıya alındı"
       }
+    },
+    "extras": {
+      "title": "Paylaş ve abone ol",
+      "description": "Durumu README dosyanıza veya web sitenize ekleyin ya da bir akış okuyucudan takip edin.",
+      "badge": "Durum rozeti",
+      "copyMarkdown": "Markdown'u kopyala",
+      "badgeHelp": "Bir monitörün çalışırlık oranı için ?monitor=MONITOR_ID&metric=uptime ekleyin.",
+      "feed": "Atom akışı",
+      "subscribers": "E-posta aboneleri",
+      "subscribersCount": "{count, plural, =0 {Henüz abone yok. Ziyaretçiler sayfadan abone olabilir.} other {# abone}}",
+      "subscribersNeedPro": "Pro planda ziyaretçiler e-postayla abone olabilir.",
+      "privateNoBadge": "Sayfa parolayla korunduğu sürece rozetler ve akış kapalıdır."
     }
   },
   "maintenance": {
@@ -788,7 +811,36 @@
       "in_progress": "Devam ediyor",
       "affects": "Etkilenenler: {monitors}"
     },
-    "postmortem": "Postmortem"
+    "postmortem": "Postmortem",
+    "password": {
+      "description": "Bu durum sayfası özeldir. Görmek için parolasını girin.",
+      "label": "Parola",
+      "submit": "Durum sayfasını görüntüle",
+      "wrong": "Parola doğru değil.",
+      "failed": "Bir şeyler ters gitti. Tekrar deneyin."
+    },
+    "subscribe": {
+      "label": "Güncellemeleri al",
+      "placeholder": "siz@ornek.com",
+      "submit": "Abone ol",
+      "sent": "Gelen kutunuzu kontrol edin: aboneliği onaylamanız için bir bağlantı gönderdik.",
+      "failed": "Abonelik kaydedilemedi. Tekrar deneyin."
+    },
+    "subscriptions": {
+      "back": "Durum sayfasına dön",
+      "confirm": {
+        "title": "Abonelik onaylandı",
+        "description": "Bir olay veya bakım duyurulduğunda e-posta alacaksınız."
+      },
+      "unsubscribe": {
+        "title": "Abonelikten çıkıldı",
+        "description": "Bu durum sayfasından artık e-posta almayacaksınız."
+      },
+      "invalid": {
+        "title": "Bu bağlantı çalışmıyor",
+        "description": "Daha önce kullanılmış ya da abonelik kaldırılmış olabilir."
+      }
+    }
   },
   "settings": {
     "title": "Ayarlar",

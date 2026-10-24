@@ -658,7 +658,18 @@
         "slugTaken": "This address is already taken.",
         "logoInvalid": "Enter an https:// URL.",
         "colorInvalid": "Use a hex color such as #2563eb."
-      }
+      },
+      "groups": "Groups",
+      "groupsHelp": "Optional headings, such as “Website” or “API”. Monitors next to each other with the same name share a heading; reorder them above.",
+      "groupsEmpty": "Add monitors first.",
+      "groupOf": "Group of {monitor}",
+      "groupPlaceholder": "No group",
+      "password": "Password",
+      "passwordHelp": "Only visitors who know the password can see the page. Badges are turned off.",
+      "passwordNeedsPro": "Password-protected pages are part of the Pro plan.",
+      "protect": "Protect with a password",
+      "passwordKept": "Set; type a new one to change it",
+      "passwordPlaceholder": "At least 6 characters"
     },
     "domain": {
       "title": "Custom domain",
@@ -699,6 +710,18 @@
         "failed": "Failed",
         "suspended": "Suspended"
       }
+    },
+    "extras": {
+      "title": "Share and subscribe",
+      "description": "Embed the status in your README or website, or follow it from a feed reader.",
+      "badge": "Status badge",
+      "copyMarkdown": "Copy Markdown",
+      "badgeHelp": "Add ?monitor=MONITOR_ID&metric=uptime for the uptime of one monitor.",
+      "feed": "Atom feed",
+      "subscribers": "E-mail subscribers",
+      "subscribersCount": "{count, plural, =0 {No subscribers yet. Visitors can subscribe from the page.} one {# subscriber} other {# subscribers}}",
+      "subscribersNeedPro": "Visitors can subscribe by e-mail on the Pro plan.",
+      "privateNoBadge": "Badges and the feed are off while the page is password protected."
     }
   },
   "maintenance": {
@@ -788,7 +811,36 @@
       "in_progress": "In progress",
       "affects": "Affects {monitors}"
     },
-    "postmortem": "Postmortem"
+    "postmortem": "Postmortem",
+    "password": {
+      "description": "This status page is private. Enter its password to see it.",
+      "label": "Password",
+      "submit": "View status page",
+      "wrong": "The password is not correct.",
+      "failed": "Something went wrong. Try again."
+    },
+    "subscribe": {
+      "label": "Get updates",
+      "placeholder": "you@example.com",
+      "submit": "Subscribe",
+      "sent": "Check your inbox: we sent you a link to confirm the subscription.",
+      "failed": "The subscription could not be saved. Try again."
+    },
+    "subscriptions": {
+      "back": "Back to the status page",
+      "confirm": {
+        "title": "Subscription confirmed",
+        "description": "You will get an e-mail when an incident or a maintenance is posted."
+      },
+      "unsubscribe": {
+        "title": "Unsubscribed",
+        "description": "You will not get e-mails from this status page anymore."
+      },
+      "invalid": {
+        "title": "This link does not work",
+        "description": "It may have been used already, or the subscription was removed."
+      }
+    }
   },
   "settings": {
     "title": "Settings",

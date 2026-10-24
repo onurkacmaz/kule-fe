@@ -37,8 +37,13 @@ export function customDomainOf(host: string | null | undefined): string | null {
   return hostname;
 }
 
-/** Paths a custom domain serves: the status page itself and the language switch it offers. */
-export const CUSTOM_DOMAIN_PATHS = ["/", "/api/session/locale"];
+/** Paths a custom domain serves: the status page itself, the language switch, the password and subscription forms. */
+export const CUSTOM_DOMAIN_PATHS = [
+  "/",
+  "/api/session/locale",
+  "/api/status-pages/unlock",
+  "/api/status-pages/subscribe",
+];
 
 /** Internal route that renders the status page of a custom domain. */
 export const CUSTOM_DOMAIN_ROUTE = "/custom-domain";
