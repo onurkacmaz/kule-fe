@@ -195,7 +195,8 @@
       "incidents": "Incidents",
       "statusPages": "Status pages",
       "settings": "Settings",
-      "openIncidents": "{count, plural, one {# open incident} other {# open incidents}}"
+      "openIncidents": "{count, plural, one {# open incident} other {# open incidents}}",
+      "maintenance": "Maintenance"
     },
     "organization": {
       "switcher": "Switch organization",
@@ -613,19 +614,63 @@
       }
     }
   },
+  "maintenance": {
+    "title": "Maintenance",
+    "description": "Plan work on your services: their monitors are not checked and do not alert, and your status pages announce it.",
+    "create": "Schedule maintenance",
+    "ended": "Maintenance ended. Checks resume.",
+    "endNow": "End now",
+    "status": {
+      "scheduled": "Scheduled",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "empty": {
+      "title": "No maintenance planned",
+      "description": "Schedule one before a deploy or an upgrade, so planned downtime does not page anyone or count against your uptime."
+    },
+    "delete": {
+      "title": "Delete {title}?",
+      "description": "Its monitors are checked again as usual, and status pages stop announcing it.",
+      "done": "Maintenance deleted."
+    },
+    "form": {
+      "createTitle": "Schedule maintenance",
+      "editTitle": "Edit maintenance",
+      "description": "Times are in your browser's time zone. Status pages announce it a week ahead.",
+      "title": "Title",
+      "titlePlaceholder": "Database upgrade",
+      "startsAt": "Starts",
+      "endsAt": "Ends",
+      "descriptionLabel": "Details for visitors",
+      "descriptionHelp": "Optional. Shown on your status pages.",
+      "monitors": "Affected monitors",
+      "submit": "Schedule",
+      "saved": "Maintenance saved.",
+      "created": "Maintenance scheduled.",
+      "validation": {
+        "title": "Enter a title.",
+        "date": "Enter a date and time.",
+        "endAfterStart": "It must end after it starts.",
+        "monitors": "Choose at least one monitor."
+      }
+    }
+  },
   "publicStatus": {
     "overall": {
       "operational": "All systems operational",
       "partial_outage": "Partial outage",
       "major_outage": "Major outage",
       "unknown": "Status not available yet",
-      "degraded_performance": "Degraded performance"
+      "degraded_performance": "Degraded performance",
+      "maintenance": "Maintenance in progress"
     },
     "monitor": {
       "operational": "Operational",
       "outage": "Outage",
       "unknown": "No data",
-      "degraded": "Degraded"
+      "degraded": "Degraded",
+      "maintenance": "Maintenance"
     },
     "uptime": "{value} uptime",
     "daysAgo": "{count} days ago",
@@ -649,7 +694,13 @@
       "resolved": "Resolved"
     },
     "affects": "Affects {monitor}",
-    "earlierUpdates": "{count, plural, one {Show # earlier update} other {Show # earlier updates}}"
+    "earlierUpdates": "{count, plural, one {Show # earlier update} other {Show # earlier updates}}",
+    "maintenance": {
+      "title": "Scheduled maintenance",
+      "scheduled": "Scheduled",
+      "in_progress": "In progress",
+      "affects": "Affects {monitors}"
+    }
   },
   "settings": {
     "title": "Settings",

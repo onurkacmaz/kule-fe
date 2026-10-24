@@ -10,6 +10,7 @@ import type {
   Envelope,
   Incident,
   IncidentStatus,
+  MaintenanceWindow,
   Invitation,
   Monitor,
   MonitorCheck,
@@ -54,6 +55,7 @@ export const keys = {
   roles: (org: string) => ["org", org, "roles"] as const,
   permissions: (org: string) => ["org", org, "permissions"] as const,
   invitations: (org: string) => ["org", org, "invitations"] as const,
+  maintenanceWindows: (org: string) => ["org", org, "maintenance-windows"] as const,
   notificationChannels: (org: string) => ["org", org, "notification-channels"] as const,
   notificationChannel: (org: string, id: string) => ["org", org, "notification-channels", id] as const,
   webhooks: (org: string) => ["org", org, "webhooks"] as const,
@@ -281,6 +283,17 @@ export function useInvitations(options: { enabled?: boolean } = {}) {
     queryFn: ({ signal }) =>
       api<Paginated<Invitation>>("/invitations", { signal, query: { status: "pending", per_page: 100 } }),
     enabled: options.enabled ?? true,
+  });
+}
+
+export function useMaintenanceWindows() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.maintenanceWindows(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<MaintenanceWindow[]>>("/maintenance-windows", { signal }).then((result) => result.data),
+    refetchInterval: 60_000,
   });
 }
 

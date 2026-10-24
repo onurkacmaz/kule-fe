@@ -345,8 +345,8 @@ export interface StatusPage {
 }
 
 export type PublicOverallStatus =
-  "operational" | "degraded_performance" | "partial_outage" | "major_outage" | "unknown";
-export type PublicMonitorStatus = "operational" | "degraded" | "outage" | "unknown";
+  "operational" | "maintenance" | "degraded_performance" | "partial_outage" | "major_outage" | "unknown";
+export type PublicMonitorStatus = "operational" | "maintenance" | "degraded" | "outage" | "unknown";
 
 export interface PublicStatusPage {
   title: string;
@@ -374,7 +374,30 @@ export interface PublicStatusPage {
     /** Newest first. */
     updates: { status: IncidentUpdateStatus; message: string; created_at: string }[];
   }[];
+  /** In progress, and announced up to 7 days ahead. */
+  maintenances?: {
+    title: string;
+    description: string | null;
+    status: "scheduled" | "in_progress";
+    starts_at: string;
+    ends_at: string;
+    monitors: string[];
+  }[];
   generated_at: string;
+}
+
+export interface MaintenanceWindow {
+  id: Id;
+  organization_id: Id;
+  title: string;
+  description: string | null;
+  starts_at: string;
+  ends_at: string;
+  status: "scheduled" | "in_progress" | "completed";
+  monitors: { id: Id; name: string }[];
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
 }
 
 export type NotificationChannelType =

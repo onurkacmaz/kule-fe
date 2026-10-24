@@ -195,7 +195,8 @@
       "incidents": "Olaylar",
       "statusPages": "Durum sayfaları",
       "settings": "Ayarlar",
-      "openIncidents": "{count} açık olay"
+      "openIncidents": "{count} açık olay",
+      "maintenance": "Bakım"
     },
     "organization": {
       "switcher": "Organizasyon değiştir",
@@ -613,19 +614,63 @@
       }
     }
   },
+  "maintenance": {
+    "title": "Bakım",
+    "description": "Servislerinizdeki çalışmaları planlayın: monitörleri kontrol edilmez, uyarı vermez ve durum sayfalarınız bunu duyurur.",
+    "create": "Bakım planla",
+    "ended": "Bakım sona erdi. Kontroller yeniden başlıyor.",
+    "endNow": "Şimdi bitir",
+    "status": {
+      "scheduled": "Planlandı",
+      "in_progress": "Devam ediyor",
+      "completed": "Tamamlandı"
+    },
+    "empty": {
+      "title": "Planlanmış bakım yok",
+      "description": "Planlı kesintiler kimseyi uyandırmasın ve çalışırlık oranınızı düşürmesin diye bir dağıtım ya da yükseltme öncesinde bakım planlayın."
+    },
+    "delete": {
+      "title": "{title} silinsin mi?",
+      "description": "Monitörleri yeniden her zamanki gibi kontrol edilir ve durum sayfaları bu bakımı duyurmaz.",
+      "done": "Bakım silindi."
+    },
+    "form": {
+      "createTitle": "Bakım planla",
+      "editTitle": "Bakımı düzenle",
+      "description": "Saatler tarayıcınızın saat dilimindedir. Durum sayfaları bakımı bir hafta önceden duyurur.",
+      "title": "Başlık",
+      "titlePlaceholder": "Veritabanı yükseltmesi",
+      "startsAt": "Başlangıç",
+      "endsAt": "Bitiş",
+      "descriptionLabel": "Ziyaretçiler için ayrıntılar",
+      "descriptionHelp": "İsteğe bağlı. Durum sayfalarınızda gösterilir.",
+      "monitors": "Etkilenen monitörler",
+      "submit": "Planla",
+      "saved": "Bakım kaydedildi.",
+      "created": "Bakım planlandı.",
+      "validation": {
+        "title": "Bir başlık girin.",
+        "date": "Bir tarih ve saat girin.",
+        "endAfterStart": "Başladıktan sonra bitmelidir.",
+        "monitors": "En az bir monitör seçin."
+      }
+    }
+  },
   "publicStatus": {
     "overall": {
       "operational": "Tüm sistemler çalışıyor",
       "partial_outage": "Kısmi kesinti",
       "major_outage": "Büyük kesinti",
       "unknown": "Durum henüz belli değil",
-      "degraded_performance": "Performans düşük"
+      "degraded_performance": "Performans düşük",
+      "maintenance": "Bakım çalışması sürüyor"
     },
     "monitor": {
       "operational": "Çalışıyor",
       "outage": "Kesinti",
       "unknown": "Veri yok",
-      "degraded": "Yavaş"
+      "degraded": "Yavaş",
+      "maintenance": "Bakımda"
     },
     "uptime": "{value} erişilebilirlik",
     "daysAgo": "{count} gün önce",
@@ -649,7 +694,13 @@
       "resolved": "Çözüldü"
     },
     "affects": "Etkilenen: {monitor}",
-    "earlierUpdates": "{count, plural, other {# önceki güncellemeyi göster}}"
+    "earlierUpdates": "{count, plural, other {# önceki güncellemeyi göster}}",
+    "maintenance": {
+      "title": "Planlı bakım",
+      "scheduled": "Planlandı",
+      "in_progress": "Devam ediyor",
+      "affects": "Etkilenenler: {monitors}"
+    }
   },
   "settings": {
     "title": "Ayarlar",

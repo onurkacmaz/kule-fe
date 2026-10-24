@@ -1,4 +1,4 @@
-import { CircleCheckIcon, CircleHelpIcon, OctagonAlertIcon, TriangleAlertIcon } from "lucide-react";
+import { CircleCheckIcon, CircleHelpIcon, OctagonAlertIcon, TriangleAlertIcon, WrenchIcon } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import { BrandMark } from "@/components/brand";
@@ -16,6 +16,7 @@ const HEX_COLOR = /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i;
 
 const overallStyles = {
   operational: { icon: CircleCheckIcon, tone: "border-up/30 bg-up/8", iconTone: "text-up" },
+  maintenance: { icon: WrenchIcon, tone: "border-primary/20 bg-primary/5", iconTone: "text-primary" },
   degraded_performance: {
     icon: TriangleAlertIcon,
     tone: "border-degraded/40 bg-degraded/10",
@@ -28,6 +29,7 @@ const overallStyles = {
 
 const monitorTones = {
   operational: { dot: "bg-up", text: "text-up" },
+  maintenance: { dot: "bg-primary", text: "text-foreground" },
   degraded: { dot: "bg-degraded", text: "text-foreground" },
   outage: { dot: "bg-down", text: "text-down" },
   unknown: { dot: "bg-pending", text: "text-muted-foreground" },
@@ -86,6 +88,38 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
             })}
           </p>
         </section>
+
+        {page.maintenances?.length ? (
+          <section className="grid gap-3">
+            <h2 className="text-base font-semibold tracking-tight">{t("maintenance.title")}</h2>
+            {page.maintenances.map((maintenance) => (
+              <article
+                key={`${maintenance.title}-${maintenance.starts_at}`}
+                className="grid gap-2 rounded-xl border bg-card px-5 py-4 shadow-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-medium">{maintenance.title}</h3>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {t(`maintenance.${maintenance.status}`)}
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {format.dateTimeRange(new Date(maintenance.starts_at), new Date(maintenance.ends_at), {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                    timeZone: page.timezone,
+                  })}
+                </p>
+                {maintenance.description ? (
+                  <p className="text-sm whitespace-pre-line">{maintenance.description}</p>
+                ) : null}
+                <p className="text-xs text-muted-foreground">
+                  {t("maintenance.affects", { monitors: maintenance.monitors.join(", ") })}
+                </p>
+              </article>
+            ))}
+          </section>
+        ) : null}
 
         {page.monitors.length > 0 ? (
           <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
