@@ -12,6 +12,7 @@ import { QueryError } from "@/components/query-error";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { publicHref } from "@/lib/custom-domain";
 import { useMonitoringUsage, useStatusPages } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -102,7 +103,7 @@ export function StatusPagesView() {
                 <CopyButton value={page.public_url} />
                 {page.is_public ? (
                   <Button asChild variant="ghost" size="icon-sm" aria-label={t("open")}>
-                    <a href={`/status/${page.slug}`} target="_blank" rel="noreferrer">
+                    <a href={publicHref(page)} target="_blank" rel="noreferrer">
                       <ExternalLinkIcon />
                     </a>
                   </Button>

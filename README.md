@@ -88,6 +88,7 @@ src/app/(marketing)/  landing, features and pricing pages
 src/app/(auth)/       sign-in, sign-up, password reset, invitations, onboarding
 src/app/(app)/        the signed-in app: dashboard, monitors, incidents, status pages, settings
 src/app/status/       public status pages
+src/app/custom-domain/ status pages on customers' own domains (reached through the proxy only)
 src/app/api/          session and API proxy route handlers
 src/components/ui/    shadcn/ui components
 src/components/       feature components, one folder per area
@@ -106,6 +107,10 @@ environment's deploy hook once lint, typecheck, tests and the build passed; a re
 3. Set `BACKEND_URL` to the API's address, `TOGUL_API_KEY` and `TOGUL_ENVIRONMENT` (`production`) for the
    feature flags, and `NEXT_PUBLIC_APP_NAME` to the product name (the same as the
    API's `APP_NAME`). The name is read at build time, so changing it needs a new build. Build with `npm ci && npm run build`, start with `npm run start`.
+4. Set `APP_HOSTS` to the hosts the app answers on (e.g. `kule.watch,www.kule.watch` and the environment's
+   `*.laravel.cloud` host). Requests for any other host are customers' custom domains: `src/proxy.ts` serves
+   their status page on `/` and answers 404 for everything else, so no sign-in form or app page appears under a
+   domain we do not control. The API adds the domains to this environment (see its `docs/UPTIME.md`).
 
 ## Notes for the API
 

@@ -176,6 +176,7 @@ export interface MonitoringUsage {
   features: {
     heartbeat_monitors: boolean;
     status_page_branding: boolean;
+    status_page_custom_domain: boolean;
   };
 }
 
@@ -295,6 +296,18 @@ export interface Incident {
   updated_at: string;
 }
 
+export type CustomDomainStatus = "pending" | "provisioning" | "active" | "failed" | "suspended";
+
+export interface CustomDomain {
+  domain: string;
+  status: CustomDomainStatus;
+  /** What is still missing, in the request's language. */
+  error: string | null;
+  dns_records: { type: string; name: string; value: string; purpose: "ownership" | "routing" | "provider" }[];
+  checked_at: string | null;
+  verified_at: string | null;
+}
+
 export interface StatusPage {
   id: Id;
   organization_id: Id;
@@ -304,6 +317,7 @@ export interface StatusPage {
   is_public: boolean;
   public_url: string;
   branding: { logo_url: string | null; accent_color: string | null };
+  custom_domain: CustomDomain | null;
   monitors: { id: Id; name: string; sort_order: number }[];
   created_at: string;
   updated_at: string;
@@ -316,6 +330,8 @@ export interface PublicStatusPage {
   title: string;
   slug: string;
   description: string | null;
+  /** The active custom domain the page is also served on. */
+  custom_domain: string | null;
   status: PublicOverallStatus;
   branding: { logo_url: string | null; accent_color: string | null } | null;
   timezone: string;
