@@ -9,6 +9,7 @@ import type {
   AuditLog,
   Envelope,
   Incident,
+  EscalationPolicy,
   IncidentStatus,
   MaintenanceWindow,
   Invitation,
@@ -18,6 +19,7 @@ import type {
   MonitorStatus,
   MonitorType,
   NotificationChannel,
+  OnCallSchedule,
   Organization,
   OrganizationSettings,
   Paginated,
@@ -55,6 +57,8 @@ export const keys = {
   roles: (org: string) => ["org", org, "roles"] as const,
   permissions: (org: string) => ["org", org, "permissions"] as const,
   invitations: (org: string) => ["org", org, "invitations"] as const,
+  onCallSchedules: (org: string) => ["org", org, "on-call-schedules"] as const,
+  escalationPolicies: (org: string) => ["org", org, "escalation-policies"] as const,
   maintenanceWindows: (org: string) => ["org", org, "maintenance-windows"] as const,
   notificationChannels: (org: string) => ["org", org, "notification-channels"] as const,
   notificationChannel: (org: string, id: string) => ["org", org, "notification-channels", id] as const,
@@ -283,6 +287,26 @@ export function useInvitations(options: { enabled?: boolean } = {}) {
     queryFn: ({ signal }) =>
       api<Paginated<Invitation>>("/invitations", { signal, query: { status: "pending", per_page: 100 } }),
     enabled: options.enabled ?? true,
+  });
+}
+
+export function useOnCallSchedules() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.onCallSchedules(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<OnCallSchedule[]>>("/on-call-schedules", { signal }).then((result) => result.data),
+  });
+}
+
+export function useEscalationPolicies() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.escalationPolicies(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<EscalationPolicy[]>>("/escalation-policies", { signal }).then((result) => result.data),
   });
 }
 

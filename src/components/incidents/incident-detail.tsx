@@ -7,6 +7,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useCan, useSession } from "@/components/app/session-provider";
 import { AcknowledgeDialog } from "@/components/incidents/acknowledge-dialog";
 import { IncidentDuration, IncidentStatusBadge } from "@/components/incidents/incident-bits";
+import { PostmortemCard } from "@/components/incidents/postmortem-card";
 import { IncidentUpdates } from "@/components/incidents/incident-updates";
 import { RenameIncidentDialog } from "@/components/incidents/rename-incident-dialog";
 import { PageHeader } from "@/components/page-header";
@@ -114,6 +115,7 @@ export function IncidentDetail({ id }: { id: string }) {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="grid min-w-0 content-start gap-6">
           <IncidentUpdates incident={data} />
+          <PostmortemCard key={data.updated_at} incident={data} canManage={canManage} />
           <Card>
             <CardHeader>
               <CardTitle>{t("detail.timeline")}</CardTitle>
@@ -163,6 +165,12 @@ export function IncidentDetail({ id }: { id: string }) {
                 <dt className="text-muted-foreground">{t("detail.cause")}</dt>
                 <dd>{data.cause ?? "—"}</dd>
               </div>
+              {data.escalation_step ? (
+                <div className="grid gap-1">
+                  <dt className="text-muted-foreground">{t("detail.escalation")}</dt>
+                  <dd>{t("detail.escalatedSteps", { count: data.escalation_step })}</dd>
+                </div>
+              ) : null}
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">{t("detail.duration")}</dt>
                 <dd>

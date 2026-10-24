@@ -472,7 +472,10 @@
       "expectedValue": "Expected value",
       "expectedValueHelp": "Optional. One of the records must contain it, e.g. an IP address or a mail server.",
       "regions": "Regions",
-      "regionsHelp": "Checks take turns between these regions, and a failure only counts once another region confirms it."
+      "regionsHelp": "Checks take turns between these regions, and a failure only counts once another region confirms it.",
+      "escalationPolicy": "Escalation policy",
+      "escalationPolicyHelp": "Who else to notify while an incident stays unacknowledged.",
+      "noEscalation": "No escalation"
     }
   },
   "dashboard": {
@@ -543,7 +546,9 @@
       "monitor": "Monitor",
       "note": "Note",
       "noNote": "No note.",
-      "viewMonitor": "View monitor"
+      "viewMonitor": "View monitor",
+      "escalation": "Escalation",
+      "escalatedSteps": "{count, plural, one {# step notified} other {# steps notified}}"
     },
     "acknowledge": {
       "action": "Acknowledge",
@@ -584,6 +589,16 @@
       "deleteTitle": "Delete this update?",
       "deleteDescription": "It disappears from the app and from your status pages.",
       "statusHelp": "What you say, not what the checks measure: the incident still ends when the monitor is back up."
+    },
+    "postmortem": {
+      "title": "Postmortem",
+      "description": "What caused the incident and what was done so it does not happen again.",
+      "placeholder": "Root cause, impact, timeline, follow-up actions…",
+      "publish": "Show on status pages",
+      "publishAfterResolved": "Can be published once the incident is resolved",
+      "publicBadge": "Public",
+      "saved": "Postmortem saved.",
+      "published": "Postmortem published."
     }
   },
   "statusPages": {
@@ -772,7 +787,8 @@
       "scheduled": "Scheduled",
       "in_progress": "In progress",
       "affects": "Affects {monitors}"
-    }
+    },
+    "postmortem": "Postmortem"
   },
   "settings": {
     "title": "Settings",
@@ -789,7 +805,8 @@
       "auditLog": "Audit log",
       "security": "Security",
       "privacy": "Privacy",
-      "notifications": "Notification channels"
+      "notifications": "Notification channels",
+      "onCall": "On call"
     },
     "general": {
       "organization": {
@@ -1337,6 +1354,62 @@
       "title": "Delete {name}?",
       "description": "Alerts stop being sent to it. Monitors that only used this channel fall back to the default channels.",
       "done": "{name} deleted."
+    }
+  },
+  "onCall": {
+    "rotation": {
+      "daily": "Daily",
+      "weekly": "Weekly"
+    },
+    "fields": {
+      "name": "Name",
+      "rotation": "Shift length",
+      "firstShift": "First shift starts",
+      "timezone": "Time zone",
+      "participants": "Participants",
+      "delay": "Minutes after the incident starts",
+      "channels": "Channels",
+      "people": "People",
+      "schedules": "On call from"
+    },
+    "validation": {
+      "name": "Enter a name.",
+      "date": "Enter a date and time.",
+      "participants": "Choose at least one person."
+    },
+    "schedules": {
+      "title": "On-call schedules",
+      "description": "Team members take turns being on call. Escalation policies can notify whoever is on call.",
+      "create": "Add schedule",
+      "editTitle": "Edit schedule",
+      "formDescription": "Shifts follow each other from the first one, in the order people are picked.",
+      "namePlaceholder": "Primary",
+      "participantsHelp": "In turn order: the number shows each person's place.",
+      "empty": "No schedules yet.",
+      "onCallNow": "{name} is on call",
+      "until": "until {time}",
+      "next": "Next: {names}",
+      "saved": "Schedule saved.",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "Escalation steps that notify this schedule no longer reach anyone through it."
+    },
+    "policies": {
+      "title": "Escalation policies",
+      "description": "Who to notify while an incident stays unacknowledged. Pick a policy on each monitor; acknowledging the incident stops it.",
+      "create": "Add policy",
+      "editTitle": "Edit policy",
+      "formDescription": "Each step notifies its channels and people once its delay has passed, unless the incident was acknowledged.",
+      "namePlaceholder": "Production",
+      "step": "Step {number}",
+      "removeStep": "Remove step",
+      "addStep": "Add step",
+      "delayHelp": "0 notifies right away.",
+      "none": "None yet.",
+      "summary": "{steps, plural, one {# step} other {# steps}} · {monitors, plural, one {# monitor} other {# monitors}}",
+      "saved": "Policy saved.",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "Monitors that use it are no longer escalated.",
+      "empty": "No policies yet."
     }
   },
   "audit": {

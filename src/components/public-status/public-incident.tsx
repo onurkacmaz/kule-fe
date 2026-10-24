@@ -147,6 +147,13 @@ export async function PublicIncident({ incident, timeZone }: { incident: PublicI
           ) : null}
         </div>
       ) : null}
+
+      {incident.postmortem ? (
+        <details className="border-t px-5 py-4">
+          <summary className="cursor-pointer text-sm font-medium">{t("postmortem")}</summary>
+          <p className="mt-3 text-sm whitespace-pre-line">{incident.postmortem}</p>
+        </details>
+      ) : null}
     </article>
   );
 }

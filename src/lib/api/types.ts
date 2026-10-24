@@ -256,6 +256,7 @@ export interface Monitor {
   certificate?: ExpirationInfo & { issuer: string | null };
   /** HTTPS monitors only: the domain registration, looked up once a day when alerts are on. */
   domain?: ExpirationInfo & { registrar: string | null };
+  escalation_policy_id?: Id | null;
   /** The regions the monitor is checked from; null means all of them. */
   regions?: string[] | null;
   /** The channels the monitor's alerts go to; empty means the default channels. Not on lists. */
@@ -339,6 +340,12 @@ export interface Incident {
   acknowledged_by: Id | null;
   acknowledged_at: string | null;
   acknowledgement_note: string | null;
+  /** How many steps of the escalation policy were notified. */
+  escalation_step?: number;
+  last_escalated_at?: string | null;
+  /** Markdown; shown on status pages once published. */
+  postmortem?: string | null;
+  postmortem_published_at?: string | null;
   /** Newest first; only on a single incident. */
   updates?: IncidentUpdate[];
   created_at: string;
@@ -399,6 +406,8 @@ export interface PublicStatusPage {
     started_at: string;
     resolved_at: string | null;
     duration_seconds: number;
+    /** Published postmortem, Markdown. */
+    postmortem?: string | null;
     /** Newest first. */
     updates: { status: IncidentUpdateStatus; message: string; created_at: string }[];
   }[];
@@ -440,6 +449,39 @@ export type AlertKind =
   | "certificate.expiring"
   | "domain.expiring"
   | "incident.escalated";
+
+export interface OnCallSchedule {
+  id: Id;
+  organization_id: Id;
+  name: string;
+  timezone: string;
+  rotation: "daily" | "weekly";
+  starts_at: string;
+  participants: { id: Id; name: string | null }[];
+  /** The shift on now and the next three. */
+  shifts: { user_id: Id; user_name: string | null; starts_at: string; ends_at: string }[];
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface EscalationStep {
+  delay_minutes: number;
+  channel_ids: Id[];
+  user_ids: Id[];
+  schedule_ids: Id[];
+}
+
+export interface EscalationPolicy {
+  id: Id;
+  organization_id: Id;
+  name: string;
+  steps: EscalationStep[];
+  monitors_count?: number;
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
+}
 
 export interface NotificationChannel {
   id: Id;

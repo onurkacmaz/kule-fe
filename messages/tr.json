@@ -472,7 +472,10 @@
       "expectedValue": "Beklenen değer",
       "expectedValueHelp": "İsteğe bağlı. Kayıtlardan biri bunu içermelidir; örneğin bir IP adresi veya posta sunucusu.",
       "regions": "Bölgeler",
-      "regionsHelp": "Kontroller bu bölgeler arasında sırayla yapılır ve bir hata ancak başka bir bölge doğrularsa sayılır."
+      "regionsHelp": "Kontroller bu bölgeler arasında sırayla yapılır ve bir hata ancak başka bir bölge doğrularsa sayılır.",
+      "escalationPolicy": "Eskalasyon politikası",
+      "escalationPolicyHelp": "Bir olay üstlenilmediği sürece başka kime bildirim gönderileceği.",
+      "noEscalation": "Eskalasyon yok"
     }
   },
   "dashboard": {
@@ -543,7 +546,9 @@
       "monitor": "Monitör",
       "note": "Not",
       "noNote": "Not yok.",
-      "viewMonitor": "Monitörü gör"
+      "viewMonitor": "Monitörü gör",
+      "escalation": "Eskalasyon",
+      "escalatedSteps": "{count, plural, other {# adım bildirildi}}"
     },
     "acknowledge": {
       "action": "Üstlen",
@@ -584,6 +589,16 @@
       "deleteTitle": "Bu güncelleme silinsin mi?",
       "deleteDescription": "Uygulamadan ve durum sayfalarınızdan kaldırılır.",
       "statusHelp": "Kontrollerin ölçtüğü değil, sizin söylediğiniz durum: olay yine monitör düzeldiğinde kapanır."
+    },
+    "postmortem": {
+      "title": "Postmortem",
+      "description": "Olaya neyin yol açtığı ve tekrarlanmaması için neler yapıldığı.",
+      "placeholder": "Kök neden, etki, zaman çizelgesi, takip aksiyonları…",
+      "publish": "Durum sayfalarında göster",
+      "publishAfterResolved": "Olay çözüldükten sonra yayımlanabilir",
+      "publicBadge": "Herkese açık",
+      "saved": "Postmortem kaydedildi.",
+      "published": "Postmortem yayımlandı."
     }
   },
   "statusPages": {
@@ -772,7 +787,8 @@
       "scheduled": "Planlandı",
       "in_progress": "Devam ediyor",
       "affects": "Etkilenenler: {monitors}"
-    }
+    },
+    "postmortem": "Postmortem"
   },
   "settings": {
     "title": "Ayarlar",
@@ -789,7 +805,8 @@
       "auditLog": "Denetim kaydı",
       "security": "Güvenlik",
       "privacy": "Gizlilik",
-      "notifications": "Bildirim kanalları"
+      "notifications": "Bildirim kanalları",
+      "onCall": "Nöbet"
     },
     "general": {
       "organization": {
@@ -1337,6 +1354,62 @@
       "title": "{name} silinsin mi?",
       "description": "Bu kanala uyarı gönderilmez. Yalnızca bu kanalı kullanan monitörler varsayılan kanallara döner.",
       "done": "{name} silindi."
+    }
+  },
+  "onCall": {
+    "rotation": {
+      "daily": "Günlük",
+      "weekly": "Haftalık"
+    },
+    "fields": {
+      "name": "Ad",
+      "rotation": "Nöbet süresi",
+      "firstShift": "İlk nöbetin başlangıcı",
+      "timezone": "Saat dilimi",
+      "participants": "Katılımcılar",
+      "delay": "Olay başladıktan sonraki dakika",
+      "channels": "Kanallar",
+      "people": "Kişiler",
+      "schedules": "Nöbetçi"
+    },
+    "validation": {
+      "name": "Bir ad girin.",
+      "date": "Bir tarih ve saat girin.",
+      "participants": "En az bir kişi seçin."
+    },
+    "schedules": {
+      "title": "Nöbet takvimleri",
+      "description": "Ekip üyeleri sırayla nöbet tutar. Eskalasyon politikaları o an nöbetçi olan kişiye bildirim gönderebilir.",
+      "create": "Takvim ekle",
+      "editTitle": "Takvimi düzenle",
+      "formDescription": "Nöbetler, kişilerin seçildiği sırayla ilk nöbetten itibaren birbirini izler.",
+      "namePlaceholder": "Birincil",
+      "participantsHelp": "Sıra düzeninde: numara her kişinin sırasını gösterir.",
+      "empty": "Henüz takvim yok.",
+      "onCallNow": "Nöbetçi: {name}",
+      "until": "{time} saatine kadar",
+      "next": "Sıradakiler: {names}",
+      "saved": "Takvim kaydedildi.",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteDescription": "Bu takvime bildirim gönderen eskalasyon adımları artık kimseye ulaşmaz."
+    },
+    "policies": {
+      "title": "Eskalasyon politikaları",
+      "description": "Bir olay üstlenilmediği sürece kime bildirim gönderileceği. Her monitörde bir politika seçin; olayı üstlenmek eskalasyonu durdurur.",
+      "create": "Politika ekle",
+      "editTitle": "Politikayı düzenle",
+      "formDescription": "Olay üstlenilmediyse her adım, süresi dolduğunda kendi kanallarına ve kişilerine bildirim gönderir.",
+      "namePlaceholder": "Canlı ortam",
+      "step": "{number}. adım",
+      "removeStep": "Adımı kaldır",
+      "addStep": "Adım ekle",
+      "delayHelp": "0 hemen bildirir.",
+      "none": "Henüz yok.",
+      "summary": "{steps, plural, other {# adım}} · {monitors, plural, other {# monitör}}",
+      "saved": "Politika kaydedildi.",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteDescription": "Bu politikayı kullanan monitörler artık eskalasyon yapmaz.",
+      "empty": "Henüz politika yok."
     }
   },
   "audit": {

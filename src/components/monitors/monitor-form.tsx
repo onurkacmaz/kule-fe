@@ -35,7 +35,7 @@ import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Monitor, MonitorType } from "@/lib/api/types";
 import { isIpOrCidr } from "@/lib/ip";
-import { keys, useMonitor, useMonitoringUsage, useNotificationChannels } from "@/lib/queries";
+import { keys, useEscalationPolicies, useMonitor, useMonitoringUsage, useNotificationChannels } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 const HTTP_INTERVALS = [30, 60, 120, 300, 600, 900, 1800, 3600, 21600, 43200, 86400];
@@ -163,6 +163,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: z.number().int().min(0).max(86400),
       allowed_ips: z.string(),
       notification_channel_ids: z.array(z.string()),
+      escalation_policy_id: z.string(),
       regions: z.array(z.string()),
       request: z.custom<RequestOptions>(),
       degraded_threshold_ms: z.number().int().nullable(),
@@ -230,6 +231,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
       notification_channel_ids: monitor?.notification_channel_ids ?? [],
+      escalation_policy_id: monitor?.escalation_policy_id ?? "none",
       regions: monitor?.regions ?? [],
       request: initialRequestOptions(monitor),
       degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
@@ -260,6 +262,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         interval_seconds: values.interval_seconds,
         failure_threshold: values.failure_threshold,
         notification_channel_ids: values.notification_channel_ids,
+        escalation_policy_id: values.escalation_policy_id === "none" ? null : values.escalation_policy_id,
       };
 
       if (values.type !== "heartbeat" && regions.length > 1) {
@@ -774,6 +777,11 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   name="notification_channel_ids"
                   render={({ field }) => <ChannelPicker value={field.value} onChange={field.onChange} />}
                 />
+                <Controller
+                  control={form.control}
+                  name="escalation_policy_id"
+                  render={({ field }) => <PolicyPicker value={field.value} onChange={field.onChange} />}
+                />
               </Section>
             </CardContent>
           </Card>
@@ -891,6 +899,31 @@ function ExpirySelect<T extends FieldValues>({
           </Select>
         )}
       />
+    </Field>
+  );
+}
+
+function PolicyPicker({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const t = useTranslations("monitors.form");
+  const policies = useEscalationPolicies();
+
+  if (!policies.data?.length && value === "none") return null;
+
+  return (
+    <Field label={t("escalationPolicy")} description={t("escalationPolicyHelp")}>
+      <Select value={value} onValueChange={onChange}>
+        <SelectTrigger className="w-full sm:w-1/2">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="none">{t("noEscalation")}</SelectItem>
+          {(policies.data ?? []).map((policy) => (
+            <SelectItem key={policy.id} value={policy.id}>
+              {policy.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </Field>
   );
 }
