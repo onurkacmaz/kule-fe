@@ -185,7 +185,19 @@ export interface MonitoringUsage {
 
 export type MonitorType = "http" | "heartbeat";
 export type MonitorStatus = "pending" | "up" | "degraded" | "down";
-export type HttpMethod = "GET" | "HEAD" | "POST";
+export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "OPTIONS";
+
+export type AssertionSource = "body" | "json" | "header" | "status" | "response_time";
+export type AssertionComparison =
+  "equals" | "not_equals" | "contains" | "not_contains" | "matches" | "less_than" | "greater_than" | "exists";
+
+export interface ResponseAssertion {
+  source: AssertionSource;
+  /** A JSON path such as `$.data.status`, or a header name. */
+  property?: string | null;
+  comparison: AssertionComparison;
+  target?: string | null;
+}
 
 export interface MonitorStats {
   checks: number;
@@ -219,6 +231,12 @@ export interface Monitor {
   method: HttpMethod;
   expected_status: number | null;
   keyword: string | null;
+  request_headers?: Record<string, string>;
+  request_body?: string | null;
+  /** The credentials themselves are never sent back. */
+  request_auth?: { type: "basic" | "bearer"; username: string | null } | null;
+  follow_redirects?: boolean;
+  assertions?: ResponseAssertion[];
   timeout_seconds: number;
   interval_seconds: number;
   failure_threshold: number;
@@ -261,6 +279,8 @@ export interface MonitorCheck {
   status_code: number | null;
   response_time_ms: number | null;
   error: string | null;
+  /** What the server answered, for failed checks. */
+  response?: { headers: Record<string, string>; body: string | null } | null;
   checked_at: string;
 }
 

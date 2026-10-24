@@ -319,7 +319,13 @@
       "expired": "Süresi doldu",
       "expiresIn": "{count, plural, other {# gün içinde doluyor}}",
       "degradedThreshold": "Yavaş yanıt eşiği",
-      "slowerThan": "{ms} ms'den yavaş"
+      "slowerThan": "{ms} ms'den yavaş",
+      "viewResponse": "Yanıtı görüntüle",
+      "responseTitle": "Başarısız kontrolün yanıtı",
+      "responseHeaders": "Başlıklar",
+      "responseBody": "Gövde",
+      "emptyBody": "(boş)",
+      "responseBodyHelp": "İlk 4 KB; yalnızca başarısız kontroller için saklanır."
     },
     "actions": {
       "pause": "Duraklat",
@@ -400,7 +406,52 @@
       "daysBefore": "{count, plural, other {# gün önce}}",
       "degradedThreshold": "Yavaş yanıt uyarısı",
       "degradedThresholdHelp": "Hata eşiği kadar art arda yavaş kontrolden sonra monitör yavaş olarak işaretlenir ve uyarılırsınız.",
-      "slowerThan": "{ms} ms'den yavaş"
+      "slowerThan": "{ms} ms'den yavaş",
+      "request": {
+        "toggle": "İstek seçenekleri ve doğrulamalar",
+        "headers": "Başlıklar",
+        "headersHelp": "Her kontrolde gönderilir.",
+        "headerName": "Başlık adı",
+        "headerValue": "Başlık değeri",
+        "addHeader": "Başlık ekle",
+        "remove": "Kaldır",
+        "body": "İstek gövdesi",
+        "bodyHelp": "Bir Content-Type başlığı belirtmezseniz geçerli JSON ise JSON, değilse düz metin olarak gönderilir.",
+        "auth": "Kimlik doğrulama",
+        "authNone": "Yok",
+        "authBasic": "Basic",
+        "authBearer": "Bearer token",
+        "username": "Kullanıcı adı",
+        "password": "Parola",
+        "token": "Token",
+        "secretKept": "Kayıtlı; korumak için boş bırakın",
+        "followRedirects": "Yönlendirmeleri takip et",
+        "followRedirectsHelp": "En fazla 5 tane; her birinin herkese açık bir adres olduğu kontrol edilir. Aksi halde yönlendirme yanıt olarak kabul edilir.",
+        "assertions": "Doğrulamalar",
+        "assertionsHelp": "Kontrolün başarılı sayılması için durum kodu ve anahtar kelimenin yanında tüm doğrulamaların sağlanması gerekir.",
+        "addAssertion": "Doğrulama ekle",
+        "source": "Kaynak",
+        "property": "Özellik",
+        "comparison": "Karşılaştırma",
+        "target": "Değer",
+        "sources": {
+          "body": "Gövde",
+          "json": "JSON değeri",
+          "header": "Başlık",
+          "status": "Durum kodu",
+          "response_time": "Yanıt süresi (ms)"
+        },
+        "comparisons": {
+          "equals": "eşittir",
+          "not_equals": "eşit değildir",
+          "contains": "içerir",
+          "not_contains": "içermez",
+          "matches": "regex ile eşleşir",
+          "less_than": "küçüktür",
+          "greater_than": "büyüktür",
+          "exists": "vardır"
+        }
+      }
     }
   },
   "dashboard": {

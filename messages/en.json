@@ -319,7 +319,13 @@
       "expired": "Expired",
       "expiresIn": "{count, plural, one {Expires in # day} other {Expires in # days}}",
       "degradedThreshold": "Slow response threshold",
-      "slowerThan": "Slower than {ms} ms"
+      "slowerThan": "Slower than {ms} ms",
+      "viewResponse": "View response",
+      "responseTitle": "Response of the failed check",
+      "responseHeaders": "Headers",
+      "responseBody": "Body",
+      "emptyBody": "(empty)",
+      "responseBodyHelp": "The first 4 KB, kept for failed checks only."
     },
     "actions": {
       "pause": "Pause",
@@ -400,7 +406,52 @@
       "daysBefore": "{count, plural, one {# day before} other {# days before}}",
       "degradedThreshold": "Slow response alert",
       "degradedThresholdHelp": "After as many slow checks in a row as the failure threshold, the monitor is marked degraded and you are alerted.",
-      "slowerThan": "Slower than {ms} ms"
+      "slowerThan": "Slower than {ms} ms",
+      "request": {
+        "toggle": "Request options and assertions",
+        "headers": "Headers",
+        "headersHelp": "Sent with every check.",
+        "headerName": "Header name",
+        "headerValue": "Header value",
+        "addHeader": "Add header",
+        "remove": "Remove",
+        "body": "Request body",
+        "bodyHelp": "Sent as JSON when it is valid JSON, as plain text otherwise, unless you set a Content-Type header.",
+        "auth": "Authentication",
+        "authNone": "None",
+        "authBasic": "Basic",
+        "authBearer": "Bearer token",
+        "username": "Username",
+        "password": "Password",
+        "token": "Token",
+        "secretKept": "Saved; leave empty to keep it",
+        "followRedirects": "Follow redirects",
+        "followRedirectsHelp": "Up to 5, each one checked to be a public address. Otherwise a redirect is the response.",
+        "assertions": "Assertions",
+        "assertionsHelp": "Every assertion must hold for the check to pass, on top of the status and keyword.",
+        "addAssertion": "Add assertion",
+        "source": "Source",
+        "property": "Property",
+        "comparison": "Comparison",
+        "target": "Value",
+        "sources": {
+          "body": "Body",
+          "json": "JSON value",
+          "header": "Header",
+          "status": "Status code",
+          "response_time": "Response time (ms)"
+        },
+        "comparisons": {
+          "equals": "equals",
+          "not_equals": "does not equal",
+          "contains": "contains",
+          "not_contains": "does not contain",
+          "matches": "matches regex",
+          "less_than": "is less than",
+          "greater_than": "is greater than",
+          "exists": "exists"
+        }
+      }
     }
   },
   "dashboard": {

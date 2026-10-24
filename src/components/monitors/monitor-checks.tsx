@@ -5,10 +5,12 @@ import { useState } from "react";
 
 import { Pagination } from "@/components/pagination";
 import { QueryError } from "@/components/query-error";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import type { MonitorCheck } from "@/lib/api/types";
 import { formatMs } from "@/lib/format";
 import { useMonitorChecks } from "@/lib/queries";
 import { cn } from "@/lib/utils";
@@ -19,6 +21,7 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
   const locale = useLocale();
   const [failedOnly, setFailedOnly] = useState(false);
   const [page, setPage] = useState(1);
+  const [inspected, setInspected] = useState<MonitorCheck | null>(null);
   const checks = useMonitorChecks(monitorId, { status: failedOnly ? "down" : undefined, page, per_page: 20 });
 
   return (
@@ -84,7 +87,17 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
                         className="hidden max-w-xs truncate pr-4 text-muted-foreground md:table-cell"
                         title={check.error ?? undefined}
                       >
-                        {check.error ?? "—"}
+                        {check.response ? (
+                          <button
+                            type="button"
+                            onClick={() => setInspected(check)}
+                            className="max-w-full truncate text-left underline decoration-dotted underline-offset-4 outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                          >
+                            {check.error ?? t("detail.viewResponse")}
+                          </button>
+                        ) : (
+                          (check.error ?? "—")
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -100,6 +113,43 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
         </div>
       )}
       {checks.data ? <Pagination meta={checks.data.meta} onPageChange={setPage} /> : null}
+
+      <Sheet open={inspected !== null} onOpenChange={(open) => !open && setInspected(null)}>
+        <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
+          {inspected ? (
+            <>
+              <SheetHeader>
+                <SheetTitle>{t("detail.responseTitle")}</SheetTitle>
+                <SheetDescription>
+                  {format.dateTime(new Date(inspected.checked_at), { dateStyle: "medium", timeStyle: "medium" })}
+                  {inspected.status_code ? ` · HTTP ${inspected.status_code}` : null}
+                </SheetDescription>
+              </SheetHeader>
+              <div className="grid gap-5 px-4 pb-6">
+                {inspected.error ? <p className="text-sm text-down">{inspected.error}</p> : null}
+                <section className="grid gap-2">
+                  <h3 className="text-sm font-medium">{t("detail.responseHeaders")}</h3>
+                  <dl className="grid gap-1 rounded-lg border bg-muted/30 p-3 font-mono text-xs">
+                    {Object.entries(inspected.response?.headers ?? {}).map(([name, value]) => (
+                      <div key={name} className="grid grid-cols-[minmax(0,10rem)_1fr] gap-2">
+                        <dt className="truncate text-muted-foreground">{name}</dt>
+                        <dd className="break-all">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+                <section className="grid gap-2">
+                  <h3 className="text-sm font-medium">{t("detail.responseBody")}</h3>
+                  <pre className="max-h-96 overflow-auto rounded-lg border bg-muted/30 p-3 font-mono text-xs break-all whitespace-pre-wrap">
+                    {inspected.response?.body || t("detail.emptyBody")}
+                  </pre>
+                  <p className="text-xs text-muted-foreground">{t("detail.responseBodyHelp")}</p>
+                </section>
+              </div>
+            </>
+          ) : null}
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

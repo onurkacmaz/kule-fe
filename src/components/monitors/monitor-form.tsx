@@ -13,6 +13,12 @@ import { z } from "zod";
 
 import { useSession } from "@/components/app/session-provider";
 import { Field, FormError } from "@/components/form/field";
+import {
+  initialRequestOptions,
+  type RequestOptions,
+  RequestOptionsEditor,
+  requestOptionsBody,
+} from "@/components/monitors/request-options";
 import { PageHeader } from "@/components/page-header";
 import { QueryError } from "@/components/query-error";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -37,7 +43,7 @@ const HEARTBEAT_INTERVALS = [60, 300, 600, 900, 1800, 3600, 7200, 21600, 43200, 
 const GRACE_PERIODS = [0, 60, 300, 600, 1800, 3600, 7200];
 const TIMEOUTS = [5, 10, 15, 20, 30];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
-const METHODS = ["GET", "HEAD", "POST"] as const;
+const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"] as const;
 const DEGRADED_THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000];
 const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
 const DOMAIN_ALERT_DAYS = [14, 30, 60, 90];
@@ -151,6 +157,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: z.number().int().min(0).max(86400),
       allowed_ips: z.string(),
       notification_channel_ids: z.array(z.string()),
+      request: z.custom<RequestOptions>(),
       degraded_threshold_ms: z.number().int().nullable(),
       certificate_alert_days: z.number().int().nullable(),
       domain_alert_days: z.number().int().nullable(),
@@ -203,6 +210,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
       notification_channel_ids: monitor?.notification_channel_ids ?? [],
+      request: initialRequestOptions(monitor),
       degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
       certificate_alert_days: monitor ? (monitor.certificate?.alert_days ?? null) : 14,
       domain_alert_days: monitor?.domain?.alert_days ?? null,
@@ -211,6 +219,8 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
 
   const type = useWatch({ control: form.control, name: "type" }) as MonitorType;
   const url = useWatch({ control: form.control, name: "url" });
+  const method = useWatch({ control: form.control, name: "method" });
+  const [requestErrors, setRequestErrors] = useState<Record<string, string>>({});
   const isHttps = type === "http" && url.trim().toLowerCase().startsWith("https://");
   const intervals = (type === "http" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
     (seconds) => seconds >= minInterval || seconds === monitor?.interval_seconds,
@@ -231,6 +241,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           method: values.method,
           expected_status: values.expected_status === "" ? null : Number(values.expected_status),
           keyword: values.keyword.trim() === "" ? null : values.keyword,
+          ...requestOptionsBody(values.request, values.method),
           timeout_seconds: values.timeout_seconds,
           degraded_threshold_ms: values.degraded_threshold_ms,
           certificate_alert_days: values.certificate_alert_days,
@@ -270,6 +281,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       if (error.status === 422) {
         const fields = error.fieldErrors;
         let placed = false;
+
+        const nested: Record<string, string> = {};
+        for (const [field, messages] of Object.entries(fields)) {
+          if (/^(request_|assertions)/.test(field)) {
+            nested[field.startsWith("request_auth") ? "request_auth" : field] = messages[0] ?? "";
+            placed = true;
+          }
+        }
+        setRequestErrors(nested);
 
         for (const [field, messages] of Object.entries(fields)) {
           const name = field.split(".")[0] as keyof Values;
@@ -414,6 +434,21 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     >
                       <Input {...form.register("keyword")} />
                     </Field>
+                    <Controller
+                      control={form.control}
+                      name="request"
+                      render={({ field }) => (
+                        <RequestOptionsEditor
+                          value={field.value}
+                          onChange={field.onChange}
+                          method={method}
+                          savedAuth={Boolean(
+                            monitor?.request_auth && monitor.request_auth.type === field.value.authType,
+                          )}
+                          errors={requestErrors}
+                        />
+                      )}
+                    />
                   </>
                 ) : null}
               </Section>
