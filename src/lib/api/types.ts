@@ -174,6 +174,8 @@ export interface MonitoringUsage {
   checks_this_month: number;
   min_interval_seconds: number;
   check_retention_days: number;
+  /** Where checks run from; one entry when there is a single region. */
+  regions?: { id: string; name: string }[];
   features: {
     heartbeat_monitors: boolean;
     status_page_branding: boolean;
@@ -254,6 +256,8 @@ export interface Monitor {
   certificate?: ExpirationInfo & { issuer: string | null };
   /** HTTPS monitors only: the domain registration, looked up once a day when alerts are on. */
   domain?: ExpirationInfo & { registrar: string | null };
+  /** The regions the monitor is checked from; null means all of them. */
+  regions?: string[] | null;
   /** The channels the monitor's alerts go to; empty means the default channels. Not on lists. */
   notification_channel_ids?: Id[];
   status: MonitorStatus;
@@ -283,6 +287,8 @@ export interface MonitorCheck {
   error: string | null;
   /** What the server answered, for failed checks. */
   response?: { headers: Record<string, string>; body: string | null } | null;
+  /** Where the check ran, with several regions. */
+  region?: string | null;
   checked_at: string;
 }
 

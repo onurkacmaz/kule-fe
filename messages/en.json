@@ -470,7 +470,9 @@
       "port": "Port",
       "recordType": "Record type",
       "expectedValue": "Expected value",
-      "expectedValueHelp": "Optional. One of the records must contain it, e.g. an IP address or a mail server."
+      "expectedValueHelp": "Optional. One of the records must contain it, e.g. an IP address or a mail server.",
+      "regions": "Regions",
+      "regionsHelp": "Checks take turns between these regions, and a failure only counts once another region confirms it."
     }
   },
   "dashboard": {

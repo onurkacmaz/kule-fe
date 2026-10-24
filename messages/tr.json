@@ -470,7 +470,9 @@
       "port": "Port",
       "recordType": "Kayıt türü",
       "expectedValue": "Beklenen değer",
-      "expectedValueHelp": "İsteğe bağlı. Kayıtlardan biri bunu içermelidir; örneğin bir IP adresi veya posta sunucusu."
+      "expectedValueHelp": "İsteğe bağlı. Kayıtlardan biri bunu içermelidir; örneğin bir IP adresi veya posta sunucusu.",
+      "regions": "Bölgeler",
+      "regionsHelp": "Kontroller bu bölgeler arasında sırayla yapılır ve bir hata ancak başka bir bölge doğrularsa sayılır."
     }
   },
   "dashboard": {

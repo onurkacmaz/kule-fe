@@ -79,6 +79,9 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
                       </TableCell>
                       <TableCell className="hidden font-mono text-xs sm:table-cell">
                         {check.status_code ?? "—"}
+                        {check.region ? (
+                          <span className="ml-2 text-muted-foreground uppercase">{check.region}</span>
+                        ) : null}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
                         {formatMs(check.response_time_ms, locale)}

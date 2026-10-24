@@ -140,6 +140,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   const editing = Boolean(monitor);
 
   const minInterval = usage.data?.min_interval_seconds ?? 300;
+  const regions = usage.data?.regions ?? [];
   const heartbeatAllowed = usage.data?.features.heartbeat_monitors ?? false;
   const quota = usage.data?.monitors;
   const quotaReached = !editing && quota !== undefined && quota.limit >= 0 && quota.current >= quota.limit;
@@ -162,6 +163,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: z.number().int().min(0).max(86400),
       allowed_ips: z.string(),
       notification_channel_ids: z.array(z.string()),
+      regions: z.array(z.string()),
       request: z.custom<RequestOptions>(),
       degraded_threshold_ms: z.number().int().nullable(),
       certificate_alert_days: z.number().int().nullable(),
@@ -228,6 +230,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
       notification_channel_ids: monitor?.notification_channel_ids ?? [],
+      regions: monitor?.regions ?? [],
       request: initialRequestOptions(monitor),
       degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
       certificate_alert_days: monitor ? (monitor.certificate?.alert_days ?? null) : 14,
@@ -258,6 +261,10 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         failure_threshold: values.failure_threshold,
         notification_channel_ids: values.notification_channel_ids,
       };
+
+      if (values.type !== "heartbeat" && regions.length > 1) {
+        body.regions = values.regions.length === 0 || values.regions.length === regions.length ? null : values.regions;
+      }
 
       if (values.type === "http") {
         Object.assign(body, {
@@ -716,6 +723,45 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         options={DOMAIN_ALERT_DAYS}
                       />
                     </div>
+                  </Section>
+                </>
+              ) : null}
+
+              {type !== "heartbeat" && regions.length > 1 ? (
+                <>
+                  <Separator />
+                  <Section title={t("form.regions")}>
+                    <Controller
+                      control={form.control}
+                      name="regions"
+                      render={({ field }) => (
+                        <div className="grid gap-3">
+                          <p className="text-sm text-muted-foreground">{t("form.regionsHelp")}</p>
+                          <div className="grid gap-2 rounded-lg border p-4 sm:grid-cols-2">
+                            {regions.map((region) => {
+                              const all = field.value.length === 0;
+                              const checked = all || field.value.includes(region.id);
+
+                              return (
+                                <label key={region.id} className="flex cursor-pointer items-center gap-3">
+                                  <Checkbox
+                                    checked={checked}
+                                    onCheckedChange={(next) => {
+                                      const current = all ? regions.map((item) => item.id) : field.value;
+                                      const updated = next
+                                        ? [...current, region.id]
+                                        : current.filter((id) => id !== region.id);
+                                      if (updated.length > 0) field.onChange(updated);
+                                    }}
+                                  />
+                                  <span className="text-sm">{region.name}</span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    />
                   </Section>
                 </>
               ) : null}
