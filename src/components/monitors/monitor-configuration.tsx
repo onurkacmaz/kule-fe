@@ -91,6 +91,9 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
       <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>
       <Row label={t("timeout")}>{duration(monitor.timeout_seconds)}</Row>
       <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+      <Row label={t("degradedThreshold")}>
+        {monitor.degraded_threshold_ms ? t("slowerThan", { ms: monitor.degraded_threshold_ms }) : t("expiryOff")}
+      </Row>
       {monitor.certificate ? (
         <Row label={t("certificate")}>
           <Expiration info={monitor.certificate} source={monitor.certificate.issuer} />

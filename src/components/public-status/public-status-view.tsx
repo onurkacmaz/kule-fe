@@ -16,6 +16,11 @@ const HEX_COLOR = /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i;
 
 const overallStyles = {
   operational: { icon: CircleCheckIcon, tone: "border-up/30 bg-up/8", iconTone: "text-up" },
+  degraded_performance: {
+    icon: TriangleAlertIcon,
+    tone: "border-degraded/40 bg-degraded/10",
+    iconTone: "text-degraded",
+  },
   partial_outage: { icon: TriangleAlertIcon, tone: "border-paused/40 bg-paused/10", iconTone: "text-paused" },
   major_outage: { icon: OctagonAlertIcon, tone: "border-down/30 bg-down/8", iconTone: "text-down" },
   unknown: { icon: CircleHelpIcon, tone: "bg-muted/50", iconTone: "text-muted-foreground" },
@@ -23,6 +28,7 @@ const overallStyles = {
 
 const monitorTones = {
   operational: { dot: "bg-up", text: "text-up" },
+  degraded: { dot: "bg-degraded", text: "text-foreground" },
   outage: { dot: "bg-down", text: "text-down" },
   unknown: { dot: "bg-pending", text: "text-muted-foreground" },
 } as const;

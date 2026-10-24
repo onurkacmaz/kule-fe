@@ -25,14 +25,14 @@ import { useInterval } from "@/hooks/use-duration";
 import type { Monitor } from "@/lib/api/types";
 import { type MonitorFilters, useMonitors } from "@/lib/queries";
 
-const STATES = ["up", "down", "pending", "paused"] as const;
+const STATES = ["up", "degraded", "down", "pending", "paused"] as const;
 type StateFilter = (typeof STATES)[number] | "all";
 
 function filtersFrom(state: StateFilter, type: string, search: string, page: number): MonitorFilters {
   return {
     search: search.trim() || undefined,
     type: type === "http" || type === "heartbeat" ? type : undefined,
-    status: state === "up" || state === "down" || state === "pending" ? state : undefined,
+    status: state === "up" || state === "degraded" || state === "down" || state === "pending" ? state : undefined,
     paused: state === "paused" ? true : state === "all" ? undefined : false,
     page,
     per_page: 25,

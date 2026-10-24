@@ -38,6 +38,7 @@ const GRACE_PERIODS = [0, 60, 300, 600, 1800, 3600, 7200];
 const TIMEOUTS = [5, 10, 15, 20, 30];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
 const METHODS = ["GET", "HEAD", "POST"] as const;
+const DEGRADED_THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000];
 const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
 const DOMAIN_ALERT_DAYS = [14, 30, 60, 90];
 
@@ -150,6 +151,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: z.number().int().min(0).max(86400),
       allowed_ips: z.string(),
       notification_channel_ids: z.array(z.string()),
+      degraded_threshold_ms: z.number().int().nullable(),
       certificate_alert_days: z.number().int().nullable(),
       domain_alert_days: z.number().int().nullable(),
     })
@@ -201,6 +203,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
       notification_channel_ids: monitor?.notification_channel_ids ?? [],
+      degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
       certificate_alert_days: monitor ? (monitor.certificate?.alert_days ?? null) : 14,
       domain_alert_days: monitor?.domain?.alert_days ?? null,
     },
@@ -229,6 +232,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           expected_status: values.expected_status === "" ? null : Number(values.expected_status),
           keyword: values.keyword.trim() === "" ? null : values.keyword,
           timeout_seconds: values.timeout_seconds,
+          degraded_threshold_ms: values.degraded_threshold_ms,
           certificate_alert_days: values.certificate_alert_days,
           domain_alert_days: values.domain_alert_days,
         });
@@ -512,6 +516,35 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     )}
                   />
                 </Field>
+
+                {type === "http" ? (
+                  <Field label={t("form.degradedThreshold")} description={t("form.degradedThresholdHelp")}>
+                    <Controller
+                      control={form.control}
+                      name="degraded_threshold_ms"
+                      render={({ field }) => (
+                        <Select
+                          value={field.value === null ? "off" : String(field.value)}
+                          onValueChange={(value) => field.onChange(value === "off" ? null : Number(value))}
+                        >
+                          <SelectTrigger className="w-full sm:w-1/2">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="off">{t("form.expiryOff")}</SelectItem>
+                            {[...new Set([...DEGRADED_THRESHOLDS, ...(field.value === null ? [] : [field.value])])]
+                              .sort((a, b) => a - b)
+                              .map((ms) => (
+                                <SelectItem key={ms} value={String(ms)}>
+                                  {t("form.slowerThan", { ms })}
+                                </SelectItem>
+                              ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                ) : null}
 
                 {type === "heartbeat" ? (
                   <Field

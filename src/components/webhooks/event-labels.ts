@@ -6,7 +6,11 @@ import { useCallback } from "react";
 const EVENTS = {
   "monitor.down": "monitorDown",
   "monitor.up": "monitorUp",
+  "monitor.degraded": "monitorDegraded",
+  "monitor.performance_restored": "monitorPerformanceRestored",
   "incident.acknowledged": "incidentAcknowledged",
+  "certificate.expiring": "certificateExpiring",
+  "domain.expiring": "domainExpiring",
   "member.added": "memberAdded",
   "member.removed": "memberRemoved",
   "member.role_updated": "memberRoleUpdated",
@@ -27,6 +31,8 @@ const EVENTS = {
 export const GROUPS = [
   "monitor",
   "incident",
+  "certificate",
+  "domain",
   "member",
   "invitation",
   "organization",

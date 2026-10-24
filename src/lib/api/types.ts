@@ -184,7 +184,7 @@ export interface MonitoringUsage {
 }
 
 export type MonitorType = "http" | "heartbeat";
-export type MonitorStatus = "pending" | "up" | "down";
+export type MonitorStatus = "pending" | "up" | "degraded" | "down";
 export type HttpMethod = "GET" | "HEAD" | "POST";
 
 export interface MonitorStats {
@@ -222,6 +222,8 @@ export interface Monitor {
   timeout_seconds: number;
   interval_seconds: number;
   failure_threshold: number;
+  /** HTTP monitors: responses slower than this make the monitor degraded; null turns it off. */
+  degraded_threshold_ms?: number | null;
   heartbeat?: {
     url: string;
     grace_seconds: number;
@@ -342,8 +344,9 @@ export interface StatusPage {
   updated_at: string;
 }
 
-export type PublicOverallStatus = "operational" | "partial_outage" | "major_outage" | "unknown";
-export type PublicMonitorStatus = "operational" | "outage" | "unknown";
+export type PublicOverallStatus =
+  "operational" | "degraded_performance" | "partial_outage" | "major_outage" | "unknown";
+export type PublicMonitorStatus = "operational" | "degraded" | "outage" | "unknown";
 
 export interface PublicStatusPage {
   title: string;

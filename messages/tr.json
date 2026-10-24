@@ -229,7 +229,8 @@
       "up": "Çalışıyor",
       "down": "Çalışmıyor",
       "pending": "Bekliyor",
-      "paused": "Duraklatıldı"
+      "paused": "Duraklatıldı",
+      "degraded": "Yavaş"
     },
     "type": {
       "http": "HTTP",
@@ -315,7 +316,9 @@
       "expiryOff": "İzlenmiyor",
       "expiryNotChecked": "Henüz kontrol edilmedi",
       "expired": "Süresi doldu",
-      "expiresIn": "{count, plural, other {# gün içinde doluyor}}"
+      "expiresIn": "{count, plural, other {# gün içinde doluyor}}",
+      "degradedThreshold": "Yavaş yanıt eşiği",
+      "slowerThan": "{ms} ms'den yavaş"
     },
     "actions": {
       "pause": "Duraklat",
@@ -393,7 +396,10 @@
       "domainAlert": "Alan adı kaydı",
       "domainAlertHelp": "Alan adının kayıt kuruluşundan günde bir kez sorgulanır.",
       "expiryOff": "Kapalı",
-      "daysBefore": "{count, plural, other {# gün önce}}"
+      "daysBefore": "{count, plural, other {# gün önce}}",
+      "degradedThreshold": "Yavaş yanıt uyarısı",
+      "degradedThresholdHelp": "Hata eşiği kadar art arda yavaş kontrolden sonra monitör yavaş olarak işaretlenir ve uyarılırsınız.",
+      "slowerThan": "{ms} ms'den yavaş"
     }
   },
   "dashboard": {
@@ -612,12 +618,14 @@
       "operational": "Tüm sistemler çalışıyor",
       "partial_outage": "Kısmi kesinti",
       "major_outage": "Büyük kesinti",
-      "unknown": "Durum henüz belli değil"
+      "unknown": "Durum henüz belli değil",
+      "degraded_performance": "Performans düşük"
     },
     "monitor": {
       "operational": "Çalışıyor",
       "outage": "Kesinti",
-      "unknown": "Veri yok"
+      "unknown": "Veri yok",
+      "degraded": "Yavaş"
     },
     "uptime": "{value} erişilebilirlik",
     "daysAgo": "{count} gün önce",
@@ -932,7 +940,9 @@
         "invitation": "Davetler",
         "organization": "Organizasyon",
         "subscription": "Abonelik",
-        "payment": "Ödemeler"
+        "payment": "Ödemeler",
+        "certificate": "Sertifikalar",
+        "domain": "Alan adları"
       },
       "names": {
         "monitorDown": "Monitör çöktü",
@@ -951,7 +961,11 @@
         "subscriptionUpdated": "Abonelik değişti",
         "subscriptionCanceled": "Abonelik iptal edildi",
         "paymentSucceeded": "Ödeme alındı",
-        "paymentFailed": "Ödeme başarısız"
+        "paymentFailed": "Ödeme başarısız",
+        "monitorDegraded": "Monitör yavaş",
+        "monitorPerformanceRestored": "Monitör yeniden hızlı",
+        "certificateExpiring": "Sertifikanın süresi doluyor",
+        "domainExpiring": "Alan adının süresi doluyor"
       }
     },
     "form": {

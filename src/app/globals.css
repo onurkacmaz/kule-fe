@@ -43,6 +43,7 @@
   --color-up: var(--up);
   --color-down: var(--down);
   --color-paused: var(--paused);
+  --color-degraded: var(--degraded);
   --color-pending: var(--pending);
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -102,6 +103,7 @@
   --up: oklch(0.627 0.17 149.2);
   --down: oklch(0.577 0.215 27.3);
   --paused: oklch(0.705 0.155 70.1);
+  --degraded: oklch(0.795 0.16 86);
   --pending: oklch(0.708 0 0);
 }
 
@@ -141,6 +143,7 @@
   --up: oklch(0.696 0.17 149.2);
   --down: oklch(0.645 0.215 25.3);
   --paused: oklch(0.769 0.155 70.1);
+  --degraded: oklch(0.83 0.16 86);
   --pending: oklch(0.556 0 0);
 }
 

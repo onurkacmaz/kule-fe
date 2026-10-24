@@ -229,7 +229,8 @@
       "up": "Up",
       "down": "Down",
       "pending": "Pending",
-      "paused": "Paused"
+      "paused": "Paused",
+      "degraded": "Degraded"
     },
     "type": {
       "http": "HTTP",
@@ -315,7 +316,9 @@
       "expiryOff": "Not watched",
       "expiryNotChecked": "Not checked yet",
       "expired": "Expired",
-      "expiresIn": "{count, plural, one {Expires in # day} other {Expires in # days}}"
+      "expiresIn": "{count, plural, one {Expires in # day} other {Expires in # days}}",
+      "degradedThreshold": "Slow response threshold",
+      "slowerThan": "Slower than {ms} ms"
     },
     "actions": {
       "pause": "Pause",
@@ -393,7 +396,10 @@
       "domainAlert": "Domain registration",
       "domainAlertHelp": "Looked up once a day from the domain's registry.",
       "expiryOff": "Off",
-      "daysBefore": "{count, plural, one {# day before} other {# days before}}"
+      "daysBefore": "{count, plural, one {# day before} other {# days before}}",
+      "degradedThreshold": "Slow response alert",
+      "degradedThresholdHelp": "After as many slow checks in a row as the failure threshold, the monitor is marked degraded and you are alerted.",
+      "slowerThan": "Slower than {ms} ms"
     }
   },
   "dashboard": {
@@ -612,12 +618,14 @@
       "operational": "All systems operational",
       "partial_outage": "Partial outage",
       "major_outage": "Major outage",
-      "unknown": "Status not available yet"
+      "unknown": "Status not available yet",
+      "degraded_performance": "Degraded performance"
     },
     "monitor": {
       "operational": "Operational",
       "outage": "Outage",
-      "unknown": "No data"
+      "unknown": "No data",
+      "degraded": "Degraded"
     },
     "uptime": "{value} uptime",
     "daysAgo": "{count} days ago",
@@ -932,7 +940,9 @@
         "invitation": "Invitations",
         "organization": "Organization",
         "subscription": "Subscription",
-        "payment": "Payments"
+        "payment": "Payments",
+        "certificate": "Certificates",
+        "domain": "Domains"
       },
       "names": {
         "monitorDown": "Monitor down",
@@ -951,7 +961,11 @@
         "subscriptionUpdated": "Subscription changed",
         "subscriptionCanceled": "Subscription canceled",
         "paymentSucceeded": "Payment succeeded",
-        "paymentFailed": "Payment failed"
+        "paymentFailed": "Payment failed",
+        "monitorDegraded": "Monitor slow",
+        "monitorPerformanceRestored": "Monitor fast again",
+        "certificateExpiring": "Certificate expiring",
+        "domainExpiring": "Domain expiring"
       }
     },
     "form": {
