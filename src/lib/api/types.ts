@@ -259,6 +259,9 @@ export interface Monitor {
   /** HTTPS monitors only: the domain registration, looked up once a day when alerts are on. */
   domain?: ExpirationInfo & { registrar: string | null };
   escalation_policy_id?: Id | null;
+  tags?: string[];
+  /** Availability objective in percent. */
+  slo_target?: number | null;
   /** The regions the monitor is checked from; null means all of them. */
   regions?: string[] | null;
   /** The channels the monitor's alerts go to; empty means the default channels. Not on lists. */
@@ -273,6 +276,16 @@ export interface Monitor {
   /** Only with `include=uptime` on the list: the last 30 days in the organization's timezone. */
   uptime?: MonitorUptimeSummary;
   stats?: {
+    /** With an SLO target: the error budget of the last 30 days. */
+    slo?: {
+      target: number;
+      period_days: number;
+      allowed_downtime_seconds: number;
+      downtime_seconds: number;
+      remaining_seconds: number;
+      budget_used_percentage: number;
+      met: boolean;
+    };
     last_24h: MonitorStats;
     last_7d: MonitorStats;
     last_30d: MonitorStats;
@@ -430,6 +443,28 @@ export interface PublicStatusPage {
     monitors: string[];
   }[];
   generated_at: string;
+}
+
+export interface SlaReport {
+  month: string;
+  timezone: string;
+  from: string;
+  to: string;
+  totals: { monitors: number; incidents: number; downtime_seconds: number; uptime_percentage: number | null };
+  monitors: {
+    monitor_id: Id;
+    name: string;
+    target: string | null;
+    uptime_percentage: number | null;
+    checks: number;
+    failed_checks: number;
+    avg_response_time_ms: number | null;
+    incidents: number;
+    downtime_seconds: number;
+    mttr_seconds: number | null;
+    slo_target: number | null;
+    slo_met: boolean | null;
+  }[];
 }
 
 export interface MaintenanceWindow {

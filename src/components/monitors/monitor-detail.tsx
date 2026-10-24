@@ -137,6 +137,8 @@ export function MonitorDetail({ id }: { id: string }) {
           )}
         </div>
 
+        {stats?.slo ? <SloCard slo={stats.slo} /> : null}
+
         <Card className="gap-4">
           <CardHeader>
             <CardTitle>{t("detail.history")}</CardTitle>
@@ -193,5 +195,40 @@ export function MonitorDetail({ id }: { id: string }) {
         </Tabs>
       </div>
     </>
+  );
+}
+
+function SloCard({ slo }: { slo: NonNullable<NonNullable<Monitor["stats"]>["slo"]> }) {
+  const t = useTranslations("monitors.detail.slo");
+  const duration = useDuration();
+  const used = Math.min(100, slo.budget_used_percentage);
+
+  return (
+    <Card className="gap-3">
+      <CardHeader>
+        <CardTitle>{t("title", { target: slo.target })}</CardTitle>
+        <CardDescription>{t("description", { days: slo.period_days })}</CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-3">
+        <div
+          className="h-2 overflow-hidden rounded-full bg-muted"
+          role="img"
+          aria-label={t("used", { value: slo.budget_used_percentage })}
+        >
+          <div className={slo.met ? "h-full bg-up" : "h-full bg-down"} style={{ width: `${used}%` }} />
+        </div>
+        <div className="flex flex-wrap justify-between gap-2 text-sm">
+          <span>{t("used", { value: slo.budget_used_percentage })}</span>
+          <span className={slo.met ? "text-muted-foreground" : "font-medium text-down"}>
+            {slo.remaining_seconds >= 0
+              ? t("remaining", { duration: duration(slo.remaining_seconds) })
+              : t("exceeded", { duration: duration(-slo.remaining_seconds) })}
+          </span>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {t("downtime", { downtime: duration(slo.downtime_seconds), allowed: duration(slo.allowed_downtime_seconds) })}
+        </p>
+      </CardContent>
+    </Card>
   );
 }

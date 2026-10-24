@@ -35,6 +35,7 @@ import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Monitor, MonitorType } from "@/lib/api/types";
 import { isIpOrCidr } from "@/lib/ip";
+import { splitList } from "@/lib/lists";
 import { keys, useEscalationPolicies, useMonitor, useMonitoringUsage, useNotificationChannels } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,7 @@ const TIMEOUTS = [5, 10, 15, 20, 30];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
 const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"] as const;
 const DNS_RECORD_TYPES = ["A", "AAAA", "CNAME", "MX", "TXT", "NS"] as const;
+const SLO_TARGETS = ["99", "99.5", "99.9", "99.95", "99.99"];
 const DEGRADED_THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000];
 const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
 const DOMAIN_ALERT_DAYS = [14, 30, 60, 90];
@@ -164,6 +166,8 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       allowed_ips: z.string(),
       notification_channel_ids: z.array(z.string()),
       escalation_policy_id: z.string(),
+      tags: z.string().max(400),
+      slo_target: z.string(),
       regions: z.array(z.string()),
       request: z.custom<RequestOptions>(),
       degraded_threshold_ms: z.number().int().nullable(),
@@ -232,6 +236,8 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
       notification_channel_ids: monitor?.notification_channel_ids ?? [],
       escalation_policy_id: monitor?.escalation_policy_id ?? "none",
+      tags: (monitor?.tags ?? []).join(", "),
+      slo_target: monitor?.slo_target ? String(monitor.slo_target) : "none",
       regions: monitor?.regions ?? [],
       request: initialRequestOptions(monitor),
       degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
@@ -263,6 +269,8 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         failure_threshold: values.failure_threshold,
         notification_channel_ids: values.notification_channel_ids,
         escalation_policy_id: values.escalation_policy_id === "none" ? null : values.escalation_policy_id,
+        tags: splitList(values.tags),
+        slo_target: values.slo_target === "none" ? null : Number(values.slo_target),
       };
 
       if (values.type !== "heartbeat" && regions.length > 1) {
@@ -443,6 +451,34 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                 <Field label={t("form.name")} error={errors.name?.message}>
                   <Input placeholder={t("form.namePlaceholder")} autoFocus={!editing} {...form.register("name")} />
                 </Field>
+                <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
+                  <Field label={t("form.tags")} description={t("form.tagsHelp")} error={errors.tags?.message}>
+                    <Input placeholder="production, api" {...form.register("tags")} />
+                  </Field>
+                  <Field label={t("form.slo")} description={t("form.sloHelp")}>
+                    <Controller
+                      control={form.control}
+                      name="slo_target"
+                      render={({ field }) => (
+                        <Select value={field.value} onValueChange={field.onChange}>
+                          <SelectTrigger className="w-full">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="none">{t("form.expiryOff")}</SelectItem>
+                            {[...new Set([...SLO_TARGETS, ...(field.value === "none" ? [] : [field.value])])].map(
+                              (target) => (
+                                <SelectItem key={target} value={target}>
+                                  {target}%
+                                </SelectItem>
+                              ),
+                            )}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                </div>
 
                 {type === "tcp" || type === "dns" ? (
                   <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">

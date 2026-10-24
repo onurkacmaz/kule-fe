@@ -82,6 +82,7 @@ export interface MonitorFilters {
   status?: MonitorStatus;
   type?: MonitorType;
   paused?: boolean;
+  tag?: string;
   page?: number;
   per_page?: number;
   /** Adds each monitor's 30-day uptime, instead of one request per row. */

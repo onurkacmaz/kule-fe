@@ -196,7 +196,8 @@
       "statusPages": "Status pages",
       "settings": "Settings",
       "openIncidents": "{count, plural, one {# open incident} other {# open incidents}}",
-      "maintenance": "Maintenance"
+      "maintenance": "Maintenance",
+      "reports": "Reports"
     },
     "organization": {
       "switcher": "Switch organization",
@@ -331,7 +332,15 @@
       "host": "Host",
       "port": "Port",
       "recordType": "Record type",
-      "expectedValue": "Expected value"
+      "expectedValue": "Expected value",
+      "slo": {
+        "title": "SLO {target}%",
+        "description": "Error budget over the last {days} days, from incidents.",
+        "used": "{value}% of the budget used",
+        "remaining": "{duration} left",
+        "exceeded": "Exceeded by {duration}",
+        "downtime": "Downtime {downtime} of {allowed} allowed"
+      }
     },
     "actions": {
       "pause": "Pause",
@@ -475,7 +484,39 @@
       "regionsHelp": "Checks take turns between these regions, and a failure only counts once another region confirms it.",
       "escalationPolicy": "Escalation policy",
       "escalationPolicyHelp": "Who else to notify while an incident stays unacknowledged.",
-      "noEscalation": "No escalation"
+      "noEscalation": "No escalation",
+      "tags": "Tags",
+      "tagsHelp": "Comma separated, to filter monitors and act on them together.",
+      "slo": "SLO target",
+      "sloHelp": "Tracks the error budget over 30 days."
+    },
+    "import": {
+      "action": "Import",
+      "title": "Import monitors",
+      "description": "Bring monitors over from a CSV file or your UptimeRobot account. Rows that do not fit your plan are skipped.",
+      "file": "CSV file",
+      "csv": "CSV content",
+      "csvHelp": "A header row with name and url, and optionally type, interval_seconds, keyword, method, expected_status, host, port and tags (separated by |). Up to 500 rows.",
+      "apiKey": "UptimeRobot API key",
+      "apiKeyHelp": "A read-only key from UptimeRobot › Integrations & API. HTTP, keyword and port monitors are imported.",
+      "submit": "Import",
+      "running": "Importing…",
+      "created": "{count, plural, =0 {No monitor was imported.} one {# monitor imported.} other {# monitors imported.}}",
+      "row": "Row {row}: {name}"
+    },
+    "bulk": {
+      "selected": "{count} selected",
+      "pause": "Pause",
+      "resume": "Resume",
+      "tagPlaceholder": "tag",
+      "addTag": "Add tag",
+      "removeTag": "Remove tag",
+      "clear": "Clear selection",
+      "done": "{count, plural, one {# monitor updated.} other {# monitors updated.}}",
+      "deleteTitle": "Delete {count, plural, one {# monitor} other {# monitors}}?",
+      "deleteDescription": "Their checks stop. Their history is kept with the deleted monitors.",
+      "selectAll": "Select all on this page",
+      "select": "Select {name}"
     }
   },
   "dashboard": {
@@ -764,6 +805,36 @@
         "endAfterStart": "It must end after it starts.",
         "monitors": "Choose at least one monitor."
       }
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "Monthly availability of every monitor, from its checks and incidents.",
+    "month": "Month",
+    "print": "Print or save as PDF",
+    "empty": "No monitors existed during this month.",
+    "met": "{target}% met",
+    "missed": "{target}% missed",
+    "totals": {
+      "uptime": "Uptime",
+      "monitors": "Monitors",
+      "incidents": "Incidents",
+      "downtime": "Downtime"
+    },
+    "columns": {
+      "monitor": "Monitor",
+      "uptime": "Uptime",
+      "incidents": "Incidents",
+      "downtime": "Downtime",
+      "mttr": "Mean time to recovery",
+      "response": "Avg. response",
+      "slo": "SLO"
+    },
+    "weekly": {
+      "label": "Weekly summary e-mail",
+      "help": "Every Monday at 8:00 in your organization's time zone, the team members who handle incidents get last week's uptime and incidents.",
+      "on": "The weekly summary is on.",
+      "off": "The weekly summary is off."
     }
   },
   "publicStatus": {

@@ -196,7 +196,8 @@
       "statusPages": "Durum sayfaları",
       "settings": "Ayarlar",
       "openIncidents": "{count} açık olay",
-      "maintenance": "Bakım"
+      "maintenance": "Bakım",
+      "reports": "Raporlar"
     },
     "organization": {
       "switcher": "Organizasyon değiştir",
@@ -331,7 +332,15 @@
       "host": "Sunucu",
       "port": "Port",
       "recordType": "Kayıt türü",
-      "expectedValue": "Beklenen değer"
+      "expectedValue": "Beklenen değer",
+      "slo": {
+        "title": "SLO %{target}",
+        "description": "Olaylara göre son {days} günün hata bütçesi.",
+        "used": "Bütçenin %{value} kadarı kullanıldı",
+        "remaining": "{duration} kaldı",
+        "exceeded": "{duration} aşıldı",
+        "downtime": "İzin verilen {allowed} sürenin {downtime} kadarı kesinti"
+      }
     },
     "actions": {
       "pause": "Duraklat",
@@ -475,7 +484,39 @@
       "regionsHelp": "Kontroller bu bölgeler arasında sırayla yapılır ve bir hata ancak başka bir bölge doğrularsa sayılır.",
       "escalationPolicy": "Eskalasyon politikası",
       "escalationPolicyHelp": "Bir olay üstlenilmediği sürece başka kime bildirim gönderileceği.",
-      "noEscalation": "Eskalasyon yok"
+      "noEscalation": "Eskalasyon yok",
+      "tags": "Etiketler",
+      "tagsHelp": "Monitörleri filtrelemek ve birlikte işlem yapmak için, virgülle ayrılmış.",
+      "slo": "SLO hedefi",
+      "sloHelp": "30 günlük hata bütçesini takip eder."
+    },
+    "import": {
+      "action": "İçe aktar",
+      "title": "Monitörleri içe aktar",
+      "description": "Monitörleri bir CSV dosyasından veya UptimeRobot hesabınızdan getirin. Planınıza sığmayan satırlar atlanır.",
+      "file": "CSV dosyası",
+      "csv": "CSV içeriği",
+      "csvHelp": "name ve url içeren bir başlık satırı; isteğe bağlı olarak type, interval_seconds, keyword, method, expected_status, host, port ve tags (| ile ayrılmış). En fazla 500 satır.",
+      "apiKey": "UptimeRobot API anahtarı",
+      "apiKeyHelp": "UptimeRobot › Integrations & API'den salt okunur bir anahtar. HTTP, anahtar kelime ve port monitörleri içe aktarılır.",
+      "submit": "İçe aktar",
+      "running": "İçe aktarılıyor…",
+      "created": "{count, plural, =0 {Hiç monitör içe aktarılmadı.} other {# monitör içe aktarıldı.}}",
+      "row": "{row}. satır: {name}"
+    },
+    "bulk": {
+      "selected": "{count} seçili",
+      "pause": "Duraklat",
+      "resume": "Devam ettir",
+      "tagPlaceholder": "etiket",
+      "addTag": "Etiket ekle",
+      "removeTag": "Etiketi kaldır",
+      "clear": "Seçimi temizle",
+      "done": "{count, plural, other {# monitör güncellendi.}}",
+      "deleteTitle": "{count, plural, other {# monitör}} silinsin mi?",
+      "deleteDescription": "Kontrolleri durur. Geçmişleri silinen monitörlerle birlikte saklanır.",
+      "selectAll": "Bu sayfadakilerin tümünü seç",
+      "select": "{name} seç"
     }
   },
   "dashboard": {
@@ -764,6 +805,36 @@
         "endAfterStart": "Başladıktan sonra bitmelidir.",
         "monitors": "En az bir monitör seçin."
       }
+    }
+  },
+  "reports": {
+    "title": "Raporlar",
+    "description": "Her monitörün kontrol ve olaylarına göre aylık erişilebilirliği.",
+    "month": "Ay",
+    "print": "Yazdır veya PDF olarak kaydet",
+    "empty": "Bu ay hiç monitör yoktu.",
+    "met": "%{target} sağlandı",
+    "missed": "%{target} sağlanamadı",
+    "totals": {
+      "uptime": "Çalışırlık",
+      "monitors": "Monitörler",
+      "incidents": "Olaylar",
+      "downtime": "Kesinti"
+    },
+    "columns": {
+      "monitor": "Monitör",
+      "uptime": "Çalışırlık",
+      "incidents": "Olaylar",
+      "downtime": "Kesinti",
+      "mttr": "Ortalama düzelme süresi",
+      "response": "Ort. yanıt",
+      "slo": "SLO"
+    },
+    "weekly": {
+      "label": "Haftalık özet e-postası",
+      "help": "Her pazartesi saat 8:00'de (organizasyonunuzun saat dilimiyle) olaylarla ilgilenen ekip üyeleri geçen haftanın çalışırlık oranını ve olaylarını alır.",
+      "on": "Haftalık özet açık.",
+      "off": "Haftalık özet kapalı."
     }
   },
   "publicStatus": {
