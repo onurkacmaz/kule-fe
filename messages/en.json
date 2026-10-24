@@ -309,7 +309,13 @@
         "responseTime": "Response time",
         "error": "Error"
       },
-      "noIncidents": "No incidents. This monitor has been reliable."
+      "noIncidents": "No incidents. This monitor has been reliable.",
+      "certificate": "TLS certificate",
+      "domain": "Domain registration",
+      "expiryOff": "Not watched",
+      "expiryNotChecked": "Not checked yet",
+      "expired": "Expired",
+      "expiresIn": "{count, plural, one {Expires in # day} other {Expires in # days}}"
     },
     "actions": {
       "pause": "Pause",
@@ -380,7 +386,14 @@
       "noChannels": "No notification channels yet.",
       "addChannel": "Add one",
       "usesDefaults": "None picked: alerts go to the default channels ({channels}).",
-      "noDefaults": "None picked and there is no default channel: only the team's e-mails are sent."
+      "noDefaults": "None picked and there is no default channel: only the team's e-mails are sent.",
+      "expirations": "Expiration alerts",
+      "certificateAlert": "TLS certificate",
+      "certificateAlertHelp": "Alerts ahead of the date, then again at 7, 3 and 1 day(s).",
+      "domainAlert": "Domain registration",
+      "domainAlertHelp": "Looked up once a day from the domain's registry.",
+      "expiryOff": "Off",
+      "daysBefore": "{count, plural, one {# day before} other {# days before}}"
     }
   },
   "dashboard": {

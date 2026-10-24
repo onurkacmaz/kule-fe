@@ -309,7 +309,13 @@
         "responseTime": "Yanıt süresi",
         "error": "Hata"
       },
-      "noIncidents": "Olay yok. Bu monitör sorunsuz çalışıyor."
+      "noIncidents": "Olay yok. Bu monitör sorunsuz çalışıyor.",
+      "certificate": "TLS sertifikası",
+      "domain": "Alan adı kaydı",
+      "expiryOff": "İzlenmiyor",
+      "expiryNotChecked": "Henüz kontrol edilmedi",
+      "expired": "Süresi doldu",
+      "expiresIn": "{count, plural, other {# gün içinde doluyor}}"
     },
     "actions": {
       "pause": "Duraklat",
@@ -380,7 +386,14 @@
       "noChannels": "Henüz bildirim kanalı yok.",
       "addChannel": "Bir tane ekleyin",
       "usesDefaults": "Seçim yok: uyarılar varsayılan kanallara gider ({channels}).",
-      "noDefaults": "Seçim yok ve varsayılan kanal da yok: yalnızca ekibe e-posta gönderilir."
+      "noDefaults": "Seçim yok ve varsayılan kanal da yok: yalnızca ekibe e-posta gönderilir.",
+      "expirations": "Bitiş uyarıları",
+      "certificateAlert": "TLS sertifikası",
+      "certificateAlertHelp": "Tarihten önce, ardından 7, 3 ve 1 gün kala yeniden uyarır.",
+      "domainAlert": "Alan adı kaydı",
+      "domainAlertHelp": "Alan adının kayıt kuruluşundan günde bir kez sorgulanır.",
+      "expiryOff": "Kapalı",
+      "daysBefore": "{count, plural, other {# gün önce}}"
     }
   },
   "dashboard": {

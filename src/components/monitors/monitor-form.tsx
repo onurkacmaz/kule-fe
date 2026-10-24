@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
+import { type Control, Controller, type FieldValues, type Path, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -38,6 +38,8 @@ const GRACE_PERIODS = [0, 60, 300, 600, 1800, 3600, 7200];
 const TIMEOUTS = [5, 10, 15, 20, 30];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
 const METHODS = ["GET", "HEAD", "POST"] as const;
+const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
+const DOMAIN_ALERT_DAYS = [14, 30, 60, 90];
 
 function useSecondsLabel() {
   const t = useTranslations("monitors.form");
@@ -148,6 +150,8 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: z.number().int().min(0).max(86400),
       allowed_ips: z.string(),
       notification_channel_ids: z.array(z.string()),
+      certificate_alert_days: z.number().int().nullable(),
+      domain_alert_days: z.number().int().nullable(),
     })
     .superRefine((values, context) => {
       if (values.type === "http") {
@@ -197,10 +201,14 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
       notification_channel_ids: monitor?.notification_channel_ids ?? [],
+      certificate_alert_days: monitor ? (monitor.certificate?.alert_days ?? null) : 14,
+      domain_alert_days: monitor?.domain?.alert_days ?? null,
     },
   });
 
   const type = useWatch({ control: form.control, name: "type" }) as MonitorType;
+  const url = useWatch({ control: form.control, name: "url" });
+  const isHttps = type === "http" && url.trim().toLowerCase().startsWith("https://");
   const intervals = (type === "http" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
     (seconds) => seconds >= minInterval || seconds === monitor?.interval_seconds,
   );
@@ -221,6 +229,8 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           expected_status: values.expected_status === "" ? null : Number(values.expected_status),
           keyword: values.keyword.trim() === "" ? null : values.keyword,
           timeout_seconds: values.timeout_seconds,
+          certificate_alert_days: values.certificate_alert_days,
+          domain_alert_days: values.domain_alert_days,
         });
       } else {
         Object.assign(body, {
@@ -520,6 +530,30 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                 ) : null}
               </Section>
 
+              {isHttps ? (
+                <>
+                  <Separator />
+                  <Section title={t("form.expirations")}>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <ExpirySelect
+                        control={form.control}
+                        name="certificate_alert_days"
+                        label={t("form.certificateAlert")}
+                        description={t("form.certificateAlertHelp")}
+                        options={CERTIFICATE_ALERT_DAYS}
+                      />
+                      <ExpirySelect
+                        control={form.control}
+                        name="domain_alert_days"
+                        label={t("form.domainAlert")}
+                        description={t("form.domainAlertHelp")}
+                        options={DOMAIN_ALERT_DAYS}
+                      />
+                    </div>
+                  </Section>
+                </>
+              ) : null}
+
               <Separator />
 
               <Section title={t("form.notifications")}>
@@ -601,5 +635,50 @@ function ChannelPicker({ value, onChange }: { value: string[]; onChange: (value:
         </>
       )}
     </div>
+  );
+}
+
+function ExpirySelect<T extends FieldValues>({
+  control,
+  name,
+  label,
+  description,
+  options,
+}: {
+  control: Control<T>;
+  name: Path<T>;
+  label: string;
+  description: string;
+  options: number[];
+}) {
+  const t = useTranslations("monitors.form");
+
+  return (
+    <Field label={label} description={description}>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <Select
+            value={field.value === null ? "off" : String(field.value)}
+            onValueChange={(value) => field.onChange(value === "off" ? null : Number(value))}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="off">{t("expiryOff")}</SelectItem>
+              {[...new Set([...options, ...(field.value === null ? [] : [field.value as number])])]
+                .sort((a, b) => a - b)
+                .map((days) => (
+                  <SelectItem key={days} value={String(days)}>
+                    {t("daysBefore", { count: days })}
+                  </SelectItem>
+                ))}
+            </SelectContent>
+          </Select>
+        )}
+      />
+    </Field>
   );
 }

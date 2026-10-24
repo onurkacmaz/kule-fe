@@ -200,6 +200,16 @@ export interface MonitorUptimeSummary {
   days: Pick<UptimeDay, "date" | "checks" | "failed" | "uptime_percentage">[];
 }
 
+export interface ExpirationInfo {
+  /** Days before the date to alert; null turns the check off. */
+  alert_days: number | null;
+  expires_at: string | null;
+  /** Negative once expired. */
+  days_left: number | null;
+  checked_at: string | null;
+  error: string | null;
+}
+
 export interface Monitor {
   id: Id;
   organization_id: Id;
@@ -218,6 +228,10 @@ export interface Monitor {
     allowed_ips: string[];
     last_received_at: string | null;
   };
+  /** HTTPS monitors only: the TLS certificate, read every six hours. */
+  certificate?: ExpirationInfo & { issuer: string | null };
+  /** HTTPS monitors only: the domain registration, looked up once a day when alerts are on. */
+  domain?: ExpirationInfo & { registrar: string | null };
   /** The channels the monitor's alerts go to; empty means the default channels. Not on lists. */
   notification_channel_ids?: Id[];
   status: MonitorStatus;
