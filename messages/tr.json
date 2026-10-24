@@ -368,7 +368,7 @@
       "namePlaceholder": "Tanıtım sitesi",
       "url": "URL",
       "urlPlaceholder": "https://example.com/health",
-      "urlHelp": "Herkese açık bir http(s) adresi olmalı. Yönlendirmeler takip edilmez.",
+      "urlHelp": "Herkese açık bir http(s) adresi olmalı. Yönlendirmeler yalnızca istek seçeneklerinden açarsanız takip edilir.",
       "method": "Metot",
       "expectedStatus": "Beklenen durum kodu",
       "expectedStatusHelp": "Herhangi bir 2xx ya da 3xx yanıtı kabul etmek için boş bırakın.",

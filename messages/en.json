@@ -368,7 +368,7 @@
       "namePlaceholder": "Marketing site",
       "url": "URL",
       "urlPlaceholder": "https://example.com/health",
-      "urlHelp": "Must be a public http(s) address. Redirects are not followed.",
+      "urlHelp": "Must be a public http(s) address. Redirects are only followed if you turn it on in the request options.",
       "method": "Method",
       "expectedStatus": "Expected status code",
       "expectedStatusHelp": "Leave empty to accept any 2xx or 3xx response.",
