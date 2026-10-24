@@ -374,7 +374,13 @@
         "statusRange": "Enter a status code between 100 and 599.",
         "ipInvalid": "\"{value}\" is not an IP address or CIDR range.",
         "intervalTooShort": "Your plan allows intervals down to {min}."
-      }
+      },
+      "notifications": "Notifications",
+      "notificationsHelp": "Team members who handle incidents get an e-mail. Pick the channels that should also receive this monitor's alerts.",
+      "noChannels": "No notification channels yet.",
+      "addChannel": "Add one",
+      "usesDefaults": "None picked: alerts go to the default channels ({channels}).",
+      "noDefaults": "None picked and there is no default channel: only the team's e-mails are sent."
     }
   },
   "dashboard": {
@@ -638,7 +644,8 @@
       "webhooks": "Webhooks",
       "auditLog": "Audit log",
       "security": "Security",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "notifications": "Notification channels"
     },
     "general": {
       "organization": {
@@ -687,6 +694,10 @@
     "adminOnly": {
       "title": "Only admins can see this",
       "description": "Ask an owner or admin of this organization if you need something changed here."
+    },
+    "permissionOnly": {
+      "title": "You cannot open this page",
+      "description": "Ask an owner or admin of the organization for the permission it needs."
     }
   },
   "members": {
@@ -1010,6 +1021,172 @@
         "failed": "Failed",
         "pending": "Pending"
       }
+    }
+  },
+  "notificationChannels": {
+    "title": "Notification channels",
+    "description": "Where alerts are sent besides the team's e-mails: chat apps, incident tools, SMS or other inboxes.",
+    "create": "Add channel",
+    "quota": "{current} of {limit} channels on your plan",
+    "default": "Default",
+    "off": "Off",
+    "disabledByPlan": "Not in your plan",
+    "monitorCount": "{count, plural, one {# monitor} other {# monitors}}",
+    "lastDelivered": "Last alert",
+    "lastFailed": "Last alert failed",
+    "neverUsed": "No alerts yet",
+    "moreActions": "More actions",
+    "readOnly": "Only people allowed to manage alerting can change this channel.",
+    "lastErrorTitle": "The last alert could not be delivered",
+    "disabledByPlanTitle": "This channel is off",
+    "disabledByPlanDescription": "Your plan does not include this channel type. It turns back on when you upgrade.",
+    "empty": {
+      "title": "No notification channels yet",
+      "description": "Add Slack, Discord, Teams, Telegram, PagerDuty or SMS to hear about outages where your team already is."
+    },
+    "types": {
+      "email": {
+        "name": "E-mail",
+        "namePlaceholder": "Operations inbox",
+        "help": "Alerts are e-mailed to these addresses, in addition to the team members who handle incidents."
+      },
+      "slack": {
+        "name": "Slack",
+        "namePlaceholder": "#alerts",
+        "help": "In Slack, create an app with an incoming webhook for the channel that should receive the alerts, then paste its URL."
+      },
+      "discord": {
+        "name": "Discord",
+        "namePlaceholder": "#status",
+        "help": "In the Discord channel settings, open Integrations › Webhooks, create a webhook and copy its URL."
+      },
+      "teams": {
+        "name": "Microsoft Teams",
+        "namePlaceholder": "Ops team",
+        "help": "In Teams, add the “Post to a channel when a webhook request is received” workflow to the channel and copy its URL."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "namePlaceholder": "Ops space",
+        "help": "In the Google Chat space, open Apps & integrations › Webhooks, add a webhook and copy its URL."
+      },
+      "telegram": {
+        "name": "Telegram",
+        "namePlaceholder": "On-call group",
+        "help": "Create a bot with @BotFather, add it to your group or channel, then enter its token and the chat ID."
+      },
+      "pagerduty": {
+        "name": "PagerDuty",
+        "namePlaceholder": "Production service",
+        "help": "Add an Events API v2 integration to a PagerDuty service and paste its integration key. Outages open an incident and recoveries resolve it."
+      },
+      "opsgenie": {
+        "name": "Opsgenie",
+        "namePlaceholder": "Ops team",
+        "help": "Create an API integration in Opsgenie and paste its key. Outages create an alert and recoveries close it."
+      },
+      "sms": {
+        "name": "SMS (Twilio)",
+        "namePlaceholder": "On-call phones",
+        "help": "Text messages are sent through your own Twilio account, so they are billed by Twilio."
+      }
+    },
+    "fields": {
+      "webhook_url": {
+        "label": "Webhook URL",
+        "help": "Kept secret: it is only shown shortened once saved."
+      },
+      "addresses": {
+        "label": "E-mail addresses",
+        "help": "One per line, up to 10."
+      },
+      "bot_token": {
+        "label": "Bot token",
+        "help": "The token @BotFather gave you."
+      },
+      "chat_id": {
+        "label": "Chat ID",
+        "help": "A number such as -1001234567890, or @channelname for public channels."
+      },
+      "routing_key": {
+        "label": "Integration key",
+        "help": "The 32-character Events API v2 key."
+      },
+      "api_key": {
+        "label": "API key",
+        "help": "The key of the Opsgenie API integration."
+      },
+      "region": {
+        "label": "Region",
+        "help": "Where your Opsgenie account is hosted.",
+        "options": {
+          "us": "United States",
+          "eu": "Europe"
+        }
+      },
+      "account_sid": {
+        "label": "Account SID",
+        "help": "Starts with AC, on your Twilio console."
+      },
+      "auth_token": {
+        "label": "Auth token",
+        "help": "On your Twilio console, next to the Account SID."
+      },
+      "from": {
+        "label": "From",
+        "help": "A Twilio phone number in international format, or an alphanumeric sender ID."
+      },
+      "to": {
+        "label": "Phone numbers",
+        "help": "In international format, such as +905551112233. One per line, up to 5."
+      }
+    },
+    "events": {
+      "monitorDown": "Monitor down",
+      "monitorUp": "Monitor recovered",
+      "monitorDegraded": "Monitor slow",
+      "monitorPerformanceRestored": "Monitor fast again",
+      "certificateExpiring": "Certificate expiring",
+      "domainExpiring": "Domain expiring",
+      "incidentEscalated": "Incident escalated"
+    },
+    "form": {
+      "createTitle": "Add notification channel",
+      "editTitle": "Channel settings",
+      "description": "Alerts are written in your organization's language.",
+      "type": "Channel type",
+      "pro": "Pro",
+      "name": "Name",
+      "events": "Alerts",
+      "eventsHelp": "Which alerts this channel receives.",
+      "allEvents": "All alerts, including new kinds",
+      "default": "Default channel",
+      "defaultHelp": "Receives the alerts of every monitor that does not pick its own channels.",
+      "enabled": "On",
+      "enabledHelp": "A channel that is off keeps its settings but receives nothing.",
+      "secretKept": "Saved. Leave empty to keep it, or type a new one to replace it.",
+      "submit": "Add channel",
+      "saved": "Channel saved.",
+      "created": "Channel added. Send a test to check it works.",
+      "needsPro": "This channel type is part of the Pro plan.",
+      "limitReached": "You have reached the number of channels your plan allows.",
+      "validation": {
+        "nameRequired": "Enter a name.",
+        "required": "This field is required.",
+        "httpsUrl": "Enter an https:// URL.",
+        "eventsRequired": "Choose at least one alert."
+      }
+    },
+    "test": {
+      "action": "Send test",
+      "sending": "Sending…",
+      "sent": "Test sent. Check that it arrived."
+    },
+    "delete": {
+      "action": "Delete channel",
+      "title": "Delete {name}?",
+      "description": "Alerts stop being sent to it. Monitors that only used this channel fall back to the default channels.",
+      "done": "{name} deleted."
     }
   },
   "audit": {

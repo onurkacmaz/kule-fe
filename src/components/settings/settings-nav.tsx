@@ -23,6 +23,7 @@ export function SettingsNav() {
       items: [
         { href: "/settings", label: t("general") },
         { href: "/settings/members", label: t("members") },
+        { href: "/settings/notifications", label: t("notifications") },
         ...(session.isAdmin
           ? [
               { href: "/settings/roles", label: t("roles") },

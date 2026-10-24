@@ -19,6 +19,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
@@ -28,7 +29,7 @@ import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Monitor, MonitorType } from "@/lib/api/types";
 import { isIpOrCidr } from "@/lib/ip";
-import { keys, useMonitor, useMonitoringUsage } from "@/lib/queries";
+import { keys, useMonitor, useMonitoringUsage, useNotificationChannels } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 const HTTP_INTERVALS = [30, 60, 120, 300, 600, 900, 1800, 3600, 21600, 43200, 86400];
@@ -146,6 +147,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       failure_threshold: z.number().int().min(1).max(10),
       heartbeat_grace_seconds: z.number().int().min(0).max(86400),
       allowed_ips: z.string(),
+      notification_channel_ids: z.array(z.string()),
     })
     .superRefine((values, context) => {
       if (values.type === "http") {
@@ -194,6 +196,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       failure_threshold: monitor?.failure_threshold ?? 2,
       heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
+      notification_channel_ids: monitor?.notification_channel_ids ?? [],
     },
   });
 
@@ -208,6 +211,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         name: values.name,
         interval_seconds: values.interval_seconds,
         failure_threshold: values.failure_threshold,
+        notification_channel_ids: values.notification_channel_ids,
       };
 
       if (values.type === "http") {
@@ -515,6 +519,16 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   </Field>
                 ) : null}
               </Section>
+
+              <Separator />
+
+              <Section title={t("form.notifications")}>
+                <Controller
+                  control={form.control}
+                  name="notification_channel_ids"
+                  render={({ field }) => <ChannelPicker value={field.value} onChange={field.onChange} />}
+                />
+              </Section>
             </CardContent>
           </Card>
 
@@ -535,5 +549,57 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         </fieldset>
       </form>
     </>
+  );
+}
+
+/** The channels a monitor's alerts go to; none picked means the organization's default channels. */
+function ChannelPicker({ value, onChange }: { value: string[]; onChange: (value: string[]) => void }) {
+  const t = useTranslations("monitors.form");
+  const tn = useTranslations("notificationChannels");
+  const channels = useNotificationChannels();
+
+  if (channels.isPending) {
+    return <Skeleton className="h-24 rounded-lg" />;
+  }
+
+  const list = channels.data ?? [];
+  const defaults = list.filter((channel) => channel.is_default && channel.is_enabled);
+
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-muted-foreground">{t("notificationsHelp")}</p>
+      {list.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          {t("noChannels")}{" "}
+          <Link href="/settings/notifications" className="font-medium text-foreground underline underline-offset-4">
+            {t("addChannel")}
+          </Link>
+        </p>
+      ) : (
+        <>
+          <div className="grid gap-2 rounded-lg border p-4 sm:grid-cols-2">
+            {list.map((channel) => (
+              <label key={channel.id} className="flex cursor-pointer items-center gap-3">
+                <Checkbox
+                  checked={value.includes(channel.id)}
+                  onCheckedChange={(checked) =>
+                    onChange(checked ? [...value, channel.id] : value.filter((id) => id !== channel.id))
+                  }
+                />
+                <span className="min-w-0 truncate text-sm">{channel.name}</span>
+                <span className="text-xs text-muted-foreground">{tn(`types.${channel.type}.name`)}</span>
+              </label>
+            ))}
+          </div>
+          {value.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              {defaults.length > 0
+                ? t("usesDefaults", { channels: defaults.map((channel) => channel.name).join(", ") })
+                : t("noDefaults")}
+            </p>
+          ) : null}
+        </>
+      )}
+    </div>
   );
 }

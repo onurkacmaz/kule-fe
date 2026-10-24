@@ -16,6 +16,7 @@ import type {
   MonitoringUsage,
   MonitorStatus,
   MonitorType,
+  NotificationChannel,
   Organization,
   OrganizationSettings,
   Paginated,
@@ -53,6 +54,8 @@ export const keys = {
   roles: (org: string) => ["org", org, "roles"] as const,
   permissions: (org: string) => ["org", org, "permissions"] as const,
   invitations: (org: string) => ["org", org, "invitations"] as const,
+  notificationChannels: (org: string) => ["org", org, "notification-channels"] as const,
+  notificationChannel: (org: string, id: string) => ["org", org, "notification-channels", id] as const,
   webhooks: (org: string) => ["org", org, "webhooks"] as const,
   webhook: (org: string, id: string) => ["org", org, "webhooks", id] as const,
   webhookDeliveries: (org: string, id: string, filters: object) =>
@@ -278,6 +281,26 @@ export function useInvitations(options: { enabled?: boolean } = {}) {
     queryFn: ({ signal }) =>
       api<Paginated<Invitation>>("/invitations", { signal, query: { status: "pending", per_page: 100 } }),
     enabled: options.enabled ?? true,
+  });
+}
+
+export function useNotificationChannels() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.notificationChannels(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<NotificationChannel[]>>("/notification-channels", { signal }).then((result) => result.data),
+  });
+}
+
+export function useNotificationChannel(id: string) {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.notificationChannel(org, id),
+    queryFn: ({ signal }) =>
+      api<Envelope<NotificationChannel>>(`/notification-channels/${id}`, { signal }).then((result) => result.data),
   });
 }
 

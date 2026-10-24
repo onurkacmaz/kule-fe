@@ -170,6 +170,7 @@ export interface QuotaSummary {
 export interface MonitoringUsage {
   monitors: QuotaSummary;
   status_pages: QuotaSummary;
+  notification_channels: QuotaSummary;
   checks_this_month: number;
   min_interval_seconds: number;
   check_retention_days: number;
@@ -177,6 +178,8 @@ export interface MonitoringUsage {
     heartbeat_monitors: boolean;
     status_page_branding: boolean;
     status_page_custom_domain: boolean;
+    /** PagerDuty, Opsgenie and SMS channels. */
+    advanced_alert_channels: boolean;
   };
 }
 
@@ -215,6 +218,8 @@ export interface Monitor {
     allowed_ips: string[];
     last_received_at: string | null;
   };
+  /** The channels the monitor's alerts go to; empty means the default channels. Not on lists. */
+  notification_channel_ids?: Id[];
   status: MonitorStatus;
   is_paused: boolean;
   consecutive_failures: number;
@@ -353,6 +358,43 @@ export interface PublicStatusPage {
     updates: { status: IncidentUpdateStatus; message: string; created_at: string }[];
   }[];
   generated_at: string;
+}
+
+export type NotificationChannelType =
+  "email" | "slack" | "discord" | "teams" | "google_chat" | "telegram" | "pagerduty" | "opsgenie" | "sms";
+
+/** What an alert is about; channels can subscribe to a subset. */
+export type AlertKind =
+  | "monitor.down"
+  | "monitor.up"
+  | "monitor.degraded"
+  | "monitor.performance_restored"
+  | "certificate.expiring"
+  | "domain.expiring"
+  | "incident.escalated";
+
+export interface NotificationChannel {
+  id: Id;
+  organization_id: Id;
+  name: string;
+  type: NotificationChannelType;
+  /**
+   * What the type needs. Credentials come back masked (webhook URLs keep their host, tokens their last
+   * four characters); leaving them out of an update keeps them.
+   */
+  config: Record<string, string | string[]>;
+  /** null: every alert. */
+  events: AlertKind[] | null;
+  /** Default channels receive the alerts of monitors that pick no channel. */
+  is_default: boolean;
+  is_enabled: boolean;
+  /** "plan" when a downgrade turned the channel off. */
+  disabled_reason: "plan" | null;
+  monitors_count?: number;
+  last_delivery: { at: string; status: "success" | "failed"; error: string | null } | null;
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Webhook {

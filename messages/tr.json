@@ -374,7 +374,13 @@
         "statusRange": "100 ile 599 arasında bir durum kodu girin.",
         "ipInvalid": "\"{value}\" bir IP adresi ya da CIDR aralığı değil.",
         "intervalTooShort": "Planınız en kısa {min} aralığa izin veriyor."
-      }
+      },
+      "notifications": "Bildirimler",
+      "notificationsHelp": "Olaylarla ilgilenen ekip üyeleri e-posta alır. Bu monitörün uyarılarını ayrıca alacak kanalları seçin.",
+      "noChannels": "Henüz bildirim kanalı yok.",
+      "addChannel": "Bir tane ekleyin",
+      "usesDefaults": "Seçim yok: uyarılar varsayılan kanallara gider ({channels}).",
+      "noDefaults": "Seçim yok ve varsayılan kanal da yok: yalnızca ekibe e-posta gönderilir."
     }
   },
   "dashboard": {
@@ -638,7 +644,8 @@
       "webhooks": "Webhooklar",
       "auditLog": "Denetim kaydı",
       "security": "Güvenlik",
-      "privacy": "Gizlilik"
+      "privacy": "Gizlilik",
+      "notifications": "Bildirim kanalları"
     },
     "general": {
       "organization": {
@@ -687,6 +694,10 @@
     "adminOnly": {
       "title": "Bunu yalnızca yöneticiler görebilir",
       "description": "Burada bir değişiklik gerekiyorsa organizasyonun sahibine ya da bir yöneticiye başvurun."
+    },
+    "permissionOnly": {
+      "title": "Bu sayfayı açamazsınız",
+      "description": "Gereken izin için organizasyonun sahibine veya bir yöneticisine başvurun."
     }
   },
   "members": {
@@ -1010,6 +1021,172 @@
         "failed": "Başarısız",
         "pending": "Bekliyor"
       }
+    }
+  },
+  "notificationChannels": {
+    "title": "Bildirim kanalları",
+    "description": "Ekibe giden e-postaların yanında uyarıların gönderildiği yerler: sohbet uygulamaları, olay yönetim araçları, SMS veya başka gelen kutuları.",
+    "create": "Kanal ekle",
+    "quota": "Planınızdaki {limit} kanaldan {current} tanesi kullanılıyor",
+    "default": "Varsayılan",
+    "off": "Kapalı",
+    "disabledByPlan": "Planınızda yok",
+    "monitorCount": "{count, plural, other {# monitör}}",
+    "lastDelivered": "Son uyarı",
+    "lastFailed": "Son uyarı iletilemedi",
+    "neverUsed": "Henüz uyarı yok",
+    "moreActions": "Diğer işlemler",
+    "readOnly": "Bu kanalı yalnızca uyarıları yönetme izni olan kişiler değiştirebilir.",
+    "lastErrorTitle": "Son uyarı iletilemedi",
+    "disabledByPlanTitle": "Bu kanal kapalı",
+    "disabledByPlanDescription": "Planınız bu kanal türünü içermiyor. Planınızı yükselttiğinizde yeniden açılır.",
+    "empty": {
+      "title": "Henüz bildirim kanalı yok",
+      "description": "Kesintilerden ekibinizin zaten bulunduğu yerde haberdar olmak için Slack, Discord, Teams, Telegram, PagerDuty veya SMS ekleyin."
+    },
+    "types": {
+      "email": {
+        "name": "E-posta",
+        "namePlaceholder": "Operasyon gelen kutusu",
+        "help": "Uyarılar, olaylarla ilgilenen ekip üyelerine ek olarak bu adreslere e-postayla gönderilir."
+      },
+      "slack": {
+        "name": "Slack",
+        "namePlaceholder": "#uyarilar",
+        "help": "Slack'te uyarıları alacak kanal için gelen webhook'u olan bir uygulama oluşturun ve adresini yapıştırın."
+      },
+      "discord": {
+        "name": "Discord",
+        "namePlaceholder": "#durum",
+        "help": "Discord kanal ayarlarında Entegrasyonlar › Webhook'lar bölümünü açın, bir webhook oluşturun ve adresini kopyalayın."
+      },
+      "teams": {
+        "name": "Microsoft Teams",
+        "namePlaceholder": "Operasyon ekibi",
+        "help": "Teams'te kanala “Webhook isteği alındığında kanala gönder” iş akışını ekleyin ve adresini kopyalayın."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "namePlaceholder": "Operasyon alanı",
+        "help": "Google Chat alanında Uygulamalar ve entegrasyonlar › Webhook'lar bölümünü açın, bir webhook ekleyin ve adresini kopyalayın."
+      },
+      "telegram": {
+        "name": "Telegram",
+        "namePlaceholder": "Nöbet grubu",
+        "help": "@BotFather ile bir bot oluşturun, onu grubunuza veya kanalınıza ekleyin, ardından token'ını ve sohbet kimliğini girin."
+      },
+      "pagerduty": {
+        "name": "PagerDuty",
+        "namePlaceholder": "Canlı servis",
+        "help": "Bir PagerDuty servisine Events API v2 entegrasyonu ekleyin ve entegrasyon anahtarını yapıştırın. Kesintiler olay açar, düzelmeler olayı çözer."
+      },
+      "opsgenie": {
+        "name": "Opsgenie",
+        "namePlaceholder": "Operasyon ekibi",
+        "help": "Opsgenie'de bir API entegrasyonu oluşturun ve anahtarını yapıştırın. Kesintiler uyarı oluşturur, düzelmeler uyarıyı kapatır."
+      },
+      "sms": {
+        "name": "SMS (Twilio)",
+        "namePlaceholder": "Nöbet telefonları",
+        "help": "Kısa mesajlar kendi Twilio hesabınız üzerinden gönderilir ve Twilio tarafından ücretlendirilir."
+      }
+    },
+    "fields": {
+      "webhook_url": {
+        "label": "Webhook adresi",
+        "help": "Gizli tutulur: kaydedildikten sonra yalnızca kısaltılmış olarak gösterilir."
+      },
+      "addresses": {
+        "label": "E-posta adresleri",
+        "help": "Her satıra bir tane, en fazla 10."
+      },
+      "bot_token": {
+        "label": "Bot token'ı",
+        "help": "@BotFather'ın verdiği token."
+      },
+      "chat_id": {
+        "label": "Sohbet kimliği",
+        "help": "-1001234567890 gibi bir sayı ya da herkese açık kanallar için @kanaladi."
+      },
+      "routing_key": {
+        "label": "Entegrasyon anahtarı",
+        "help": "32 karakterlik Events API v2 anahtarı."
+      },
+      "api_key": {
+        "label": "API anahtarı",
+        "help": "Opsgenie API entegrasyonunun anahtarı."
+      },
+      "region": {
+        "label": "Bölge",
+        "help": "Opsgenie hesabınızın barındırıldığı yer.",
+        "options": {
+          "us": "Amerika Birleşik Devletleri",
+          "eu": "Avrupa"
+        }
+      },
+      "account_sid": {
+        "label": "Account SID",
+        "help": "AC ile başlar, Twilio konsolunuzda bulunur."
+      },
+      "auth_token": {
+        "label": "Auth token",
+        "help": "Twilio konsolunuzda, Account SID'nin yanında bulunur."
+      },
+      "from": {
+        "label": "Gönderen",
+        "help": "Uluslararası biçimde bir Twilio telefon numarası ya da alfanümerik gönderen adı."
+      },
+      "to": {
+        "label": "Telefon numaraları",
+        "help": "+905551112233 gibi uluslararası biçimde. Her satıra bir tane, en fazla 5."
+      }
+    },
+    "events": {
+      "monitorDown": "Monitör çalışmıyor",
+      "monitorUp": "Monitör düzeldi",
+      "monitorDegraded": "Monitör yavaş",
+      "monitorPerformanceRestored": "Monitör yeniden hızlı",
+      "certificateExpiring": "Sertifikanın süresi doluyor",
+      "domainExpiring": "Alan adının süresi doluyor",
+      "incidentEscalated": "Olay eskalasyonu"
+    },
+    "form": {
+      "createTitle": "Bildirim kanalı ekle",
+      "editTitle": "Kanal ayarları",
+      "description": "Uyarılar organizasyonunuzun dilinde yazılır.",
+      "type": "Kanal türü",
+      "pro": "Pro",
+      "name": "Ad",
+      "events": "Uyarılar",
+      "eventsHelp": "Bu kanalın alacağı uyarılar.",
+      "allEvents": "Yeni türler dahil tüm uyarılar",
+      "default": "Varsayılan kanal",
+      "defaultHelp": "Kendi kanallarını seçmeyen tüm monitörlerin uyarılarını alır.",
+      "enabled": "Açık",
+      "enabledHelp": "Kapalı bir kanal ayarlarını korur ama hiçbir şey almaz.",
+      "secretKept": "Kayıtlı. Korumak için boş bırakın, değiştirmek için yenisini yazın.",
+      "submit": "Kanal ekle",
+      "saved": "Kanal kaydedildi.",
+      "created": "Kanal eklendi. Çalıştığını görmek için bir test gönderin.",
+      "needsPro": "Bu kanal türü Pro plana dahildir.",
+      "limitReached": "Planınızın izin verdiği kanal sayısına ulaştınız.",
+      "validation": {
+        "nameRequired": "Bir ad girin.",
+        "required": "Bu alan zorunludur.",
+        "httpsUrl": "https:// ile başlayan bir adres girin.",
+        "eventsRequired": "En az bir uyarı seçin."
+      }
+    },
+    "test": {
+      "action": "Test gönder",
+      "sending": "Gönderiliyor…",
+      "sent": "Test gönderildi. Ulaştığını kontrol edin."
+    },
+    "delete": {
+      "action": "Kanalı sil",
+      "title": "{name} silinsin mi?",
+      "description": "Bu kanala uyarı gönderilmez. Yalnızca bu kanalı kullanan monitörler varsayılan kanallara döner.",
+      "done": "{name} silindi."
     }
   },
   "audit": {
