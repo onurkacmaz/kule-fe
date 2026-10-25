@@ -84,12 +84,12 @@ function customDomain(request: NextRequest, domain: string) {
     return new NextResponse(null, { status: 404 });
   }
 
-  if (pathname !== "/") {
+  if (pathname !== "/" && pathname !== "/history") {
     return NextResponse.next();
   }
 
   const url = request.nextUrl.clone();
-  url.pathname = `${CUSTOM_DOMAIN_ROUTE}/${encodeURIComponent(domain)}`;
+  url.pathname = `${CUSTOM_DOMAIN_ROUTE}/${encodeURIComponent(domain)}${pathname === "/" ? "" : pathname}`;
 
   return NextResponse.rewrite(url);
 }

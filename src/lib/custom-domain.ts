@@ -40,6 +40,7 @@ export function customDomainOf(host: string | null | undefined): string | null {
 /** Paths a custom domain serves: the status page itself, the language switch, the password and subscription forms. */
 export const CUSTOM_DOMAIN_PATHS = [
   "/",
+  "/history",
   "/api/session/locale",
   "/api/status-pages/unlock",
   "/api/status-pages/subscribe",

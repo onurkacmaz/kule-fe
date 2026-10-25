@@ -165,6 +165,29 @@ export function IncidentDetail({ id }: { id: string }) {
                 <dt className="text-muted-foreground">{t("detail.cause")}</dt>
                 <dd>{data.cause ?? "—"}</dd>
               </div>
+              {data.suppressed_reason ? (
+                <div className="grid gap-1">
+                  <dt className="text-muted-foreground">{t("detail.alerts")}</dt>
+                  <dd>
+                    {t(
+                      data.suppressed_reason === "dependency"
+                        ? "detail.suppressedDependency"
+                        : "detail.suppressedFlapping",
+                    )}
+                    {data.suppressed_reason === "dependency" && data.suppressed_by_monitor_id ? (
+                      <>
+                        {" "}
+                        <Link
+                          href={`/monitors/${data.suppressed_by_monitor_id}`}
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {t("detail.viewCause")}
+                        </Link>
+                      </>
+                    ) : null}
+                  </dd>
+                </div>
+              ) : null}
               {data.escalation_step ? (
                 <div className="grid gap-1">
                   <dt className="text-muted-foreground">{t("detail.escalation")}</dt>

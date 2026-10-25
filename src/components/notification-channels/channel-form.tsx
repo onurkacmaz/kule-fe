@@ -41,6 +41,9 @@ interface Values {
   events: AlertKind[];
   is_default: boolean;
   is_enabled: boolean;
+  quiet: boolean;
+  quiet_start: string;
+  quiet_end: string;
 }
 
 function initialConfig(channel: NotificationChannel | undefined, type: NotificationChannelType) {
@@ -80,11 +83,15 @@ export function ChannelForm({ channel }: { channel?: NotificationChannel }) {
       events: channel?.events ?? ["monitor.down", "monitor.up"],
       is_default: channel?.is_default ?? true,
       is_enabled: channel?.is_enabled ?? true,
+      quiet: Boolean(channel?.quiet_hours),
+      quiet_start: channel?.quiet_hours?.start ?? "22:00",
+      quiet_end: channel?.quiet_hours?.end ?? "08:00",
     },
   });
 
   const type = useWatch({ control: form.control, name: "type" });
   const allEvents = useWatch({ control: form.control, name: "allEvents" });
+  const quiet = useWatch({ control: form.control, name: "quiet" });
   const definition = channelType(type);
 
   const validate = (values: Values): boolean => {
@@ -113,6 +120,7 @@ export function ChannelForm({ channel }: { channel?: NotificationChannel }) {
     }
 
     if (!values.allEvents && values.events.length === 0) fail("events", t("form.validation.eventsRequired"));
+    if (values.quiet && values.quiet_start === values.quiet_end) fail("quiet_end", t("form.validation.quietHours"));
 
     return valid;
   };
@@ -133,6 +141,14 @@ export function ChannelForm({ channel }: { channel?: NotificationChannel }) {
         events: values.allEvents ? null : values.events,
         is_default: values.is_default,
         is_enabled: values.is_enabled,
+        // The organization's time zone applies when it is left out.
+        quiet_hours: values.quiet
+          ? {
+              start: values.quiet_start,
+              end: values.quiet_end,
+              ...(channel?.quiet_hours?.timezone ? { timezone: channel.quiet_hours.timezone } : {}),
+            }
+          : null,
       };
 
       return channel
@@ -173,8 +189,9 @@ export function ChannelForm({ channel }: { channel?: NotificationChannel }) {
 
         for (const [key, messages] of Object.entries(error.fieldErrors)) {
           const [root, sub] = key.split(".");
-          const name = root === "config" && sub ? (`config.${sub}` as const) : root;
-          if (!["name", "events"].includes(name) && !name.startsWith("config.")) continue;
+          const name =
+            root === "config" && sub ? (`config.${sub}` as const) : root === "quiet_hours" ? `quiet_${sub}` : root;
+          if (!["name", "events", "quiet_start", "quiet_end"].includes(name) && !name.startsWith("config.")) continue;
 
           form.setError(name as Parameters<typeof form.setError>[0], { type: "server", message: messages[0] });
           placed = true;
@@ -329,6 +346,37 @@ export function ChannelForm({ channel }: { channel?: NotificationChannel }) {
               </label>
             )}
           />
+
+          <div className="grid gap-4 rounded-lg border p-4">
+            <Controller
+              control={form.control}
+              name="quiet"
+              render={({ field }) => (
+                <label className="flex items-start justify-between gap-6">
+                  <span className="grid gap-1">
+                    <span className="text-sm font-medium">{t("form.quietHours")}</span>
+                    <span className="text-sm text-muted-foreground">{t("form.quietHoursHelp")}</span>
+                  </span>
+                  <Switch checked={field.value} onCheckedChange={field.onChange} />
+                </label>
+              )}
+            />
+            {quiet ? (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label={t("form.quietFrom")} error={errors.quiet_start?.message}>
+                  <Input type="time" {...form.register("quiet_start")} />
+                </Field>
+                <Field label={t("form.quietUntil")} error={errors.quiet_end?.message}>
+                  <Input type="time" {...form.register("quiet_end")} />
+                </Field>
+                <p className="text-xs text-muted-foreground sm:col-span-2">
+                  {t("form.quietTimezone", {
+                    timezone: channel?.quiet_hours?.timezone ?? t("form.organizationTimezone"),
+                  })}
+                </p>
+              </div>
+            ) : null}
+          </div>
 
           {editing ? (
             <Controller

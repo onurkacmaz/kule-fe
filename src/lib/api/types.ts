@@ -256,12 +256,22 @@ export interface Monitor {
     grace_seconds: number;
     allowed_ips: string[];
     last_received_at: string | null;
+    /** A run that pinged /start and is still going after this long marks the monitor down. */
+    max_duration_seconds?: number | null;
+    /** The latest run that pinged /start. */
+    last_run?: { started_at: string; running: boolean; duration_ms: number | null; exit_code: number | null } | null;
   };
   /** HTTPS monitors only: the TLS certificate, read every six hours. */
   certificate?: ExpirationInfo & { issuer: string | null };
   /** HTTPS monitors only: the domain registration, looked up once a day when alerts are on. */
   domain?: ExpirationInfo & { registrar: string | null };
   escalation_policy_id?: Id | null;
+  /** While this monitor is down, the outages of this one alert nobody. */
+  parent_monitor_id?: Id | null;
+  /** Set while the monitor goes down and up too often to alert on each change. */
+  flapping_since?: string | null;
+  /** Alert when the last hour is much slower than the week before. */
+  slowdown_alerts?: boolean;
   tags?: string[];
   /** Availability objective in percent. */
   slo_target?: number | null;
@@ -295,6 +305,30 @@ export interface Monitor {
   };
   created_at: string;
   updated_at: string;
+}
+
+export interface PercentileStats {
+  checks: number;
+  p50: number | null;
+  p95: number | null;
+  p99: number | null;
+}
+
+export interface MonitorPerformance {
+  period: "24h" | "7d" | "30d";
+  bucket_hours: number;
+  /** With several regions: their ids, each bucket has their percentiles. */
+  regions: string[];
+  buckets: (PercentileStats & { starts_at: string; regions: Record<string, PercentileStats> })[];
+  summary: PercentileStats;
+}
+
+export interface PublicIncidentHistory {
+  title: string;
+  slug: string;
+  timezone: string;
+  language: string;
+  incidents: PublicStatusPage["incidents"];
 }
 
 export interface MonitorCheck {
@@ -361,6 +395,9 @@ export interface Incident {
   /** How many steps of the escalation policy were notified. */
   escalation_step?: number;
   last_escalated_at?: string | null;
+  /** Why nobody was alerted: the monitor it depends on was down, or it was flapping. */
+  suppressed_reason?: "dependency" | "flapping" | null;
+  suppressed_by_monitor_id?: Id | null;
   /** Markdown; shown on status pages once published. */
   postmortem?: string | null;
   postmortem_published_at?: string | null;
@@ -392,6 +429,8 @@ export interface StatusPage {
   public_url: string;
   /** Visitors must enter a password. */
   is_private?: boolean;
+  /** The language of the page and its subscriber messages; null follows the organization. */
+  language?: "en" | "tr" | null;
   subscribers_count?: number;
   branding: { logo_url: string | null; accent_color: string | null };
   custom_domain: CustomDomain | null;
@@ -413,6 +452,8 @@ export interface PublicStatusPage {
   status: PublicOverallStatus;
   branding: { logo_url: string | null; accent_color: string | null } | null;
   timezone: string;
+  /** The page's language; visitors who picked another one keep theirs. */
+  language?: string;
   /** Whether visitors can subscribe by e-mail. */
   subscriptions_enabled?: boolean;
   monitors: {
@@ -495,7 +536,10 @@ export type AlertKind =
   | "monitor.performance_restored"
   | "certificate.expiring"
   | "domain.expiring"
-  | "incident.escalated";
+  | "incident.escalated"
+  | "monitor.flapping"
+  | "monitor.stable"
+  | "monitor.slowdown";
 
 export interface OnCallOverride {
   id: Id;
@@ -557,6 +601,8 @@ export interface NotificationChannel {
   /** Default channels receive the alerts of monitors that pick no channel. */
   is_default: boolean;
   is_enabled: boolean;
+  /** Only critical alerts are delivered between start and end ("22:00", "08:00"). */
+  quiet_hours?: { start: string; end: string; timezone: string } | null;
   /** "plan" when a downgrade turned the channel off. */
   disabled_reason: "plan" | null;
   monitors_count?: number;

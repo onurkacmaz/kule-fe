@@ -8,7 +8,7 @@ import { useOrigin } from "@/hooks/use-origin";
 import type { StatusPage } from "@/lib/api/types";
 import { useMonitoringUsage } from "@/lib/queries";
 
-/** Badges to embed, the feed and the e-mail subscribers of a status page. */
+/** Badges and the widget to embed, the feed, the history and the subscribers of a status page. */
 export function PageExtrasCard({ page }: { page: StatusPage }) {
   const t = useTranslations("statusPages.extras");
   const origin = useOrigin();
@@ -36,6 +36,20 @@ export function PageExtrasCard({ page }: { page: StatusPage }) {
             <CopyField value={`${origin}/status/${page.slug}/feed.xml`} />
           </div>
         ) : null}
+        {!page.is_private ? (
+          <div className="grid gap-2">
+            <p className="text-sm font-medium">{t("widget")}</p>
+            <CopyField
+              value={`<iframe src="${origin}/status/${page.slug}/embed" title="${page.title.replaceAll('"', "&quot;")}" width="320" height="64" style="border:0" loading="lazy"></iframe>`}
+              label={t("copyCode")}
+            />
+            <p className="text-xs text-muted-foreground">{t("widgetHelp")}</p>
+          </div>
+        ) : null}
+        <div className="grid gap-2">
+          <p className="text-sm font-medium">{t("history")}</p>
+          <CopyField value={`${origin}/status/${page.slug}/history`} />
+        </div>
         <div className="grid gap-1">
           <p className="text-sm font-medium">{t("subscribers")}</p>
           <p className="text-sm text-muted-foreground">

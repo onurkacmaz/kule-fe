@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 
+import type { Locale } from "@/i18n/config";
 import type { PublicStatusPage } from "@/lib/api/types";
 import { formatDuration } from "@/lib/format";
 import { incidentUpdateTones } from "@/lib/incident-updates";
@@ -55,10 +56,18 @@ function UpdateItem({
  * One incident on the public status page: its title, where it stands, and
  * the updates the team posted, newest first, with the older ones folded.
  */
-export async function PublicIncident({ incident, timeZone }: { incident: PublicIncidentData; timeZone: string }) {
-  const t = await getTranslations("publicStatus");
-  const unit = await getTranslations("common.time");
-  const format = await getFormatter();
+export async function PublicIncident({
+  incident,
+  timeZone,
+  locale,
+}: {
+  incident: PublicIncidentData;
+  timeZone: string;
+  locale: Locale;
+}) {
+  const t = await getTranslations({ locale, namespace: "publicStatus" });
+  const unit = await getTranslations({ locale, namespace: "common.time" });
+  const format = await getFormatter({ locale });
 
   const ongoing = incident.resolved_at === null;
   // Absent while the API runs a version without incident updates.

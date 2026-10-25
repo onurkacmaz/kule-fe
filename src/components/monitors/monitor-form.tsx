@@ -36,12 +36,20 @@ import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Monitor, MonitorType } from "@/lib/api/types";
 import { isIpOrCidr } from "@/lib/ip";
 import { splitList } from "@/lib/lists";
-import { keys, useEscalationPolicies, useMonitor, useMonitoringUsage, useNotificationChannels } from "@/lib/queries";
+import {
+  keys,
+  useEscalationPolicies,
+  useMonitor,
+  useMonitoringUsage,
+  useMonitors,
+  useNotificationChannels,
+} from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 const HTTP_INTERVALS = [30, 60, 120, 300, 600, 900, 1800, 3600, 21600, 43200, 86400];
 const HEARTBEAT_INTERVALS = [60, 300, 600, 900, 1800, 3600, 7200, 21600, 43200, 86400];
 const GRACE_PERIODS = [0, 60, 300, 600, 1800, 3600, 7200];
+const MAX_DURATIONS = [60, 300, 600, 1800, 3600, 7200, 21600, 86400];
 const TIMEOUTS = [5, 10, 15, 20, 30];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
 const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"] as const;
@@ -167,6 +175,9 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       allowed_ips: z.string(),
       notification_channel_ids: z.array(z.string()),
       escalation_policy_id: z.string(),
+      parent_monitor_id: z.string(),
+      slowdown_alerts: z.boolean(),
+      heartbeat_max_duration_seconds: z.number().int().nullable(),
       tags: z.string().max(400),
       slo_target: z.string(),
       regions: z.array(z.string()),
@@ -237,6 +248,9 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
       notification_channel_ids: monitor?.notification_channel_ids ?? [],
       escalation_policy_id: monitor?.escalation_policy_id ?? "none",
+      parent_monitor_id: monitor?.parent_monitor_id ?? "none",
+      slowdown_alerts: monitor?.slowdown_alerts ?? false,
+      heartbeat_max_duration_seconds: monitor?.heartbeat?.max_duration_seconds ?? null,
       tags: (monitor?.tags ?? []).join(", "),
       slo_target: monitor?.slo_target ? String(monitor.slo_target) : "none",
       regions: monitor?.regions ?? [],
@@ -271,9 +285,14 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         failure_threshold: values.failure_threshold,
         notification_channel_ids: values.notification_channel_ids,
         escalation_policy_id: values.escalation_policy_id === "none" ? null : values.escalation_policy_id,
+        parent_monitor_id: values.parent_monitor_id === "none" ? null : values.parent_monitor_id,
         tags: splitList(values.tags),
         slo_target: values.slo_target === "none" ? null : Number(values.slo_target),
       };
+
+      if (values.type !== "heartbeat") {
+        body.slowdown_alerts = values.slowdown_alerts;
+      }
 
       if (values.type !== "heartbeat" && regions.length > 1) {
         body.regions = values.regions.length === 0 || values.regions.length === regions.length ? null : values.regions;
@@ -305,6 +324,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       } else {
         Object.assign(body, {
           heartbeat_grace_seconds: values.heartbeat_grace_seconds,
+          heartbeat_max_duration_seconds: values.heartbeat_max_duration_seconds,
           allowed_ips: values.allowed_ips.split(/\s+/).filter(Boolean),
         });
       }
@@ -743,6 +763,55 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   </Field>
                 ) : null}
 
+                {type !== "heartbeat" ? (
+                  <Controller
+                    control={form.control}
+                    name="slowdown_alerts"
+                    render={({ field }) => (
+                      <label className="flex items-start gap-3">
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={(checked) => field.onChange(checked === true)}
+                          className="mt-0.5"
+                        />
+                        <span className="grid gap-1">
+                          <span className="text-sm font-medium">{t("form.slowdownAlerts")}</span>
+                          <span className="text-sm text-muted-foreground">{t("form.slowdownAlertsHelp")}</span>
+                        </span>
+                      </label>
+                    )}
+                  />
+                ) : null}
+
+                {type === "heartbeat" ? (
+                  <Field label={t("form.maxDuration")} description={t("form.maxDurationHelp")}>
+                    <Controller
+                      control={form.control}
+                      name="heartbeat_max_duration_seconds"
+                      render={({ field }) => (
+                        <Select
+                          value={field.value === null ? "off" : String(field.value)}
+                          onValueChange={(value) => field.onChange(value === "off" ? null : Number(value))}
+                        >
+                          <SelectTrigger className="w-full sm:w-1/2">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="off">{t("form.expiryOff")}</SelectItem>
+                            {[...new Set([...MAX_DURATIONS, ...(field.value === null ? [] : [field.value])])]
+                              .sort((a, b) => a - b)
+                              .map((seconds) => (
+                                <SelectItem key={seconds} value={String(seconds)}>
+                                  {secondsLabel(seconds)}
+                                </SelectItem>
+                              ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                ) : null}
+
                 {type === "heartbeat" ? (
                   <Field
                     label={t("form.allowedIps")}
@@ -835,6 +904,18 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   control={form.control}
                   name="escalation_policy_id"
                   render={({ field }) => <PolicyPicker value={field.value} onChange={field.onChange} />}
+                />
+                <Controller
+                  control={form.control}
+                  name="parent_monitor_id"
+                  render={({ field }) => (
+                    <ParentPicker
+                      value={field.value}
+                      onChange={field.onChange}
+                      monitorId={monitor?.id}
+                      error={errors.parent_monitor_id?.message}
+                    />
+                  )}
                 />
               </Section>
             </CardContent>
@@ -953,6 +1034,43 @@ function ExpirySelect<T extends FieldValues>({
           </Select>
         )}
       />
+    </Field>
+  );
+}
+
+/** The monitor this one depends on: while it is down, this monitor's outages alert nobody. */
+function ParentPicker({
+  value,
+  onChange,
+  monitorId,
+  error,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  monitorId?: string;
+  error?: string;
+}) {
+  const t = useTranslations("monitors.form");
+  const monitors = useMonitors({ per_page: 100 }, { refetchInterval: 0 });
+  const options = (monitors.data?.data ?? []).filter((candidate) => candidate.id !== monitorId);
+
+  if (!options.length && value === "none") return null;
+
+  return (
+    <Field label={t("parentMonitor")} description={t("parentMonitorHelp")} error={error}>
+      <Select value={value} onValueChange={onChange}>
+        <SelectTrigger className="w-full sm:w-1/2">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="none">{t("noParent")}</SelectItem>
+          {options.map((candidate) => (
+            <SelectItem key={candidate.id} value={candidate.id}>
+              {candidate.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </Field>
   );
 }
