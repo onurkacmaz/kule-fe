@@ -238,7 +238,8 @@
       "http": "HTTP",
       "heartbeat": "Heartbeat",
       "tcp": "TCP",
-      "dns": "DNS"
+      "dns": "DNS",
+      "ping": "Ping"
     },
     "interval": {
       "seconds": "her {count} saniyede",
@@ -473,6 +474,9 @@
       "typeTcpDescription": "Bir sunucu ve porta bağlantı açar; örneğin veritabanı, SMTP veya SSH.",
       "typeDns": "DNS kaydı",
       "typeDnsDescription": "Bir alan adının kaydını çözümler ve değerini kontrol eder.",
+      "typePing": "Ping",
+      "typePingDescription": "Bir sunucuya ICMP echo isteği gönderir; örneğin bir router veya açık portu olmayan bir sunucu.",
+      "typePingUnavailable": "Kullanılamıyor: kontrolleri çalıştıran sunucu ping gönderemiyor.",
       "host": "Sunucu",
       "hostHelpTcp": "Herkese açık bir alan adı veya IP adresi.",
       "hostHelpDns": "Kaydı çözümlenecek alan adı.",
@@ -1379,6 +1383,11 @@
         "name": "SMS (Twilio)",
         "namePlaceholder": "Nöbet telefonları",
         "help": "Kısa mesajlar kendi Twilio hesabınız üzerinden gönderilir ve Twilio tarafından ücretlendirilir."
+      },
+      "voice": {
+        "name": "Sesli arama (Twilio)",
+        "namePlaceholder": "Nöbet telefonları",
+        "help": "Kesinti ve eskalasyonlarda bu numaralar kendi Twilio hesabınız üzerinden aranır ve uyarı sesli okunur; uyarılar ve düzelmeler arama yapmaz. Gönderen numara bir Twilio telefon numarası olmalıdır. Aramalar Twilio tarafından ücretlendirilir."
       }
     },
     "fields": {
@@ -1498,7 +1507,9 @@
     "validation": {
       "name": "Bir ad girin.",
       "date": "Bir tarih ve saat girin.",
-      "participants": "En az bir kişi seçin."
+      "participants": "En az bir kişi seçin.",
+      "person": "Bir kişi seçin.",
+      "endAfterStart": "Bitiş, başlangıçtan sonra olmalıdır."
     },
     "schedules": {
       "title": "Nöbet takvimleri",
@@ -1515,6 +1526,23 @@
       "saved": "Takvim kaydedildi.",
       "deleteTitle": "{name} silinsin mi?",
       "deleteDescription": "Bu takvime bildirim gönderen eskalasyon adımları artık kimseye ulaşmaz."
+    },
+    "overrides": {
+      "create": "Nöbet devri ekle",
+      "title": "{name} için nöbet devri",
+      "formDescription": "Bu süre boyunca nöbeti başka biri tutar; örneğin izin günü ya da nöbet değişimi. Eskalasyonlar rotasyon yerine bu kişiye bildirim gönderir.",
+      "badge": "Devir",
+      "range": "{from} – {to}",
+      "person": "Nöbetçi",
+      "personPlaceholder": "Bir kişi seçin",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "note": "Not",
+      "notePlaceholder": "İzin, değişim…",
+      "saved": "Nöbet devri kaydedildi.",
+      "remove": "Nöbet devrini kaldır",
+      "removeTitle": "{name} için nöbet devri kaldırılsın mı?",
+      "removeDescription": "Bu süre için rotasyon yeniden geçerli olur."
     },
     "policies": {
       "title": "Eskalasyon politikaları",

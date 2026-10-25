@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { PlusIcon, Trash2Icon } from "lucide-react";
+import { ArrowLeftRightIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -30,7 +30,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
-import type { EscalationPolicy, EscalationStep, OnCallSchedule } from "@/lib/api/types";
+import type { EscalationPolicy, EscalationStep, OnCallOverride, OnCallSchedule } from "@/lib/api/types";
 import { fromDateTimeLocal, toDateTimeLocal } from "@/lib/datetime-local";
 import {
   keys,
@@ -73,7 +73,11 @@ function Schedules() {
   const schedules = useOnCallSchedules();
   const [editing, setEditing] = useState<OnCallSchedule | "new" | null>(null);
   const [deleting, setDeleting] = useState<OnCallSchedule | null>(null);
+  const [overriding, setOverriding] = useState<OnCallSchedule | null>(null);
+  const [removing, setRemoving] = useState<{ schedule: OnCallSchedule; override: OnCallOverride } | null>(null);
   const canManage = can(MANAGE_ALERTING);
+  const when = (value: string, timeZone: string) =>
+    format.dateTime(new Date(value), { dateStyle: "medium", timeStyle: "short", timeZone });
 
   return (
     <SettingsCard
@@ -114,6 +118,7 @@ function Schedules() {
                   {current ? (
                     <span className="text-sm">
                       {t("schedules.onCallNow", { name: current.user_name ?? "?" })}{" "}
+                      {current.override_id ? <Badge variant="secondary">{t("overrides.badge")}</Badge> : null}{" "}
                       <span className="text-muted-foreground">
                         {t("schedules.until", {
                           time: format.dateTime(new Date(current.ends_at), {
@@ -130,9 +135,42 @@ function Schedules() {
                       {t("schedules.next", { names: next.map((shift) => shift.user_name ?? "?").join(" → ") })}
                     </span>
                   ) : null}
+                  {schedule.overrides?.length ? (
+                    <ul className="mt-2 grid gap-1.5">
+                      {schedule.overrides.map((override) => (
+                        <li key={override.id} className="flex items-center gap-2 text-xs">
+                          <ArrowLeftRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                          <span className="min-w-0">
+                            <span className="font-medium">{override.user_name ?? "?"}</span>{" "}
+                            <span className="text-muted-foreground">
+                              {t("overrides.range", {
+                                from: when(override.starts_at, schedule.timezone),
+                                to: when(override.ends_at, schedule.timezone),
+                              })}
+                              {override.note ? ` · ${override.note}` : ""}
+                            </span>
+                          </span>
+                          {canManage ? (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="size-6"
+                              aria-label={t("overrides.remove")}
+                              onClick={() => setRemoving({ schedule, override })}
+                            >
+                              <Trash2Icon className="size-3.5" />
+                            </Button>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
                 {canManage ? (
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" onClick={() => setOverriding(schedule)}>
+                      {t("overrides.create")}
+                    </Button>
                     <Button variant="outline" size="sm" onClick={() => setEditing(schedule)}>
                       {tc("actions.edit")}
                     </Button>
@@ -150,6 +188,25 @@ function Schedules() {
       {editing ? (
         <ScheduleDialog schedule={editing === "new" ? undefined : editing} onClose={() => setEditing(null)} />
       ) : null}
+      {overriding ? <OverrideDialog schedule={overriding} onClose={() => setOverriding(null)} /> : null}
+      <ConfirmDialog
+        open={removing !== null}
+        onOpenChange={(open) => !open && setRemoving(null)}
+        title={t("overrides.removeTitle", { name: removing?.override.user_name ?? "?" })}
+        description={t("overrides.removeDescription")}
+        confirmLabel={tc("actions.delete")}
+        onConfirm={async () => {
+          try {
+            await api(`/on-call-schedules/${removing?.schedule.id}/overrides/${removing?.override.id}`, {
+              method: "DELETE",
+            });
+          } catch (error) {
+            toastError(error, tc);
+            throw error;
+          }
+          await queryClient.invalidateQueries({ queryKey: keys.onCallSchedules(organization.id) });
+        }}
+      />
       <ConfirmDialog
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
@@ -283,6 +340,109 @@ function ScheduleDialog({ schedule, onClose }: { schedule?: OnCallSchedule; onCl
             </div>
             {errors.participants ? <p className="text-sm text-destructive">{errors.participants}</p> : null}
           </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>
+              {tc("actions.cancel")}
+            </Button>
+            <Button type="submit" disabled={save.isPending}>
+              {tc("actions.save")}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function OverrideDialog({ schedule, onClose }: { schedule: OnCallSchedule; onClose: () => void }) {
+  const t = useTranslations("onCall");
+  const tc = useTranslations("common");
+  const queryClient = useQueryClient();
+  const { organization } = useSession();
+  const members = useMembers();
+  const [userId, setUserId] = useState("");
+  const [startsAt, setStartsAt] = useState(() => toDateTimeLocal(new Date(new Date().setMinutes(0, 0, 0))));
+  const [endsAt, setEndsAt] = useState(() =>
+    toDateTimeLocal(new Date(new Date(new Date().setMinutes(0, 0, 0)).getTime() + 24 * 3600 * 1000)),
+  );
+  const [note, setNote] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const save = useMutation({
+    mutationFn: (body: Record<string, unknown>) =>
+      api(`/on-call-schedules/${schedule.id}/overrides`, { method: "POST", body }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: keys.onCallSchedules(organization.id) });
+      toast.success(t("overrides.saved"));
+      onClose();
+    },
+    onError: (error) => {
+      const fields = fieldErrors(error);
+      if (fields) setErrors(fields);
+      else toastError(error, tc);
+    },
+  });
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && !save.isPending && onClose()}>
+      <DialogContent closeLabel={tc("actions.close")} className="sm:max-w-lg">
+        <form
+          noValidate
+          className="grid gap-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const from = fromDateTimeLocal(startsAt);
+            const to = fromDateTimeLocal(endsAt);
+            const next: Record<string, string> = {};
+            if (userId === "") next.user_id = t("validation.person");
+            if (!from) next.starts_at = t("validation.date");
+            if (!to) next.ends_at = t("validation.date");
+            else if (from && new Date(to) <= new Date(from)) next.ends_at = t("validation.endAfterStart");
+            setErrors(next);
+            if (Object.keys(next).length === 0) {
+              save.mutate({
+                user_id: userId,
+                starts_at: from,
+                ends_at: to,
+                note: note.trim() === "" ? null : note.trim(),
+              });
+            }
+          }}
+        >
+          <DialogHeader>
+            <DialogTitle>{t("overrides.title", { name: schedule.name })}</DialogTitle>
+            <DialogDescription>{t("overrides.formDescription")}</DialogDescription>
+          </DialogHeader>
+          <Field label={t("overrides.person")} error={errors.user_id}>
+            <Select value={userId} onValueChange={setUserId}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder={t("overrides.personPlaceholder")} />
+              </SelectTrigger>
+              <SelectContent>
+                {members.map((member) => (
+                  <SelectItem key={member.id} value={member.id}>
+                    {member.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label={t("overrides.from")} error={errors.starts_at}>
+              <Input type="datetime-local" value={startsAt} onChange={(event) => setStartsAt(event.target.value)} />
+            </Field>
+            <Field label={t("overrides.to")} error={errors.ends_at}>
+              <Input type="datetime-local" value={endsAt} onChange={(event) => setEndsAt(event.target.value)} />
+            </Field>
+          </div>
+          <Field label={t("overrides.note")} error={errors.note}>
+            <Input
+              value={note}
+              maxLength={255}
+              onChange={(event) => setNote(event.target.value)}
+              placeholder={t("overrides.notePlaceholder")}
+            />
+          </Field>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>
               {tc("actions.cancel")}

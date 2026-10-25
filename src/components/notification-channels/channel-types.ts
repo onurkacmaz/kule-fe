@@ -4,6 +4,7 @@ import {
   MailIcon,
   MessageCircleIcon,
   MessagesSquareIcon,
+  PhoneCallIcon,
   SendIcon,
   SirenIcon,
   SmartphoneIcon,
@@ -40,7 +41,7 @@ export interface ChannelField {
 export interface ChannelTypeDefinition {
   type: NotificationChannelType;
   icon: LucideIcon;
-  /** PagerDuty, Opsgenie and SMS need a paid plan. */
+  /** PagerDuty, Opsgenie, SMS and voice calls need a paid plan. */
   advanced: boolean;
   fields: ChannelField[];
 }
@@ -106,6 +107,17 @@ export const CHANNEL_TYPES: ChannelTypeDefinition[] = [
   {
     type: "sms",
     icon: SmartphoneIcon,
+    advanced: true,
+    fields: [
+      { key: "account_sid", kind: "text", placeholder: "AC…", mono: true },
+      { key: "auth_token", kind: "secret", mono: true },
+      { key: "from", kind: "text", placeholder: "+15005550006", mono: true },
+      { key: "to", kind: "list", placeholder: "+905551112233", mono: true },
+    ],
+  },
+  {
+    type: "voice",
+    icon: PhoneCallIcon,
     advanced: true,
     fields: [
       { key: "account_sid", kind: "text", placeholder: "AC…", mono: true },
