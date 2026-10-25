@@ -16,7 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useDuration } from "@/hooks/use-duration";
-import { api } from "@/lib/api/client";
+import { api, download } from "@/lib/api/client";
 import type { Envelope, SlaReport } from "@/lib/api/types";
 import { formatMs, formatUptime } from "@/lib/format";
 import { toastError } from "@/lib/toast-error";
@@ -64,6 +64,11 @@ export function ReportsView() {
     onError: (error) => toastError(error, tc),
   });
 
+  const exportCsv = useMutation({
+    mutationFn: () => download("/reports/sla", { query: { month, format: "csv" } }),
+    onError: (error) => toastError(error, tc),
+  });
+
   const monthLabel = (value: string) =>
     format.dateTime(new Date(`${value}-01T12:00:00`), { year: "numeric", month: "long" });
 
@@ -86,11 +91,9 @@ export function ReportsView() {
                 ))}
               </SelectContent>
             </Select>
-            <Button variant="outline" asChild>
-              <a href={`/api/backend/reports/sla?month=${month}&format=csv`} download>
-                <DownloadIcon />
-                CSV
-              </a>
+            <Button variant="outline" disabled={exportCsv.isPending} onClick={() => exportCsv.mutate()}>
+              <DownloadIcon />
+              CSV
             </Button>
             <Button variant="outline" onClick={() => window.print()}>
               <PrinterIcon />

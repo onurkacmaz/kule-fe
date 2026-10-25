@@ -41,6 +41,62 @@ export function buildQuery(query?: Query): string {
  * API token from the httpOnly session cookie. `path` is relative to `/api/v1`.
  */
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const response = await send(path, options);
+  const data = await readBody(response);
+
+  if (!response.ok) {
+    fail(response, data);
+  }
+
+  return data as T;
+}
+
+/**
+ * Downloads a file from the backend and hands it to the browser to save. A
+ * plain `<a href download>` cannot carry the X-Organization-Id header, so the
+ * backend would answer for no organization (or the wrong one).
+ */
+export async function download(path: string, options: Omit<RequestOptions, "body"> = {}): Promise<void> {
+  const response = await send(path, options);
+
+  if (!response.ok) {
+    fail(response, await readBody(response));
+  }
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filenameOf(response.headers.get("content-disposition")) ?? path.split("/").pop() ?? "download";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+/** The file name a Content-Disposition header suggests, if any. */
+export function filenameOf(disposition: string | null): string | null {
+  if (!disposition) {
+    return null;
+  }
+
+  const encoded = /filename\*=(?:UTF-8'')?([^;]+)/i.exec(disposition);
+
+  if (encoded) {
+    try {
+      return decodeURIComponent(encoded[1].trim().replace(/^"|"$/g, ""));
+    } catch {
+      // Fall back to the plain filename below.
+    }
+  }
+
+  const plain = /filename=("([^"]*)"|[^;]+)/i.exec(disposition);
+
+  return plain ? (plain[2] ?? plain[1]).trim() || null : null;
+}
+
+function send(path: string, options: RequestOptions): Promise<Response> {
   const { method = "GET", body, query, signal } = options;
   const organizationId = options.organizationId === undefined ? currentOrganizationId : options.organizationId;
 
@@ -54,34 +110,35 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
     headers["X-Organization-Id"] = organizationId;
   }
 
-  const response = await fetch(`/api/backend${path}${buildQuery(query)}`, {
+  return fetch(`/api/backend${path}${buildQuery(query)}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
     signal,
     cache: "no-store",
   });
+}
 
+async function readBody(response: Response): Promise<unknown> {
   const text = await response.text();
-  let data: unknown = null;
 
-  if (text) {
-    try {
-      data = JSON.parse(text);
-    } catch {
-      data = text;
-    }
+  if (!text) {
+    return null;
   }
 
-  if (!response.ok) {
-    if (response.status === 401 && typeof window !== "undefined") {
-      // A full reload on purpose: it drops every cached query of the ended session.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      window.location.assign(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
-    }
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
+}
 
-    throw new ApiError(response.status, messageOf(data, response.statusText || "Request failed"), data);
+function fail(response: Response, data: unknown): never {
+  if (response.status === 401 && typeof window !== "undefined") {
+    // A full reload on purpose: it drops every cached query of the ended session.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
   }
 
-  return data as T;
+  throw new ApiError(response.status, messageOf(data, response.statusText || "Request failed"), data);
 }
