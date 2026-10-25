@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 
 import { SESSION_COOKIE } from "@/lib/config";
 import { backend } from "@/lib/api/server";
+import { publicOrigin } from "@/lib/request-origin";
 import { clearSessionCookies } from "@/lib/session-cookies";
 
 /** Revokes the API token (on every device with `all_devices`) and forgets the session. */
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
 /** Used when the API rejects the token: clears the cookies and returns to the login page. */
 export async function GET(request: NextRequest) {
   const next = request.nextUrl.searchParams.get("next");
-  const login = new URL("/login", request.url);
+  const login = new URL("/login", publicOrigin(request));
 
   if (next && next.startsWith("/") && !next.startsWith("//")) {
     login.searchParams.set("next", next);

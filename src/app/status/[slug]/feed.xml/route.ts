@@ -1,4 +1,5 @@
 import { getPublicStatusPage } from "@/lib/public-status";
+import { publicOrigin } from "@/lib/request-origin";
 
 function escape(value: string): string {
   return value.replace(/[<>&'"]/g, (character) => `&#${character.charCodeAt(0)};`);
@@ -14,8 +15,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   }
 
   const page = result.page;
-  const origin = new URL(request.url).origin;
-  const link = `${origin}/status/${slug}`;
+  const link = `${publicOrigin(request)}/status/${slug}`;
   const entries = [
     ...page.incidents.map((incident) => ({
       id: `${link}#incident-${incident.started_at}`,
