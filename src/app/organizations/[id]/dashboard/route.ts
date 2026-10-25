@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+import { publicOrigin } from "@/lib/request-origin";
 import { setOrganizationCookie } from "@/lib/session-cookies";
 
 /**
@@ -9,7 +10,7 @@ import { setOrganizationCookie } from "@/lib/session-cookies";
  */
 export async function GET(request: NextRequest, { params }: RouteContext<"/organizations/[id]/dashboard">) {
   const { id } = await params;
-  const response = NextResponse.redirect(new URL("/dashboard", request.url));
+  const response = NextResponse.redirect(new URL("/dashboard", publicOrigin(request)));
 
   if (/^[0-9a-f-]{36}$/i.test(id)) {
     setOrganizationCookie(response, id);
