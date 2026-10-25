@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Plan } from "@/lib/api/types";
+import { LEGAL } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 type Interval = "monthly" | "yearly";
@@ -34,6 +35,8 @@ export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boo
   const savings = yearlySavings(plans);
   const featured = shown.find((plan) => plan.price > 0);
   const href = signedIn ? "/plans" : "/register";
+  // While paid plans are off, they are asked for by e-mail from the app's plans page.
+  const requestable = LEGAL.email !== "";
 
   return (
     <div className="grid gap-8">
@@ -76,7 +79,7 @@ export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boo
             >
               {highlighted ? (
                 <span className="absolute -top-3 left-6 rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background sm:left-8">
-                  {comingSoon ? t("comingSoon") : t("popular")}
+                  {comingSoon ? (requestable ? t("earlyAccess") : t("comingSoon")) : t("popular")}
                 </span>
               ) : null}
               <div className="grid gap-1.5">
@@ -98,13 +101,22 @@ export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boo
                   {free
                     ? t("free")
                     : comingSoon
-                      ? t("comingSoonNote")
+                      ? requestable
+                        ? t("earlyAccessNote")
+                        : t("comingSoonNote")
                       : plan.trial_days > 0
                         ? t("trial", { days: plan.trial_days })
                         : " "}
                 </p>
               </div>
-              {comingSoon ? (
+              {comingSoon && requestable ? (
+                <Button asChild size="lg" variant={highlighted ? "default" : "outline"}>
+                  <Link href={href}>
+                    {t("requestAccess")}
+                    <ArrowRightIcon />
+                  </Link>
+                </Button>
+              ) : comingSoon ? (
                 <Button size="lg" variant="outline" disabled>
                   {t("comingSoon")}
                 </Button>
