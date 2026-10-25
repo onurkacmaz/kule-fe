@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import type { Monitor } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
-export type MonitorState = "up" | "down" | "pending" | "paused";
+export type MonitorState = "up" | "degraded" | "down" | "pending" | "paused";
 
 export function monitorState(monitor: Pick<Monitor, "status" | "is_paused">): MonitorState {
   return monitor.is_paused ? "paused" : monitor.status;
@@ -13,6 +13,7 @@ export function monitorState(monitor: Pick<Monitor, "status" | "is_paused">): Mo
 
 const dotColor: Record<MonitorState, string> = {
   up: "bg-up",
+  degraded: "bg-degraded",
   down: "bg-down",
   pending: "bg-pending",
   paused: "bg-paused",
@@ -31,6 +32,7 @@ export function StatusDot({ state, className }: { state: MonitorState; className
 
 const badgeTone: Record<MonitorState, string> = {
   up: "bg-up/10 text-up ring-up/20",
+  degraded: "bg-degraded/15 text-foreground ring-degraded/40",
   down: "bg-down/10 text-down ring-down/25",
   pending: "bg-muted text-muted-foreground ring-border",
   paused: "bg-paused/10 text-paused ring-paused/25",

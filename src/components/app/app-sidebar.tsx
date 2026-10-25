@@ -7,6 +7,8 @@ import {
   PanelsTopLeftIcon,
   SettingsIcon,
   SirenIcon,
+  WrenchIcon,
+  ChartColumnIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -60,6 +62,8 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
     { href: "/monitors", label: t("nav.monitors"), icon: ActivityIcon },
     { href: "/incidents", label: t("nav.incidents"), icon: SirenIcon, badge: openIncidents.data || undefined },
     { href: "/status-pages", label: t("nav.statusPages"), icon: PanelsTopLeftIcon },
+    { href: "/maintenance", label: t("nav.maintenance"), icon: WrenchIcon },
+    { href: "/reports", label: t("nav.reports"), icon: ChartColumnIcon },
   ];
 
   return (

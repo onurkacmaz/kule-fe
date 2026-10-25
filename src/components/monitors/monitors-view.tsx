@@ -1,6 +1,6 @@
 "use client";
 
-import { ActivityIcon, PlusIcon, SearchIcon } from "lucide-react";
+import { ActivityIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -8,14 +8,18 @@ import { useEffect, useState } from "react";
 
 import { useCan } from "@/components/app/session-provider";
 import { EmptyState } from "@/components/empty-state";
+import { BulkToolbar } from "@/components/monitors/bulk-toolbar";
+import { ImportDialog } from "@/components/monitors/import-dialog";
 import { MonitorRowUptime } from "@/components/monitors/monitor-row-uptime";
 import { MonitorStatusBadge, monitorState, StatusDot } from "@/components/monitors/status";
 import { PageHeader } from "@/components/page-header";
 import { Pagination } from "@/components/pagination";
 import { QueryError } from "@/components/query-error";
 import { RelativeTime } from "@/components/relative-time";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -25,14 +29,23 @@ import { useInterval } from "@/hooks/use-duration";
 import type { Monitor } from "@/lib/api/types";
 import { type MonitorFilters, useMonitors } from "@/lib/queries";
 
-const STATES = ["up", "down", "pending", "paused"] as const;
+const STATES = ["up", "degraded", "down", "pending", "paused"] as const;
 type StateFilter = (typeof STATES)[number] | "all";
 
-function filtersFrom(state: StateFilter, type: string, search: string, page: number): MonitorFilters {
+const TYPES = ["http", "heartbeat", "tcp", "dns"] as const;
+
+function filtersFrom(
+  state: StateFilter,
+  type: string,
+  search: string,
+  page: number,
+  tag: string | null,
+): MonitorFilters {
   return {
     search: search.trim() || undefined,
-    type: type === "http" || type === "heartbeat" ? type : undefined,
-    status: state === "up" || state === "down" || state === "pending" ? state : undefined,
+    type: (TYPES as readonly string[]).includes(type) ? (type as MonitorFilters["type"]) : undefined,
+    tag: tag || undefined,
+    status: state === "up" || state === "degraded" || state === "down" || state === "pending" ? state : undefined,
     paused: state === "paused" ? true : state === "all" ? undefined : false,
     page,
     per_page: 25,
@@ -50,6 +63,14 @@ export function MonitorSubtitle({ monitor }: { monitor: Monitor }) {
         {t("type.heartbeat")} · {interval(monitor.interval_seconds)}
       </span>
     );
+  }
+
+  if (monitor.type === "tcp" && monitor.tcp) {
+    return <span className="truncate font-mono text-xs">{`${monitor.tcp.host}:${monitor.tcp.port}`}</span>;
+  }
+
+  if (monitor.type === "dns" && monitor.dns) {
+    return <span className="truncate font-mono text-xs">{`${monitor.dns.record_type} ${monitor.dns.host}`}</span>;
   }
 
   return <span className="truncate font-mono text-xs">{monitor.url}</span>;
@@ -91,17 +112,22 @@ export function MonitorsView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only react to the debounced input
   }, [debouncedSearch]);
 
-  const monitors = useMonitors(filtersFrom(state, type, params.get("search") ?? "", page));
-  const filtered = state !== "all" || type !== "all" || (params.get("search") ?? "") !== "";
+  const tag = params.get("tag");
+  const monitors = useMonitors(filtersFrom(state, type, params.get("search") ?? "", page, tag));
+  const filtered = state !== "all" || type !== "all" || (params.get("search") ?? "") !== "" || Boolean(tag);
+  const [selected, setSelected] = useState<string[]>([]);
   const canManage = can("monitors.manage");
 
   const newButton = canManage ? (
-    <Button asChild>
-      <Link href="/monitors/new">
-        <PlusIcon />
-        {t("new")}
-      </Link>
-    </Button>
+    <div className="flex gap-2">
+      <ImportDialog />
+      <Button asChild>
+        <Link href="/monitors/new">
+          <PlusIcon />
+          {t("new")}
+        </Link>
+      </Button>
+    </div>
   ) : null;
 
   const isEmptyOrganization = monitors.data && monitors.data.meta.total === 0 && !filtered;
@@ -151,11 +177,22 @@ export function MonitorsView() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">{t("list.allTypes")}</SelectItem>
-                  <SelectItem value="http">{t("type.http")}</SelectItem>
-                  <SelectItem value="heartbeat">{t("type.heartbeat")}</SelectItem>
+                  {TYPES.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {t(`type.${option}`)}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
+            {tag ? (
+              <Badge variant="secondary" className="gap-1 self-start sm:self-auto">
+                #{tag}
+                <button type="button" aria-label={tc("actions.clearFilters")} onClick={() => update({ tag: null })}>
+                  <XIcon className="size-3" />
+                </button>
+              </Badge>
+            ) : null}
             {filtered ? (
               <Button
                 variant="ghost"
@@ -171,6 +208,8 @@ export function MonitorsView() {
             ) : null}
           </div>
 
+          {canManage && selected.length > 0 ? <BulkToolbar ids={selected} onDone={() => setSelected([])} /> : null}
+
           {monitors.isError ? (
             <QueryError error={monitors.error} onRetry={() => monitors.refetch()} />
           ) : (
@@ -178,7 +217,22 @@ export function MonitorsView() {
               <Table>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
-                    <TableHead className="pl-4">{t("list.columns.monitor")}</TableHead>
+                    {canManage ? (
+                      <TableHead className="w-10 pl-4">
+                        <Checkbox
+                          aria-label={t("bulk.selectAll")}
+                          checked={
+                            monitors.data &&
+                            monitors.data.data.length > 0 &&
+                            monitors.data.data.every((m) => selected.includes(m.id))
+                          }
+                          onCheckedChange={(checked) =>
+                            setSelected(checked ? (monitors.data?.data ?? []).map((monitor) => monitor.id) : [])
+                          }
+                        />
+                      </TableHead>
+                    ) : null}
+                    <TableHead className={canManage ? undefined : "pl-4"}>{t("list.columns.monitor")}</TableHead>
                     <TableHead className="w-32">{t("list.columns.status")}</TableHead>
                     <TableHead className="hidden w-[38%] md:table-cell">{t("list.columns.uptime")}</TableHead>
                     <TableHead className="hidden w-36 pr-4 text-right sm:table-cell">
@@ -215,11 +269,24 @@ export function MonitorsView() {
                             key={monitor.id}
                             className="cursor-pointer"
                             onClick={(event) => {
-                              if ((event.target as HTMLElement).closest("a, button")) return;
+                              if ((event.target as HTMLElement).closest("a, button, [role=checkbox]")) return;
                               router.push(`/monitors/${monitor.id}`);
                             }}
                           >
-                            <TableCell className="max-w-0 py-3 pl-4">
+                            {canManage ? (
+                              <TableCell className="w-10 pl-4">
+                                <Checkbox
+                                  aria-label={t("bulk.select", { name: monitor.name })}
+                                  checked={selected.includes(monitor.id)}
+                                  onCheckedChange={(checked) =>
+                                    setSelected((ids) =>
+                                      checked ? [...ids, monitor.id] : ids.filter((id) => id !== monitor.id),
+                                    )
+                                  }
+                                />
+                              </TableCell>
+                            ) : null}
+                            <TableCell className={canManage ? "max-w-0 py-3" : "max-w-0 py-3 pl-4"}>
                               <div className="flex min-w-0 items-center gap-3">
                                 <StatusDot state={monitorStatus} />
                                 <div className="grid min-w-0 gap-0.5">
@@ -229,8 +296,18 @@ export function MonitorsView() {
                                   >
                                     {monitor.name}
                                   </Link>
-                                  <span className="flex min-w-0 text-muted-foreground">
+                                  <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
                                     <MonitorSubtitle monitor={monitor} />
+                                    {(monitor.tags ?? []).slice(0, 3).map((item) => (
+                                      <button
+                                        key={item}
+                                        type="button"
+                                        onClick={() => update({ tag: item })}
+                                        className="shrink-0 rounded bg-muted px-1.5 text-xs hover:text-foreground"
+                                      >
+                                        #{item}
+                                      </button>
+                                    ))}
                                   </span>
                                 </div>
                               </div>
@@ -255,7 +332,7 @@ export function MonitorsView() {
                       })}
                   {monitors.data && monitors.data.data.length === 0 ? (
                     <TableRow className="hover:bg-transparent">
-                      <TableCell colSpan={4} className="py-12 text-center text-muted-foreground">
+                      <TableCell colSpan={canManage ? 5 : 4} className="py-12 text-center text-muted-foreground">
                         {t("list.noResults")}
                       </TableCell>
                     </TableRow>

@@ -1,4 +1,4 @@
-import { CircleCheckIcon, CircleHelpIcon, OctagonAlertIcon, TriangleAlertIcon } from "lucide-react";
+import { CircleCheckIcon, CircleHelpIcon, OctagonAlertIcon, TriangleAlertIcon, WrenchIcon } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import { BrandMark } from "@/components/brand";
@@ -6,6 +6,7 @@ import { UptimeBars } from "@/components/monitors/uptime-bars";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { AutoRefresh } from "@/components/public-status/auto-refresh";
 import { PublicIncident } from "@/components/public-status/public-incident";
+import { SubscribeForm } from "@/components/public-status/subscribe-form";
 import type { PublicStatusPage } from "@/lib/api/types";
 import { APP_NAME } from "@/lib/config";
 import { formatUptime } from "@/lib/format";
@@ -16,6 +17,12 @@ const HEX_COLOR = /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i;
 
 const overallStyles = {
   operational: { icon: CircleCheckIcon, tone: "border-up/30 bg-up/8", iconTone: "text-up" },
+  maintenance: { icon: WrenchIcon, tone: "border-primary/20 bg-primary/5", iconTone: "text-primary" },
+  degraded_performance: {
+    icon: TriangleAlertIcon,
+    tone: "border-degraded/40 bg-degraded/10",
+    iconTone: "text-degraded",
+  },
   partial_outage: { icon: TriangleAlertIcon, tone: "border-paused/40 bg-paused/10", iconTone: "text-paused" },
   major_outage: { icon: OctagonAlertIcon, tone: "border-down/30 bg-down/8", iconTone: "text-down" },
   unknown: { icon: CircleHelpIcon, tone: "bg-muted/50", iconTone: "text-muted-foreground" },
@@ -23,6 +30,8 @@ const overallStyles = {
 
 const monitorTones = {
   operational: { dot: "bg-up", text: "text-up" },
+  maintenance: { dot: "bg-primary", text: "text-foreground" },
+  degraded: { dot: "bg-degraded", text: "text-foreground" },
   outage: { dot: "bg-down", text: "text-down" },
   unknown: { dot: "bg-pending", text: "text-muted-foreground" },
 } as const;
@@ -36,6 +45,14 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
     page.branding?.accent_color && HEX_COLOR.test(page.branding.accent_color) ? page.branding.accent_color : null;
   const logo = page.branding?.logo_url?.startsWith("https://") ? page.branding.logo_url : null;
   const overall = overallStyles[page.status] ?? overallStyles.unknown;
+  // Monitors under their headings, in page order; the ungrouped ones form a group without a name.
+  const groups: { name: string | null; monitors: PublicStatusPage["monitors"] }[] = [];
+  for (const monitor of page.monitors) {
+    const name = monitor.group ?? null;
+    const last = groups.at(-1);
+    if (last && last.name === name) last.monitors.push(monitor);
+    else groups.push({ name, monitors: [monitor] });
+  }
   const OverallIcon = overall.icon;
 
   return (
@@ -81,42 +98,83 @@ export async function PublicStatusView({ page }: { page: PublicStatusPage }) {
           </p>
         </section>
 
-        {page.monitors.length > 0 ? (
-          <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
-            <ul className="divide-y">
-              {page.monitors.map((monitor) => {
-                const tone = monitorTones[monitor.status] ?? monitorTones.unknown;
-
-                return (
-                  <li key={monitor.id} className="grid gap-3 px-5 py-4">
-                    <div className="flex items-center justify-between gap-4">
-                      <h2 className="min-w-0 truncate font-medium">{monitor.name}</h2>
-                      <span className={cn("flex shrink-0 items-center gap-2 text-sm font-medium", tone.text)}>
-                        <span className={cn("size-2 rounded-full", tone.dot)} aria-hidden="true" />
-                        {t(`monitor.${monitor.status}`)}
-                      </span>
-                    </div>
-                    <UptimeBars
-                      days={monitor.history}
-                      count={HISTORY_DAYS}
-                      timeZone={page.timezone}
-                      className="h-8 gap-0.5"
-                    />
-                    <div className="flex items-center justify-between gap-4 text-xs text-muted-foreground">
-                      <span>{t("daysAgo", { count: HISTORY_DAYS })}</span>
-                      <span className="font-medium text-foreground tabular-nums">
-                        {monitor.uptime_percentage === null
-                          ? t("monitor.unknown")
-                          : t("uptime", { value: formatUptime(monitor.uptime_percentage, locale) })}
-                      </span>
-                      <span>{t("today")}</span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+        {page.maintenances?.length ? (
+          <section className="grid gap-3">
+            <h2 className="text-base font-semibold tracking-tight">{t("maintenance.title")}</h2>
+            {page.maintenances.map((maintenance) => (
+              <article
+                key={`${maintenance.title}-${maintenance.starts_at}`}
+                className="grid gap-2 rounded-xl border bg-card px-5 py-4 shadow-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-medium">{maintenance.title}</h3>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {t(`maintenance.${maintenance.status}`)}
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {format.dateTimeRange(new Date(maintenance.starts_at), new Date(maintenance.ends_at), {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                    timeZone: page.timezone,
+                  })}
+                </p>
+                {maintenance.description ? (
+                  <p className="text-sm whitespace-pre-line">{maintenance.description}</p>
+                ) : null}
+                <p className="text-xs text-muted-foreground">
+                  {t("maintenance.affects", { monitors: maintenance.monitors.join(", ") })}
+                </p>
+              </article>
+            ))}
           </section>
         ) : null}
+
+        {page.monitors.length > 0 ? (
+          <div className="grid gap-4">
+            {groups.map((group) => (
+              <section key={group.name ?? ""} className="grid gap-2">
+                {group.name ? <h2 className="text-sm font-semibold text-muted-foreground">{group.name}</h2> : null}
+                <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
+                  <ul className="divide-y">
+                    {group.monitors.map((monitor) => {
+                      const tone = monitorTones[monitor.status] ?? monitorTones.unknown;
+
+                      return (
+                        <li key={monitor.id} className="grid gap-3 px-5 py-4">
+                          <div className="flex items-center justify-between gap-4">
+                            <h2 className="min-w-0 truncate font-medium">{monitor.name}</h2>
+                            <span className={cn("flex shrink-0 items-center gap-2 text-sm font-medium", tone.text)}>
+                              <span className={cn("size-2 rounded-full", tone.dot)} aria-hidden="true" />
+                              {t(`monitor.${monitor.status}`)}
+                            </span>
+                          </div>
+                          <UptimeBars
+                            days={monitor.history}
+                            count={HISTORY_DAYS}
+                            timeZone={page.timezone}
+                            className="h-8 gap-0.5"
+                          />
+                          <div className="flex items-center justify-between gap-4 text-xs text-muted-foreground">
+                            <span>{t("daysAgo", { count: HISTORY_DAYS })}</span>
+                            <span className="font-medium text-foreground tabular-nums">
+                              {monitor.uptime_percentage === null
+                                ? t("monitor.unknown")
+                                : t("uptime", { value: formatUptime(monitor.uptime_percentage, locale) })}
+                            </span>
+                            <span>{t("today")}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : null}
+
+        {page.subscriptions_enabled ? <SubscribeForm slug={page.slug} /> : null}
 
         <section className="grid gap-3">
           <h2 className="text-base font-semibold tracking-tight">{t("incidents")}</h2>

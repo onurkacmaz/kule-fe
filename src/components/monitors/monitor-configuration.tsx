@@ -1,11 +1,32 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { CopyField } from "@/components/copy-button";
 import { RelativeTime } from "@/components/relative-time";
 import { useDuration, useInterval } from "@/hooks/use-duration";
-import type { Monitor } from "@/lib/api/types";
+import type { ExpirationInfo, Monitor } from "@/lib/api/types";
+import { cn } from "@/lib/utils";
+
+function Expiration({ info, source }: { info: ExpirationInfo; source: string | null }) {
+  const t = useTranslations("monitors.detail");
+  const format = useFormatter();
+
+  if (info.alert_days === null && info.expires_at === null) return <>{t("expiryOff")}</>;
+  if (info.error) return <span className="text-down">{info.error}</span>;
+  if (!info.expires_at || info.days_left === null) return <>{t("expiryNotChecked")}</>;
+
+  const soon = info.alert_days !== null && info.days_left <= info.alert_days;
+
+  return (
+    <span className={cn(soon && "font-medium text-down")}>
+      {info.days_left < 0 ? t("expired") : t("expiresIn", { count: info.days_left })}
+      {" · "}
+      {format.dateTime(new Date(info.expires_at), { dateStyle: "medium" })}
+      {source ? <span className="text-muted-foreground"> · {source}</span> : null}
+    </span>
+  );
+}
 
 function Row({ label, children }: { label: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -51,6 +72,34 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
     );
   }
 
+  if ((monitor.type === "tcp" && monitor.tcp) || (monitor.type === "dns" && monitor.dns)) {
+    return (
+      <dl className="divide-y">
+        <Row label={t("host")}>
+          <span className="font-mono text-xs">{monitor.tcp?.host ?? monitor.dns?.host}</span>
+        </Row>
+        {monitor.tcp ? (
+          <Row label={t("port")}>
+            <span className="font-mono text-xs">{monitor.tcp.port}</span>
+          </Row>
+        ) : null}
+        {monitor.dns ? (
+          <>
+            <Row label={t("recordType")}>
+              <span className="font-mono text-xs">{monitor.dns.record_type}</span>
+            </Row>
+            <Row label={t("expectedValue")}>
+              {monitor.dns.expected_value ? <code className="text-xs">{monitor.dns.expected_value}</code> : t("none")}
+            </Row>
+          </>
+        ) : null}
+        <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>
+        <Row label={t("timeout")}>{duration(monitor.timeout_seconds)}</Row>
+        <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+      </dl>
+    );
+  }
+
   return (
     <dl className="divide-y">
       <Row label={t("url")}>
@@ -70,6 +119,19 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
       <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>
       <Row label={t("timeout")}>{duration(monitor.timeout_seconds)}</Row>
       <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+      <Row label={t("degradedThreshold")}>
+        {monitor.degraded_threshold_ms ? t("slowerThan", { ms: monitor.degraded_threshold_ms }) : t("expiryOff")}
+      </Row>
+      {monitor.certificate ? (
+        <Row label={t("certificate")}>
+          <Expiration info={monitor.certificate} source={monitor.certificate.issuer} />
+        </Row>
+      ) : null}
+      {monitor.domain ? (
+        <Row label={t("domain")}>
+          <Expiration info={monitor.domain} source={monitor.domain.registrar} />
+        </Row>
+      ) : null}
     </dl>
   );
 }

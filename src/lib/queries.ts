@@ -9,13 +9,17 @@ import type {
   AuditLog,
   Envelope,
   Incident,
+  EscalationPolicy,
   IncidentStatus,
+  MaintenanceWindow,
   Invitation,
   Monitor,
   MonitorCheck,
   MonitoringUsage,
   MonitorStatus,
   MonitorType,
+  NotificationChannel,
+  OnCallSchedule,
   Organization,
   OrganizationSettings,
   Paginated,
@@ -53,6 +57,11 @@ export const keys = {
   roles: (org: string) => ["org", org, "roles"] as const,
   permissions: (org: string) => ["org", org, "permissions"] as const,
   invitations: (org: string) => ["org", org, "invitations"] as const,
+  onCallSchedules: (org: string) => ["org", org, "on-call-schedules"] as const,
+  escalationPolicies: (org: string) => ["org", org, "escalation-policies"] as const,
+  maintenanceWindows: (org: string) => ["org", org, "maintenance-windows"] as const,
+  notificationChannels: (org: string) => ["org", org, "notification-channels"] as const,
+  notificationChannel: (org: string, id: string) => ["org", org, "notification-channels", id] as const,
   webhooks: (org: string) => ["org", org, "webhooks"] as const,
   webhook: (org: string, id: string) => ["org", org, "webhooks", id] as const,
   webhookDeliveries: (org: string, id: string, filters: object) =>
@@ -73,6 +82,7 @@ export interface MonitorFilters {
   status?: MonitorStatus;
   type?: MonitorType;
   paused?: boolean;
+  tag?: string;
   page?: number;
   per_page?: number;
   /** Adds each monitor's 30-day uptime, instead of one request per row. */
@@ -278,6 +288,57 @@ export function useInvitations(options: { enabled?: boolean } = {}) {
     queryFn: ({ signal }) =>
       api<Paginated<Invitation>>("/invitations", { signal, query: { status: "pending", per_page: 100 } }),
     enabled: options.enabled ?? true,
+  });
+}
+
+export function useOnCallSchedules() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.onCallSchedules(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<OnCallSchedule[]>>("/on-call-schedules", { signal }).then((result) => result.data),
+  });
+}
+
+export function useEscalationPolicies() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.escalationPolicies(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<EscalationPolicy[]>>("/escalation-policies", { signal }).then((result) => result.data),
+  });
+}
+
+export function useMaintenanceWindows() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.maintenanceWindows(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<MaintenanceWindow[]>>("/maintenance-windows", { signal }).then((result) => result.data),
+    refetchInterval: 60_000,
+  });
+}
+
+export function useNotificationChannels() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.notificationChannels(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<NotificationChannel[]>>("/notification-channels", { signal }).then((result) => result.data),
+  });
+}
+
+export function useNotificationChannel(id: string) {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.notificationChannel(org, id),
+    queryFn: ({ signal }) =>
+      api<Envelope<NotificationChannel>>(`/notification-channels/${id}`, { signal }).then((result) => result.data),
   });
 }
 

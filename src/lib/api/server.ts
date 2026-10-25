@@ -20,6 +20,7 @@ export interface BackendRequest {
   locale?: string | null;
   /** Pass the person's address and browser on (default). Off for anonymous public reads. */
   forwardClient?: boolean;
+  headers?: Record<string, string>;
 }
 
 /**
@@ -37,7 +38,7 @@ export async function backend<T>(path: string, request: BackendRequest = {}): Pr
       ? (store.get(LOCALE_COOKIE)?.value ?? incoming.get("accept-language"))
       : request.locale;
 
-  const headers: Record<string, string> = { Accept: "application/json" };
+  const headers: Record<string, string> = { Accept: "application/json", ...request.headers };
   // Sign-ins and audit entries record the person's address and browser, not this server's.
   if (request.forwardClient ?? true) {
     const forwardedFor = incoming.get("x-forwarded-for");

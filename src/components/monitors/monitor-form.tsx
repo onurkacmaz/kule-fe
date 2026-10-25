@@ -2,23 +2,30 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ActivityIcon, HeartPulseIcon, TriangleAlertIcon } from "lucide-react";
+import { ActivityIcon, GlobeIcon, HeartPulseIcon, NetworkIcon, TriangleAlertIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
+import { type Control, Controller, type FieldValues, type Path, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
 import { useSession } from "@/components/app/session-provider";
 import { Field, FormError } from "@/components/form/field";
+import {
+  initialRequestOptions,
+  type RequestOptions,
+  RequestOptionsEditor,
+  requestOptionsBody,
+} from "@/components/monitors/request-options";
 import { PageHeader } from "@/components/page-header";
 import { QueryError } from "@/components/query-error";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
@@ -28,7 +35,8 @@ import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Monitor, MonitorType } from "@/lib/api/types";
 import { isIpOrCidr } from "@/lib/ip";
-import { keys, useMonitor, useMonitoringUsage } from "@/lib/queries";
+import { splitList } from "@/lib/lists";
+import { keys, useEscalationPolicies, useMonitor, useMonitoringUsage, useNotificationChannels } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 const HTTP_INTERVALS = [30, 60, 120, 300, 600, 900, 1800, 3600, 21600, 43200, 86400];
@@ -36,7 +44,12 @@ const HEARTBEAT_INTERVALS = [60, 300, 600, 900, 1800, 3600, 7200, 21600, 43200, 
 const GRACE_PERIODS = [0, 60, 300, 600, 1800, 3600, 7200];
 const TIMEOUTS = [5, 10, 15, 20, 30];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
-const METHODS = ["GET", "HEAD", "POST"] as const;
+const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"] as const;
+const DNS_RECORD_TYPES = ["A", "AAAA", "CNAME", "MX", "TXT", "NS"] as const;
+const SLO_TARGETS = ["99", "99.5", "99.9", "99.95", "99.99"];
+const DEGRADED_THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000];
+const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
+const DOMAIN_ALERT_DAYS = [14, 30, 60, 90];
 
 function useSecondsLabel() {
   const t = useTranslations("monitors.form");
@@ -129,13 +142,18 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   const editing = Boolean(monitor);
 
   const minInterval = usage.data?.min_interval_seconds ?? 300;
+  const regions = usage.data?.regions ?? [];
   const heartbeatAllowed = usage.data?.features.heartbeat_monitors ?? false;
   const quota = usage.data?.monitors;
   const quotaReached = !editing && quota !== undefined && quota.limit >= 0 && quota.current >= quota.limit;
 
   const schema = z
     .object({
-      type: z.enum(["http", "heartbeat"]),
+      type: z.enum(["http", "heartbeat", "tcp", "dns"]),
+      host: z.string().trim(),
+      port: z.string().trim(),
+      dns_record_type: z.enum(DNS_RECORD_TYPES),
+      dns_expected_value: z.string().trim().max(255),
       name: z.string().trim().min(1, t("form.validation.nameRequired")).max(255),
       url: z.string().trim(),
       method: z.enum(METHODS),
@@ -146,6 +164,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       failure_threshold: z.number().int().min(1).max(10),
       heartbeat_grace_seconds: z.number().int().min(0).max(86400),
       allowed_ips: z.string(),
+      notification_channel_ids: z.array(z.string()),
+      escalation_policy_id: z.string(),
+      tags: z.string().max(400),
+      slo_target: z.string(),
+      regions: z.array(z.string()),
+      request: z.custom<RequestOptions>(),
+      degraded_threshold_ms: z.number().int().nullable(),
+      certificate_alert_days: z.number().int().nullable(),
+      domain_alert_days: z.number().int().nullable(),
     })
     .superRefine((values, context) => {
       if (values.type === "http") {
@@ -164,6 +191,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           if (!Number.isInteger(status) || status < 100 || status > 599) {
             context.addIssue({ code: "custom", path: ["expected_status"], message: t("form.validation.statusRange") });
           }
+        }
+      }
+      if ((values.type === "tcp" || values.type === "dns") && values.host === "") {
+        context.addIssue({ code: "custom", path: ["host"], message: t("form.validation.hostRequired") });
+      }
+      if (values.type === "tcp") {
+        const port = Number(values.port);
+        if (!Number.isInteger(port) || port < 1 || port > 65535) {
+          context.addIssue({ code: "custom", path: ["port"], message: t("form.validation.portRange") });
         }
       }
       for (const entry of values.allowed_ips.split(/\s+/).filter(Boolean)) {
@@ -186,6 +222,10 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       type: monitor?.type ?? "http",
       name: monitor?.name ?? "",
       url: monitor?.url ?? "",
+      host: monitor?.tcp?.host ?? monitor?.dns?.host ?? "",
+      port: monitor?.tcp?.port ? String(monitor.tcp.port) : "",
+      dns_record_type: monitor?.dns?.record_type ?? "A",
+      dns_expected_value: monitor?.dns?.expected_value ?? "",
       method: monitor?.method ?? "GET",
       expected_status: monitor?.expected_status ? String(monitor.expected_status) : "",
       keyword: monitor?.keyword ?? "",
@@ -194,11 +234,30 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       failure_threshold: monitor?.failure_threshold ?? 2,
       heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
       allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
+      notification_channel_ids: monitor?.notification_channel_ids ?? [],
+      escalation_policy_id: monitor?.escalation_policy_id ?? "none",
+      tags: (monitor?.tags ?? []).join(", "),
+      slo_target: monitor?.slo_target ? String(monitor.slo_target) : "none",
+      regions: monitor?.regions ?? [],
+      request: initialRequestOptions(monitor),
+      degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
+      certificate_alert_days: monitor ? (monitor.certificate?.alert_days ?? null) : 14,
+      domain_alert_days: monitor?.domain?.alert_days ?? null,
     },
   });
 
   const type = useWatch({ control: form.control, name: "type" }) as MonitorType;
-  const intervals = (type === "http" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
+  const TYPE_TITLES: Record<MonitorType, string> = {
+    http: t("form.typeHttp"),
+    heartbeat: t("form.typeHeartbeat"),
+    tcp: t("form.typeTcp"),
+    dns: t("form.typeDns"),
+  };
+  const url = useWatch({ control: form.control, name: "url" });
+  const method = useWatch({ control: form.control, name: "method" });
+  const [requestErrors, setRequestErrors] = useState<Record<string, string>>({});
+  const isHttps = type === "http" && url.trim().toLowerCase().startsWith("https://");
+  const intervals = (type !== "heartbeat" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
     (seconds) => seconds >= minInterval || seconds === monitor?.interval_seconds,
   );
 
@@ -208,7 +267,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         name: values.name,
         interval_seconds: values.interval_seconds,
         failure_threshold: values.failure_threshold,
+        notification_channel_ids: values.notification_channel_ids,
+        escalation_policy_id: values.escalation_policy_id === "none" ? null : values.escalation_policy_id,
+        tags: splitList(values.tags),
+        slo_target: values.slo_target === "none" ? null : Number(values.slo_target),
       };
+
+      if (values.type !== "heartbeat" && regions.length > 1) {
+        body.regions = values.regions.length === 0 || values.regions.length === regions.length ? null : values.regions;
+      }
 
       if (values.type === "http") {
         Object.assign(body, {
@@ -216,6 +283,19 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           method: values.method,
           expected_status: values.expected_status === "" ? null : Number(values.expected_status),
           keyword: values.keyword.trim() === "" ? null : values.keyword,
+          ...requestOptionsBody(values.request, values.method),
+          timeout_seconds: values.timeout_seconds,
+          degraded_threshold_ms: values.degraded_threshold_ms,
+          certificate_alert_days: values.certificate_alert_days,
+          domain_alert_days: values.domain_alert_days,
+        });
+      } else if (values.type === "tcp") {
+        Object.assign(body, { host: values.host, port: Number(values.port), timeout_seconds: values.timeout_seconds });
+      } else if (values.type === "dns") {
+        Object.assign(body, {
+          host: values.host,
+          dns_record_type: values.dns_record_type,
+          dns_expected_value: values.dns_expected_value === "" ? null : values.dns_expected_value,
           timeout_seconds: values.timeout_seconds,
         });
       } else {
@@ -252,6 +332,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       if (error.status === 422) {
         const fields = error.fieldErrors;
         let placed = false;
+
+        const nested: Record<string, string> = {};
+        for (const [field, messages] of Object.entries(fields)) {
+          if (/^(request_|assertions)/.test(field)) {
+            nested[field.startsWith("request_auth") ? "request_auth" : field] = messages[0] ?? "";
+            placed = true;
+          }
+        }
+        setRequestErrors(nested);
 
         for (const [field, messages] of Object.entries(fields)) {
           const name = field.split(".")[0] as keyof Values;
@@ -338,16 +427,109 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         }
                         badge={heartbeatAllowed ? undefined : t("form.proFeature")}
                       />
+                      <TypeOption
+                        selected={type === "tcp"}
+                        onSelect={() => form.setValue("type", "tcp")}
+                        icon={NetworkIcon}
+                        title={t("form.typeTcp")}
+                        description={t("form.typeTcpDescription")}
+                      />
+                      <TypeOption
+                        selected={type === "dns"}
+                        onSelect={() => form.setValue("type", "dns")}
+                        icon={GlobeIcon}
+                        title={t("form.typeDns")}
+                        description={t("form.typeDnsDescription")}
+                      />
                     </div>
                   </Section>
                   <Separator />
                 </>
               ) : null}
 
-              <Section title={type === "http" ? t("form.typeHttp") : t("form.typeHeartbeat")}>
+              <Section title={TYPE_TITLES[type]}>
                 <Field label={t("form.name")} error={errors.name?.message}>
                   <Input placeholder={t("form.namePlaceholder")} autoFocus={!editing} {...form.register("name")} />
                 </Field>
+                <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
+                  <Field label={t("form.tags")} description={t("form.tagsHelp")} error={errors.tags?.message}>
+                    <Input placeholder="production, api" {...form.register("tags")} />
+                  </Field>
+                  <Field label={t("form.slo")} description={t("form.sloHelp")}>
+                    <Controller
+                      control={form.control}
+                      name="slo_target"
+                      render={({ field }) => (
+                        <Select value={field.value} onValueChange={field.onChange}>
+                          <SelectTrigger className="w-full">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="none">{t("form.expiryOff")}</SelectItem>
+                            {[...new Set([...SLO_TARGETS, ...(field.value === "none" ? [] : [field.value])])].map(
+                              (target) => (
+                                <SelectItem key={target} value={target}>
+                                  {target}%
+                                </SelectItem>
+                              ),
+                            )}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                </div>
+
+                {type === "tcp" || type === "dns" ? (
+                  <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
+                    <Field
+                      label={t("form.host")}
+                      error={errors.host?.message}
+                      description={t(type === "tcp" ? "form.hostHelpTcp" : "form.hostHelpDns")}
+                    >
+                      <Input
+                        placeholder={type === "tcp" ? "db.example.com" : "example.com"}
+                        className="font-mono text-sm"
+                        {...form.register("host")}
+                      />
+                    </Field>
+                    {type === "tcp" ? (
+                      <Field label={t("form.port")} error={errors.port?.message}>
+                        <Input inputMode="numeric" placeholder="5432" {...form.register("port")} />
+                      </Field>
+                    ) : (
+                      <Field label={t("form.recordType")}>
+                        <Controller
+                          control={form.control}
+                          name="dns_record_type"
+                          render={({ field }) => (
+                            <Select value={field.value} onValueChange={field.onChange}>
+                              <SelectTrigger className="w-full">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {DNS_RECORD_TYPES.map((record) => (
+                                  <SelectItem key={record} value={record}>
+                                    {record}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        />
+                      </Field>
+                    )}
+                    {type === "dns" ? (
+                      <Field
+                        label={t("form.expectedValue")}
+                        description={t("form.expectedValueHelp")}
+                        className="sm:col-span-2"
+                      >
+                        <Input className="font-mono text-sm" {...form.register("dns_expected_value")} />
+                      </Field>
+                    ) : null}
+                  </div>
+                ) : null}
 
                 {type === "http" ? (
                   <>
@@ -396,6 +578,21 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     >
                       <Input {...form.register("keyword")} />
                     </Field>
+                    <Controller
+                      control={form.control}
+                      name="request"
+                      render={({ field }) => (
+                        <RequestOptionsEditor
+                          value={field.value}
+                          onChange={field.onChange}
+                          method={method}
+                          savedAuth={Boolean(
+                            monitor?.request_auth && monitor.request_auth.type === field.value.authType,
+                          )}
+                          errors={requestErrors}
+                        />
+                      )}
+                    />
                   </>
                 ) : null}
               </Section>
@@ -405,10 +602,10 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
               <Section title={t("form.advanced")}>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field
-                    label={type === "http" ? t("form.interval") : t("form.heartbeatInterval")}
+                    label={type !== "heartbeat" ? t("form.interval") : t("form.heartbeatInterval")}
                     error={errors.interval_seconds?.message}
                     description={
-                      type === "http"
+                      type !== "heartbeat"
                         ? t("form.intervalHelp", { min: secondsLabel(minInterval) })
                         : t("form.heartbeatIntervalHelp")
                     }
@@ -433,7 +630,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     />
                   </Field>
 
-                  {type === "http" ? (
+                  {type !== "heartbeat" ? (
                     <Field label={t("form.timeout")}>
                       <Controller
                         control={form.control}
@@ -499,6 +696,35 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   />
                 </Field>
 
+                {type === "http" ? (
+                  <Field label={t("form.degradedThreshold")} description={t("form.degradedThresholdHelp")}>
+                    <Controller
+                      control={form.control}
+                      name="degraded_threshold_ms"
+                      render={({ field }) => (
+                        <Select
+                          value={field.value === null ? "off" : String(field.value)}
+                          onValueChange={(value) => field.onChange(value === "off" ? null : Number(value))}
+                        >
+                          <SelectTrigger className="w-full sm:w-1/2">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="off">{t("form.expiryOff")}</SelectItem>
+                            {[...new Set([...DEGRADED_THRESHOLDS, ...(field.value === null ? [] : [field.value])])]
+                              .sort((a, b) => a - b)
+                              .map((ms) => (
+                                <SelectItem key={ms} value={String(ms)}>
+                                  {t("form.slowerThan", { ms })}
+                                </SelectItem>
+                              ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                ) : null}
+
                 {type === "heartbeat" ? (
                   <Field
                     label={t("form.allowedIps")}
@@ -514,6 +740,84 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     />
                   </Field>
                 ) : null}
+              </Section>
+
+              {isHttps ? (
+                <>
+                  <Separator />
+                  <Section title={t("form.expirations")}>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <ExpirySelect
+                        control={form.control}
+                        name="certificate_alert_days"
+                        label={t("form.certificateAlert")}
+                        description={t("form.certificateAlertHelp")}
+                        options={CERTIFICATE_ALERT_DAYS}
+                      />
+                      <ExpirySelect
+                        control={form.control}
+                        name="domain_alert_days"
+                        label={t("form.domainAlert")}
+                        description={t("form.domainAlertHelp")}
+                        options={DOMAIN_ALERT_DAYS}
+                      />
+                    </div>
+                  </Section>
+                </>
+              ) : null}
+
+              {type !== "heartbeat" && regions.length > 1 ? (
+                <>
+                  <Separator />
+                  <Section title={t("form.regions")}>
+                    <Controller
+                      control={form.control}
+                      name="regions"
+                      render={({ field }) => (
+                        <div className="grid gap-3">
+                          <p className="text-sm text-muted-foreground">{t("form.regionsHelp")}</p>
+                          <div className="grid gap-2 rounded-lg border p-4 sm:grid-cols-2">
+                            {regions.map((region) => {
+                              const all = field.value.length === 0;
+                              const checked = all || field.value.includes(region.id);
+
+                              return (
+                                <label key={region.id} className="flex cursor-pointer items-center gap-3">
+                                  <Checkbox
+                                    checked={checked}
+                                    onCheckedChange={(next) => {
+                                      const current = all ? regions.map((item) => item.id) : field.value;
+                                      const updated = next
+                                        ? [...current, region.id]
+                                        : current.filter((id) => id !== region.id);
+                                      if (updated.length > 0) field.onChange(updated);
+                                    }}
+                                  />
+                                  <span className="text-sm">{region.name}</span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    />
+                  </Section>
+                </>
+              ) : null}
+
+              <Separator />
+
+              <Section title={t("form.notifications")}>
+                <Controller
+                  control={form.control}
+                  name="notification_channel_ids"
+                  render={({ field }) => <ChannelPicker value={field.value} onChange={field.onChange} />}
+                />
+                <Controller
+                  control={form.control}
+                  name="escalation_policy_id"
+                  render={({ field }) => <PolicyPicker value={field.value} onChange={field.onChange} />}
+                />
               </Section>
             </CardContent>
           </Card>
@@ -535,5 +839,127 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         </fieldset>
       </form>
     </>
+  );
+}
+
+/** The channels a monitor's alerts go to; none picked means the organization's default channels. */
+function ChannelPicker({ value, onChange }: { value: string[]; onChange: (value: string[]) => void }) {
+  const t = useTranslations("monitors.form");
+  const tn = useTranslations("notificationChannels");
+  const channels = useNotificationChannels();
+
+  if (channels.isPending) {
+    return <Skeleton className="h-24 rounded-lg" />;
+  }
+
+  const list = channels.data ?? [];
+  const defaults = list.filter((channel) => channel.is_default && channel.is_enabled);
+
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-muted-foreground">{t("notificationsHelp")}</p>
+      {list.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          {t("noChannels")}{" "}
+          <Link href="/settings/notifications" className="font-medium text-foreground underline underline-offset-4">
+            {t("addChannel")}
+          </Link>
+        </p>
+      ) : (
+        <>
+          <div className="grid gap-2 rounded-lg border p-4 sm:grid-cols-2">
+            {list.map((channel) => (
+              <label key={channel.id} className="flex cursor-pointer items-center gap-3">
+                <Checkbox
+                  checked={value.includes(channel.id)}
+                  onCheckedChange={(checked) =>
+                    onChange(checked ? [...value, channel.id] : value.filter((id) => id !== channel.id))
+                  }
+                />
+                <span className="min-w-0 truncate text-sm">{channel.name}</span>
+                <span className="text-xs text-muted-foreground">{tn(`types.${channel.type}.name`)}</span>
+              </label>
+            ))}
+          </div>
+          {value.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              {defaults.length > 0
+                ? t("usesDefaults", { channels: defaults.map((channel) => channel.name).join(", ") })
+                : t("noDefaults")}
+            </p>
+          ) : null}
+        </>
+      )}
+    </div>
+  );
+}
+
+function ExpirySelect<T extends FieldValues>({
+  control,
+  name,
+  label,
+  description,
+  options,
+}: {
+  control: Control<T>;
+  name: Path<T>;
+  label: string;
+  description: string;
+  options: number[];
+}) {
+  const t = useTranslations("monitors.form");
+
+  return (
+    <Field label={label} description={description}>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <Select
+            value={field.value === null ? "off" : String(field.value)}
+            onValueChange={(value) => field.onChange(value === "off" ? null : Number(value))}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="off">{t("expiryOff")}</SelectItem>
+              {[...new Set([...options, ...(field.value === null ? [] : [field.value as number])])]
+                .sort((a, b) => a - b)
+                .map((days) => (
+                  <SelectItem key={days} value={String(days)}>
+                    {t("daysBefore", { count: days })}
+                  </SelectItem>
+                ))}
+            </SelectContent>
+          </Select>
+        )}
+      />
+    </Field>
+  );
+}
+
+function PolicyPicker({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const t = useTranslations("monitors.form");
+  const policies = useEscalationPolicies();
+
+  if (!policies.data?.length && value === "none") return null;
+
+  return (
+    <Field label={t("escalationPolicy")} description={t("escalationPolicyHelp")}>
+      <Select value={value} onValueChange={onChange}>
+        <SelectTrigger className="w-full sm:w-1/2">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="none">{t("noEscalation")}</SelectItem>
+          {(policies.data ?? []).map((policy) => (
+            <SelectItem key={policy.id} value={policy.id}>
+              {policy.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
   );
 }

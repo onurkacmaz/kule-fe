@@ -170,19 +170,38 @@ export interface QuotaSummary {
 export interface MonitoringUsage {
   monitors: QuotaSummary;
   status_pages: QuotaSummary;
+  notification_channels: QuotaSummary;
   checks_this_month: number;
   min_interval_seconds: number;
   check_retention_days: number;
+  /** Where checks run from; one entry when there is a single region. */
+  regions?: { id: string; name: string }[];
   features: {
     heartbeat_monitors: boolean;
     status_page_branding: boolean;
     status_page_custom_domain: boolean;
+    /** PagerDuty, Opsgenie and SMS channels. */
+    advanced_alert_channels: boolean;
+    status_page_subscribers?: boolean;
+    status_page_private?: boolean;
   };
 }
 
-export type MonitorType = "http" | "heartbeat";
-export type MonitorStatus = "pending" | "up" | "down";
-export type HttpMethod = "GET" | "HEAD" | "POST";
+export type MonitorType = "http" | "heartbeat" | "tcp" | "dns";
+export type MonitorStatus = "pending" | "up" | "degraded" | "down";
+export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "OPTIONS";
+
+export type AssertionSource = "body" | "json" | "header" | "status" | "response_time";
+export type AssertionComparison =
+  "equals" | "not_equals" | "contains" | "not_contains" | "matches" | "less_than" | "greater_than" | "exists";
+
+export interface ResponseAssertion {
+  source: AssertionSource;
+  /** A JSON path such as `$.data.status`, or a header name. */
+  property?: string | null;
+  comparison: AssertionComparison;
+  target?: string | null;
+}
 
 export interface MonitorStats {
   checks: number;
@@ -197,6 +216,16 @@ export interface MonitorUptimeSummary {
   days: Pick<UptimeDay, "date" | "checks" | "failed" | "uptime_percentage">[];
 }
 
+export interface ExpirationInfo {
+  /** Days before the date to alert; null turns the check off. */
+  alert_days: number | null;
+  expires_at: string | null;
+  /** Negative once expired. */
+  days_left: number | null;
+  checked_at: string | null;
+  error: string | null;
+}
+
 export interface Monitor {
   id: Id;
   organization_id: Id;
@@ -206,15 +235,37 @@ export interface Monitor {
   method: HttpMethod;
   expected_status: number | null;
   keyword: string | null;
+  request_headers?: Record<string, string>;
+  request_body?: string | null;
+  /** The credentials themselves are never sent back. */
+  request_auth?: { type: "basic" | "bearer"; username: string | null } | null;
+  follow_redirects?: boolean;
+  assertions?: ResponseAssertion[];
   timeout_seconds: number;
   interval_seconds: number;
   failure_threshold: number;
+  /** HTTP monitors: responses slower than this make the monitor degraded; null turns it off. */
+  degraded_threshold_ms?: number | null;
+  tcp?: { host: string; port: number };
+  dns?: { host: string; record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS"; expected_value: string | null };
   heartbeat?: {
     url: string;
     grace_seconds: number;
     allowed_ips: string[];
     last_received_at: string | null;
   };
+  /** HTTPS monitors only: the TLS certificate, read every six hours. */
+  certificate?: ExpirationInfo & { issuer: string | null };
+  /** HTTPS monitors only: the domain registration, looked up once a day when alerts are on. */
+  domain?: ExpirationInfo & { registrar: string | null };
+  escalation_policy_id?: Id | null;
+  tags?: string[];
+  /** Availability objective in percent. */
+  slo_target?: number | null;
+  /** The regions the monitor is checked from; null means all of them. */
+  regions?: string[] | null;
+  /** The channels the monitor's alerts go to; empty means the default channels. Not on lists. */
+  notification_channel_ids?: Id[];
   status: MonitorStatus;
   is_paused: boolean;
   consecutive_failures: number;
@@ -225,6 +276,16 @@ export interface Monitor {
   /** Only with `include=uptime` on the list: the last 30 days in the organization's timezone. */
   uptime?: MonitorUptimeSummary;
   stats?: {
+    /** With an SLO target: the error budget of the last 30 days. */
+    slo?: {
+      target: number;
+      period_days: number;
+      allowed_downtime_seconds: number;
+      downtime_seconds: number;
+      remaining_seconds: number;
+      budget_used_percentage: number;
+      met: boolean;
+    };
     last_24h: MonitorStats;
     last_7d: MonitorStats;
     last_30d: MonitorStats;
@@ -240,6 +301,10 @@ export interface MonitorCheck {
   status_code: number | null;
   response_time_ms: number | null;
   error: string | null;
+  /** What the server answered, for failed checks. */
+  response?: { headers: Record<string, string>; body: string | null } | null;
+  /** Where the check ran, with several regions. */
+  region?: string | null;
   checked_at: string;
 }
 
@@ -290,6 +355,12 @@ export interface Incident {
   acknowledged_by: Id | null;
   acknowledged_at: string | null;
   acknowledgement_note: string | null;
+  /** How many steps of the escalation policy were notified. */
+  escalation_step?: number;
+  last_escalated_at?: string | null;
+  /** Markdown; shown on status pages once published. */
+  postmortem?: string | null;
+  postmortem_published_at?: string | null;
   /** Newest first; only on a single incident. */
   updates?: IncidentUpdate[];
   created_at: string;
@@ -316,15 +387,19 @@ export interface StatusPage {
   description: string | null;
   is_public: boolean;
   public_url: string;
+  /** Visitors must enter a password. */
+  is_private?: boolean;
+  subscribers_count?: number;
   branding: { logo_url: string | null; accent_color: string | null };
   custom_domain: CustomDomain | null;
-  monitors: { id: Id; name: string; sort_order: number }[];
+  monitors: { id: Id; name: string; sort_order: number; group?: string | null }[];
   created_at: string;
   updated_at: string;
 }
 
-export type PublicOverallStatus = "operational" | "partial_outage" | "major_outage" | "unknown";
-export type PublicMonitorStatus = "operational" | "outage" | "unknown";
+export type PublicOverallStatus =
+  "operational" | "maintenance" | "degraded_performance" | "partial_outage" | "major_outage" | "unknown";
+export type PublicMonitorStatus = "operational" | "maintenance" | "degraded" | "outage" | "unknown";
 
 export interface PublicStatusPage {
   title: string;
@@ -335,9 +410,13 @@ export interface PublicStatusPage {
   status: PublicOverallStatus;
   branding: { logo_url: string | null; accent_color: string | null } | null;
   timezone: string;
+  /** Whether visitors can subscribe by e-mail. */
+  subscriptions_enabled?: boolean;
   monitors: {
     id: Id;
     name: string;
+    /** The heading the monitor is shown under, if any. */
+    group?: string | null;
     status: PublicMonitorStatus;
     uptime_percentage: number | null;
     history: { date: string; uptime_percentage: number | null }[];
@@ -349,10 +428,127 @@ export interface PublicStatusPage {
     started_at: string;
     resolved_at: string | null;
     duration_seconds: number;
+    /** Published postmortem, Markdown. */
+    postmortem?: string | null;
     /** Newest first. */
     updates: { status: IncidentUpdateStatus; message: string; created_at: string }[];
   }[];
+  /** In progress, and announced up to 7 days ahead. */
+  maintenances?: {
+    title: string;
+    description: string | null;
+    status: "scheduled" | "in_progress";
+    starts_at: string;
+    ends_at: string;
+    monitors: string[];
+  }[];
   generated_at: string;
+}
+
+export interface SlaReport {
+  month: string;
+  timezone: string;
+  from: string;
+  to: string;
+  totals: { monitors: number; incidents: number; downtime_seconds: number; uptime_percentage: number | null };
+  monitors: {
+    monitor_id: Id;
+    name: string;
+    target: string | null;
+    uptime_percentage: number | null;
+    checks: number;
+    failed_checks: number;
+    avg_response_time_ms: number | null;
+    incidents: number;
+    downtime_seconds: number;
+    mttr_seconds: number | null;
+    slo_target: number | null;
+    slo_met: boolean | null;
+  }[];
+}
+
+export interface MaintenanceWindow {
+  id: Id;
+  organization_id: Id;
+  title: string;
+  description: string | null;
+  starts_at: string;
+  ends_at: string;
+  status: "scheduled" | "in_progress" | "completed";
+  monitors: { id: Id; name: string }[];
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type NotificationChannelType =
+  "email" | "slack" | "discord" | "teams" | "google_chat" | "telegram" | "pagerduty" | "opsgenie" | "sms";
+
+/** What an alert is about; channels can subscribe to a subset. */
+export type AlertKind =
+  | "monitor.down"
+  | "monitor.up"
+  | "monitor.degraded"
+  | "monitor.performance_restored"
+  | "certificate.expiring"
+  | "domain.expiring"
+  | "incident.escalated";
+
+export interface OnCallSchedule {
+  id: Id;
+  organization_id: Id;
+  name: string;
+  timezone: string;
+  rotation: "daily" | "weekly";
+  starts_at: string;
+  participants: { id: Id; name: string | null }[];
+  /** The shift on now and the next three. */
+  shifts: { user_id: Id; user_name: string | null; starts_at: string; ends_at: string }[];
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface EscalationStep {
+  delay_minutes: number;
+  channel_ids: Id[];
+  user_ids: Id[];
+  schedule_ids: Id[];
+}
+
+export interface EscalationPolicy {
+  id: Id;
+  organization_id: Id;
+  name: string;
+  steps: EscalationStep[];
+  monitors_count?: number;
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface NotificationChannel {
+  id: Id;
+  organization_id: Id;
+  name: string;
+  type: NotificationChannelType;
+  /**
+   * What the type needs. Credentials come back masked (webhook URLs keep their host, tokens their last
+   * four characters); leaving them out of an update keeps them.
+   */
+  config: Record<string, string | string[]>;
+  /** null: every alert. */
+  events: AlertKind[] | null;
+  /** Default channels receive the alerts of monitors that pick no channel. */
+  is_default: boolean;
+  is_enabled: boolean;
+  /** "plan" when a downgrade turned the channel off. */
+  disabled_reason: "plan" | null;
+  monitors_count?: number;
+  last_delivery: { at: string; status: "success" | "failed"; error: string | null } | null;
+  created_by: Id | null;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Webhook {
