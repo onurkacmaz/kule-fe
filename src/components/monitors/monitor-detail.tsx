@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLocale, useNow, useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -9,6 +10,7 @@ import { MonitorActions } from "@/components/monitors/monitor-actions";
 import { MonitorChecks } from "@/components/monitors/monitor-checks";
 import { MonitorConfiguration } from "@/components/monitors/monitor-configuration";
 import { MonitorSubtitle } from "@/components/monitors/monitors-view";
+import { PerformanceCard } from "@/components/monitors/performance-card";
 import { ResponseTimeChart } from "@/components/monitors/response-time-chart";
 import { MonitorStatusBadge, monitorState } from "@/components/monitors/status";
 import { UptimeBars, UptimeBarsSkeleton } from "@/components/monitors/uptime-bars";
@@ -17,6 +19,7 @@ import { useDuration } from "@/hooks/use-duration";
 import { Pagination } from "@/components/pagination";
 import { QueryError } from "@/components/query-error";
 import { RelativeTime } from "@/components/relative-time";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -67,6 +70,12 @@ function StatusMeta({ monitor }: { monitor: Monitor }) {
       <span className="flex max-w-full min-w-0">
         <MonitorSubtitle monitor={monitor} />
       </span>
+      {monitor.flapping_since ? (
+        <Badge variant="outline" className="border-degraded/50 text-degraded">
+          {t("flapping")}
+        </Badge>
+      ) : null}
+      {monitor.parent_monitor_id ? <ParentLink id={monitor.parent_monitor_id} /> : null}
       {monitor.last_status_change_at && state !== "pending" ? (
         <time dateTime={monitor.last_status_change_at}>
           {t("since", {
@@ -75,6 +84,26 @@ function StatusMeta({ monitor }: { monitor: Monitor }) {
         </time>
       ) : null}
     </div>
+  );
+}
+
+/** The monitor this one depends on. */
+function ParentLink({ id }: { id: string }) {
+  const t = useTranslations("monitors.detail");
+  const parent = useMonitor(id);
+
+  if (!parent.data) return null;
+
+  return (
+    <span>
+      {t.rich("dependsOn", {
+        monitor: () => (
+          <Link href={`/monitors/${id}`} className="font-medium text-foreground underline-offset-4 hover:underline">
+            {parent.data.name}
+          </Link>
+        ),
+      })}
+    </span>
   );
 }
 
@@ -169,6 +198,10 @@ export function MonitorDetail({ id }: { id: string }) {
               )}
             </CardContent>
           </Card>
+        ) : null}
+
+        {data.type !== "heartbeat" ? (
+          <PerformanceCard monitorId={data.id} timeZone={uptime.data?.timezone ?? "UTC"} />
         ) : null}
 
         <Tabs defaultValue={isHttp ? "checks" : "configuration"} className="gap-4">

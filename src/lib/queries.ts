@@ -15,6 +15,7 @@ import type {
   Invitation,
   Monitor,
   MonitorCheck,
+  MonitorPerformance,
   MonitoringUsage,
   MonitorStatus,
   MonitorType,
@@ -42,6 +43,8 @@ export const keys = {
   monitor: (org: string, id: string) => ["org", org, "monitors", "detail", id] as const,
   monitorChecks: (org: string, id: string, filters: object) =>
     ["org", org, "monitors", "detail", id, "checks", filters] as const,
+  monitorPerformance: (org: string, id: string, period: string) =>
+    ["org", org, "monitors", id, "performance", period] as const,
   monitorUptime: (org: string, id: string, days: number) =>
     ["org", org, "monitors", "detail", id, "uptime", days] as const,
   incidents: (org: string) => ["org", org, "incidents"] as const,
@@ -135,6 +138,19 @@ export function useMonitorUptime(id: string, days: number, options: { enabled?: 
       api<Envelope<Uptime>>(`/monitors/${id}/uptime`, { signal, query: { days } }).then((result) => result.data),
     staleTime: 5 * 60_000,
     enabled: options.enabled ?? true,
+  });
+}
+
+export function useMonitorPerformance(id: string, period: MonitorPerformance["period"]) {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.monitorPerformance(org, id, period),
+    queryFn: ({ signal }) =>
+      api<Envelope<MonitorPerformance>>(`/monitors/${id}/performance`, { signal, query: { period } }).then(
+        (result) => result.data,
+      ),
+    staleTime: 5 * 60_000,
   });
 }
 

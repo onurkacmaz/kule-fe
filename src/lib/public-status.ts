@@ -5,7 +5,7 @@ import { cache } from "react";
 
 import { ApiError } from "@/lib/api/errors";
 import { backend } from "@/lib/api/server";
-import type { Envelope, PublicStatusPage } from "@/lib/api/types";
+import type { Envelope, PublicIncidentHistory, PublicStatusPage } from "@/lib/api/types";
 
 /** The cookie keeping the access token of a password-protected status page. */
 export function statusPageTokenCookie(slug: string): string {
@@ -65,3 +65,42 @@ export const getPublicStatusPage = cache((slug: string, locale: string): Promise
 export const getPublicStatusPageByDomain = cache((domain: string, locale: string): Promise<PublicStatusResult | null> =>
   fetchPublicStatusPage(`/public/status-pages/domains/${encodeURIComponent(domain)}`, locale),
 );
+
+export type PublicHistoryResult =
+  | { kind: "history"; history: PublicIncidentHistory; page: number; lastPage: number }
+  | { kind: "locked"; slug: string; title: string };
+
+/** One page of a status page's incident history, or null when the page does not exist. */
+export async function getPublicStatusHistory(slug: string, page: number): Promise<PublicHistoryResult | null> {
+  const token = (await cookies()).get(statusPageTokenCookie(slug))?.value;
+
+  try {
+    const response = await backend<
+      Envelope<PublicIncidentHistory> & { meta: { current_page: number; last_page: number } }
+    >(`/public/status-pages/${encodeURIComponent(slug)}/history?page=${page}`, {
+      token: null,
+      organizationId: null,
+      forwardClient: false,
+      headers: token ? { "X-Status-Page-Token": token } : undefined,
+    });
+
+    return {
+      kind: "history",
+      history: response.data,
+      page: response.meta.current_page,
+      lastPage: response.meta.last_page,
+    };
+  } catch (error) {
+    if (error instanceof ApiError && error.isNotFound) {
+      return null;
+    }
+
+    const body = error instanceof ApiError ? (error.body as { password_required?: boolean; title?: string }) : null;
+
+    if (error instanceof ApiError && error.status === 401 && body?.password_required) {
+      return { kind: "locked", slug, title: body.title ?? "" };
+    }
+
+    throw error;
+  }
+}

@@ -141,6 +141,9 @@ export const ALERT_KINDS: AlertKind[] = [
   "certificate.expiring",
   "domain.expiring",
   "incident.escalated",
+  "monitor.flapping",
+  "monitor.stable",
+  "monitor.slowdown",
 ];
 
 /** Message keys of the alert kinds (dots are not allowed in message keys). */
@@ -152,4 +155,7 @@ export const ALERT_KIND_KEYS = {
   "certificate.expiring": "certificateExpiring",
   "domain.expiring": "domainExpiring",
   "incident.escalated": "incidentEscalated",
+  "monitor.flapping": "monitorFlapping",
+  "monitor.stable": "monitorStable",
+  "monitor.slowdown": "monitorSlowdown",
 } as const satisfies Record<AlertKind, string>;

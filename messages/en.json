@@ -341,6 +341,26 @@
         "remaining": "{duration} left",
         "exceeded": "Exceeded by {duration}",
         "downtime": "Downtime {downtime} of {allowed} allowed"
+      },
+      "flapping": "Flapping",
+      "dependsOn": "Depends on <monitor></monitor>",
+      "heartbeatRunsHelp": "To time each run and catch failures, ping /start when the job begins and end with its exit code:",
+      "maxDuration": "Maximum run time",
+      "lastRun": "Last run",
+      "runRunning": "Running since",
+      "exitCode": "exit code {code}",
+      "performance": {
+        "title": "Response time percentiles",
+        "description": "p50, p95 and p99 of successful checks.",
+        "summary": "p50 {p50} · p95 {p95} · p99 {p99} over the period.",
+        "region": "Region",
+        "allRegions": "All regions",
+        "periods": {
+          "24h": "24 hours",
+          "7d": "7 days",
+          "30d": "30 days"
+        },
+        "empty": "No successful checks in this period yet."
       }
     },
     "actions": {
@@ -492,7 +512,14 @@
       "tags": "Tags",
       "tagsHelp": "Comma separated, to filter monitors and act on them together.",
       "slo": "SLO target",
-      "sloHelp": "Tracks the error budget over 30 days."
+      "sloHelp": "Tracks the error budget over 30 days.",
+      "slowdownAlerts": "Alert when slower than usual",
+      "slowdownAlertsHelp": "Once an hour, compares the last hour with the 7 days before: twice as slow and at least 200 ms slower sends an alert.",
+      "maxDuration": "Maximum run time",
+      "maxDurationHelp": "A run that pinged /start and has not finished after this long marks the monitor down.",
+      "parentMonitor": "Depends on",
+      "parentMonitorHelp": "While that monitor is down, outages of this one alert nobody. If this one is still down 5 minutes after it recovers, you are alerted then.",
+      "noParent": "Nothing"
     },
     "import": {
       "action": "Import",
@@ -593,7 +620,11 @@
       "noNote": "No note.",
       "viewMonitor": "View monitor",
       "escalation": "Escalation",
-      "escalatedSteps": "{count, plural, one {# step notified} other {# steps notified}}"
+      "escalatedSteps": "{count, plural, one {# step notified} other {# steps notified}}",
+      "alerts": "Alerts",
+      "suppressedDependency": "Held back: a monitor it depends on was down.",
+      "suppressedFlapping": "Held back: the monitor was flapping.",
+      "viewCause": "View that monitor"
     },
     "acknowledge": {
       "action": "Acknowledge",
@@ -714,7 +745,10 @@
       "passwordNeedsPro": "Password-protected pages are part of the Pro plan.",
       "protect": "Protect with a password",
       "passwordKept": "Set; type a new one to change it",
-      "passwordPlaceholder": "At least 6 characters"
+      "passwordPlaceholder": "At least 6 characters",
+      "language": "Language",
+      "languageHelp": "The page and the messages to its subscribers. Visitors who pick another language keep theirs.",
+      "languageOrganization": "The organization's language"
     },
     "domain": {
       "title": "Custom domain",
@@ -766,7 +800,11 @@
       "subscribers": "E-mail subscribers",
       "subscribersCount": "{count, plural, =0 {No subscribers yet. Visitors can subscribe from the page.} one {# subscriber} other {# subscribers}}",
       "subscribersNeedPro": "Visitors can subscribe by e-mail on the Pro plan.",
-      "privateNoBadge": "Badges and the feed are off while the page is password protected."
+      "privateNoBadge": "Badges and the feed are off while the page is password protected.",
+      "widget": "Status widget",
+      "widgetHelp": "A small box with the current status, for your site or help center.",
+      "copyCode": "Copy code",
+      "history": "Incident history"
     }
   },
   "maintenance": {
@@ -899,7 +937,14 @@
       "placeholder": "you@example.com",
       "submit": "Subscribe",
       "sent": "Check your inbox: we sent you a link to confirm the subscription.",
-      "failed": "The subscription could not be saved. Try again."
+      "failed": "The subscription could not be saved. Try again.",
+      "channel": "Channel",
+      "channels": {
+        "email": "E-mail",
+        "slack": "Slack",
+        "webhook": "Webhook"
+      },
+      "webhookSent": "Subscribed: updates will be posted to the webhook."
     },
     "subscriptions": {
       "back": "Back to the status page",
@@ -915,6 +960,18 @@
         "title": "This link does not work",
         "description": "It may have been used already, or the subscription was removed."
       }
+    },
+    "history": {
+      "link": "History",
+      "title": "Incident history",
+      "empty": "No incidents so far.",
+      "pages": "Pages",
+      "newer": "Newer",
+      "older": "Older",
+      "page": "Page {page} of {total}"
+    },
+    "embed": {
+      "unavailable": "Status unavailable"
     }
   },
   "settings": {
@@ -1447,7 +1504,10 @@
       "monitorPerformanceRestored": "Monitor fast again",
       "certificateExpiring": "Certificate expiring",
       "domainExpiring": "Domain expiring",
-      "incidentEscalated": "Incident escalated"
+      "incidentEscalated": "Incident escalated",
+      "monitorFlapping": "Monitor flapping",
+      "monitorStable": "Monitor stable again",
+      "monitorSlowdown": "Monitor slower than usual"
     },
     "form": {
       "createTitle": "Add notification channel",
@@ -1473,8 +1533,15 @@
         "nameRequired": "Enter a name.",
         "required": "This field is required.",
         "httpsUrl": "Enter an https:// URL.",
-        "eventsRequired": "Choose at least one alert."
-      }
+        "eventsRequired": "Choose at least one alert.",
+        "quietHours": "Start and end must differ."
+      },
+      "quietHours": "Quiet hours",
+      "quietHoursHelp": "Only critical alerts (outages and escalations) are delivered during these hours.",
+      "quietFrom": "From",
+      "quietUntil": "Until",
+      "quietTimezone": "Times are in {timezone}.",
+      "organizationTimezone": "your organization's time zone"
     },
     "test": {
       "action": "Send test",
@@ -2268,5 +2335,22 @@
       "address": "Address",
       "email": "E-mail"
     }
+  },
+  "acknowledgeLink": {
+    "invalid": {
+      "title": "This link does not work",
+      "description": "The link is not valid. Open the incident in the app to acknowledge it."
+    },
+    "home": "Go to the home page",
+    "started": "Started {time}",
+    "resolved": "This incident is resolved: nothing to acknowledge.",
+    "acknowledgedBy": "Acknowledged by {name}.",
+    "acknowledged": "Already acknowledged.",
+    "description": "Acknowledging tells your team someone is on it and stops the escalation.",
+    "name": "Your name",
+    "nameHelp": "Optional. Shown to your team with the acknowledgement.",
+    "acknowledge": "Acknowledge",
+    "failed": "The incident could not be acknowledged. Try again.",
+    "openApp": "Open the incidents in the app"
   }
 }

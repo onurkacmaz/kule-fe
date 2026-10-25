@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
@@ -91,6 +92,7 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
     slug: z.string().regex(SLUG_PATTERN, t("form.validation.slugInvalid")).max(60),
     description: z.string().max(2000),
     is_public: z.boolean(),
+    language: z.enum(["organization", "en", "tr"]),
     monitor_ids: z.array(z.string()).max(100),
     groups: z.record(z.string(), z.string()),
     protect: z.boolean(),
@@ -108,6 +110,7 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
       slug: page?.slug ?? "",
       description: page?.description ?? "",
       is_public: page?.is_public ?? true,
+      language: page?.language ?? "organization",
       monitor_ids: page?.monitors.map((monitor) => monitor.id) ?? [],
       groups: Object.fromEntries((page?.monitors ?? []).map((monitor) => [monitor.id, monitor.group ?? ""])),
       protect: page?.is_private ?? false,
@@ -130,6 +133,7 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
         slug: values.slug,
         description: values.description.trim() === "" ? null : values.description,
         is_public: values.is_public,
+        language: values.language === "organization" ? null : values.language,
       };
 
       // Consecutive monitors with the same group name are shown under one heading.
@@ -311,6 +315,24 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
                 </Field>
                 <Field label={t("form.descriptionLabel")} error={errors.description?.message}>
                   <Textarea rows={2} placeholder={t("form.descriptionPlaceholder")} {...form.register("description")} />
+                </Field>
+                <Field label={t("form.language")} description={t("form.languageHelp")}>
+                  <Controller
+                    control={form.control}
+                    name="language"
+                    render={({ field }) => (
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger className="w-full sm:w-1/2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="organization">{t("form.languageOrganization")}</SelectItem>
+                          <SelectItem value="en">English</SelectItem>
+                          <SelectItem value="tr">Türkçe</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    )}
+                  />
                 </Field>
                 <div className="flex items-start justify-between gap-4 rounded-lg border p-4">
                   <div className="grid gap-1">

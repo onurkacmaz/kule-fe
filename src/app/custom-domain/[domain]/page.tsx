@@ -43,5 +43,5 @@ export default async function CustomDomainStatusPage({ params }: PageProps<"/cus
     return <PasswordGate slug={result.slug} title={result.title} />;
   }
 
-  return <PublicStatusView page={result.page} />;
+  return <PublicStatusView page={result.page} historyHref="/history" />;
 }

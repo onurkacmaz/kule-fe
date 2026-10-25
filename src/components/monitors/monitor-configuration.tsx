@@ -44,6 +44,9 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
 
   if (monitor.type === "heartbeat" && monitor.heartbeat) {
     const curl = `curl -fsS -m 10 --retry 3 ${monitor.heartbeat.url}`;
+    const run = monitor.heartbeat.last_run;
+    // Times the run and reports its exit code: start, the job, then the end with the job's exit code.
+    const wrapped = `curl -fsS -m 10 ${monitor.heartbeat.url}/start; your-job; curl -fsS -m 10 "${monitor.heartbeat.url}?exit_code=$?"`;
 
     return (
       <div className="grid gap-6">
@@ -52,6 +55,8 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
           <CopyField value={monitor.heartbeat.url} />
           <p className="text-sm text-muted-foreground">{t("heartbeatHelp")}</p>
           <CopyField value={curl} />
+          <p className="text-sm text-muted-foreground">{t("heartbeatRunsHelp")}</p>
+          <CopyField value={wrapped} />
         </div>
         <dl className="divide-y">
           <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>
@@ -66,6 +71,23 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
           <Row label={t("lastPing")}>
             <RelativeTime value={monitor.heartbeat.last_received_at} />
           </Row>
+          <Row label={t("maxDuration")}>
+            {monitor.heartbeat.max_duration_seconds ? duration(monitor.heartbeat.max_duration_seconds) : t("expiryOff")}
+          </Row>
+          {run ? (
+            <Row label={t("lastRun")}>
+              {run.running ? (
+                <span>
+                  {t("runRunning")} · <RelativeTime value={run.started_at} />
+                </span>
+              ) : (
+                <span className={cn(run.exit_code !== null && run.exit_code !== 0 && "font-medium text-down")}>
+                  {run.duration_ms !== null ? duration(Math.round(run.duration_ms / 1000)) : "—"}
+                  {run.exit_code !== null ? ` · ${t("exitCode", { code: run.exit_code })}` : ""}
+                </span>
+              )}
+            </Row>
+          ) : null}
           <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
         </dl>
       </div>

@@ -14,11 +14,16 @@ function isTimeZone(value: string | undefined): value is string {
   }
 }
 
-export default getRequestConfig(async () => {
+export default getRequestConfig(async ({ locale: requested }) => {
   const store = await cookies();
   const cookieLocale = store.get(LOCALE_COOKIE)?.value;
   const cookieTimeZone = store.get(TIME_ZONE_COOKIE)?.value;
-  const locale = isLocale(cookieLocale) ? cookieLocale : negotiateLocale((await headers()).get("accept-language"));
+  // An explicit locale (`getTranslations({ locale })`) wins, e.g. a status page shown in its own language.
+  const locale = isLocale(requested)
+    ? requested
+    : isLocale(cookieLocale)
+      ? cookieLocale
+      : negotiateLocale((await headers()).get("accept-language"));
 
   return {
     locale,
