@@ -1157,7 +1157,8 @@
       "none": "Etkin plan yok.",
       "noneHelp": "Bu organizasyonun etkin bir planı yok. İzlemeye devam etmek için bir plan seçin.",
       "change": "Planı değiştir",
-      "upgrade": "Yükselt"
+      "upgrade": "Yükselt",
+      "granted": "Ödemeler açılana kadar elle tanımlandı. Değiştirmek için bize yazın."
     },
     "cancel": {
       "action": "Aboneliği iptal et",
@@ -1213,7 +1214,12 @@
       "downgradeConfirm": "Planı değiştir",
       "scheduled": "Ödediğiniz dönemin sonuna kadar planınız sürer, ardından Ücretsiz plana geçersiniz.",
       "downgradeScheduled": "Ödediğiniz dönemin sonuna kadar planınız sürer. Ardından ücretsiz planın sınırlarını aşan monitörler en yeniden başlayarak duraklatılır ve en kısa aralığın altındaki kontrol aralıkları yükseltilir. Hiçbir şey silinmez; yeniden yükselttiğinizde devam ederler.",
-      "comingSoon": "Yakında"
+      "comingSoon": "Yakında",
+      "earlyAccess": "Erken erişim",
+      "request": "{plan} planını e-postayla iste",
+      "requestNote": "Ödemeler henüz açık değil. E-postayı gönderin, bu organizasyonu plana elle geçirelim.",
+      "requestSubject": "{organization} için {plan}",
+      "requestBody": "Merhaba,\n\nOrganizasyonumuzu {plan} planına geçirmek istiyoruz.\n\nOrganizasyon: {organization}\nOrganizasyon ID: {id}\n\nTeşekkürler!"
     },
     "checkout": {
       "successTitle": "Plan güncellendi",
@@ -2067,7 +2073,10 @@
       "note": "Fiyatlara vergiler dahil değildir. Ücretli planlar Stripe üzerinden güvenle faturalanır; istediğiniz zaman iptal edebilirsiniz.",
       "seeAll": "Tüm planları karşılaştır",
       "comingSoon": "Yakında",
-      "comingSoonNote": "Ödemeler çok yakında açılıyor"
+      "comingSoonNote": "Ödemeler çok yakında açılıyor",
+      "earlyAccess": "Erken erişim",
+      "earlyAccessNote": "Ödemeler açılana kadar e-postayla talep üzerine tanımlanıyor",
+      "requestAccess": "Erişim iste"
     },
     "faq": {
       "title": "Sıkça sorulan sorular",

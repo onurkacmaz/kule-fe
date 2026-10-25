@@ -86,9 +86,12 @@ function PlanCard() {
       ? (current.cancel_at ?? current.ends_at)
       : null;
   const paid = plan !== null && plan !== undefined && plan.price > 0;
+  // Granted by hand: there is no Stripe customer to manage or subscription to cancel.
+  const billed = paid && !current?.is_local;
 
   let note: string | null = null;
   if (!current) note = t("plan.none");
+  else if (paid && current.is_local) note = t("plan.granted");
   else if (ending) note = t("plan.ends", { date: date(ending) });
   else if (current.is_trialing && current.trial_ends_at)
     note = t("plan.trialEnds", { date: date(current.trial_ends_at) });
@@ -102,7 +105,7 @@ function PlanCard() {
       footerNote={note}
       footer={
         <>
-          {paid ? (
+          {billed ? (
             <Button
               variant="outline"
               size="sm"
@@ -113,7 +116,7 @@ function PlanCard() {
               <ExternalLinkIcon />
             </Button>
           ) : null}
-          {paid && !ending ? (
+          {billed && !ending ? (
             <Button variant="outline" size="sm" onClick={() => setConfirmCancel(true)}>
               {t("cancel.action")}
             </Button>

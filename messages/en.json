@@ -1157,7 +1157,8 @@
       "none": "No active plan.",
       "noneHelp": "This organization has no active plan. Choose one to keep monitoring.",
       "change": "Change plan",
-      "upgrade": "Upgrade"
+      "upgrade": "Upgrade",
+      "granted": "Granted by hand while payments are not open. Write to us to change it."
     },
     "cancel": {
       "action": "Cancel subscription",
@@ -1213,7 +1214,12 @@
       "downgradeConfirm": "Switch plan",
       "scheduled": "You keep your plan until the end of the period you paid for, then switch to Free.",
       "downgradeScheduled": "You keep your plan until the end of the period you paid for. Then monitors above the free plan's limits are paused, newest first, and check intervals below its minimum are raised. Nothing is deleted; upgrade again to resume them.",
-      "comingSoon": "Coming soon"
+      "comingSoon": "Coming soon",
+      "earlyAccess": "Early access",
+      "request": "Request {plan} by e-mail",
+      "requestNote": "Payments are not open yet. Send us the e-mail and we will move this organization to the plan by hand.",
+      "requestSubject": "{plan} for {organization}",
+      "requestBody": "Hi,\n\nWe would like to move our organization to the {plan} plan.\n\nOrganization: {organization}\nOrganization ID: {id}\n\nThanks!"
     },
     "checkout": {
       "successTitle": "Plan updated",
@@ -2067,7 +2073,10 @@
       "note": "Prices exclude taxes. Paid plans are billed securely through Stripe; cancel any time.",
       "seeAll": "Compare all plans",
       "comingSoon": "Coming soon",
-      "comingSoonNote": "Payments open soon"
+      "comingSoonNote": "Payments open soon",
+      "earlyAccess": "Early access",
+      "earlyAccessNote": "Granted on request by e-mail until payments open",
+      "requestAccess": "Request access"
     },
     "faq": {
       "title": "Frequently asked questions",

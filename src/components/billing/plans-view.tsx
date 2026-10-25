@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { MailIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -23,6 +24,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Plan } from "@/lib/api/types";
+import { planRequestHref } from "@/lib/plan-request";
 import { keys, useMonitoringUsage, usePlans, useSubscription } from "@/lib/queries";
 import { toastError } from "@/lib/toast-error";
 import { cn } from "@/lib/utils";
@@ -142,6 +144,17 @@ export function PlansView() {
             const current = currentPlan?.id === plan.id;
             const comingSoon = plan.coming_soon === true && !current;
             const pending = subscribe.isPending && subscribe.variables?.id === plan.id;
+            // While paid plans are off, they are granted by hand on request.
+            const requestHref = comingSoon
+              ? planRequestHref({
+                  subject: t("plans.requestSubject", { plan: displayName(plan), organization: organization.name }),
+                  body: t("plans.requestBody", {
+                    plan: displayName(plan),
+                    organization: organization.name,
+                    id: organization.id,
+                  }),
+                })
+              : null;
 
             return (
               <section
@@ -159,7 +172,7 @@ export function PlansView() {
                     </h2>
                     {current || comingSoon ? (
                       <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                        {current ? t("plans.current") : t("plans.comingSoon")}
+                        {current ? t("plans.current") : requestHref ? t("plans.earlyAccess") : t("plans.comingSoon")}
                       </span>
                     ) : null}
                   </div>
@@ -173,19 +186,31 @@ export function PlansView() {
                   ) : null}
                 </p>
                 <PlanFeatures plan={plan} className="flex-1" />
-                <Button
-                  variant={current || comingSoon ? "outline" : "default"}
-                  disabled={current || comingSoon || !isAdmin || subscribe.isPending}
-                  onClick={() => choose(plan)}
-                >
-                  {current
-                    ? t("plans.current")
-                    : comingSoon
-                      ? t("plans.comingSoon")
-                      : pending
-                        ? t("plans.redirecting")
-                        : t("plans.choose", { plan: displayName(plan) })}
-                </Button>
+                {requestHref && isAdmin ? (
+                  <div className="grid gap-2">
+                    <Button asChild>
+                      <a href={requestHref}>
+                        <MailIcon />
+                        {t("plans.request", { plan: displayName(plan) })}
+                      </a>
+                    </Button>
+                    <p className="text-xs text-muted-foreground">{t("plans.requestNote")}</p>
+                  </div>
+                ) : (
+                  <Button
+                    variant={current || comingSoon ? "outline" : "default"}
+                    disabled={current || comingSoon || !isAdmin || subscribe.isPending}
+                    onClick={() => choose(plan)}
+                  >
+                    {current
+                      ? t("plans.current")
+                      : comingSoon
+                        ? t("plans.comingSoon")
+                        : pending
+                          ? t("plans.redirecting")
+                          : t("plans.choose", { plan: displayName(plan) })}
+                  </Button>
+                )}
               </section>
             );
           })}
@@ -199,7 +224,8 @@ export function PlansView() {
         onOpenChange={(open) => !open && setDowngrade(null)}
         title={t("plans.downgradeTitle", { plan: downgrade ? displayName(downgrade) : "" })}
         description={
-          downgrade && downgrade.price === 0 && (currentPlan?.price ?? 0) > 0
+          // A plan granted by hand has no paid period to run out: it switches at once.
+          downgrade && downgrade.price === 0 && (currentPlan?.price ?? 0) > 0 && !subscription.data?.is_local
             ? t("plans.downgradeScheduled")
             : t("plans.downgradeDescription")
         }
