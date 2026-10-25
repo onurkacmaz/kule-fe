@@ -72,11 +72,15 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
     );
   }
 
-  if ((monitor.type === "tcp" && monitor.tcp) || (monitor.type === "dns" && monitor.dns)) {
+  if (
+    (monitor.type === "tcp" && monitor.tcp) ||
+    (monitor.type === "dns" && monitor.dns) ||
+    (monitor.type === "ping" && monitor.ping)
+  ) {
     return (
       <dl className="divide-y">
         <Row label={t("host")}>
-          <span className="font-mono text-xs">{monitor.tcp?.host ?? monitor.dns?.host}</span>
+          <span className="font-mono text-xs">{monitor.tcp?.host ?? monitor.dns?.host ?? monitor.ping?.host}</span>
         </Row>
         {monitor.tcp ? (
           <Row label={t("port")}>

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ActivityIcon, GlobeIcon, HeartPulseIcon, NetworkIcon, TriangleAlertIcon } from "lucide-react";
+import { ActivityIcon, GlobeIcon, HeartPulseIcon, NetworkIcon, RadarIcon, TriangleAlertIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -144,12 +144,13 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   const minInterval = usage.data?.min_interval_seconds ?? 300;
   const regions = usage.data?.regions ?? [];
   const heartbeatAllowed = usage.data?.features.heartbeat_monitors ?? false;
+  const pingAvailable = usage.data?.ping_available ?? false;
   const quota = usage.data?.monitors;
   const quotaReached = !editing && quota !== undefined && quota.limit >= 0 && quota.current >= quota.limit;
 
   const schema = z
     .object({
-      type: z.enum(["http", "heartbeat", "tcp", "dns"]),
+      type: z.enum(["http", "heartbeat", "tcp", "dns", "ping"]),
       host: z.string().trim(),
       port: z.string().trim(),
       dns_record_type: z.enum(DNS_RECORD_TYPES),
@@ -193,7 +194,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           }
         }
       }
-      if ((values.type === "tcp" || values.type === "dns") && values.host === "") {
+      if ((values.type === "tcp" || values.type === "dns" || values.type === "ping") && values.host === "") {
         context.addIssue({ code: "custom", path: ["host"], message: t("form.validation.hostRequired") });
       }
       if (values.type === "tcp") {
@@ -222,7 +223,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       type: monitor?.type ?? "http",
       name: monitor?.name ?? "",
       url: monitor?.url ?? "",
-      host: monitor?.tcp?.host ?? monitor?.dns?.host ?? "",
+      host: monitor?.tcp?.host ?? monitor?.dns?.host ?? monitor?.ping?.host ?? "",
       port: monitor?.tcp?.port ? String(monitor.tcp.port) : "",
       dns_record_type: monitor?.dns?.record_type ?? "A",
       dns_expected_value: monitor?.dns?.expected_value ?? "",
@@ -252,6 +253,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
     heartbeat: t("form.typeHeartbeat"),
     tcp: t("form.typeTcp"),
     dns: t("form.typeDns"),
+    ping: t("form.typePing"),
   };
   const url = useWatch({ control: form.control, name: "url" });
   const method = useWatch({ control: form.control, name: "method" });
@@ -291,6 +293,8 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         });
       } else if (values.type === "tcp") {
         Object.assign(body, { host: values.host, port: Number(values.port), timeout_seconds: values.timeout_seconds });
+      } else if (values.type === "ping") {
+        Object.assign(body, { host: values.host, timeout_seconds: values.timeout_seconds });
       } else if (values.type === "dns") {
         Object.assign(body, {
           host: values.host,
@@ -441,6 +445,14 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         title={t("form.typeDns")}
                         description={t("form.typeDnsDescription")}
                       />
+                      <TypeOption
+                        selected={type === "ping"}
+                        disabled={!pingAvailable}
+                        onSelect={() => form.setValue("type", "ping")}
+                        icon={RadarIcon}
+                        title={t("form.typePing")}
+                        description={pingAvailable ? t("form.typePingDescription") : t("form.typePingUnavailable")}
+                      />
                     </div>
                   </Section>
                   <Separator />
@@ -479,6 +491,12 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     />
                   </Field>
                 </div>
+
+                {type === "ping" ? (
+                  <Field label={t("form.host")} error={errors.host?.message} description={t("form.hostHelpTcp")}>
+                    <Input placeholder="router.example.com" className="font-mono text-sm" {...form.register("host")} />
+                  </Field>
+                ) : null}
 
                 {type === "tcp" || type === "dns" ? (
                   <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">

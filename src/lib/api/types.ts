@@ -176,6 +176,8 @@ export interface MonitoringUsage {
   check_retention_days: number;
   /** Where checks run from; one entry when there is a single region. */
   regions?: { id: string; name: string }[];
+  /** Whether the server can send pings, which ping monitors need. */
+  ping_available?: boolean;
   features: {
     heartbeat_monitors: boolean;
     status_page_branding: boolean;
@@ -187,7 +189,7 @@ export interface MonitoringUsage {
   };
 }
 
-export type MonitorType = "http" | "heartbeat" | "tcp" | "dns";
+export type MonitorType = "http" | "heartbeat" | "tcp" | "dns" | "ping";
 export type MonitorStatus = "pending" | "up" | "degraded" | "down";
 export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "OPTIONS";
 
@@ -247,6 +249,7 @@ export interface Monitor {
   /** HTTP monitors: responses slower than this make the monitor degraded; null turns it off. */
   degraded_threshold_ms?: number | null;
   tcp?: { host: string; port: number };
+  ping?: { host: string };
   dns?: { host: string; record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS"; expected_value: string | null };
   heartbeat?: {
     url: string;
@@ -482,7 +485,7 @@ export interface MaintenanceWindow {
 }
 
 export type NotificationChannelType =
-  "email" | "slack" | "discord" | "teams" | "google_chat" | "telegram" | "pagerduty" | "opsgenie" | "sms";
+  "email" | "slack" | "discord" | "teams" | "google_chat" | "telegram" | "pagerduty" | "opsgenie" | "sms" | "voice";
 
 /** What an alert is about; channels can subscribe to a subset. */
 export type AlertKind =
@@ -494,6 +497,16 @@ export type AlertKind =
   | "domain.expiring"
   | "incident.escalated";
 
+export interface OnCallOverride {
+  id: Id;
+  user_id: Id;
+  user_name: string | null;
+  starts_at: string;
+  ends_at: string;
+  note: string | null;
+  created_by: Id | null;
+}
+
 export interface OnCallSchedule {
   id: Id;
   organization_id: Id;
@@ -502,8 +515,10 @@ export interface OnCallSchedule {
   rotation: "daily" | "weekly";
   starts_at: string;
   participants: { id: Id; name: string | null }[];
-  /** The shift on now and the next three. */
-  shifts: { user_id: Id; user_name: string | null; starts_at: string; ends_at: string }[];
+  /** The shift on now and the next three, with the overrides in place. */
+  shifts: { user_id: Id; user_name: string | null; starts_at: string; ends_at: string; override_id?: Id | null }[];
+  /** Overrides running now or ahead. */
+  overrides?: OnCallOverride[];
   created_by: Id | null;
   created_at: string;
   updated_at: string;

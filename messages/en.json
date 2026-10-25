@@ -238,7 +238,8 @@
       "http": "HTTP",
       "heartbeat": "Heartbeat",
       "tcp": "TCP",
-      "dns": "DNS"
+      "dns": "DNS",
+      "ping": "Ping"
     },
     "interval": {
       "seconds": "every {count, plural, one {second} other {# seconds}}",
@@ -473,6 +474,9 @@
       "typeTcpDescription": "Opens a connection to a host and port, e.g. a database, SMTP or SSH.",
       "typeDns": "DNS record",
       "typeDnsDescription": "Resolves a record of a domain and checks its value.",
+      "typePing": "Ping",
+      "typePingDescription": "Sends an ICMP echo request to a host, e.g. a router or a server without open ports.",
+      "typePingUnavailable": "Not available: the server that runs the checks cannot send pings.",
       "host": "Host",
       "hostHelpTcp": "A public host name or IP address.",
       "hostHelpDns": "The domain whose record is resolved.",
@@ -1379,6 +1383,11 @@
         "name": "SMS (Twilio)",
         "namePlaceholder": "On-call phones",
         "help": "Text messages are sent through your own Twilio account, so they are billed by Twilio."
+      },
+      "voice": {
+        "name": "Voice call (Twilio)",
+        "namePlaceholder": "On-call phones",
+        "help": "Outages and escalations call these numbers through your own Twilio account and are read out; warnings and recoveries do not call. The From number must be a Twilio phone number. Calls are billed by Twilio."
       }
     },
     "fields": {
@@ -1498,7 +1507,9 @@
     "validation": {
       "name": "Enter a name.",
       "date": "Enter a date and time.",
-      "participants": "Choose at least one person."
+      "participants": "Choose at least one person.",
+      "person": "Choose a person.",
+      "endAfterStart": "The end must be after the start."
     },
     "schedules": {
       "title": "On-call schedules",
@@ -1515,6 +1526,23 @@
       "saved": "Schedule saved.",
       "deleteTitle": "Delete {name}?",
       "deleteDescription": "Escalation steps that notify this schedule no longer reach anyone through it."
+    },
+    "overrides": {
+      "create": "Add override",
+      "title": "Override for {name}",
+      "formDescription": "Someone else is on call for this time, e.g. a day off or a swap. Escalations notify them instead of the rotation.",
+      "badge": "Override",
+      "range": "{from} – {to}",
+      "person": "On call",
+      "personPlaceholder": "Choose a person",
+      "from": "From",
+      "to": "Until",
+      "note": "Note",
+      "notePlaceholder": "Day off, swap…",
+      "saved": "Override saved.",
+      "remove": "Remove override",
+      "removeTitle": "Remove the override for {name}?",
+      "removeDescription": "The rotation takes over again for this time."
     },
     "policies": {
       "title": "Escalation policies",

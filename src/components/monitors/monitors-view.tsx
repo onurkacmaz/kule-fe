@@ -32,7 +32,7 @@ import { type MonitorFilters, useMonitors } from "@/lib/queries";
 const STATES = ["up", "degraded", "down", "pending", "paused"] as const;
 type StateFilter = (typeof STATES)[number] | "all";
 
-const TYPES = ["http", "heartbeat", "tcp", "dns"] as const;
+const TYPES = ["http", "heartbeat", "tcp", "dns", "ping"] as const;
 
 function filtersFrom(
   state: StateFilter,
@@ -67,6 +67,10 @@ export function MonitorSubtitle({ monitor }: { monitor: Monitor }) {
 
   if (monitor.type === "tcp" && monitor.tcp) {
     return <span className="truncate font-mono text-xs">{`${monitor.tcp.host}:${monitor.tcp.port}`}</span>;
+  }
+
+  if (monitor.type === "ping" && monitor.ping) {
+    return <span className="truncate font-mono text-xs">{monitor.ping.host}</span>;
   }
 
   if (monitor.type === "dns" && monitor.dns) {
