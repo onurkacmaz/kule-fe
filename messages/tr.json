@@ -2164,6 +2164,15 @@
     "pricingPage": {
       "title": "Fiyatlar",
       "description": "Ücretsiz başlayın. Daha fazla izleyiciye, daha sık kontrole ya da kendi markanıza ihtiyaç duyduğunuzda yükseltin."
+    },
+    "checkout": {
+      "title": "{app} ödeme",
+      "description": "{app}; web siteleri, API'ler ve zamanlanmış görevler için çalışırlık izleme, uyarılar ve herkese açık durum sayfaları sunar.",
+      "opening": "Güvenli ödeme sayfanız burada açılıyor. Ödemeler, satıcımız (Merchant of Record) Paddle.com tarafından alınır.",
+      "unavailable": "Burada açılacak bir ödeme yok. Başlatmak için planlar sayfasından bir plan seçin.",
+      "noscript": "Ödeme için JavaScript gerekiyor. Açıp sayfayı yenileyin.",
+      "loadFailed": "Ödeme yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.",
+      "back": "Planlara dön"
     }
   },
   "legal": {
