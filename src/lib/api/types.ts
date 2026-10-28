@@ -149,7 +149,7 @@ export interface Subscription {
   is_canceled: boolean;
   is_expired: boolean;
   on_grace_period: boolean;
-  /** Not billed through Stripe: a free plan, or a plan granted by hand. */
+  /** Not billed through a payment provider: a free plan, or a plan granted by hand. */
   is_local: boolean;
 }
 

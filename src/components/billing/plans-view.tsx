@@ -34,7 +34,7 @@ type Interval = "monthly" | "yearly";
 interface Checkout {
   session_id: string;
   checkout_url: string;
-  /** checkout: pay on Stripe; activated: switched at once; scheduled: free plan at the end of the paid period. */
+  /** checkout: pay on the payment provider's page; activated: switched at once; scheduled: free plan at the end of the paid period. */
   action?: "checkout" | "activated" | "scheduled";
 }
 

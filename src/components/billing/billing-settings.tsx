@@ -58,7 +58,7 @@ function PlanCard() {
     onError: (error) => toastError(error, tc),
   });
 
-  // Card, invoices and receipts live in the Stripe Customer Portal.
+  // Card, invoices and receipts live in the payment provider's customer portal.
   const portal = useMutation({
     mutationFn: () =>
       api<Envelope<{ url: string }>>("/subscriptions/portal", { method: "POST" }).then((result) => result.data.url),
@@ -86,7 +86,7 @@ function PlanCard() {
       ? (current.cancel_at ?? current.ends_at)
       : null;
   const paid = plan !== null && plan !== undefined && plan.price > 0;
-  // Granted by hand: there is no Stripe customer to manage or subscription to cancel.
+  // Granted by hand: there is no payment provider customer to manage or subscription to cancel.
   const billed = paid && !current?.is_local;
 
   let note: string | null = null;
