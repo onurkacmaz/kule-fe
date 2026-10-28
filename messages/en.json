@@ -2164,6 +2164,15 @@
     "pricingPage": {
       "title": "Pricing",
       "description": "Start for free. Upgrade when you need more monitors, faster checks or your own branding."
+    },
+    "checkout": {
+      "title": "{app} checkout",
+      "description": "{app} is uptime monitoring for websites, APIs and cron jobs, with alerting and public status pages.",
+      "opening": "Your secure checkout opens on this page. Payments are processed by Paddle.com, our merchant of record.",
+      "unavailable": "There is no checkout to open here. Choose a plan from the plans page to start one.",
+      "noscript": "Checkout needs JavaScript. Turn it on and reload this page.",
+      "loadFailed": "The checkout could not be loaded. Check your connection, then reload this page.",
+      "back": "Back to plans"
     }
   },
   "legal": {
