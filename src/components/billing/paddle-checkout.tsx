@@ -5,25 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import type { PaddleEnvironment } from "@/lib/paddle";
-
-interface PaddleEvent {
-  name?: string;
-}
-
-interface PaddleJs {
-  Environment: { set: (environment: "sandbox") => void };
-  Initialize: (options: {
-    token: string;
-    checkout?: { settings?: { successUrl?: string } };
-    eventCallback?: (event: PaddleEvent) => void;
-  }) => void;
-}
-
-declare global {
-  interface Window {
-    Paddle?: PaddleJs;
-  }
-}
+import { checkoutSuccessUrl, initializePaddle, onPaddleEvent, PADDLE_JS_URL } from "@/lib/paddle-js";
 
 /**
  * Paddle Checkout over this page. Paddle sends the customer here with the
@@ -50,33 +32,25 @@ export function PaddleCheckout({
       return;
     }
 
-    const successUrl = new URL("/subscriptions/success", window.location.origin);
-    successUrl.searchParams.set("session_id", transactionId);
+    const successUrl = checkoutSuccessUrl(transactionId, window.location.origin);
     const cancelUrl = new URL("/subscriptions/cancel", window.location.origin).toString();
 
-    if (environment === "sandbox") {
-      paddle.Environment.set("sandbox");
-    }
-
-    paddle.Initialize({
-      token,
-      checkout: { settings: { successUrl: successUrl.toString() } },
-      eventCallback: (event) => {
-        if (event.name === "checkout.closed") {
-          window.location.assign(cancelUrl);
-        }
-      },
+    onPaddleEvent((event) => {
+      if (event.name === "checkout.closed") {
+        window.location.assign(cancelUrl);
+      }
     });
+
+    // Initialized on an earlier page (the plans page) Paddle does not look at
+    // ?_ptxn= again: open the checkout by hand.
+    if (!initializePaddle(paddle, { token, environment, successUrl })) {
+      paddle.Checkout.open({ transactionId, settings: { successUrl } });
+    }
   };
 
   return (
     <>
-      <Script
-        src="https://cdn.paddle.com/paddle/v2/paddle.js"
-        strategy="afterInteractive"
-        onReady={open}
-        onError={() => setFailed(true)}
-      />
+      <Script src={PADDLE_JS_URL} strategy="afterInteractive" onReady={open} onError={() => setFailed(true)} />
       {failed ? (
         <p role="alert" className="text-sm text-down">
           {t("loadFailed")}

@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { MailIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Script from "next/script";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -27,6 +28,8 @@ import type { Envelope, Plan } from "@/lib/api/types";
 import { planRequestHref } from "@/lib/plan-request";
 import { keys, useMonitoringUsage, usePlans, useSubscription } from "@/lib/queries";
 import { toastError } from "@/lib/toast-error";
+import { isTransactionId, type PaddleEnvironment } from "@/lib/paddle";
+import { checkoutSuccessUrl, initializePaddle, onPaddleEvent, PADDLE_JS_URL } from "@/lib/paddle-js";
 import { cn } from "@/lib/utils";
 
 type Interval = "monthly" | "yearly";
@@ -38,7 +41,12 @@ interface Checkout {
   action?: "checkout" | "activated" | "scheduled";
 }
 
-export function PlansView() {
+/**
+ * With Paddle, the checkout opens over this page: Paddle.js is loaded ahead
+ * and opens the transaction the API answers with. Without it (Stripe, or
+ * Paddle.js not loaded), the browser goes to the checkout's address.
+ */
+export function PlansView({ paddle = null }: { paddle?: { token: string; environment: PaddleEnvironment } | null }) {
   const t = useTranslations("billing");
   const tc = useTranslations("common");
   const locale = useLocale();
@@ -51,6 +59,30 @@ export function PlansView() {
   const currentPlan = subscription.data?.plan ?? null;
   const [interval, setBillingInterval] = useState<Interval>(currentPlan?.interval === "yearly" ? "yearly" : "monthly");
   const [downgrade, setDowngrade] = useState<Plan | null>(null);
+  const [paddleReady, setPaddleReady] = useState(false);
+
+  const preparePaddle = () => {
+    if (paddle && window.Paddle) {
+      initializePaddle(window.Paddle, paddle);
+      setPaddleReady(true);
+    }
+  };
+
+  /** Open the Paddle checkout of the transaction here, and tell whether it could. */
+  const openPaddleCheckout = (transactionId: string): boolean => {
+    if (!paddleReady || !window.Paddle) {
+      return false;
+    }
+
+    // Closing the checkout leaves the customer on this page.
+    onPaddleEvent(null);
+    window.Paddle.Checkout.open({
+      transactionId,
+      settings: { successUrl: checkoutSuccessUrl(transactionId, window.location.origin) },
+    });
+
+    return true;
+  };
 
   const all = plans.data ?? [];
   const hasYearly = all.some((plan) => plan.interval === "yearly");
@@ -70,6 +102,14 @@ export function PlansView() {
         await queryClient.invalidateQueries({ queryKey: keys.all(organization.id) });
         toast.success(t("plans.scheduled"));
         router.push("/settings/billing");
+        return;
+      }
+
+      if (
+        checkout.action === "checkout" &&
+        isTransactionId(checkout.session_id) &&
+        openPaddleCheckout(checkout.session_id)
+      ) {
         return;
       }
 
@@ -108,6 +148,7 @@ export function PlansView() {
 
   return (
     <>
+      {paddle ? <Script src={PADDLE_JS_URL} strategy="afterInteractive" onReady={preparePaddle} /> : null}
       <PageHeader
         title={t("plans.title")}
         description={t("plans.description")}
