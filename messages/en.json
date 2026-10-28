@@ -1200,7 +1200,7 @@
     },
     "plans": {
       "title": "Plans",
-      "description": "Change plans at any time. Paid plans are billed through Stripe.",
+      "description": "Change plans at any time. Paid plans are billed through Paddle.",
       "back": "Billing",
       "monthly": "Monthly",
       "yearly": "Yearly",
@@ -1225,7 +1225,7 @@
       "successTitle": "Plan updated",
       "successDescription": "This organization is now on {plan}.",
       "successPending": "Your payment went through.",
-      "successNote": "If the new limits do not show yet, Stripe is still confirming the payment. It takes a few seconds.",
+      "successNote": "If the new limits do not show yet, Paddle is still confirming the payment. It takes a few seconds.",
       "cancelTitle": "Checkout canceled",
       "cancelDescription": "Nothing was charged and your plan did not change.",
       "billing": "Billing",
@@ -2070,7 +2070,7 @@
       "startTrial": "Start your free trial",
       "choose": "Choose a plan",
       "unavailable": "Prices could not be loaded right now. You can still create an account and start on the free plan.",
-      "note": "Prices exclude taxes. Paid plans are billed securely through Stripe; cancel any time.",
+      "note": "Prices exclude taxes, which are added at checkout. Paid plans are sold and billed by Paddle, our merchant of record; cancel any time.",
       "seeAll": "Compare all plans",
       "comingSoon": "Coming soon",
       "comingSoonNote": "Payments open soon",
@@ -2168,7 +2168,7 @@
   },
   "legal": {
     "updated": "Last updated: {date}",
-    "updatedDate": "October 23, 2026",
+    "updatedDate": "October 28, 2026",
     "terms": {
       "title": "Terms of Service",
       "description": "The terms that apply when you use the service.",
@@ -2191,9 +2191,9 @@
         "billing": {
           "title": "Plans, payment and renewal",
           "paragraphs": {
-            "p1": "The free plan is free forever. Paid plans are billed in advance, monthly or yearly, at the price and in the currency shown on the pricing page. Payments are processed by Stripe; your card details are never stored on our servers.",
+            "p1": "The free plan is free forever. Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders: it processes the payments, collects the applicable taxes and issues the invoices. Paid plans are billed in advance, monthly or yearly, at the price and in the currency shown on the pricing page. Your card details are never stored on our servers.",
             "p2": "Paid subscriptions renew automatically at the end of each period until you cancel. On plans with a trial, you are not charged if you cancel before the trial ends; otherwise the first period is billed when the trial ends.",
-            "p3": "Unless stated otherwise, prices exclude taxes. We give at least 30 days' notice of a price change by e-mail; the new price applies from your next renewal.",
+            "p3": "Unless stated otherwise, prices exclude taxes; Paddle adds the taxes that apply in your country at checkout. We give at least 30 days' notice of a price change by e-mail; the new price applies from your next renewal.",
             "p4": "Upgrades are prorated for the remaining time. Moving to the free plan takes effect at the end of the period you paid for. Cancellations and refunds are covered by the Refund and Cancellation Policy."
           }
         },
@@ -2249,7 +2249,7 @@
           "paragraphs": {
             "p1": "Account data: your name, e-mail address, a one-way hash of your password and your two-factor authentication settings.",
             "p2": "Organization and usage data: organization name, members and their roles, the addresses you monitor, check results, incidents, status pages, notification channels and audit logs.",
-            "p3": "Billing data: payments for paid plans are taken by Stripe. We never see or store your card number; we keep only details such as the Stripe customer ID, the card brand and its last four digits.",
+            "p3": "Billing data: payments for paid plans are taken by Paddle.com, our merchant of record, which processes your billing details under its own privacy policy. We never see or store your card number; we keep only the Paddle customer and subscription identifiers and the status of your subscription.",
             "p4": "Technical data: IP address, browser details and request logs, for security and troubleshooting."
           }
         },
@@ -2263,7 +2263,7 @@
         "processors": {
           "title": "Service providers",
           "paragraphs": {
-            "p1": "To run the Service we share some data, only for that purpose and under contract, with the providers we rely on: Stripe for payments, our e-mail provider for sending e-mails, and our hosting provider for infrastructure.",
+            "p1": "To run the Service we share some data, only for that purpose and under contract, with the providers we rely on: Paddle for payments, our e-mail provider for sending e-mails, and our hosting provider for infrastructure.",
             "p2": "Some of these providers may process data outside Türkiye or the European Economic Area; such transfers are made with the safeguards applicable law requires."
           }
         },
@@ -2302,7 +2302,7 @@
         "cancel": {
           "title": "Cancelling",
           "paragraphs": {
-            "p1": "You can cancel at any time from the Billing page in the app, or from the Stripe customer portal it opens. You do not need to write to us to cancel.",
+            "p1": "You can cancel at any time from the Billing page in the app, or from the Paddle customer portal it opens. You do not need to write to us to cancel.",
             "p2": "After you cancel, your paid plan stays available until the end of the period you paid for; then you move to the free plan and are not charged again."
           }
         },
@@ -2329,7 +2329,7 @@
         "process": {
           "title": "How refunds are paid",
           "paragraphs": {
-            "p1": "Approved refunds are made through Stripe to the card that was charged. Depending on your bank, they can take 5–10 business days to appear.",
+            "p1": "Refunds are issued by Paddle.com, our merchant of record, to the payment method that was charged. Depending on your bank, they can take 5–10 business days to appear. You can also reach Paddle about a charge at paddle.net.",
             "p2": "Your statutory rights as a consumer are not affected by this policy."
           }
         }

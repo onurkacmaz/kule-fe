@@ -1200,7 +1200,7 @@
     },
     "plans": {
       "title": "Planlar",
-      "description": "Planınızı istediğiniz zaman değiştirebilirsiniz. Ücretli planlar Stripe üzerinden faturalanır.",
+      "description": "Planınızı istediğiniz zaman değiştirebilirsiniz. Ücretli planlar Paddle üzerinden faturalanır.",
       "back": "Faturalama",
       "monthly": "Aylık",
       "yearly": "Yıllık",
@@ -1225,7 +1225,7 @@
       "successTitle": "Plan güncellendi",
       "successDescription": "Bu organizasyon artık {plan} planında.",
       "successPending": "Ödemeniz alındı.",
-      "successNote": "Yeni sınırlar henüz görünmüyorsa Stripe ödemeyi onaylıyordur. Birkaç saniye sürer.",
+      "successNote": "Yeni sınırlar henüz görünmüyorsa Paddle ödemeyi onaylıyordur. Birkaç saniye sürer.",
       "cancelTitle": "Ödeme iptal edildi",
       "cancelDescription": "Ücret alınmadı ve planınız değişmedi.",
       "billing": "Faturalama",
@@ -2070,7 +2070,7 @@
       "startTrial": "Ücretsiz denemeyi başlat",
       "choose": "Plan seç",
       "unavailable": "Fiyatlar şu anda yüklenemedi. Yine de hesap oluşturup ücretsiz planla başlayabilirsiniz.",
-      "note": "Fiyatlara vergiler dahil değildir. Ücretli planlar Stripe üzerinden güvenle faturalanır; istediğiniz zaman iptal edebilirsiniz.",
+      "note": "Fiyatlara vergiler dahil değildir, ödeme sırasında eklenir. Ücretli planların satışını ve faturalamasını satıcımız (Merchant of Record) Paddle yapar; istediğiniz zaman iptal edebilirsiniz.",
       "seeAll": "Tüm planları karşılaştır",
       "comingSoon": "Yakında",
       "comingSoonNote": "Ödemeler çok yakında açılıyor",
@@ -2168,7 +2168,7 @@
   },
   "legal": {
     "updated": "Son güncelleme: {date}",
-    "updatedDate": "23 Ekim 2026",
+    "updatedDate": "28 Ekim 2026",
     "terms": {
       "title": "Kullanım Koşulları",
       "description": "Hizmeti kullanırken geçerli olan koşullar.",
@@ -2191,9 +2191,9 @@
         "billing": {
           "title": "Planlar, ödeme ve yenileme",
           "paragraphs": {
-            "p1": "Ücretsiz plan süresiz olarak ücretsizdir. Ücretli planlar, fiyat sayfasında gösterilen tutar ve para birimiyle aylık ya da yıllık olarak peşin faturalanır. Ödemeler Stripe üzerinden alınır; kart bilgileriniz bizim sunucularımızda saklanmaz.",
+            "p1": "Ücretsiz plan süresiz olarak ücretsizdir. Sipariş süreci, çevrimiçi satıcımız Paddle.com tarafından yürütülür. Paddle.com tüm siparişlerimizin satıcısıdır (Merchant of Record): ödemeleri alır, geçerli vergileri tahsil eder ve faturaları düzenler. Ücretli planlar, fiyat sayfasında gösterilen tutar ve para birimiyle aylık ya da yıllık olarak peşin faturalanır. Kart bilgileriniz bizim sunucularımızda saklanmaz.",
             "p2": "Ücretli abonelikler, siz iptal edene kadar her dönemin sonunda otomatik olarak yenilenir. Deneme süresi sunulan planlarda deneme bitmeden iptal ederseniz ücret alınmaz; aksi halde deneme sonunda ilk dönem faturalanır.",
-            "p3": "Fiyatlara, aksi belirtilmedikçe vergiler dahil değildir. Fiyat değişikliklerini en az 30 gün önceden e-postayla bildiririz; yeni fiyat bir sonraki yenilemeden itibaren geçerli olur.",
+            "p3": "Fiyatlara, aksi belirtilmedikçe vergiler dahil değildir; ülkenizde geçerli vergiler ödeme sırasında Paddle tarafından eklenir. Fiyat değişikliklerini en az 30 gün önceden e-postayla bildiririz; yeni fiyat bir sonraki yenilemeden itibaren geçerli olur.",
             "p4": "Plan yükseltmelerinde kalan süre orantılı olarak hesaplanır. Ücretsiz plana geçiş, ödediğiniz dönemin sonunda gerçekleşir. İptal ve iadeler İade ve İptal Politikası'nda açıklanmıştır."
           }
         },
@@ -2249,7 +2249,7 @@
           "paragraphs": {
             "p1": "Hesap bilgileri: adınız, e-posta adresiniz, şifrenizin geri döndürülemez özeti ve iki adımlı doğrulama ayarlarınız.",
             "p2": "Organizasyon ve kullanım verileri: organizasyon adı, üyeler ve rolleri, izlediğiniz adresler, kontrol sonuçları, olaylar, durum sayfaları, bildirim kanalları ve denetim kayıtları.",
-            "p3": "Fatura bilgileri: ücretli planlarda ödeme Stripe tarafından alınır. Kart numaranızı biz görmeyiz ve saklamayız; yalnızca Stripe müşteri kimliği, kartın türü ve son dört hanesi gibi bilgileri tutarız.",
+            "p3": "Fatura bilgileri: ücretli planlarda ödemeyi, satıcımız (Merchant of Record) Paddle.com alır ve fatura bilgilerinizi kendi gizlilik politikasına göre işler. Kart numaranızı biz görmeyiz ve saklamayız; yalnızca Paddle müşteri ve abonelik kimliklerini ve aboneliğinizin durumunu tutarız.",
             "p4": "Teknik veriler: güvenlik ve hata ayıklama için IP adresi, tarayıcı bilgisi ve istek kayıtları."
           }
         },
@@ -2263,7 +2263,7 @@
         "processors": {
           "title": "Hizmet sağlayıcılar",
           "paragraphs": {
-            "p1": "Hizmeti sunabilmek için verilerin bir kısmını, yalnızca bu amaçla ve sözleşmeyle bağlı olarak çalıştığımız sağlayıcılarla paylaşırız: ödemeler için Stripe, e-posta gönderimi için e-posta sağlayıcımız ve altyapı için barındırma sağlayıcımız.",
+            "p1": "Hizmeti sunabilmek için verilerin bir kısmını, yalnızca bu amaçla ve sözleşmeyle bağlı olarak çalıştığımız sağlayıcılarla paylaşırız: ödemeler için Paddle, e-posta gönderimi için e-posta sağlayıcımız ve altyapı için barındırma sağlayıcımız.",
             "p2": "Bu sağlayıcıların bazıları verileri Türkiye ya da Avrupa Ekonomik Alanı dışında işleyebilir; bu aktarımlar yürürlükteki mevzuatın öngördüğü güvencelerle yapılır."
           }
         },
@@ -2302,7 +2302,7 @@
         "cancel": {
           "title": "İptal",
           "paragraphs": {
-            "p1": "Aboneliğinizi istediğiniz zaman, uygulamadaki Faturalama sayfasından ya da oradan açılan Stripe müşteri portalından iptal edebilirsiniz. İptal için bize yazmanız gerekmez.",
+            "p1": "Aboneliğinizi istediğiniz zaman, uygulamadaki Faturalama sayfasından ya da oradan açılan Paddle müşteri portalından iptal edebilirsiniz. İptal için bize yazmanız gerekmez.",
             "p2": "İptal ettiğinizde ücretli planınız, ödediğiniz dönemin sonuna kadar kullanılabilir kalır; dönem sonunda Ücretsiz plana geçersiniz ve yeniden ücret alınmaz."
           }
         },
@@ -2329,7 +2329,7 @@
         "process": {
           "title": "İade süreci",
           "paragraphs": {
-            "p1": "Onaylanan iadeler, ödemenin yapıldığı karta Stripe üzerinden yapılır. Tutarın hesabınıza yansıması bankanıza bağlı olarak 5–10 iş günü sürebilir.",
+            "p1": "İadeleri, satıcımız (Merchant of Record) Paddle.com ödemenin yapıldığı yönteme yapar. Tutarın hesabınıza yansıması bankanıza bağlı olarak 5–10 iş günü sürebilir. Bir ödemeyle ilgili olarak Paddle'a paddle.net üzerinden de ulaşabilirsiniz.",
             "p2": "Tüketici olarak yürürlükteki mevzuattan doğan haklarınız bu politikadan etkilenmez."
           }
         }
