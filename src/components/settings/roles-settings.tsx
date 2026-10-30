@@ -46,6 +46,7 @@ const KNOWN_PERMISSIONS = {
   "monitors.manage": "monitorsManage",
   "incidents.manage": "incidentsManage",
   "status-pages.manage": "statusPagesManage",
+  "alerting.manage": "alertingManage",
 } as const;
 type KnownPermission = keyof typeof KNOWN_PERMISSIONS;
 const SYSTEM_ORDER = ["owner", "admin", "member"];

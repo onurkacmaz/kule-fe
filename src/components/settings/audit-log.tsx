@@ -1,7 +1,7 @@
 "use client";
 
 import { ScrollTextIcon } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { type Messages, useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { CopyButton } from "@/components/copy-button";
@@ -24,7 +24,7 @@ import { useAuditEvents, useAuditLogs, useOrganization } from "@/lib/queries";
 const ALL = "all";
 
 /** Translation keys of the events the product records, by event name. */
-const EVENT_KEYS: Record<string, string> = {
+const EVENT_KEYS: Record<string, keyof Messages["audit"]["events"]> = {
   "monitor.down": "monitorDown",
   "monitor.up": "monitorUp",
   "monitor.paused_by_plan": "monitorPausedByPlan",
@@ -33,14 +33,38 @@ const EVENT_KEYS: Record<string, string> = {
   "monitors.destroy": "monitorDeleted",
   "monitors.pause": "monitorPaused",
   "monitors.resume": "monitorResumed",
+  "monitors.bulk": "monitorsBulkUpdated",
+  "monitors.import": "monitorsImported",
+  "monitoring.settings.update": "monitoringSettingsUpdated",
   "incidents.acknowledge": "incidentAcknowledged",
   "incidents.update": "incidentRenamed",
   "incidents.updates.store": "incidentUpdatePosted",
   "incidents.updates.update": "incidentUpdateEdited",
   "incidents.updates.destroy": "incidentUpdateDeleted",
+  "incidents.postmortem": "postmortemPublished",
+  "maintenance-windows.store": "maintenanceCreated",
+  "maintenance-windows.update": "maintenanceUpdated",
+  "maintenance-windows.destroy": "maintenanceDeleted",
+  "notification-channels.store": "notificationChannelCreated",
+  "notification-channels.update": "notificationChannelUpdated",
+  "notification-channels.destroy": "notificationChannelDeleted",
+  "notification-channels.test": "notificationChannelTested",
+  "escalation-policies.store": "escalationPolicyCreated",
+  "escalation-policies.update": "escalationPolicyUpdated",
+  "escalation-policies.destroy": "escalationPolicyDeleted",
+  "on-call-schedules.store": "onCallScheduleCreated",
+  "on-call-schedules.update": "onCallScheduleUpdated",
+  "on-call-schedules.destroy": "onCallScheduleDeleted",
+  "on-call-schedules.overrides.store": "onCallOverrideCreated",
+  "on-call-schedules.overrides.destroy": "onCallOverrideDeleted",
   "status-pages.store": "statusPageCreated",
   "status-pages.update": "statusPageUpdated",
   "status-pages.destroy": "statusPageDeleted",
+  "status-pages.subscribers.destroy": "statusPageSubscriberRemoved",
+  "status-pages.domain.update": "customDomainSet",
+  "status-pages.domain.verify": "customDomainChecked",
+  "status-pages.domain.destroy": "customDomainRemoved",
+  "organizations.store": "organizationCreated",
   "organizations.update": "organizationUpdated",
   "organizations.destroy": "organizationDeleted",
   "organizations.settings.update": "settingsUpdated",
@@ -54,12 +78,17 @@ const EVENT_KEYS: Record<string, string> = {
   "roles.store": "roleCreated",
   "roles.update": "roleUpdated",
   "roles.destroy": "roleDeleted",
+  "permissions.store": "permissionCreated",
+  "permissions.update": "permissionUpdated",
+  "permissions.destroy": "permissionDeleted",
   "roles.permissions.attach": "permissionGranted",
   "roles.permissions.detach": "permissionRevoked",
   "users.roles.assign": "roleAssigned",
   "users.roles.remove": "roleUnassigned",
   "subscriptions.subscribe": "planChanged",
   "subscriptions.cancel": "subscriptionCanceled",
+  "subscription.granted": "planGranted",
+  "subscriptions.portal": "billingPortalOpened",
   "webhooks.store": "webhookCreated",
   "webhooks.update": "webhookUpdated",
   "webhooks.destroy": "webhookDeleted",
@@ -68,11 +97,17 @@ const EVENT_KEYS: Record<string, string> = {
   "2fa.disable": "twoFactorDisabled",
   "2fa.recovery-codes.regenerate": "recoveryCodesRegenerated",
   "auth.password.update": "passwordChanged",
+  "auth.profile.update": "profileUpdated",
+  "auth.verification.send": "verificationEmailSent",
+  "auth.logout": "signedOut",
+  "gdpr.request-deletion": "accountDeletionRequested",
+  "gdpr.cancel-deletion": "accountDeletionCanceled",
+  "gdpr.delete": "accountDeleted",
 };
 
 function useEventLabel() {
   const t = useTranslations("audit.events");
-  return (event: string) => (EVENT_KEYS[event] ? t(EVENT_KEYS[event] as Parameters<typeof t>[0]) : event);
+  return (event: string) => (Object.hasOwn(EVENT_KEYS, event) ? t(EVENT_KEYS[event]) : event);
 }
 
 /** The start or end of a calendar day in the viewer's time zone, as an ISO instant. */
