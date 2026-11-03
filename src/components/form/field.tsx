@@ -12,6 +12,8 @@ interface FieldProps {
   error?: string;
   /** Extra content on the right of the label, e.g. a "Forgot password?" link. */
   labelAction?: React.ReactNode;
+  /** Keeps the label for assistive technologies but takes it out of the layout. */
+  hideLabel?: boolean;
   className?: string;
   children: React.ReactElement<{ id?: string; "aria-invalid"?: boolean; "aria-describedby"?: string }>;
 }
@@ -20,7 +22,7 @@ interface FieldProps {
  * A label, a control and its description or error, wired together for
  * assistive technologies.
  */
-export function Field({ label, description, error, labelAction, className, children }: FieldProps) {
+export function Field({ label, description, error, labelAction, hideLabel, className, children }: FieldProps) {
   const id = React.useId();
   const controlId = children.props.id ?? `${id}-control`;
   const messageId = `${id}-message`;
@@ -28,7 +30,7 @@ export function Field({ label, description, error, labelAction, className, child
 
   return (
     <div className={cn("grid content-start gap-2", className)} data-invalid={error ? true : undefined}>
-      <div className="flex items-center justify-between gap-2">
+      <div className={hideLabel ? "sr-only" : "flex items-center justify-between gap-2"}>
         <Label htmlFor={controlId}>{label}</Label>
         {labelAction}
       </div>
