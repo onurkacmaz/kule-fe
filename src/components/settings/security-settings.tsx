@@ -531,7 +531,7 @@ function CodesList({ codes }: { codes: string[] }) {
     const url = URL.createObjectURL(new Blob([`${text}\n`], { type: "text/plain" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "uptime-monitor-recovery-codes.txt";
+    link.download = "kule-recovery-codes.txt";
     link.click();
     URL.revokeObjectURL(url);
   };
