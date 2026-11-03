@@ -50,7 +50,7 @@ jobs:
     name: Deploy to Laravel Cloud
     needs: check
     # Deploy main once every check passed. Forks have no deploy hook.
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.repository == 'onurkacmaz/uptime-monitor-fe'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.repository == 'onurkacmaz/kule-fe'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:

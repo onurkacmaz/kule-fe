@@ -1,8 +1,8 @@
 # Kule — web app
 
-The web interface of [uptime-monitor](https://github.com/onurkacmaz/uptime-monitor): the public landing,
+The web interface of [kule](https://github.com/onurkacmaz/kule): the public landing,
 features and pricing pages, and the app itself: monitors, incidents, public status pages, team and billing
-settings. It is a Next.js app that talks to the uptime-monitor API.
+settings. It is a Next.js app that talks to the Kule API.
 
 - English and Turkish, chosen from the browser and switchable anywhere.
 - Light and dark themes, phone to desktop.
@@ -11,7 +11,7 @@ settings. It is a Next.js app that talks to the uptime-monitor API.
 
 ## Run it locally
 
-You need Node.js 22 and a running uptime-monitor API.
+You need Node.js 22 and a running Kule API.
 
 1. Start the API. In its `.env`, set `FRONTEND_URL=http://localhost:3000` so the links in its e-mails
    (invitations, password resets, e-mail verification, billing) open this app.
