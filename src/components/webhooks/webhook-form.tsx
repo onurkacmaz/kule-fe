@@ -246,7 +246,8 @@ export function WebhookForm({ webhook }: { webhook?: Webhook }) {
                     {headers.fields.map((header, index) => (
                       <div key={header.id} className="grid grid-cols-[1fr_1fr_auto] items-start gap-2 md:max-w-2xl">
                         <Field
-                          label={<span className="sr-only">{t("headerName")}</span>}
+                          hideLabel
+                          label={t("headerName")}
                           error={form.formState.errors.headers?.[index]?.name?.message}
                         >
                           <Input
@@ -258,7 +259,8 @@ export function WebhookForm({ webhook }: { webhook?: Webhook }) {
                           />
                         </Field>
                         <Field
-                          label={<span className="sr-only">{t("headerValue")}</span>}
+                          hideLabel
+                          label={t("headerValue")}
                           error={form.formState.errors.headers?.[index]?.value?.message}
                         >
                           <Input
