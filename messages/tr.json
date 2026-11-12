@@ -221,6 +221,13 @@
       "message": "Uyarıların size ulaşması için e-posta adresinizi doğrulayın. {email} adresine bir bağlantı gönderdik.",
       "resend": "Bağlantıyı tekrar gönder"
     },
+    "paymentBanner": {
+      "grace": "{plan} için son ödeme alınamadı. {date} tarihinden önce ödeme yönteminizi güncelleyin, yoksa organizasyon ücretsiz planın sınırlarına geçer.",
+      "graceUndated": "{plan} için son ödeme alınamadı. Planı korumak için ödeme yönteminizi güncelleyin.",
+      "lapsed": "{plan} ödemesi alınamadığı için ücretsiz planın sınırları geçerli ve bazı monitörler duraklatıldı. Kontrol geçmişiniz abonelik sona erene kadar korunuyor.",
+      "member": "Ödeme yöntemini güncellemesi için organizasyonun bir yöneticisine başvurun.",
+      "action": "Ödeme yöntemini güncelle"
+    },
     "mobileMenu": "Menüyü aç"
   },
   "monitors": {
@@ -1158,6 +1165,8 @@
       "ends": "{date} tarihinde sona eriyor. O güne kadar plan sizde kalır.",
       "trialEnds": "Deneme süresi {date} tarihinde bitiyor.",
       "pastDue": "Son ödeme alınamadı. Planı korumak için Faturalandırmayı yönet bölümünden kartınızı güncelleyin.",
+      "pastDueGrace": "Son ödeme alınamadı. Planı korumak için {date} tarihinden önce Faturalandırmayı yönet bölümünden kartınızı güncelleyin.",
+      "pastDueLapsed": "Ödeme alınamadığı için ücretsiz planın sınırları geçerli. Kontrol geçmişiniz korunuyor: Faturalandırmayı yönet bölümünden kartınızı güncelleyin, ödeme alınınca plan geri gelir.",
       "none": "Etkin plan yok.",
       "noneHelp": "Bu organizasyonun etkin bir planı yok. İzlemeye devam etmek için bir plan seçin.",
       "change": "Planı değiştir",

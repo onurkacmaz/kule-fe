@@ -221,6 +221,13 @@
       "message": "Verify your email address to make sure alerts reach you. We sent a link to {email}.",
       "resend": "Resend link"
     },
+    "paymentBanner": {
+      "grace": "The last payment for {plan} failed. Update your payment method before {date}, or the organization moves to the free plan's limits.",
+      "graceUndated": "The last payment for {plan} failed. Update your payment method to keep the plan.",
+      "lapsed": "The payment for {plan} failed, so the free plan's limits apply and some monitors are paused. Your check history is kept until the subscription ends.",
+      "member": "Ask an admin of the organization to update the payment method.",
+      "action": "Update payment method"
+    },
     "mobileMenu": "Open navigation"
   },
   "monitors": {
@@ -1158,6 +1165,8 @@
       "ends": "Ends on {date}. You keep the plan until then.",
       "trialEnds": "The trial ends on {date}.",
       "pastDue": "The last payment failed. Update your card in Manage billing to keep the plan.",
+      "pastDueGrace": "The last payment failed. Update your card in Manage billing before {date} to keep the plan.",
+      "pastDueLapsed": "The payment failed, so the free plan's limits apply. Your check history is kept: update your card in Manage billing and the plan comes back once the payment goes through.",
       "none": "No active plan.",
       "noneHelp": "This organization has no active plan. Choose one to keep monitoring.",
       "change": "Change plan",
