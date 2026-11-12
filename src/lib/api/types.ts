@@ -151,6 +151,12 @@ export interface Subscription {
   on_grace_period: boolean;
   /** Not billed through a payment provider: a free plan, or a plan granted by hand. */
   is_local: boolean;
+  /** When a renewal payment failed; null unless past due. */
+  past_due_at?: string | null;
+  /** Past due, but the plan stays in effect while the payment is retried. */
+  on_payment_grace_period?: boolean;
+  /** When the plan stops if the payment still fails. */
+  payment_grace_ends_at?: string | null;
 }
 
 export interface UsageEntry {

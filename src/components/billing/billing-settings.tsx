@@ -18,6 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Subscription, UsageEntry } from "@/lib/api/types";
+import { paymentIssue } from "@/lib/payment-status";
 import { keys, useMonitoringUsage, useSubscription, useUsage } from "@/lib/queries";
 import { toastError } from "@/lib/toast-error";
 import { cn } from "@/lib/utils";
@@ -95,8 +96,15 @@ function PlanCard() {
   else if (ending) note = t("plan.ends", { date: date(ending) });
   else if (current.is_trialing && current.trial_ends_at)
     note = t("plan.trialEnds", { date: date(current.trial_ends_at) });
-  else if (current.status === "past_due") note = t("plan.pastDue");
-  else if (current.starts_at) note = t("plan.since", { date: date(current.starts_at) });
+  else if (current.status === "past_due") {
+    const issue = paymentIssue(current);
+    note =
+      issue?.kind === "lapsed"
+        ? t("plan.pastDueLapsed")
+        : issue?.endsAt
+          ? t("plan.pastDueGrace", { date: date(issue.endsAt) })
+          : t("plan.pastDue");
+  } else if (current.starts_at) note = t("plan.since", { date: date(current.starts_at) });
 
   return (
     <SettingsCard
