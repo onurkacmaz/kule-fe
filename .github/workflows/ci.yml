@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -50,7 +51,8 @@ jobs:
   publish:
     name: Build and push the image
     needs: check
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.repository == 'onurkacmaz/kule-fe'
+    # Also on a manual run from any branch, to produce an image without deploying anything.
+    if: github.repository == 'onurkacmaz/kule-fe' && (github.event_name == 'workflow_dispatch' || (github.ref == 'refs/heads/main' && github.event_name == 'push'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -77,8 +79,9 @@ jobs:
           context: .
           platforms: linux/arm64
           push: true
+          # :latest only from main, so a branch build never replaces what compose falls back to.
           tags: |
-            ghcr.io/onurkacmaz/kule-web:latest
+            ${{ github.ref == 'refs/heads/main' && 'ghcr.io/onurkacmaz/kule-web:latest' || '' }}
             ghcr.io/onurkacmaz/kule-web:${{ github.sha }}
           # Read at build time by Next.js; set them as repository variables.
           build-args: |
@@ -93,7 +96,8 @@ jobs:
   deploy-vps:
     name: Deploy to the Hetzner VPS
     needs: publish
-    if: vars.DEPLOY_TARGET == 'vps'
+    # Never from a branch: a manual branch run only builds an image.
+    if: vars.DEPLOY_TARGET == 'vps' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
