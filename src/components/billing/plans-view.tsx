@@ -25,6 +25,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Envelope, Plan } from "@/lib/api/types";
+import { paidPlanChange, type PaidPlanChange } from "@/lib/plan-change";
 import { planRequestHref } from "@/lib/plan-request";
 import { keys, useMonitoringUsage, usePlans, useSubscription } from "@/lib/queries";
 import { toastError } from "@/lib/toast-error";
@@ -59,6 +60,8 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
   const currentPlan = subscription.data?.plan ?? null;
   const [interval, setBillingInterval] = useState<Interval>(currentPlan?.interval === "yearly" ? "yearly" : "monthly");
   const [downgrade, setDowngrade] = useState<Plan | null>(null);
+  /** A paid plan the current paid subscription moves to: the card on file is charged without a checkout page. */
+  const [paidChange, setPaidChange] = useState<{ plan: Plan; kind: Exclude<PaidPlanChange, null> } | null>(null);
   const [paddleReady, setPaddleReady] = useState(false);
 
   const preparePaddle = () => {
@@ -143,6 +146,14 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
       setDowngrade(plan);
       return;
     }
+
+    // Paying for the new plan goes straight to the card on file: ask first.
+    const kind = paidPlanChange(subscription.data, plan);
+    if (kind) {
+      setPaidChange({ plan, kind });
+      return;
+    }
+
     subscribe.mutate(plan);
   };
 
@@ -268,11 +279,34 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
           // A plan granted by hand has no paid period to run out: it switches at once.
           downgrade && downgrade.price === 0 && (currentPlan?.price ?? 0) > 0 && !subscription.data?.is_local
             ? t("plans.downgradeScheduled")
-            : t("plans.downgradeDescription")
+            : downgrade && paidPlanChange(subscription.data, downgrade) === "charge"
+              ? `${t("plans.downgradeDescription")} ${t("plans.changeChargeNote")}`
+              : t("plans.downgradeDescription")
         }
         confirmLabel={t("plans.downgradeConfirm")}
         onConfirm={async () => {
           if (downgrade) await subscribe.mutateAsync(downgrade);
+        }}
+      />
+
+      <ConfirmDialog
+        open={paidChange !== null}
+        onOpenChange={(open) => !open && setPaidChange(null)}
+        title={t("plans.changeTitle", { plan: paidChange ? displayName(paidChange.plan) : "" })}
+        description={
+          paidChange
+            ? t(paidChange.kind === "trial" ? "plans.changeTrialDescription" : "plans.changeChargeDescription", {
+                plan: displayName(paidChange.plan),
+                price: `${formatPlanPrice(paidChange.plan, locale)} ${
+                  paidChange.plan.interval === "lifetime" ? "" : t(`per.${paidChange.plan.interval}`)
+                }`.trim(),
+              })
+            : undefined
+        }
+        confirmVariant="default"
+        confirmLabel={paidChange?.kind === "charge" ? t("plans.changeChargeConfirm") : t("plans.downgradeConfirm")}
+        onConfirm={async () => {
+          if (paidChange) await subscribe.mutateAsync(paidChange.plan);
         }}
       />
     </>
