@@ -109,10 +109,14 @@ jobs:
           ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" 'bash -s' <<'REMOTE'
           set -euo pipefail
           cd /opt/kule
-          export KULE_WEB_IMAGE=ghcr.io/onurkacmaz/kule-web:${{ github.sha }}
-          docker compose -f compose.prod.yaml pull web
-          # --wait: fails the job if the new container never turns healthy.
-          docker compose -f compose.prod.yaml up -d --wait web
+          dc() { docker compose -f compose.prod.yaml "$@"; }
+          pin() { { grep -v "^$1=" .env || true; echo "$1=$2"; } > .env.new && cat .env.new > .env && rm .env.new; }
+          new_web=ghcr.io/onurkacmaz/kule-web:${{ github.sha }}
+
+          KULE_WEB_IMAGE=$new_web dc pull web
+          pin KULE_WEB_IMAGE "$new_web"
+          # --no-deps: only the frontend is touched. --wait: fails the job if it never turns healthy.
+          dc up -d --wait --no-deps web
           REMOTE
 
   # Laravel Cloud, until the cutover.
