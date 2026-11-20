@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 /**
- * Asks before a destructive action. The dialog stays open while the action
+ * Asks before a destructive or billable action. The dialog stays open while the action
  * runs and closes once it succeeds.
  */
 export function ConfirmDialog({
@@ -26,6 +26,7 @@ export function ConfirmDialog({
   confirmLabel,
   onConfirm,
   confirmDisabled = false,
+  confirmVariant = "destructive",
   children,
 }: {
   open: boolean;
@@ -36,6 +37,8 @@ export function ConfirmDialog({
   onConfirm: () => Promise<unknown>;
   /** Keeps the confirm button off, e.g. until the user types the name of what they delete. */
   confirmDisabled?: boolean;
+  /** "default" for an action that is not destructive, such as paying for a plan. */
+  confirmVariant?: "destructive" | "default";
   children?: React.ReactNode;
 }) {
   const t = useTranslations("common.actions");
@@ -52,7 +55,7 @@ export function ConfirmDialog({
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t("cancel")}</AlertDialogCancel>
           <Button
-            variant="destructive"
+            variant={confirmVariant}
             disabled={pending || confirmDisabled}
             onClick={async () => {
               setPending(true);

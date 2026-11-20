@@ -131,6 +131,16 @@ export interface Plan {
   created_at: string;
 }
 
+/** What moving the paid subscription to another paid plan charges at once (POST /subscriptions/preview). */
+export interface PlanChangePreview {
+  /** False while trialing, or when the difference goes on the next invoice. */
+  charged_now: boolean;
+  /** Minor units, taxes included and the unused time credited; null when the provider cannot tell. */
+  amount_due: number | null;
+  /** Lowercase ISO code; null when the provider cannot tell. */
+  currency: string | null;
+}
+
 export interface Subscription {
   id: Id;
   organization_id: Id;

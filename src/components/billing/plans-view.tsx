@@ -24,9 +24,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
-import type { Envelope, Plan } from "@/lib/api/types";
+import type { Envelope, Plan, PlanChangePreview } from "@/lib/api/types";
+import { paidPlanChange, type PaidPlanChange } from "@/lib/plan-change";
 import { planRequestHref } from "@/lib/plan-request";
-import { keys, useMonitoringUsage, usePlans, useSubscription } from "@/lib/queries";
+import { keys, useMonitoringUsage, usePlanChangePreview, usePlans, useSubscription } from "@/lib/queries";
 import { toastError } from "@/lib/toast-error";
 import { isTransactionId, type PaddleEnvironment } from "@/lib/paddle";
 import { checkoutSuccessUrl, initializePaddle, onPaddleEvent, PADDLE_JS_URL } from "@/lib/paddle-js";
@@ -59,6 +60,8 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
   const currentPlan = subscription.data?.plan ?? null;
   const [interval, setBillingInterval] = useState<Interval>(currentPlan?.interval === "yearly" ? "yearly" : "monthly");
   const [downgrade, setDowngrade] = useState<Plan | null>(null);
+  /** A paid plan the current paid subscription moves to: the card on file is charged without a checkout page. */
+  const [paidChange, setPaidChange] = useState<{ plan: Plan; kind: Exclude<PaidPlanChange, null> } | null>(null);
   const [paddleReady, setPaddleReady] = useState(false);
 
   const preparePaddle = () => {
@@ -89,6 +92,18 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
   const shown = plansForInterval(all, interval);
   const displayName = (plan: Plan) => monthlyCounterpart(all, plan)?.name ?? plan.name;
   const savings = yearlySavings(all);
+
+  // The paid plan a confirmation is open for, when choosing it bills the card on file at once.
+  const chargedPlan =
+    paidChange?.plan ?? (downgrade && paidPlanChange(subscription.data, downgrade) === "charge" ? downgrade : null);
+  const preview = usePlanChangePreview(chargedPlan?.id ?? null);
+  const charge = chargedPlan ? (
+    <PlanChangeCharge
+      preview={preview.data}
+      loading={preview.isFetching}
+      trialing={subscription.data?.status === "trialing"}
+    />
+  ) : null;
 
   const subscribe = useMutation({
     mutationFn: (plan: Plan) =>
@@ -143,6 +158,14 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
       setDowngrade(plan);
       return;
     }
+
+    // Paying for the new plan goes straight to the card on file: ask first.
+    const kind = paidPlanChange(subscription.data, plan);
+    if (kind) {
+      setPaidChange({ plan, kind });
+      return;
+    }
+
     subscribe.mutate(plan);
   };
 
@@ -268,13 +291,96 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
           // A plan granted by hand has no paid period to run out: it switches at once.
           downgrade && downgrade.price === 0 && (currentPlan?.price ?? 0) > 0 && !subscription.data?.is_local
             ? t("plans.downgradeScheduled")
-            : t("plans.downgradeDescription")
+            : downgrade && paidPlanChange(subscription.data, downgrade) === "charge"
+              ? `${t("plans.downgradeDescription")} ${t("plans.changeChargeNote")}`
+              : t("plans.downgradeDescription")
         }
         confirmLabel={t("plans.downgradeConfirm")}
+        confirmDisabled={chargedPlan !== null && preview.isFetching}
         onConfirm={async () => {
           if (downgrade) await subscribe.mutateAsync(downgrade);
         }}
-      />
+      >
+        {downgrade ? charge : null}
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={paidChange !== null}
+        onOpenChange={(open) => !open && setPaidChange(null)}
+        title={t("plans.changeTitle", { plan: paidChange ? displayName(paidChange.plan) : "" })}
+        description={
+          paidChange
+            ? t(paidChange.kind === "trial" ? "plans.changeTrialDescription" : "plans.changeChargeDescription", {
+                plan: displayName(paidChange.plan),
+                price: `${formatPlanPrice(paidChange.plan, locale)} ${
+                  paidChange.plan.interval === "lifetime" ? "" : t(`per.${paidChange.plan.interval}`)
+                }`.trim(),
+              })
+            : undefined
+        }
+        confirmVariant="default"
+        confirmDisabled={preview.isFetching}
+        confirmLabel={paidChange?.kind === "charge" ? t("plans.changeChargeConfirm") : t("plans.downgradeConfirm")}
+        onConfirm={async () => {
+          if (paidChange) await subscribe.mutateAsync(paidChange.plan);
+        }}
+      >
+        {paidChange ? charge : null}
+      </ConfirmDialog>
     </>
+  );
+}
+
+/**
+ * The amount the payment provider charges at once for the change. Nothing is
+ * shown when it cannot tell: the dialog's description still says the card on
+ * file is billed.
+ */
+function PlanChangeCharge({
+  preview,
+  loading,
+  trialing,
+}: {
+  preview: PlanChangePreview | null | undefined;
+  loading: boolean;
+  trialing: boolean;
+}) {
+  const t = useTranslations("billing.plans");
+  const locale = useLocale();
+
+  if (loading) {
+    return <Skeleton className="h-14 rounded-lg" aria-label={t("chargeLoading")} />;
+  }
+
+  if (!preview) {
+    return null;
+  }
+
+  if (!preview.charged_now) {
+    return (
+      <p className="rounded-lg border bg-muted/40 p-3 text-sm">
+        {trialing ? t("chargeNoneTrial") : t("chargeNoneNextInvoice")}
+      </p>
+    );
+  }
+
+  if (preview.amount_due === null || !preview.currency) {
+    return null;
+  }
+
+  if (preview.amount_due === 0) {
+    return <p className="rounded-lg border bg-muted/40 p-3 text-sm">{t("chargeCovered")}</p>;
+  }
+
+  return (
+    <div className="grid gap-1 rounded-lg border bg-muted/40 p-3">
+      <p className="flex items-baseline justify-between gap-3 text-sm">
+        <span>{t("chargeNow")}</span>
+        <span className="text-lg font-semibold tabular-nums">
+          {formatPlanPrice({ price: preview.amount_due, currency: preview.currency.toUpperCase() }, locale)}
+        </span>
+      </p>
+      <p className="text-xs text-muted-foreground">{t("chargeNowNote")}</p>
+    </div>
   );
 }
