@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -46,11 +47,94 @@ jobs:
       - name: Build
         run: npm run build
 
-  deploy:
+  # Image build: runs on every push to main once the checks passed, whichever host serves production.
+  publish:
+    name: Build and push the image
+    needs: check
+    # Also on a manual run from any branch, to produce an image without deploying anything.
+    if: github.repository == 'onurkacmaz/kule-fe' && (github.event_name == 'workflow_dispatch' || (github.ref == 'refs/heads/main' && github.event_name == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # The VPS is arm64 (Hetzner CAX); the runner is amd64, so build under QEMU.
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/arm64
+          push: true
+          # :latest only from main, so a branch build never replaces what compose falls back to.
+          tags: |
+            ${{ github.ref == 'refs/heads/main' && 'ghcr.io/onurkacmaz/kule-web:latest' || '' }}
+            ghcr.io/onurkacmaz/kule-web:${{ github.sha }}
+          # Read at build time by Next.js; set them as repository variables.
+          build-args: |
+            NEXT_PUBLIC_APP_NAME=${{ vars.NEXT_PUBLIC_APP_NAME }}
+            NEXT_PUBLIC_LEGAL_COMPANY=${{ vars.NEXT_PUBLIC_LEGAL_COMPANY }}
+            NEXT_PUBLIC_LEGAL_ADDRESS=${{ vars.NEXT_PUBLIC_LEGAL_ADDRESS }}
+            NEXT_PUBLIC_CONTACT_EMAIL=${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Hetzner VPS. Switched on with the repository variable DEPLOY_TARGET=vps (the cutover).
+  deploy-vps:
+    name: Deploy to the Hetzner VPS
+    needs: publish
+    # Never from a branch: a manual branch run only builds an image.
+    if: vars.DEPLOY_TARGET == 'vps' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Pull and restart the frontend
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          cd /opt/kule
+          dc() { docker compose -f compose.prod.yaml "$@"; }
+          pin() { { grep -v "^$1=" .env || true; echo "$1=$2"; } > .env.new && cat .env.new > .env && rm .env.new; }
+          new_web=ghcr.io/onurkacmaz/kule-web:${{ github.sha }}
+
+          KULE_WEB_IMAGE=$new_web dc pull web
+          pin KULE_WEB_IMAGE "$new_web"
+          # --no-deps: only the frontend is touched. --wait: fails the job if it never turns healthy.
+          dc up -d --wait --no-deps web
+          REMOTE
+
+  # Laravel Cloud, until the cutover.
+  deploy-cloud:
     name: Deploy to Laravel Cloud
     needs: check
     # Deploy main once every check passed. Forks have no deploy hook.
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.repository == 'onurkacmaz/kule-fe'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.repository == 'onurkacmaz/kule-fe' && vars.DEPLOY_TARGET != 'vps'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
