@@ -28,6 +28,7 @@ import type {
   Plan,
   Role,
   StatusPage,
+  PlanChangePreview,
   Subscription,
   Uptime,
   Usage,
@@ -55,6 +56,7 @@ export const keys = {
   usage: (org: string) => ["org", org, "usage"] as const,
   monitoringUsage: (org: string) => ["org", org, "usage", "monitoring"] as const,
   subscription: (org: string) => ["org", org, "subscription"] as const,
+  planChangePreview: (org: string, planId: string) => ["org", org, "subscription", "preview", planId] as const,
   organization: (org: string) => ["org", org, "organization"] as const,
   settings: (org: string) => ["org", org, "settings"] as const,
   roles: (org: string) => ["org", org, "roles"] as const,
@@ -245,6 +247,29 @@ export function useSubscription() {
           throw error;
         }),
     staleTime: 60_000,
+  });
+}
+
+/**
+ * What switching the paid subscription to the plan would charge at once, or
+ * null when the plan goes through checkout or the provider cannot tell.
+ * Always fetched fresh: the amount changes as the billing period runs.
+ */
+export function usePlanChangePreview(planId: string | null) {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.planChangePreview(org, planId ?? ""),
+    queryFn: ({ signal }) =>
+      api<Envelope<PlanChangePreview | null>>("/subscriptions/preview", {
+        method: "POST",
+        body: { plan_id: planId },
+        signal,
+      }).then((result) => result.data),
+    enabled: planId !== null,
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
   });
 }
 
