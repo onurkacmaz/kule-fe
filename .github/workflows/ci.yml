@@ -53,18 +53,15 @@ jobs:
     needs: check
     # Also on a manual run from any branch, to produce an image without deploying anything.
     if: github.repository == 'onurkacmaz/kule-fe' && (github.event_name == 'workflow_dispatch' || (github.ref == 'refs/heads/main' && github.event_name == 'push'))
-    runs-on: ubuntu-latest
+    # The VPS is arm64 (Hetzner CAX): build on an arm64 runner. Under QEMU on an amd64 runner the
+    # build took ~7 minutes and Next.js's page generation could die with SIGILL (illegal instruction).
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     permissions:
       contents: read
       packages: write
     steps:
       - uses: actions/checkout@v4
-
-      # The VPS is arm64 (Hetzner CAX); the runner is amd64, so build under QEMU.
-      - uses: docker/setup-qemu-action@v3
-        with:
-          platforms: arm64
 
       - uses: docker/setup-buildx-action@v3
 
