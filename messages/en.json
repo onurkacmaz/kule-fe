@@ -1625,6 +1625,17 @@
       "deleteTitle": "Delete {name}?",
       "deleteDescription": "Escalation steps that notify this schedule no longer reach anyone through it."
     },
+    "calendar": {
+      "subscribe": "Subscribe in calendar",
+      "help": "Paste this link into Google Calendar, Apple Calendar or Outlook.",
+      "open": "Open in calendar",
+      "copy": "Copy subscription link",
+      "reset": "Reset link",
+      "resetTitle": "Reset this calendar link?",
+      "resetDescription": "Resetting breaks existing subscriptions.",
+      "resetConfirm": "Reset subscription link",
+      "created": "Calendar subscription link is ready."
+    },
     "overrides": {
       "create": "Add override",
       "title": "Override for {name}",

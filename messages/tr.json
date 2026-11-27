@@ -1625,6 +1625,17 @@
       "deleteTitle": "{name} silinsin mi?",
       "deleteDescription": "Bu takvime bildirim gönderen eskalasyon adımları artık kimseye ulaşmaz."
     },
+    "calendar": {
+      "subscribe": "Takvime abone ol",
+      "help": "Bu bağlantıyı Google Calendar, Apple Calendar veya Outlook'a yapıştırın.",
+      "open": "Takvim uygulamasında aç",
+      "copy": "Abonelik bağlantısını kopyala",
+      "reset": "Bağlantıyı sıfırla",
+      "resetTitle": "Takvim bağlantısı sıfırlansın mı?",
+      "resetDescription": "Sıfırlamak mevcut abonelikleri bozar.",
+      "resetConfirm": "Abonelik bağlantısını sıfırla",
+      "created": "Takvim abonelik bağlantısı hazır."
+    },
     "overrides": {
       "create": "Nöbet devri ekle",
       "title": "{name} için nöbet devri",
