@@ -30,8 +30,16 @@ function renderComponent() {
 }
 
 describe("CalendarSubscription", () => {
+  let existingUrl: string | null;
+
   beforeEach(() => {
-    vi.mocked(api).mockReset().mockResolvedValue({ data: { url } });
+    existingUrl = null;
+    // GET reads the link already handed out; POST creates or rotates it.
+    vi.mocked(api)
+      .mockReset()
+      .mockImplementation(async (_path, options) => ({
+        data: { url: options?.method === "POST" ? url : existingUrl },
+      }));
     Object.defineProperty(navigator, "clipboard", { value: { writeText: vi.fn() }, configurable: true });
   });
 
@@ -39,7 +47,7 @@ describe("CalendarSubscription", () => {
     const user = userEvent.setup();
     renderComponent();
 
-    await user.click(screen.getByRole("button", { name: "Subscribe in calendar" }));
+    await user.click(await screen.findByRole("button", { name: "Subscribe in calendar" }));
 
     await waitFor(() =>
       expect(api).toHaveBeenCalledWith("/on-call-schedules/schedule-1/ical-token", { method: "POST" }),
@@ -52,11 +60,21 @@ describe("CalendarSubscription", () => {
     expect(screen.getByRole("button", { name: "Copy subscription link" })).toBeInTheDocument();
   });
 
-  it("asks for confirmation before rotating the link", async () => {
-    const user = userEvent.setup();
+  it("shows the existing link on load without creating a new one", async () => {
+    existingUrl = url;
     renderComponent();
 
-    await user.click(screen.getByRole("button", { name: "Subscribe in calendar" }));
+    expect(await screen.findByText(url)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Subscribe in calendar" })).not.toBeInTheDocument();
+    expect(api).toHaveBeenCalledTimes(1);
+    expect(api).not.toHaveBeenCalledWith(expect.anything(), { method: "POST" });
+  });
+
+  it("asks for confirmation before rotating the link", async () => {
+    const user = userEvent.setup();
+    existingUrl = url;
+    renderComponent();
+
     await screen.findByText(url);
     vi.mocked(api).mockClear();
 

@@ -181,7 +181,10 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
                         className="hidden max-w-xs truncate pr-4 text-muted-foreground md:table-cell"
                         title={check.error ?? undefined}
                       >
-                        {check.response || check.has_screenshot || monitor.data?.type === "browser" ? (
+                        {check.response ||
+                        check.has_screenshot ||
+                        (check.steps && check.steps.length > 0) ||
+                        monitor.data?.type === "browser" ? (
                           <button
                             type="button"
                             onClick={() => setInspected(check)}
@@ -231,6 +234,23 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
 
                 {monitor.data?.type === "browser" ? <BrowserStepList monitor={monitor.data} check={inspected} /> : null}
 
+                {inspected.steps && inspected.steps.length > 0 ? (
+                  <section className="grid gap-2">
+                    <h3 className="text-sm font-medium">{t("detail.steps")}</h3>
+                    <ol className="divide-y rounded-lg border">
+                      {inspected.steps.map((step, index) => (
+                        <li key={index} className="grid gap-1 px-3 py-2 sm:grid-cols-[1fr_auto] sm:items-center">
+                          <span className="min-w-0 truncate text-sm">{step.name}</span>
+                          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                            <span>{step.ok ? t("detail.stepPassed") : t("detail.stepFailed")}</span>
+                            <span className="font-mono">{step.status_code ?? t("detail.none")}</span>
+                            <span className="tabular-nums">{formatMs(step.response_time_ms, locale)}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                ) : null}
                 {inspected.response ? (
                   <>
                     <section className="grid gap-2">

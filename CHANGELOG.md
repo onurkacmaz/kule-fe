@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- Web push / PWA alerts: the app is installable (a manifest with home screen icons, opening standalone on the dashboard) and a hand written service worker shows push notifications, caching nothing, since alerts are live data. The notification settings gain "Alerts on this device": turning it on asks for permission, subscribes the browser, and every phone and laptop is switched separately. Outage and escalation notifications carry an Acknowledge action that takes the incident without signing in. iOS only delivers push to an app installed on the home screen, so the settings ask for that first there. The push channel type sits among the other notification channels, with the same "Send test" action.

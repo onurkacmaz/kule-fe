@@ -3,6 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 
 import { CopyField } from "@/components/copy-button";
+import { InboundSetupSteps } from "@/components/monitors/inbound-setup-steps";
 import { RelativeTime } from "@/components/relative-time";
 import { useDuration, useInterval } from "@/hooks/use-duration";
 import type { ExpirationInfo, Monitor } from "@/lib/api/types";
@@ -39,6 +40,7 @@ function Row({ label, children }: { label: React.ReactNode; children: React.Reac
 
 export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
   const t = useTranslations("monitors.detail");
+  const tf = useTranslations("monitors.form");
   const ts = useTranslations("monitors.form.steps");
   const interval = useInterval();
   const duration = useDuration();
@@ -66,6 +68,41 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
         <Row label={t("timeout")}>{duration(monitor.timeout_seconds)}</Row>
         <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
       </dl>
+    );
+  }
+
+  if (monitor.type === "inbound" && monitor.inbound) {
+    return (
+      <div className="grid gap-6">
+        <div className="grid gap-3 rounded-xl border p-4">
+          <p className="text-sm font-medium">{t("inbound.url")}</p>
+          <CopyField value={monitor.inbound.url} />
+          <p className="text-sm text-muted-foreground">{t("inbound.urlHelp")}</p>
+          <InboundSetupSteps provider={monitor.inbound.provider} />
+        </div>
+        <dl className="divide-y">
+          <Row label={t("inbound.provider")}>
+            {tf(
+              `providerOptions.${
+                ["sentry", "grafana", "datadog", "generic"].includes(monitor.inbound.provider)
+                  ? monitor.inbound.provider
+                  : "generic"
+              }`,
+            )}
+          </Row>
+          <Row label={t("inbound.secret")}>
+            {monitor.inbound.secret_set ? t("inbound.secretSet") : t("inbound.secretNotSet")}
+          </Row>
+          <Row label={t("allowedIps")}>
+            {monitor.inbound.allowed_ips.length > 0 ? (
+              <span className="font-mono text-xs">{monitor.inbound.allowed_ips.join(", ")}</span>
+            ) : (
+              t("anyIp")
+            )}
+          </Row>
+          <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+        </dl>
+      </div>
     );
   }
 
@@ -116,6 +153,35 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
             </Row>
           ) : null}
           <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+        </dl>
+      </div>
+    );
+  }
+
+  if (monitor.type === "api_flow") {
+    return (
+      <div className="grid gap-6">
+        <ol className="divide-y rounded-lg border">
+          {(monitor.steps ?? []).map((step, index) => (
+            <li key={index} className="grid gap-2 p-4">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                <span className="font-medium">{step.name || t("flowSteps")}</span>
+                <span className="font-mono text-xs text-muted-foreground">{step.method}</span>
+                <span className="text-muted-foreground">
+                  {step.expected_status ? `HTTP ${step.expected_status}` : t("anySuccess")}
+                </span>
+              </div>
+              <code className="text-xs break-all text-muted-foreground">{step.url}</code>
+            </li>
+          ))}
+        </ol>
+        <dl className="divide-y">
+          <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>
+          <Row label={t("timeout")}>{duration(monitor.timeout_seconds)}</Row>
+          <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+          <Row label={t("degradedThreshold")}>
+            {monitor.degraded_threshold_ms ? t("slowerThan", { ms: monitor.degraded_threshold_ms }) : t("expiryOff")}
+          </Row>
         </dl>
       </div>
     );

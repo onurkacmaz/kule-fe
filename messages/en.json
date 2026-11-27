@@ -244,6 +244,7 @@
     },
     "type": {
       "http": "HTTP",
+      "api_flow": "API flow",
       "heartbeat": "Heartbeat",
       "tcp": "TCP",
       "dns": "DNS",
@@ -251,7 +252,8 @@
       "smtp": "SMTP",
       "udp": "UDP",
       "grpc": "gRPC",
-      "browser": "Browser"
+      "browser": "Browser",
+      "inbound": "Incoming alerts"
     },
     "interval": {
       "seconds": "every {count, plural, one {second} other {# seconds}}",
@@ -318,6 +320,7 @@
       "allowedIps": "Allowed IPs",
       "anyIp": "Any address",
       "lastPing": "Last ping",
+      "lastCheck": "Last alert",
       "noChecks": "No checks yet. The first check runs within a minute.",
       "failedOnly": "Failed only",
       "checkColumns": {
@@ -342,6 +345,12 @@
       "responseBody": "Body",
       "emptyBody": "(empty)",
       "responseBodyHelp": "The first 4 KB, kept for failed checks only.",
+      "steps": "Steps",
+      "stepResult": "{name}: {status}, {time}",
+      "stepPassed": "Passed",
+      "stepFailed": "Failed",
+      "flowSteps": "API flow steps",
+      "stepCount": "{count, plural, one {# API flow step} other {# API flow steps}}",
       "host": "Host",
       "port": "Port",
       "recordType": "Record type",
@@ -383,7 +392,38 @@
       },
       "screenshotTitle": "Screenshot of the failed check",
       "screenshotAlt": "Screenshot of the failed check",
-      "stepsTitle": "Steps of this check"
+      "stepsTitle": "Steps of this check",
+      "inbound": {
+        "url": "Incoming alert URL",
+        "urlHelp": "Paste this URL as the webhook target. The token in it is the credential.",
+        "provider": "Provider",
+        "secret": "Webhook secret",
+        "secretSet": "Secret saved",
+        "secretNotSet": "No secret set",
+        "stepsTitle": "Set up {provider}",
+        "steps": {
+          "sentry": {
+            "1": "In Sentry, open Settings, then Developer Settings, then Internal Integrations, and create one.",
+            "2": "Add an alert action that posts to this URL and uses the integration client secret as its signing secret.",
+            "3": "Send issue and metric alerts to the action. A firing alert opens an incident and a resolved one clears it."
+          },
+          "grafana": {
+            "1": "In Grafana, open Alerting, then Notification configuration, then Contact points, and add a Webhook integration.",
+            "2": "Paste this URL as the webhook URL. In Optional settings, use the basic authentication password or the Authorization header credentials for your secret.",
+            "3": "Point a notification policy at the contact point. If a secret is saved, enable HMAC signing with the same secret so signatures match."
+          },
+          "datadog": {
+            "1": "In Datadog, open Integrations, then Webhooks, and add a webhook with this URL.",
+            "2": "Include $ALERT_TITLE, $ALERT_TRANSITION and $ALERT_QUERY in its payload, and send the secret in an X-Kule-Secret header or basic auth.",
+            "3": "Add @webhook-NAME to the monitor message so firing and recovery notices reach Kule."
+          },
+          "generic": {
+            "1": "Send a JSON POST request to this URL whenever your tool fires and recovers.",
+            "2": "Use '{\\\"status\\\":\\\"firing\\\",\\\"title\\\":\\\"...\\\"}' to open an incident and '{\\\"status\\\":\\\"resolved\\\",\\\"title\\\":\\\"...\\\"}' to clear it.",
+            "3": "Include a detail field if you want it on the incident. If a secret is saved, send it as X-Kule-Secret or basic auth password."
+          }
+        }
+      }
     },
     "actions": {
       "pause": "Pause",
@@ -404,6 +444,8 @@
       "typeLabel": "Monitor type",
       "typeHttp": "HTTP request",
       "typeHttpDescription": "Requests a URL and checks the response.",
+      "typeApiFlow": "API flow",
+      "typeApiFlowDescription": "Runs ordered requests and passes values between them.",
       "typeHeartbeat": "Heartbeat",
       "typeHeartbeatDescription": "Waits for your job to call a URL on schedule.",
       "proFeature": "Pro",
@@ -440,6 +482,7 @@
       "created": "Monitor created",
       "saved": "Monitor updated",
       "heartbeatNeedsPro": "Heartbeat monitors are part of the Pro plan.",
+      "multiStepNeedsPro": "Multi-step API checks are part of the Pro plan.",
       "limitReached": "You have used all {limit} monitors in your plan. Upgrade to add more.",
       "validation": {
         "nameRequired": "Enter a name.",
@@ -535,6 +578,82 @@
       "typeUdpDescription": "Sends a datagram and optionally checks the reply bytes.",
       "typeGrpc": "gRPC health",
       "typeGrpcDescription": "Calls the standard health service and checks its status.",
+      "typeInbound": "Incoming alerts",
+      "typeInboundDescription": "Turn alerts posted by other tools into incidents.",
+      "provider": "Provider",
+      "providerHelp": "Choose the tool posting alerts, so the setup steps match it.",
+      "providerOptions": {
+        "sentry": "Sentry",
+        "grafana": "Grafana",
+        "datadog": "Datadog",
+        "generic": "Other tools"
+      },
+      "secret": "Webhook secret",
+      "secretHelp": "Optional. Signed providers verify alerts with this secret. Leave empty to keep the saved one.",
+      "secretSaved": "A secret is saved. Leave empty to keep it.",
+      "apiFlow": {
+        "description": "Steps run in order. Extract a value from one response to use it in a later request.",
+        "validation": "Check the step fields. Each step needs a name and a full public http(s) URL.",
+        "variables": "Available variables:",
+        "stepTitle": "Step {number}",
+        "name": "Step name",
+        "method": "Method",
+        "expectedStatus": "Expected status",
+        "url": "Request URL",
+        "urlHelp": "Use a variable in the path or query. The scheme and host must stay fixed.",
+        "headers": "Headers",
+        "headerName": "Header name",
+        "headerValue": "Header value",
+        "addHeader": "Add header",
+        "removeHeader": "Remove header",
+        "body": "Request body",
+        "bodyHelp": "Optional. Extracted variables can be used here too.",
+        "followRedirects": "Follow redirects",
+        "followRedirectsHelp": "Up to five redirects, each checked for a public address.",
+        "extract": "Extract values",
+        "addExtraction": "Add extraction",
+        "variableName": "Variable name",
+        "extractFrom": "Extract from",
+        "extractionSources": {
+          "json": "JSON value",
+          "header": "Header",
+          "body_regex": "Body regex"
+        },
+        "extractionPaths": {
+          "json": "JSON path",
+          "header": "Header name",
+          "body_regex": "Regular expression"
+        },
+        "removeExtraction": "Remove extraction",
+        "assertions": "Assertions",
+        "addAssertion": "Add assertion",
+        "assertionSource": "Assertion source",
+        "assertionProperty": "Property or path",
+        "assertionComparison": "Comparison",
+        "assertionTarget": "Expected value",
+        "assertionSources": {
+          "body": "Body",
+          "json": "JSON value",
+          "header": "Header",
+          "status": "Status code",
+          "response_time": "Response time (ms)"
+        },
+        "assertionComparisons": {
+          "equals": "equals",
+          "not_equals": "does not equal",
+          "contains": "contains",
+          "not_contains": "does not contain",
+          "matches": "matches regex",
+          "less_than": "is less than",
+          "greater_than": "is greater than",
+          "exists": "exists"
+        },
+        "removeAssertion": "Remove assertion",
+        "addStep": "Add step",
+        "moveUp": "Move {name} up",
+        "moveDown": "Move {name} down",
+        "remove": "Remove {name}"
+      },
       "connectionSecurity": "Connection security",
       "starttlsOff": "Plaintext",
       "starttls": "STARTTLS",
@@ -758,7 +877,14 @@
       "publishAfterResolved": "Can be published once the incident is resolved",
       "publicBadge": "Public",
       "saved": "Postmortem saved.",
-      "published": "Postmortem published."
+      "published": "Postmortem published.",
+      "draftWithAi": "Draft with AI",
+      "drafting": "Drafting…",
+      "draftNote": "AI draft, check the facts",
+      "overwriteTitle": "Replace the postmortem?",
+      "overwriteConfirm": "Replace the current postmortem with an AI draft?",
+      "rateLimited": "You have reached the daily draft limit.",
+      "draftFailed": "Could not generate a draft. Try again."
     }
   },
   "statusPages": {
@@ -1553,6 +1679,11 @@
         "name": "Voice call (Twilio)",
         "namePlaceholder": "On-call phones",
         "help": "Outages and escalations call these numbers through your own Twilio account and are read out; warnings and recoveries do not call. The From number must be a Twilio phone number. Calls are billed by Twilio."
+      },
+      "push": {
+        "name": "Web push",
+        "namePlaceholder": "Phones and laptops",
+        "help": "Native notifications on the phones and browsers that turned them on. Install the app, then switch alerts on per device."
       }
     },
     "fields": {
@@ -1661,6 +1792,17 @@
       "title": "Delete {name}?",
       "description": "Alerts stop being sent to it. Monitors that only used this channel fall back to the default channels.",
       "done": "{name} deleted."
+    },
+    "device": {
+      "title": "Alerts on this device",
+      "description": "Push turns the app's alerts into native notifications. Switch it on separately on every phone and browser you use.",
+      "toggle": "Notifications from Kule",
+      "toggleHelp": "This browser receives outage, recovery and escalation alerts as native notifications.",
+      "needsInstall": "Add the app to your home screen first: iOS delivers notifications only to the installed app.",
+      "denied": "Notifications are blocked for this site in this browser. Allow them in the site settings, then switch this on again.",
+      "unsupported": "This browser cannot receive push notifications.",
+      "turnedOn": "This device now receives alerts.",
+      "turnedOff": "This device no longer receives alerts."
     }
   },
   "onCall": {
