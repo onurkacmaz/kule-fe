@@ -200,6 +200,7 @@ export interface MonitoringUsage {
   available_types?: MonitorType[];
   features: {
     heartbeat_monitors: boolean;
+    multi_step_checks: boolean;
     status_page_branding: boolean;
     status_page_custom_domain: boolean;
     /** PagerDuty, Opsgenie and SMS channels. */
@@ -209,7 +210,7 @@ export interface MonitoringUsage {
   };
 }
 
-export type MonitorType = "http" | "heartbeat" | "tcp" | "dns" | "ping" | "smtp" | "udp" | "grpc";
+export type MonitorType = "http" | "api_flow" | "heartbeat" | "tcp" | "dns" | "ping" | "smtp" | "udp" | "grpc";
 export type MonitorStatus = "pending" | "up" | "degraded" | "down";
 export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "OPTIONS";
 
@@ -223,6 +224,31 @@ export interface ResponseAssertion {
   property?: string | null;
   comparison: AssertionComparison;
   target?: string | null;
+}
+
+export interface ApiFlowExtractionRule {
+  name: string;
+  from: "json" | "header" | "body_regex";
+  path: string;
+}
+
+export interface ApiFlowStepConfig {
+  name: string;
+  method: HttpMethod;
+  url: string;
+  headers: Record<string, string>;
+  body: string | null;
+  expected_status: number | null;
+  extract: ApiFlowExtractionRule[] | null;
+  assertions: ResponseAssertion[];
+  follow_redirects?: boolean;
+}
+
+export interface MonitorStepResult {
+  name: string;
+  status_code: number | null;
+  response_time_ms: number;
+  ok: boolean;
 }
 
 export interface MonitorStats {
@@ -263,10 +289,11 @@ export interface Monitor {
   request_auth?: { type: "basic" | "bearer"; username: string | null } | null;
   follow_redirects?: boolean;
   assertions?: ResponseAssertion[];
+  steps?: ApiFlowStepConfig[];
   timeout_seconds: number;
   interval_seconds: number;
   failure_threshold: number;
-  /** HTTP monitors: responses slower than this make the monitor degraded; null turns it off. */
+  /** HTTP and API flow monitors: total response time above this makes the monitor degraded. */
   degraded_threshold_ms?: number | null;
   tcp?: { host: string; port: number };
   smtp?: { host: string; port: number; security: "none" | "starttls" | "tls" };
@@ -360,6 +387,7 @@ export interface MonitorCheck {
   status: "up" | "down";
   status_code: number | null;
   response_time_ms: number | null;
+  steps?: MonitorStepResult[] | null;
   error: string | null;
   /** What the server answered, for failed checks. */
   response?: { headers: Record<string, string>; body: string | null } | null;

@@ -6,6 +6,7 @@ import {
   ActivityIcon,
   GlobeIcon,
   HeartPulseIcon,
+  ListOrderedIcon,
   MailIcon,
   NetworkIcon,
   RadarIcon,
@@ -23,6 +24,7 @@ import { z } from "zod";
 
 import { useSession } from "@/components/app/session-provider";
 import { Field, FormError } from "@/components/form/field";
+import { type ApiFlowStep, ApiFlowStepsEditor, emptyApiFlowStep } from "@/components/monitors/api-flow-steps";
 import {
   initialRequestOptions,
   type RequestOptions,
@@ -43,7 +45,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
-import type { Envelope, Monitor, MonitorType } from "@/lib/api/types";
+import type { ApiFlowStepConfig, Envelope, Monitor, MonitorType } from "@/lib/api/types";
 import { isIpOrCidr } from "@/lib/ip";
 import { splitList } from "@/lib/lists";
 import {
@@ -71,6 +73,34 @@ const SLO_TARGETS = ["99", "99.5", "99.9", "99.95", "99.99"];
 const DEGRADED_THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000];
 const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
 const DOMAIN_ALERT_DAYS = [14, 30, 60, 90];
+
+function apiFlowStepFromConfig(step: ApiFlowStepConfig): ApiFlowStep {
+  return {
+    name: step.name,
+    method: step.method,
+    url: step.url,
+    headers: step.headers ?? {},
+    body: step.body ?? "",
+    expected_status: step.expected_status === null ? "" : String(step.expected_status),
+    extract: step.extract ?? [],
+    assertions: step.assertions ?? [],
+    follow_redirects: step.follow_redirects ?? false,
+  };
+}
+
+function apiFlowStepToConfig(step: ApiFlowStep): ApiFlowStepConfig {
+  return {
+    name: step.name.trim(),
+    method: step.method,
+    url: step.url.trim(),
+    headers: step.headers,
+    body: step.body === "" ? null : step.body,
+    expected_status: step.expected_status === "" ? null : Number(step.expected_status),
+    extract: step.extract,
+    assertions: step.assertions,
+    follow_redirects: step.follow_redirects,
+  };
+}
 
 function useSecondsLabel() {
   const t = useTranslations("monitors.form");
@@ -165,6 +195,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   const minInterval = usage.data?.min_interval_seconds ?? 300;
   const regions = usage.data?.regions ?? [];
   const heartbeatAllowed = usage.data?.features.heartbeat_monitors ?? false;
+  const multiStepAllowed = usage.data?.features.multi_step_checks ?? false;
   const pingAvailable = usage.data?.ping_available ?? false;
   const availableTypes = usage.data?.available_types;
   const typeAvailable = (value: MonitorType) => !availableTypes || availableTypes.includes(value);
@@ -173,7 +204,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
 
   const schema = z
     .object({
-      type: z.enum(["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"]),
+      type: z.enum(["http", "api_flow", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"]),
       host: z.string().trim(),
       port: z.string().trim(),
       smtp_security: z.enum(SMTP_SECURITIES),
@@ -202,6 +233,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       slo_target: z.string(),
       regions: z.array(z.string()),
       request: z.custom<RequestOptions>(),
+      steps: z.array(z.custom<ApiFlowStep>()).min(1).max(10),
       degraded_threshold_ms: z.number().int().nullable(),
       certificate_alert_days: z.number().int().nullable(),
       domain_alert_days: z.number().int().nullable(),
@@ -224,6 +256,34 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
             context.addIssue({ code: "custom", path: ["expected_status"], message: t("form.validation.statusRange") });
           }
         }
+      }
+      if (values.type === "api_flow") {
+        values.steps.forEach((step, index) => {
+          let valid = false;
+          try {
+            const parsed = new URL(step.url);
+            valid = ["http:", "https:"].includes(parsed.protocol) && parsed.hostname !== "";
+          } catch {
+            valid = false;
+          }
+          if (!valid) {
+            context.addIssue({
+              code: "custom",
+              path: ["steps", index, "url"],
+              message: t("form.validation.urlInvalid"),
+            });
+          }
+          if (step.expected_status !== "") {
+            const status = Number(step.expected_status);
+            if (!Number.isInteger(status) || status < 100 || status > 599) {
+              context.addIssue({
+                code: "custom",
+                path: ["steps", index, "expected_status"],
+                message: t("form.validation.statusRange"),
+              });
+            }
+          }
+        });
       }
       if ((HOST_TYPES as readonly string[]).includes(values.type) && values.host === "") {
         context.addIssue({ code: "custom", path: ["host"], message: t("form.validation.hostRequired") });
@@ -316,6 +376,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       slo_target: monitor?.slo_target ? String(monitor.slo_target) : "none",
       regions: monitor?.regions ?? [],
       request: initialRequestOptions(monitor),
+      steps: monitor?.steps?.map(apiFlowStepFromConfig) ?? [emptyApiFlowStep()],
       degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
       certificate_alert_days: monitor ? (monitor.certificate?.alert_days ?? null) : 14,
       domain_alert_days: monitor?.domain?.alert_days ?? null,
@@ -325,6 +386,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   const type = useWatch({ control: form.control, name: "type" }) as MonitorType;
   const TYPE_TITLES: Record<MonitorType, string> = {
     http: t("form.typeHttp"),
+    api_flow: t("form.typeApiFlow"),
     heartbeat: t("form.typeHeartbeat"),
     tcp: t("form.typeTcp"),
     dns: t("form.typeDns"),
@@ -362,7 +424,13 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         body.regions = values.regions.length === 0 || values.regions.length === regions.length ? null : values.regions;
       }
 
-      if (values.type === "http") {
+      if (values.type === "api_flow") {
+        Object.assign(body, {
+          steps: values.steps.map(apiFlowStepToConfig),
+          timeout_seconds: values.timeout_seconds,
+          degraded_threshold_ms: values.degraded_threshold_ms,
+        });
+      } else if (values.type === "http") {
         Object.assign(body, {
           url: values.url,
           method: values.method,
@@ -471,7 +539,13 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         return;
       }
 
-      setFormError(error.status === 403 ? tc("errors.forbidden") : tc("errors.generic"));
+      setFormError(
+        error.status === 403
+          ? type === "api_flow"
+            ? t("form.multiStepNeedsPro")
+            : tc("errors.forbidden")
+          : tc("errors.generic"),
+      );
     },
   });
 
@@ -523,6 +597,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         icon={ActivityIcon}
                         title={t("form.typeHttp")}
                         description={t("form.typeHttpDescription")}
+                      />
+                      <TypeOption
+                        selected={type === "api_flow"}
+                        disabled={!multiStepAllowed}
+                        onSelect={() => form.setValue("type", "api_flow")}
+                        icon={ListOrderedIcon}
+                        title={t("form.typeApiFlow")}
+                        description={multiStepAllowed ? t("form.typeApiFlowDescription") : t("form.multiStepNeedsPro")}
+                        badge={multiStepAllowed ? undefined : t("form.proFeature")}
                       />
                       <TypeOption
                         selected={type === "heartbeat"}
@@ -622,6 +705,14 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     />
                   </Field>
                 </div>
+
+                {type === "api_flow" ? (
+                  <Controller
+                    control={form.control}
+                    name="steps"
+                    render={({ field }) => <ApiFlowStepsEditor value={field.value} onChange={field.onChange} />}
+                  />
+                ) : null}
 
                 {(HOST_TYPES as readonly string[]).includes(type) ? (
                   <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
@@ -895,7 +986,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   />
                 </Field>
 
-                {type === "http" ? (
+                {type === "http" || type === "api_flow" ? (
                   <Field label={t("form.degradedThreshold")} description={t("form.degradedThresholdHelp")}>
                     <Controller
                       control={form.control}
