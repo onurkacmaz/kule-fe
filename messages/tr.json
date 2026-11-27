@@ -249,7 +249,8 @@
       "ping": "Ping",
       "smtp": "SMTP",
       "udp": "UDP",
-      "grpc": "gRPC"
+      "grpc": "gRPC",
+      "inbound": "Gelen uyarılar"
     },
     "interval": {
       "seconds": "her {count} saniyede",
@@ -316,6 +317,7 @@
       "allowedIps": "İzin verilen IP'ler",
       "anyIp": "Herhangi bir adres",
       "lastPing": "Son sinyal",
+      "lastCheck": "Son uyarı",
       "noChecks": "Henüz kontrol yok. İlk kontrol bir dakika içinde yapılır.",
       "failedOnly": "Yalnızca başarısızlar",
       "checkColumns": {
@@ -378,6 +380,37 @@
           "30d": "30 gün"
         },
         "empty": "Bu dönemde henüz başarılı kontrol yok."
+      },
+      "inbound": {
+        "url": "Gelen uyarı URL’si",
+        "urlHelp": "Bu adresi webhook hedefi olarak yapıştırın. Adresteki token kimlik bilgisidir.",
+        "provider": "Sağlayıcı",
+        "secret": "Webhook sırrı",
+        "secretSet": "Sır kayıtlı",
+        "secretNotSet": "Sır ayarlanmadı",
+        "stepsTitle": "{provider} kurulumu",
+        "steps": {
+          "sentry": {
+            "1": "Sentry’de Ayarlar, ardından Geliştirici Ayarları ve İç Entegrasyonlar bölümünü açıp yeni bir entegrasyon oluşturun.",
+            "2": "Bu adrese gönderi yapan bir uyarı eylemi ekleyin ve entegrasyon istemci sırrını imzalama sırrı olarak kullanın.",
+            "3": "Sorun ve ölçüm uyarılarını bu eyleme gönderin. Tetiklenen uyarı olay açar, çözülen uyarı olayı kapatır."
+          },
+          "grafana": {
+            "1": "Grafana’da Uyarılar, ardından Bildirim yapılandırması ve Bağlantı noktalarını açıp bir Webhook entegrasyonu ekleyin.",
+            "2": "Bu adresi webhook URL’si olarak yapıştırın. İsteğe bağlı ayarlarda sırrınızı temel kimlik doğrulama şifresi veya Authorization başlığı olarak girin.",
+            "3": "Bir bildirim politikasını bu bağlantı noktasına yönlendirin. Sır kayıtlıysa imzaların eşleşmesi için aynı sırla HMAC imzalamayı açın."
+          },
+          "datadog": {
+            "1": "Datadog’da Entegrasyonlar, ardından Webhooklar bölümünü açıp bu adresle bir webhook ekleyin.",
+            "2": "Yükünde $ALERT_TITLE, $ALERT_TRANSITION ve $ALERT_QUERY alanlarını bulundurun; sırrı X-Kule-Secret başlığında veya temel kimlik doğrulamada gönderin.",
+            "3": "Tetiklenme ve kurtarma bildirimlerinin Kule’ye ulaşması için izleme mesajına @webhook-AD ekleyin."
+          },
+          "generic": {
+            "1": "Aracınız tetiklendiğinde ve düzeldiğinde bu adrese JSON POST isteği gönderin.",
+            "2": "Olay açmak için '{\\\"status\\\":\\\"firing\\\",\\\"title\\\":\\\"...\\\"}', kapatmak için '{\\\"status\\\":\\\"resolved\\\",\\\"title\\\":\\\"...\\\"}' gönderin.",
+            "3": "Olayda görünmesini istiyorsanız bir detail alanı ekleyin. Sır kayıtlıysa X-Kule-Secret başlığı veya temel kimlik doğrulama şifresi olarak gönderin."
+          }
+        }
       }
     },
     "actions": {
@@ -522,6 +555,19 @@
       "typeUdpDescription": "Bir datagram gönderir ve isteğe bağlı olarak yanıt baytlarını kontrol eder.",
       "typeGrpc": "gRPC sağlığı",
       "typeGrpcDescription": "Standart sağlık servisini çağırır ve durumunu kontrol eder.",
+      "typeInbound": "Gelen uyarılar",
+      "typeInboundDescription": "Diğer araçların gönderdiği uyarıları olaya dönüştürür.",
+      "provider": "Sağlayıcı",
+      "providerHelp": "Uyarı gönderen aracı seçin, kurulum adımları ona göre gösterilsin.",
+      "providerOptions": {
+        "sentry": "Sentry",
+        "grafana": "Grafana",
+        "datadog": "Datadog",
+        "generic": "Diğer araçlar"
+      },
+      "secret": "Webhook sırrı",
+      "secretHelp": "İsteğe bağlı. İmzalı sağlayıcılar uyarıları bu sırra göre doğrular. Kayıtlı sırrı korumak için boş bırakın.",
+      "secretSaved": "Bir sır kayıtlı. Korumak için boş bırakın.",
       "connectionSecurity": "Bağlantı güvenliği",
       "starttlsOff": "Düz metin",
       "starttls": "STARTTLS",

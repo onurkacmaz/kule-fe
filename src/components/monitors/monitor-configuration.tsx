@@ -3,6 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 
 import { CopyField } from "@/components/copy-button";
+import { InboundSetupSteps } from "@/components/monitors/inbound-setup-steps";
 import { RelativeTime } from "@/components/relative-time";
 import { useDuration, useInterval } from "@/hooks/use-duration";
 import type { ExpirationInfo, Monitor } from "@/lib/api/types";
@@ -39,8 +40,44 @@ function Row({ label, children }: { label: React.ReactNode; children: React.Reac
 
 export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
   const t = useTranslations("monitors.detail");
+  const tf = useTranslations("monitors.form");
   const interval = useInterval();
   const duration = useDuration();
+
+  if (monitor.type === "inbound" && monitor.inbound) {
+    return (
+      <div className="grid gap-6">
+        <div className="grid gap-3 rounded-xl border p-4">
+          <p className="text-sm font-medium">{t("inbound.url")}</p>
+          <CopyField value={monitor.inbound.url} />
+          <p className="text-sm text-muted-foreground">{t("inbound.urlHelp")}</p>
+          <InboundSetupSteps provider={monitor.inbound.provider} />
+        </div>
+        <dl className="divide-y">
+          <Row label={t("inbound.provider")}>
+            {tf(
+              `providerOptions.${
+                ["sentry", "grafana", "datadog", "generic"].includes(monitor.inbound.provider)
+                  ? monitor.inbound.provider
+                  : "generic"
+              }`,
+            )}
+          </Row>
+          <Row label={t("inbound.secret")}>
+            {monitor.inbound.secret_set ? t("inbound.secretSet") : t("inbound.secretNotSet")}
+          </Row>
+          <Row label={t("allowedIps")}>
+            {monitor.inbound.allowed_ips.length > 0 ? (
+              <span className="font-mono text-xs">{monitor.inbound.allowed_ips.join(", ")}</span>
+            ) : (
+              t("anyIp")
+            )}
+          </Row>
+          <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+        </dl>
+      </div>
+    );
+  }
 
   if (monitor.type === "heartbeat" && monitor.heartbeat) {
     const curl = `curl -fsS -m 10 --retry 3 ${monitor.heartbeat.url}`;

@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import en from "../../../messages/en.json";
+import type { Monitor } from "@/lib/api/types";
 import { MonitorForm } from "./monitor-form";
 
 const { apiMock } = vi.hoisted(() => ({ apiMock: vi.fn() }));
@@ -41,7 +42,7 @@ vi.mock("@/lib/queries", () => ({
       min_interval_seconds: 300,
       regions: [],
       ping_available: true,
-      available_types: ["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"],
+      available_types: ["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc", "inbound"],
       features: { heartbeat_monitors: true },
     },
   }),
@@ -50,17 +51,34 @@ vi.mock("@/lib/queries", () => ({
   useMonitors: () => ({ data: { data: [] } }),
 }));
 
-function renderForm() {
+function renderForm(monitor?: Monitor) {
   const client = new QueryClient();
 
   return render(
     <NextIntlClientProvider locale="en" messages={en}>
       <QueryClientProvider client={client}>
-        <MonitorForm />
+        <MonitorForm monitor={monitor} />
       </QueryClientProvider>
     </NextIntlClientProvider>,
   );
 }
+
+const inboundMonitor = {
+  id: "monitor-1",
+  name: "Sentry alerts",
+  type: "inbound",
+  interval_seconds: 300,
+  failure_threshold: 1,
+  inbound: {
+    url: "https://kule.test/api/v1/inbound/token",
+    provider: "sentry",
+    secret_set: true,
+    allowed_ips: [],
+  },
+  tags: [],
+  status: "up",
+  is_paused: false,
+} as unknown as Monitor;
 
 describe("MonitorForm network types", () => {
   it("shows only the fields of the selected type", async () => {
@@ -105,5 +123,49 @@ describe("MonitorForm network types", () => {
       port: 587,
       smtp_security: "starttls",
     });
+  });
+
+  it("shows the provider and secret fields of incoming alerts", async () => {
+    const user = userEvent.setup();
+    renderForm();
+
+    await user.click(screen.getByRole("radio", { name: /Incoming alerts/ }));
+
+    expect(screen.getByRole("combobox", { name: "Provider" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Webhook secret")).toBeInTheDocument();
+    expect(screen.getByText("Allowed IP addresses")).toBeInTheDocument();
+    expect(screen.queryByText("Connection security")).not.toBeInTheDocument();
+  });
+
+  it("sends the provider and secret with an incoming alerts monitor", async () => {
+    const user = userEvent.setup();
+    renderForm();
+
+    await user.click(screen.getByRole("radio", { name: /Incoming alerts/ }));
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "Sentry alerts");
+    await user.type(screen.getByLabelText("Webhook secret"), "hook-secret");
+    await user.click(screen.getByRole("button", { name: "Create monitor" }));
+
+    await waitFor(() => expect(apiMock).toHaveBeenCalled());
+    const [, options] = apiMock.mock.calls[0] as [string, { body: Record<string, unknown> }];
+    expect(options.body).toMatchObject({
+      type: "inbound",
+      inbound_provider: "generic",
+      inbound_secret: "hook-secret",
+      failure_threshold: 1,
+      allowed_ips: [],
+    });
+  });
+
+  it("does not send a saved secret back when editing", async () => {
+    const user = userEvent.setup();
+    renderForm(inboundMonitor);
+
+    expect(screen.getByText("A secret is saved. Leave empty to keep it.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save changes" }));
+
+    await waitFor(() => expect(apiMock).toHaveBeenCalled());
+    const [, options] = apiMock.mock.calls[0] as [string, { body: Record<string, unknown> }];
+    expect(options.body).not.toHaveProperty("inbound_secret");
   });
 });

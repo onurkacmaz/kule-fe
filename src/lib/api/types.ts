@@ -209,7 +209,7 @@ export interface MonitoringUsage {
   };
 }
 
-export type MonitorType = "http" | "heartbeat" | "tcp" | "dns" | "ping" | "smtp" | "udp" | "grpc";
+export type MonitorType = "http" | "heartbeat" | "tcp" | "dns" | "ping" | "smtp" | "udp" | "grpc" | "inbound";
 export type MonitorStatus = "pending" | "up" | "degraded" | "down";
 export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "OPTIONS";
 
@@ -283,6 +283,13 @@ export interface Monitor {
     max_duration_seconds?: number | null;
     /** The latest run that pinged /start. */
     last_run?: { started_at: string; running: boolean; duration_ms: number | null; exit_code: number | null } | null;
+  };
+  /** Incoming alerts: the token URL is the credential, the secret is write-only. */
+  inbound?: {
+    url: string;
+    provider: "sentry" | "grafana" | "datadog" | "generic";
+    secret_set: boolean;
+    allowed_ips: string[];
   };
   /** HTTPS monitors only: the TLS certificate, read every six hours. */
   certificate?: ExpirationInfo & { issuer: string | null };
