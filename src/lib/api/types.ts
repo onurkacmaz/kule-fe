@@ -587,7 +587,17 @@ export interface MaintenanceWindow {
 }
 
 export type NotificationChannelType =
-  "email" | "slack" | "discord" | "teams" | "google_chat" | "telegram" | "pagerduty" | "opsgenie" | "sms" | "voice";
+  | "email"
+  | "slack"
+  | "discord"
+  | "teams"
+  | "google_chat"
+  | "telegram"
+  | "pagerduty"
+  | "opsgenie"
+  | "sms"
+  | "voice"
+  | "push";
 
 /** What an alert is about; channels can subscribe to a subset. */
 export type AlertKind =
@@ -671,6 +681,12 @@ export interface NotificationChannel {
   created_by: Id | null;
   created_at: string;
   updated_at: string;
+}
+
+/** Whether the server can send web push, and the public key the browser subscribes with. */
+export interface PushConfig {
+  enabled: boolean;
+  public_key: string | null;
 }
 
 export interface Webhook {

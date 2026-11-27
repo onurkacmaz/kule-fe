@@ -15,6 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
     description: t("appDescription"),
+    // The home screen icon iOS installs the PWA with.
+    icons: { apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
   };
 }
 

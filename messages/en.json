@@ -1631,6 +1631,11 @@
         "name": "Voice call (Twilio)",
         "namePlaceholder": "On-call phones",
         "help": "Outages and escalations call these numbers through your own Twilio account and are read out; warnings and recoveries do not call. The From number must be a Twilio phone number. Calls are billed by Twilio."
+      },
+      "push": {
+        "name": "Web push",
+        "namePlaceholder": "Phones and laptops",
+        "help": "Native notifications on the phones and browsers that turned them on. Install the app, then switch alerts on per device."
       }
     },
     "fields": {
@@ -1739,6 +1744,17 @@
       "title": "Delete {name}?",
       "description": "Alerts stop being sent to it. Monitors that only used this channel fall back to the default channels.",
       "done": "{name} deleted."
+    },
+    "device": {
+      "title": "Alerts on this device",
+      "description": "Push turns the app's alerts into native notifications. Switch it on separately on every phone and browser you use.",
+      "toggle": "Notifications from Kule",
+      "toggleHelp": "This browser receives outage, recovery and escalation alerts as native notifications.",
+      "needsInstall": "Add the app to your home screen first: iOS delivers notifications only to the installed app.",
+      "denied": "Notifications are blocked for this site in this browser. Allow them in the site settings, then switch this on again.",
+      "unsupported": "This browser cannot receive push notifications.",
+      "turnedOn": "This device now receives alerts.",
+      "turnedOff": "This device no longer receives alerts."
     }
   },
   "onCall": {
