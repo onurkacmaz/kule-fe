@@ -7,6 +7,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { useCan, useSession } from "@/components/app/session-provider";
+import { CalendarSubscription } from "@/components/on-call/calendar-subscription";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Field, FormError } from "@/components/form/field";
 import { MANAGE_ALERTING } from "@/components/notification-channels/channels-list";
@@ -167,7 +168,8 @@ function Schedules() {
                   ) : null}
                 </div>
                 {canManage ? (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap items-start gap-2">
+                    <CalendarSubscription scheduleId={schedule.id} />
                     <Button variant="outline" size="sm" onClick={() => setOverriding(schedule)}>
                       {t("overrides.create")}
                     </Button>
