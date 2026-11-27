@@ -683,9 +683,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                       render={({ field }) => (
                         <Select value={field.value} onValueChange={field.onChange}>
                           <SelectTrigger className="w-full">
-                            <SelectValue>
-                              {field.value === "starttls" ? t("form.starttls") : undefined}
-                            </SelectValue>
+                            <SelectValue>{field.value === "starttls" ? t("form.starttls") : undefined}</SelectValue>
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="none">{t("form.starttlsOff")}</SelectItem>
@@ -726,9 +724,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                       <Controller
                         control={form.control}
                         name="grpc_tls"
-                        render={({ field }) => (
-                          <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                        )}
+                        render={({ field }) => <Checkbox checked={field.value} onCheckedChange={field.onChange} />}
                       />
                     </Field>
                   </div>
