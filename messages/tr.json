@@ -804,12 +804,13 @@
       "copyMarkdown": "Markdown'u kopyala",
       "badgeHelp": "Bir monitörün çalışırlık oranı için ?monitor=MONITOR_ID&metric=uptime ekleyin.",
       "feed": "Atom akışı",
+      "feedHelp": "Bu adresi bir akış okuyucuya veya sohbet entegrasyonuna ekleyin.",
       "subscribers": "E-posta aboneleri",
       "subscribersCount": "{count, plural, =0 {Henüz abone yok. Ziyaretçiler sayfadan abone olabilir.} other {# abone}}",
       "subscribersNeedPro": "Pro planda ziyaretçiler e-postayla abone olabilir.",
       "privateNoBadge": "Sayfa parolayla korunduğu sürece rozetler ve akış kapalıdır.",
       "widget": "Durum widget'ı",
-      "widgetHelp": "Sitenize veya yardım merkezinize koyabileceğiniz, güncel durumu gösteren küçük bir kutu.",
+      "widgetHelp": "Bu kodu sitenizdeki gövde etiketinin kapanışından önce yapıştırın. Yalnızca güncel durumu ve sayfaya bağlantıyı gösterir, olay ayrıntılarını göstermez.",
       "copyCode": "Kodu kopyala",
       "history": "Olay geçmişi"
     }
