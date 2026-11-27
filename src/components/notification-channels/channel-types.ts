@@ -4,6 +4,7 @@ import {
   MailIcon,
   MessageCircleIcon,
   MessagesSquareIcon,
+  MonitorSmartphoneIcon,
   PhoneCallIcon,
   SendIcon,
   SirenIcon,
@@ -88,6 +89,14 @@ export const CHANNEL_TYPES: ChannelTypeDefinition[] = [
     icon: MailIcon,
     advanced: false,
     fields: [{ key: "addresses", kind: "list", placeholder: "ops@example.com" }],
+  },
+  {
+    // Native notifications on the devices that turned them on: nothing to
+    // configure here, the per-device switch on the settings page holds them.
+    type: "push",
+    icon: MonitorSmartphoneIcon,
+    advanced: false,
+    fields: [],
   },
   {
     type: "pagerduty",

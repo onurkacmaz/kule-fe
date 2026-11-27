@@ -26,6 +26,7 @@ import type {
   Paginated,
   Permission,
   Plan,
+  PushConfig,
   Role,
   StatusPage,
   PlanChangePreview,
@@ -74,6 +75,7 @@ export const keys = {
   webhookEvents: (org: string) => ["org", org, "webhook-events"] as const,
   auditLogs: (org: string, filters: object) => ["org", org, "audit-logs", filters] as const,
   auditEvents: (org: string) => ["org", org, "audit-events"] as const,
+  pushConfig: ["push-config"] as const,
   plans: ["plans"] as const,
   user: ["user"] as const,
 };
@@ -370,6 +372,15 @@ export function useNotificationChannels() {
     queryKey: keys.notificationChannels(org),
     queryFn: ({ signal }) =>
       api<Envelope<NotificationChannel[]>>("/notification-channels", { signal }).then((result) => result.data),
+  });
+}
+
+/** Whether this server can send web push (it cannot without the VAPID keys). */
+export function usePushConfig() {
+  return useQuery({
+    queryKey: keys.pushConfig,
+    queryFn: ({ signal }) => api<Envelope<PushConfig>>("push/config", { signal }).then((result) => result.data),
+    staleTime: 5 * 60_000,
   });
 }
 

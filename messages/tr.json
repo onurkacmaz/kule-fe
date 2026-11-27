@@ -1505,6 +1505,11 @@
         "name": "Sesli arama (Twilio)",
         "namePlaceholder": "Nöbet telefonları",
         "help": "Kesinti ve eskalasyonlarda bu numaralar kendi Twilio hesabınız üzerinden aranır ve uyarı sesli okunur; uyarılar ve düzelmeler arama yapmaz. Gönderen numara bir Twilio telefon numarası olmalıdır. Aramalar Twilio tarafından ücretlendirilir."
+      },
+      "push": {
+        "name": "Web push",
+        "namePlaceholder": "Telefonlar ve bilgisayarlar",
+        "help": "Uyarıları açmış telefonların ve tarayıcıların yerel bildirimleri. Uygulamayı kurun, sonra her cihazda uyarıları ayrıca açın."
       }
     },
     "fields": {
@@ -1613,6 +1618,17 @@
       "title": "{name} silinsin mi?",
       "description": "Bu kanala uyarı gönderilmez. Yalnızca bu kanalı kullanan monitörler varsayılan kanallara döner.",
       "done": "{name} silindi."
+    },
+    "device": {
+      "title": "Bu cihazda uyarılar",
+      "description": "Push, uygulamanın uyarılarını yerel bildirimlere çevirir. Kullandığınız her telefon ve tarayıcıda ayrı ayrı açılır.",
+      "toggle": "Kule bildirimleri",
+      "toggleHelp": "Bu tarayıcı, kesinti, düzelme ve eskalasyon uyarılarını yerel bildirim olarak alır.",
+      "needsInstall": "Önce uygulamayı ana ekrana ekleyin: iOS bildirimleri yalnızca kurulu uygulamaya gönderir.",
+      "denied": "Bu site için bildirimler bu tarayıcıda engelli. Site ayarlarından izin verip yeniden açın.",
+      "unsupported": "Bu tarayıcı push bildirimleri alamıyor.",
+      "turnedOn": "Bu cihaz artık uyarıları alıyor.",
+      "turnedOff": "Bu cihaz artık uyarıları almıyor."
     }
   },
   "onCall": {
