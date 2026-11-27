@@ -28,7 +28,8 @@
     if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
     const link = document.createElement("a");
-    link.setAttribute("href", data.url);
+    // The validated absolute address, never the raw value: a relative one would resolve against the host site.
+    link.setAttribute("href", url.href);
     link.style.color = "inherit";
     link.textContent = `${data.name}: ${label}`;
 

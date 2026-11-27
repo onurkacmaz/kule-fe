@@ -47,12 +47,28 @@ describe("public status widget", () => {
     expect(container?.tagName).toBe("SPAN");
     expect(container?.textContent).toContain("Acme Status");
     expect(container?.textContent).toContain("All systems operational");
-    expect(link).toHaveAttribute("href", "https://status.example.com");
+    expect(link).toHaveAttribute("href", "https://status.example.com/");
     expect(link?.style.color).toBe("inherit");
     expect(fetchMock).toHaveBeenCalledWith("https://kule.watch/api/backend/public/status-pages/acme/widget", {
       credentials: "omit",
     });
     expect(document.querySelector("style")).toBeNull();
+  });
+
+  it("links to the validated absolute address, resolving a relative url against the script origin", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          respond({ status: "operational", name: "Acme Status", url: "/status/acme", updated_at: "now" }),
+        ),
+    );
+
+    await runWidget();
+
+    // Never the raw value: a relative href would point at the host site that embeds the widget.
+    expect(script.nextElementSibling?.querySelector("a")).toHaveAttribute("href", "https://kule.watch/status/acme");
   });
 
   it("shows a partial outage and renders the page name as text", async () => {
