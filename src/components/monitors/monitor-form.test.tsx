@@ -136,4 +136,18 @@ describe("MonitorForm network types", () => {
       ],
     });
   });
+
+  it("shows validation feedback for incomplete API flow steps", async () => {
+    const user = userEvent.setup();
+    renderForm();
+
+    await user.click(screen.getByRole("radio", { name: /API flow/ }));
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "Login flow");
+    await user.click(screen.getByRole("button", { name: "Create monitor" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Check the step fields. Each step needs a name and a full public http(s) URL.",
+    );
+    expect(apiMock).not.toHaveBeenCalled();
+  });
 });

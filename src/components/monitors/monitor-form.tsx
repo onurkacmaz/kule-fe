@@ -710,7 +710,14 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   <Controller
                     control={form.control}
                     name="steps"
-                    render={({ field }) => <ApiFlowStepsEditor value={field.value} onChange={field.onChange} />}
+                    render={({ field }) => (
+                      <>
+                        <ApiFlowStepsEditor value={field.value} onChange={field.onChange} />
+                        {errors.steps ? (
+                          <FormError message={errors.steps.message ?? t("form.apiFlow.validation")} />
+                        ) : null}
+                      </>
+                    )}
                   />
                 ) : null}
 

@@ -395,7 +395,10 @@ function StepAssertions({
         </Button>
       </div>
       {assertions.map((assertion, index) => (
-        <div key={index} className="grid gap-3 rounded-md border p-3 sm:grid-cols-[10rem_10rem_1fr_1fr_auto]">
+        <div
+          key={index}
+          className="grid gap-3 rounded-md border p-3 sm:grid-cols-2 lg:grid-cols-[10rem_10rem_1fr_1fr_auto]"
+        >
           <Field label={t("assertionSource")}>
             <Select
               value={assertion.source}

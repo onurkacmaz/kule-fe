@@ -534,6 +534,7 @@
       "typeGrpcDescription": "Standart sağlık servisini çağırır ve durumunu kontrol eder.",
       "apiFlow": {
         "description": "Adımlar sırayla çalışır. Bir yanıttan çıkarılan değer sonraki istekte kullanılabilir.",
+        "validation": "Adım alanlarını kontrol edin. Her adımın bir ad ve tam bir herkese açık http(s) URL'si olmalı.",
         "variables": "Kullanılabilir değişkenler:",
         "stepTitle": "{number}. adım",
         "name": "Adım adı",

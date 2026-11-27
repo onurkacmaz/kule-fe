@@ -534,6 +534,7 @@
       "typeGrpcDescription": "Calls the standard health service and checks its status.",
       "apiFlow": {
         "description": "Steps run in order. Extract a value from one response to use it in a later request.",
+        "validation": "Check the step fields. Each step needs a name and a full public http(s) URL.",
         "variables": "Available variables:",
         "stepTitle": "Step {number}",
         "name": "Step name",
