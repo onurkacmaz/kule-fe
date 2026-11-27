@@ -97,17 +97,53 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
   if (
     (monitor.type === "tcp" && monitor.tcp) ||
     (monitor.type === "dns" && monitor.dns) ||
-    (monitor.type === "ping" && monitor.ping)
+    (monitor.type === "ping" && monitor.ping) ||
+    (monitor.type === "smtp" && monitor.smtp) ||
+    (monitor.type === "udp" && monitor.udp) ||
+    (monitor.type === "grpc" && monitor.grpc)
   ) {
+    const host =
+      monitor.tcp?.host ??
+      monitor.dns?.host ??
+      monitor.ping?.host ??
+      monitor.smtp?.host ??
+      monitor.udp?.host ??
+      monitor.grpc?.host;
+
     return (
       <dl className="divide-y">
         <Row label={t("host")}>
-          <span className="font-mono text-xs">{monitor.tcp?.host ?? monitor.dns?.host ?? monitor.ping?.host}</span>
+          <span className="font-mono text-xs">{host}</span>
         </Row>
-        {monitor.tcp ? (
+        {monitor.tcp || monitor.smtp || monitor.udp || monitor.grpc ? (
           <Row label={t("port")}>
-            <span className="font-mono text-xs">{monitor.tcp.port}</span>
+            <span className="font-mono text-xs">
+              {monitor.tcp?.port ?? monitor.smtp?.port ?? monitor.udp?.port ?? monitor.grpc?.port}
+            </span>
           </Row>
+        ) : null}
+        {monitor.smtp ? (
+          <Row label={t("security")}>
+            <span className="font-mono text-xs">{monitor.smtp.security}</span>
+          </Row>
+        ) : null}
+        {monitor.udp ? (
+          <>
+            <Row label={t("payload")}>
+              {monitor.udp.payload ? <code className="text-xs">{monitor.udp.payload}</code> : t("none")}
+            </Row>
+            <Row label={t("expectedResponse")}>
+              {monitor.udp.expect ? <code className="text-xs">{monitor.udp.expect}</code> : t("none")}
+            </Row>
+          </>
+        ) : null}
+        {monitor.grpc ? (
+          <>
+            <Row label={t("service")}>
+              {monitor.grpc.service ? <code className="text-xs">{monitor.grpc.service}</code> : t("none")}
+            </Row>
+            <Row label={t("tls")}>{monitor.grpc.tls ? t("on") : t("off")}</Row>
+          </>
         ) : null}
         {monitor.dns ? (
           <>

@@ -2,7 +2,17 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ActivityIcon, GlobeIcon, HeartPulseIcon, NetworkIcon, RadarIcon, TriangleAlertIcon } from "lucide-react";
+import {
+  ActivityIcon,
+  GlobeIcon,
+  HeartPulseIcon,
+  MailIcon,
+  NetworkIcon,
+  RadarIcon,
+  RadioIcon,
+  ServerIcon,
+  TriangleAlertIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -54,6 +64,9 @@ const TIMEOUTS = [5, 10, 15, 20, 30];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
 const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"] as const;
 const DNS_RECORD_TYPES = ["A", "AAAA", "CNAME", "MX", "TXT", "NS"] as const;
+const SMTP_SECURITIES = ["none", "starttls", "tls"] as const;
+const HOST_TYPES = ["tcp", "dns", "ping", "smtp", "udp", "grpc"] as const;
+const PORT_TYPES = ["tcp", "smtp", "udp", "grpc"] as const;
 const SLO_TARGETS = ["99", "99.5", "99.9", "99.95", "99.99"];
 const DEGRADED_THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000];
 const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
@@ -153,14 +166,21 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   const regions = usage.data?.regions ?? [];
   const heartbeatAllowed = usage.data?.features.heartbeat_monitors ?? false;
   const pingAvailable = usage.data?.ping_available ?? false;
+  const availableTypes = usage.data?.available_types;
+  const typeAvailable = (value: MonitorType) => !availableTypes || availableTypes.includes(value);
   const quota = usage.data?.monitors;
   const quotaReached = !editing && quota !== undefined && quota.limit >= 0 && quota.current >= quota.limit;
 
   const schema = z
     .object({
-      type: z.enum(["http", "heartbeat", "tcp", "dns", "ping"]),
+      type: z.enum(["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"]),
       host: z.string().trim(),
       port: z.string().trim(),
+      smtp_security: z.enum(SMTP_SECURITIES),
+      udp_payload: z.string().trim().max(512),
+      udp_expect: z.string().trim().max(512),
+      grpc_service: z.string().trim().max(255),
+      grpc_tls: z.boolean(),
       dns_record_type: z.enum(DNS_RECORD_TYPES),
       dns_expected_value: z.string().trim().max(255),
       name: z.string().trim().min(1, t("form.validation.nameRequired")).max(255),
@@ -205,13 +225,34 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           }
         }
       }
-      if ((values.type === "tcp" || values.type === "dns" || values.type === "ping") && values.host === "") {
+      if ((HOST_TYPES as readonly string[]).includes(values.type) && values.host === "") {
         context.addIssue({ code: "custom", path: ["host"], message: t("form.validation.hostRequired") });
       }
-      if (values.type === "tcp") {
+      if ((PORT_TYPES as readonly string[]).includes(values.type)) {
         const port = Number(values.port);
         if (!Number.isInteger(port) || port < 1 || port > 65535) {
           context.addIssue({ code: "custom", path: ["port"], message: t("form.validation.portRange") });
+        }
+      }
+      if (values.type === "smtp") {
+        const port = Number(values.port);
+        const securePort = values.smtp_security === "tls" ? 465 : 587;
+        if (port !== securePort && port !== 25) {
+          context.addIssue({
+            code: "custom",
+            path: ["port"],
+            message: t("form.validation.smtpPort", { port: securePort }),
+          });
+        }
+      }
+      if (values.type === "udp") {
+        for (const [field, value] of [
+          ["udp_payload", values.udp_payload],
+          ["udp_expect", values.udp_expect],
+        ] as const) {
+          if (value !== "" && !/^(?:[0-9a-fA-F]{2})*$/.test(value)) {
+            context.addIssue({ code: "custom", path: [field], message: t("form.validation.hexInvalid") });
+          }
         }
       }
       for (const entry of values.allowed_ips.split(/\s+/).filter(Boolean)) {
@@ -234,8 +275,28 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       type: monitor?.type ?? "http",
       name: monitor?.name ?? "",
       url: monitor?.url ?? "",
-      host: monitor?.tcp?.host ?? monitor?.dns?.host ?? monitor?.ping?.host ?? "",
-      port: monitor?.tcp?.port ? String(monitor.tcp.port) : "",
+      host:
+        monitor?.tcp?.host ??
+        monitor?.dns?.host ??
+        monitor?.ping?.host ??
+        monitor?.smtp?.host ??
+        monitor?.udp?.host ??
+        monitor?.grpc?.host ??
+        "",
+      port: monitor?.tcp?.port
+        ? String(monitor.tcp.port)
+        : monitor?.smtp?.port
+          ? String(monitor.smtp.port)
+          : monitor?.udp?.port
+            ? String(monitor.udp.port)
+            : monitor?.grpc?.port
+              ? String(monitor.grpc.port)
+              : "",
+      smtp_security: monitor?.smtp?.security ?? "starttls",
+      udp_payload: monitor?.udp?.payload ?? "",
+      udp_expect: monitor?.udp?.expect ?? "",
+      grpc_service: monitor?.grpc?.service ?? "",
+      grpc_tls: monitor?.grpc?.tls ?? true,
       dns_record_type: monitor?.dns?.record_type ?? "A",
       dns_expected_value: monitor?.dns?.expected_value ?? "",
       method: monitor?.method ?? "GET",
@@ -268,6 +329,9 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
     tcp: t("form.typeTcp"),
     dns: t("form.typeDns"),
     ping: t("form.typePing"),
+    smtp: t("form.typeSmtp"),
+    udp: t("form.typeUdp"),
+    grpc: t("form.typeGrpc"),
   };
   const url = useWatch({ control: form.control, name: "url" });
   const method = useWatch({ control: form.control, name: "method" });
@@ -312,6 +376,29 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         });
       } else if (values.type === "tcp") {
         Object.assign(body, { host: values.host, port: Number(values.port), timeout_seconds: values.timeout_seconds });
+      } else if (values.type === "smtp") {
+        Object.assign(body, {
+          host: values.host,
+          port: Number(values.port),
+          smtp_security: values.smtp_security,
+          timeout_seconds: values.timeout_seconds,
+        });
+      } else if (values.type === "udp") {
+        Object.assign(body, {
+          host: values.host,
+          port: Number(values.port),
+          udp_payload: values.udp_payload === "" ? null : values.udp_payload,
+          udp_expect: values.udp_expect === "" ? null : values.udp_expect,
+          timeout_seconds: values.timeout_seconds,
+        });
+      } else if (values.type === "grpc") {
+        Object.assign(body, {
+          host: values.host,
+          port: Number(values.port),
+          grpc_service: values.grpc_service === "" ? null : values.grpc_service,
+          grpc_tls: values.grpc_tls,
+          timeout_seconds: values.timeout_seconds,
+        });
       } else if (values.type === "ping") {
         Object.assign(body, { host: values.host, timeout_seconds: values.timeout_seconds });
       } else if (values.type === "dns") {
@@ -467,11 +554,35 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                       />
                       <TypeOption
                         selected={type === "ping"}
-                        disabled={!pingAvailable}
+                        disabled={!pingAvailable || !typeAvailable("ping")}
                         onSelect={() => form.setValue("type", "ping")}
                         icon={RadarIcon}
                         title={t("form.typePing")}
                         description={pingAvailable ? t("form.typePingDescription") : t("form.typePingUnavailable")}
+                      />
+                      <TypeOption
+                        selected={type === "smtp"}
+                        disabled={!typeAvailable("smtp")}
+                        onSelect={() => form.setValue("type", "smtp")}
+                        icon={MailIcon}
+                        title={t("form.typeSmtp")}
+                        description={t("form.typeSmtpDescription")}
+                      />
+                      <TypeOption
+                        selected={type === "udp"}
+                        disabled={!typeAvailable("udp")}
+                        onSelect={() => form.setValue("type", "udp")}
+                        icon={RadioIcon}
+                        title={t("form.typeUdp")}
+                        description={t("form.typeUdpDescription")}
+                      />
+                      <TypeOption
+                        selected={type === "grpc"}
+                        disabled={!typeAvailable("grpc")}
+                        onSelect={() => form.setValue("type", "grpc")}
+                        icon={ServerIcon}
+                        title={t("form.typeGrpc")}
+                        description={t("form.typeGrpcDescription")}
                       />
                     </div>
                   </Section>
@@ -512,30 +623,25 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   </Field>
                 </div>
 
-                {type === "ping" ? (
-                  <Field label={t("form.host")} error={errors.host?.message} description={t("form.hostHelpTcp")}>
-                    <Input placeholder="router.example.com" className="font-mono text-sm" {...form.register("host")} />
-                  </Field>
-                ) : null}
-
-                {type === "tcp" || type === "dns" ? (
+                {(HOST_TYPES as readonly string[]).includes(type) ? (
                   <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
                     <Field
                       label={t("form.host")}
                       error={errors.host?.message}
-                      description={t(type === "tcp" ? "form.hostHelpTcp" : "form.hostHelpDns")}
+                      description={t(type === "dns" ? "form.hostHelpDns" : "form.hostHelpTcp")}
                     >
                       <Input
-                        placeholder={type === "tcp" ? "db.example.com" : "example.com"}
+                        placeholder={type === "dns" ? "example.com" : "db.example.com"}
                         className="font-mono text-sm"
                         {...form.register("host")}
                       />
                     </Field>
-                    {type === "tcp" ? (
+                    {type === "tcp" || type === "smtp" || type === "udp" || type === "grpc" ? (
                       <Field label={t("form.port")} error={errors.port?.message}>
                         <Input inputMode="numeric" placeholder="5432" {...form.register("port")} />
                       </Field>
-                    ) : (
+                    ) : null}
+                    {type === "dns" ? (
                       <Field label={t("form.recordType")}>
                         <Controller
                           control={form.control}
@@ -556,7 +662,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                           )}
                         />
                       </Field>
-                    )}
+                    ) : null}
                     {type === "dns" ? (
                       <Field
                         label={t("form.expectedValue")}
@@ -566,6 +672,61 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         <Input className="font-mono text-sm" {...form.register("dns_expected_value")} />
                       </Field>
                     ) : null}
+                  </div>
+                ) : null}
+
+                {type === "smtp" ? (
+                  <Field label={t("form.connectionSecurity")}>
+                    <Controller
+                      control={form.control}
+                      name="smtp_security"
+                      render={({ field }) => (
+                        <Select value={field.value} onValueChange={field.onChange}>
+                          <SelectTrigger className="w-full">
+                            <SelectValue>{field.value === "starttls" ? t("form.starttls") : undefined}</SelectValue>
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="none">{t("form.starttlsOff")}</SelectItem>
+                            <SelectItem value="starttls">{t("form.starttlsUpgrade")}</SelectItem>
+                            <SelectItem value="tls">{t("form.implicitTls")}</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                ) : null}
+
+                {type === "udp" ? (
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field
+                      label={t("form.udpPayload")}
+                      description={t("form.hexHelp")}
+                      error={errors.udp_payload?.message}
+                    >
+                      <Input className="font-mono text-sm" {...form.register("udp_payload")} />
+                    </Field>
+                    <Field
+                      label={t("form.udpExpect")}
+                      description={t("form.hexHelp")}
+                      error={errors.udp_expect?.message}
+                    >
+                      <Input className="font-mono text-sm" {...form.register("udp_expect")} />
+                    </Field>
+                  </div>
+                ) : null}
+
+                {type === "grpc" ? (
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field label={t("form.grpcService")} description={t("form.grpcServiceHelp")}>
+                      <Input className="font-mono text-sm" {...form.register("grpc_service")} />
+                    </Field>
+                    <Field label={t("form.useTls")} className="flex items-center gap-3">
+                      <Controller
+                        control={form.control}
+                        name="grpc_tls"
+                        render={({ field }) => <Checkbox checked={field.value} onCheckedChange={field.onChange} />}
+                      />
+                    </Field>
                   </div>
                 ) : null}
 

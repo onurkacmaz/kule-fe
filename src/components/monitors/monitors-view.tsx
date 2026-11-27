@@ -32,7 +32,7 @@ import { type MonitorFilters, useMonitors } from "@/lib/queries";
 const STATES = ["up", "degraded", "down", "pending", "paused"] as const;
 type StateFilter = (typeof STATES)[number] | "all";
 
-const TYPES = ["http", "heartbeat", "tcp", "dns", "ping"] as const;
+const TYPES = ["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"] as const;
 
 function filtersFrom(
   state: StateFilter,
@@ -75,6 +75,18 @@ export function MonitorSubtitle({ monitor }: { monitor: Monitor }) {
 
   if (monitor.type === "dns" && monitor.dns) {
     return <span className="truncate font-mono text-xs">{`${monitor.dns.record_type} ${monitor.dns.host}`}</span>;
+  }
+
+  if (monitor.type === "smtp" && monitor.smtp) {
+    return <span className="truncate font-mono text-xs">{`${monitor.smtp.host}:${monitor.smtp.port}`}</span>;
+  }
+
+  if (monitor.type === "udp" && monitor.udp) {
+    return <span className="truncate font-mono text-xs">{`${monitor.udp.host}:${monitor.udp.port}`}</span>;
+  }
+
+  if (monitor.type === "grpc" && monitor.grpc) {
+    return <span className="truncate font-mono text-xs">{`${monitor.grpc.host}:${monitor.grpc.port}`}</span>;
   }
 
   return <span className="truncate font-mono text-xs">{monitor.url}</span>;
