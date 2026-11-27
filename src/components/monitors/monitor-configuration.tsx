@@ -39,8 +39,35 @@ function Row({ label, children }: { label: React.ReactNode; children: React.Reac
 
 export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
   const t = useTranslations("monitors.detail");
+  const ts = useTranslations("monitors.form.steps");
   const interval = useInterval();
   const duration = useDuration();
+
+  if (monitor.type === "browser") {
+    return (
+      <dl className="divide-y">
+        <Row label={t("stepsTitle")}>
+          <ol className="grid gap-1">
+            {(monitor.browser_steps ?? []).map((step, index) => (
+              <li key={index} className="grid gap-0.5 sm:grid-cols-[6rem_minmax(0,1fr)]">
+                <span className="font-mono text-xs text-muted-foreground">{ts("step", { number: index + 1 })}</span>
+                <span className="min-w-0 text-sm">
+                  {step.name || ts(`types.${step.type}`)}
+                  <span className="ml-2 font-mono text-xs text-muted-foreground">
+                    {step.url ?? step.selector ?? step.text ?? step.key ?? ""}
+                    {step.type === "fill" && step.secret ? ` · ${ts("secretKept")}` : ""}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Row>
+        <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>
+        <Row label={t("timeout")}>{duration(monitor.timeout_seconds)}</Row>
+        <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+      </dl>
+    );
+  }
 
   if (monitor.type === "heartbeat" && monitor.heartbeat) {
     const curl = `curl -fsS -m 10 --retry 3 ${monitor.heartbeat.url}`;

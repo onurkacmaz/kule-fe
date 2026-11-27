@@ -8,13 +8,24 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import en from "../../../messages/en.json";
 import { MonitorForm } from "./monitor-form";
 
-const { apiMock } = vi.hoisted(() => ({ apiMock: vi.fn() }));
+const { apiMock, usageMock } = vi.hoisted(() => ({
+  apiMock: vi.fn(),
+  usageMock: {
+    min_interval_seconds: 300,
+    regions: [],
+    ping_available: true,
+    browser_available: true,
+    available_types: ["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc", "browser"],
+    features: { heartbeat_monitors: true, browser_checks: true },
+  },
+}));
 
-vi.mock("@/lib/api/client", () => ({ api: apiMock }));
+vi.mock("@/lib/api/client", () => ({ api: apiMock, imageObjectUrl: vi.fn().mockResolvedValue("blob:screenshot") }));
 
 beforeEach(() => {
   apiMock.mockReset();
   apiMock.mockResolvedValue({ data: { id: "monitor-1" } });
+  usageMock.browser_available = true;
 });
 
 vi.stubGlobal(
@@ -36,15 +47,7 @@ vi.mock("@/components/app/session-provider", () => ({
 
 vi.mock("@/lib/queries", () => ({
   keys: { monitors: () => ["monitors"], usage: () => ["usage"] },
-  useMonitoringUsage: () => ({
-    data: {
-      min_interval_seconds: 300,
-      regions: [],
-      ping_available: true,
-      available_types: ["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"],
-      features: { heartbeat_monitors: true },
-    },
-  }),
+  useMonitoringUsage: () => ({ data: usageMock }),
   useNotificationChannels: () => ({ data: [], isPending: false }),
   useEscalationPolicies: () => ({ data: [] }),
   useMonitors: () => ({ data: { data: [] } }),
@@ -85,6 +88,45 @@ describe("MonitorForm network types", () => {
     expect(screen.queryByText("Connection security")).not.toBeInTheDocument();
     expect(screen.queryByText("Payload (hex)")).not.toBeInTheDocument();
     expect(screen.queryByText("Expected response (hex)")).not.toBeInTheDocument();
+  });
+
+  it("offers the browser type only when the runner is available", async () => {
+    usageMock.browser_available = false;
+    const user = userEvent.setup();
+    const first = renderForm();
+
+    expect(screen.queryByRole("radio", { name: /Browser flow/ })).not.toBeInTheDocument();
+    first.unmount();
+
+    usageMock.browser_available = true;
+    renderForm();
+
+    await user.click(screen.getByRole("radio", { name: /Browser flow/ }));
+    expect(screen.getByRole("button", { name: "Add step" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Page URL")).toBeInTheDocument();
+  });
+
+  it("sends browser steps in the backend's field names", async () => {
+    const user = userEvent.setup();
+    renderForm();
+
+    await user.click(screen.getByRole("radio", { name: /Browser flow/ }));
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "Checkout");
+    await user.type(screen.getByRole("textbox", { name: "Page URL" }), "https://shop.example.com");
+    await user.click(screen.getByRole("button", { name: "Add step" }));
+    await user.type(screen.getByLabelText("Selector"), "#pay");
+    await user.click(screen.getByRole("button", { name: "Create monitor" }));
+
+    await waitFor(() => expect(apiMock).toHaveBeenCalled());
+    const [, options] = apiMock.mock.calls[0] as [string, { body: Record<string, unknown> }];
+    expect(options.body).toMatchObject({
+      type: "browser",
+      interval_seconds: 300,
+      browser_steps: [
+        { type: "goto", url: "https://shop.example.com" },
+        { type: "click", selector: "#pay" },
+      ],
+    });
   });
 
   it("sends the backend field names for SMTP settings", async () => {

@@ -239,7 +239,8 @@
       "down": "Çalışmıyor",
       "pending": "Bekliyor",
       "paused": "Duraklatıldı",
-      "degraded": "Yavaş"
+      "degraded": "Yavaş",
+      "unknown": "Bilinmiyor"
     },
     "type": {
       "http": "HTTP",
@@ -249,7 +250,8 @@
       "ping": "Ping",
       "smtp": "SMTP",
       "udp": "UDP",
-      "grpc": "gRPC"
+      "grpc": "gRPC",
+      "browser": "Tarayıcı"
     },
     "interval": {
       "seconds": "her {count} saniyede",
@@ -378,7 +380,10 @@
           "30d": "30 gün"
         },
         "empty": "Bu dönemde henüz başarılı kontrol yok."
-      }
+      },
+      "screenshotTitle": "Başarısız kontrolün ekran görüntüsü",
+      "screenshotAlt": "Başarısız kontrolün ekran görüntüsü",
+      "stepsTitle": "Bu kontrolün adımları"
     },
     "actions": {
       "pause": "Duraklat",
@@ -446,7 +451,15 @@
         "hostRequired": "Bir sunucu girin.",
         "portRange": "1 ile 65535 arasında bir port girin.",
         "smtpPort": "Bu güvenlik modu için 25 portunu ya da alışılmış {port} portunu kullanın.",
-        "hexInvalid": "Çift halinde onaltılık basamaklar girin."
+        "hexInvalid": "Çift halinde onaltılık basamaklar girin.",
+        "stepsRequired": "Bir tarayıcı kontrolü en az bir adım gerektirir.",
+        "stepsTooMany": "Bir tarayıcı kontrolü en fazla {max} adım içerebilir.",
+        "stepsStartWithGoto": "İlk adım sayfayı açmalı.",
+        "stepUrlRequired": "Sayfa adresini girin.",
+        "stepSelectorRequired": "Bir seçici girin.",
+        "stepValueRequired": "Doldurulacak değeri girin.",
+        "stepKeyRequired": "Basılacak tuşu girin.",
+        "stepTextRequired": "Aranacak metni girin."
       },
       "notifications": "Bildirimler",
       "notificationsHelp": "Olaylarla ilgilenen ekip üyeleri e-posta alır. Bu monitörün uyarılarını ayrıca alacak kanalları seçin.",
@@ -555,7 +568,42 @@
       "maxDurationHelp": "/start ping'i atıp bu süre içinde bitmeyen bir çalışma monitörü çalışmıyor durumuna geçirir.",
       "parentMonitor": "Bağlı olduğu monitör",
       "parentMonitorHelp": "O monitör çalışmadığı sürece bu monitörün kesintileri kimseye uyarı göndermez. O düzeldikten 5 dakika sonra bu hâlâ çalışmıyorsa o zaman uyarılırsınız.",
-      "noParent": "Yok"
+      "noParent": "Yok",
+      "typeBrowser": "Tarayıcı akışı",
+      "typeBrowserDescription": "Sayfayı gerçek bir tarayıcıda yükler ve adımlarınızı uygular.",
+      "browserNeedsPro": "Tarayıcı monitörleri Pro planının parçasıdır.",
+      "browserLimitReached": "Planınızdaki {limit} tarayıcı monitörünün tamamını kullandınız. Daha fazla eklemek için yükseltin.",
+      "steps": {
+        "help": "Tarayıcının sırayla uygulayacağı adımlar. Özel kod çalıştırmanın bir yolu yok: aşağıdaki liste bütün seçeneklerdir.",
+        "step": "Adım {number}",
+        "type": "Adım türü",
+        "name": "Adım adı",
+        "namePlaceholder": "Hata iletilerinde görünür",
+        "url": "Sayfa adresi",
+        "expectedUrl": "Beklenen adres",
+        "selector": "Seçici",
+        "value": "Değer",
+        "valuePlaceholder": "Alana yazılacak şey",
+        "secretKept": "Kayıtlı. Değiştirmek için yazın.",
+        "secret": "Bu değer bir gizli bilgidir: geri gösterilmez ve ekran görüntülerinde yer almaz.",
+        "key": "Tuş",
+        "waitFor": "Bu metni bekle",
+        "expectText": "Bu metni bekle",
+        "moveUp": "Adımı yukarı taşı",
+        "moveDown": "Adımı aşağı taşı",
+        "remove": "Adımı kaldır",
+        "add": "Adım ekle",
+        "limitReached": "Kontrol 15 adımla sınırlıdır.",
+        "types": {
+          "goto": "Sayfaya git",
+          "click": "Tıkla",
+          "fill": "Alanı doldur",
+          "press": "Tuşa bas",
+          "wait_for_text": "Metni bekle",
+          "expect_text": "Metni doğrula",
+          "expect_url": "Adresi doğrula"
+        }
+      }
     },
     "import": {
       "action": "İçe aktar",

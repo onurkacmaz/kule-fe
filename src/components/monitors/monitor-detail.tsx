@@ -141,6 +141,7 @@ export function MonitorDetail({ id }: { id: string }) {
   const data = monitor.data;
   const stats = data.stats;
   const isHttp = data.type === "http";
+  const isBrowser = data.type === "browser";
 
   return (
     <>
@@ -156,7 +157,7 @@ export function MonitorDetail({ id }: { id: string }) {
           <StatCard label={t("detail.uptime24h")} value={formatUptime(stats?.last_24h.uptime_percentage, locale)} />
           <StatCard label={t("detail.uptime7d")} value={formatUptime(stats?.last_7d.uptime_percentage, locale)} />
           <StatCard label={t("detail.uptime30d")} value={formatUptime(stats?.last_30d.uptime_percentage, locale)} />
-          {isHttp ? (
+          {isHttp || isBrowser ? (
             <StatCard label={t("detail.avgResponse")} value={formatMs(stats?.last_24h.avg_response_time_ms, locale)} />
           ) : (
             <StatCard
@@ -204,13 +205,13 @@ export function MonitorDetail({ id }: { id: string }) {
           <PerformanceCard monitorId={data.id} timeZone={uptime.data?.timezone ?? "UTC"} />
         ) : null}
 
-        <Tabs defaultValue={isHttp ? "checks" : "configuration"} className="gap-4">
+        <Tabs defaultValue={isHttp || isBrowser ? "checks" : "configuration"} className="gap-4">
           <TabsList>
-            {isHttp ? <TabsTrigger value="checks">{t("detail.checks")}</TabsTrigger> : null}
+            {isHttp || isBrowser ? <TabsTrigger value="checks">{t("detail.checks")}</TabsTrigger> : null}
             <TabsTrigger value="incidents">{t("detail.incidents")}</TabsTrigger>
             <TabsTrigger value="configuration">{t("detail.configuration")}</TabsTrigger>
           </TabsList>
-          {isHttp ? (
+          {isHttp || isBrowser ? (
             <TabsContent value="checks">
               <MonitorChecks monitorId={data.id} />
             </TabsContent>

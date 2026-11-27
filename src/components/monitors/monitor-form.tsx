@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
+  AppWindowIcon,
   ActivityIcon,
   GlobeIcon,
   HeartPulseIcon,
@@ -22,6 +23,13 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { useSession } from "@/components/app/session-provider";
+import {
+  BrowserStepsEditor,
+  browserStepsBody,
+  initialBrowserSteps,
+  MAX_BROWSER_STEPS,
+  type BrowserStepValue,
+} from "@/components/monitors/browser-steps";
 import { Field, FormError } from "@/components/form/field";
 import {
   initialRequestOptions,
@@ -58,9 +66,11 @@ import { cn } from "@/lib/utils";
 
 const HTTP_INTERVALS = [30, 60, 120, 300, 600, 900, 1800, 3600, 21600, 43200, 86400];
 const HEARTBEAT_INTERVALS = [60, 300, 600, 900, 1800, 3600, 7200, 21600, 43200, 86400];
+const BROWSER_INTERVALS = [300, 600, 900, 1800, 3600, 21600, 43200, 86400];
 const GRACE_PERIODS = [0, 60, 300, 600, 1800, 3600, 7200];
 const MAX_DURATIONS = [60, 300, 600, 1800, 3600, 7200, 21600, 86400];
 const TIMEOUTS = [5, 10, 15, 20, 30];
+const BROWSER_TIMEOUTS = [15, 30, 60];
 const THRESHOLDS = [1, 2, 3, 4, 5, 10];
 const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"] as const;
 const DNS_RECORD_TYPES = ["A", "AAAA", "CNAME", "MX", "TXT", "NS"] as const;
@@ -165,15 +175,18 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   const minInterval = usage.data?.min_interval_seconds ?? 300;
   const regions = usage.data?.regions ?? [];
   const heartbeatAllowed = usage.data?.features.heartbeat_monitors ?? false;
+  const browserAllowed = usage.data?.features.browser_checks ?? false;
   const pingAvailable = usage.data?.ping_available ?? false;
+  const browserAvailable = usage.data?.browser_available ?? false;
   const availableTypes = usage.data?.available_types;
   const typeAvailable = (value: MonitorType) => !availableTypes || availableTypes.includes(value);
   const quota = usage.data?.monitors;
+  const browserQuota = usage.data?.browser_monitors;
   const quotaReached = !editing && quota !== undefined && quota.limit >= 0 && quota.current >= quota.limit;
 
   const schema = z
     .object({
-      type: z.enum(["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"]),
+      type: z.enum(["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc", "browser"]),
       host: z.string().trim(),
       port: z.string().trim(),
       smtp_security: z.enum(SMTP_SECURITIES),
@@ -189,7 +202,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       expected_status: z.string().trim(),
       keyword: z.string().max(255),
       interval_seconds: z.number().int(),
-      timeout_seconds: z.number().int().min(1).max(30),
+      timeout_seconds: z.number().int().min(1).max(60),
       failure_threshold: z.number().int().min(1).max(10),
       heartbeat_grace_seconds: z.number().int().min(0).max(86400),
       allowed_ips: z.string(),
@@ -202,6 +215,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       slo_target: z.string(),
       regions: z.array(z.string()),
       request: z.custom<RequestOptions>(),
+      browser_steps: z.array(z.custom<BrowserStepValue>()),
       degraded_threshold_ms: z.number().int().nullable(),
       certificate_alert_days: z.number().int().nullable(),
       domain_alert_days: z.number().int().nullable(),
@@ -254,6 +268,57 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
             context.addIssue({ code: "custom", path: [field], message: t("form.validation.hexInvalid") });
           }
         }
+      }
+      if (values.type === "browser") {
+        if (values.browser_steps.length === 0) {
+          context.addIssue({
+            code: "custom",
+            path: ["browser_steps"],
+            message: t("form.validation.stepsRequired"),
+          });
+        }
+
+        if (values.browser_steps.length > MAX_BROWSER_STEPS) {
+          context.addIssue({
+            code: "custom",
+            path: ["browser_steps"],
+            message: t("form.validation.stepsTooMany", { max: MAX_BROWSER_STEPS }),
+          });
+        }
+
+        // A goto must start somewhere; each type needs its own fields. A
+        // secret fill left empty keeps the value that is already saved.
+        if (values.browser_steps[0]?.type !== "goto") {
+          context.addIssue({
+            code: "custom",
+            path: ["browser_steps"],
+            message: t("form.validation.stepsStartWithGoto"),
+          });
+        }
+
+        values.browser_steps.forEach((step, index) => {
+          const required = (field: keyof BrowserStepValue, message: string) => {
+            if (String(step[field] ?? "").trim() === "") {
+              context.addIssue({ code: "custom", path: ["browser_steps", index, field], message });
+            }
+          };
+
+          if (step.type === "goto" || step.type === "expect_url") {
+            required("url", t("form.validation.stepUrlRequired"));
+          }
+          if (step.type === "click" || step.type === "fill") {
+            required("selector", t("form.validation.stepSelectorRequired"));
+          }
+          if (step.type === "fill" && !step.secret) {
+            required("value", t("form.validation.stepValueRequired"));
+          }
+          if (step.type === "press") {
+            required("key", t("form.validation.stepKeyRequired"));
+          }
+          if (step.type === "wait_for_text" || step.type === "expect_text") {
+            required("text", t("form.validation.stepTextRequired"));
+          }
+        });
       }
       for (const entry of values.allowed_ips.split(/\s+/).filter(Boolean)) {
         if (!isIpOrCidr(entry)) {
@@ -316,6 +381,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       slo_target: monitor?.slo_target ? String(monitor.slo_target) : "none",
       regions: monitor?.regions ?? [],
       request: initialRequestOptions(monitor),
+      browser_steps: initialBrowserSteps(monitor),
       degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
       certificate_alert_days: monitor ? (monitor.certificate?.alert_days ?? null) : 14,
       domain_alert_days: monitor?.domain?.alert_days ?? null,
@@ -332,14 +398,17 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
     smtp: t("form.typeSmtp"),
     udp: t("form.typeUdp"),
     grpc: t("form.typeGrpc"),
+    browser: t("form.typeBrowser"),
   };
   const url = useWatch({ control: form.control, name: "url" });
   const method = useWatch({ control: form.control, name: "method" });
   const [requestErrors, setRequestErrors] = useState<Record<string, string>>({});
+  const [stepErrors, setStepErrors] = useState<Record<string, string>>({});
   const isHttps = type === "http" && url.trim().toLowerCase().startsWith("https://");
-  const intervals = (type !== "heartbeat" ? HTTP_INTERVALS : HEARTBEAT_INTERVALS).filter(
-    (seconds) => seconds >= minInterval || seconds === monitor?.interval_seconds,
-  );
+  const intervals = (
+    type === "heartbeat" ? HEARTBEAT_INTERVALS : type === "browser" ? BROWSER_INTERVALS : HTTP_INTERVALS
+  ).filter((seconds) => seconds >= minInterval || seconds === monitor?.interval_seconds);
+  const timeouts = type === "browser" ? BROWSER_TIMEOUTS : TIMEOUTS;
 
   const save = useMutation({
     mutationFn: (values: Values) => {
@@ -408,6 +477,11 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           dns_expected_value: values.dns_expected_value === "" ? null : values.dns_expected_value,
           timeout_seconds: values.timeout_seconds,
         });
+      } else if (values.type === "browser") {
+        Object.assign(body, {
+          browser_steps: browserStepsBody(values.browser_steps),
+          timeout_seconds: values.timeout_seconds,
+        });
       } else {
         Object.assign(body, {
           heartbeat_grace_seconds: values.heartbeat_grace_seconds,
@@ -433,11 +507,13 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       }
 
       if (error.status === 402) {
-        setFormError(t("form.heartbeatNeedsPro"));
+        setFormError(type === "browser" ? t("form.browserNeedsPro") : t("form.heartbeatNeedsPro"));
         return;
       }
       if (error.status === 429 && error.upgradeRequired) {
-        setFormError(t("form.limitReached", { limit: quota?.limit ?? 0 }));
+        const limit = type === "browser" && browserQuota !== undefined ? browserQuota.limit : (quota?.limit ?? 0);
+
+        setFormError(type === "browser" ? t("form.browserLimitReached", { limit }) : t("form.limitReached", { limit }));
         return;
       }
       if (error.status === 422) {
@@ -453,8 +529,29 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         }
         setRequestErrors(nested);
 
+        const steps: Record<string, string> = {};
+        for (const [field, messages] of Object.entries(fields)) {
+          if (/^browser_steps\./.test(field)) {
+            steps[field] = messages[0] ?? "";
+            placed = true;
+          }
+        }
+        setStepErrors(steps);
+
         for (const [field, messages] of Object.entries(fields)) {
           const name = field.split(".")[0] as keyof Values;
+
+          if (name === "browser_steps") {
+            // The list itself (too many steps, none at all): shown at the top.
+            if (field === "browser_steps") {
+              setFormError(messages[0] ?? error.message);
+            }
+
+            // The per-step errors already sit in stepErrors.
+            placed = true;
+            continue;
+          }
+
           if (!(name in form.getValues())) continue;
 
           const message =
@@ -584,6 +681,25 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         title={t("form.typeGrpc")}
                         description={t("form.typeGrpcDescription")}
                       />
+                      {browserAvailable && typeAvailable("browser") ? (
+                        <TypeOption
+                          selected={type === "browser"}
+                          disabled={!browserAllowed}
+                          onSelect={() => {
+                            form.setValue("type", "browser");
+                            if (!BROWSER_TIMEOUTS.includes(form.getValues("timeout_seconds"))) {
+                              form.setValue("timeout_seconds", 60);
+                            }
+                            if (form.getValues("interval_seconds") < 300) {
+                              form.setValue("interval_seconds", 300);
+                            }
+                          }}
+                          icon={AppWindowIcon}
+                          title={t("form.typeBrowser")}
+                          description={browserAllowed ? t("form.typeBrowserDescription") : t("form.browserNeedsPro")}
+                          badge={!browserAllowed ? t("form.proFeature") : undefined}
+                        />
+                      ) : null}
                     </div>
                   </Section>
                   <Separator />
@@ -794,6 +910,21 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     />
                   </>
                 ) : null}
+
+                {type === "browser" ? (
+                  <>
+                    <Controller
+                      control={form.control}
+                      name="browser_steps"
+                      render={({ field }) => (
+                        <BrowserStepsEditor value={field.value} onChange={field.onChange} errors={stepErrors} />
+                      )}
+                    />
+                    {errors.browser_steps?.message ? (
+                      <p className="text-sm text-destructive">{errors.browser_steps.message}</p>
+                    ) : null}
+                  </>
+                ) : null}
               </Section>
 
               <Separator />
@@ -840,7 +971,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              {TIMEOUTS.map((seconds) => (
+                              {timeouts.map((seconds) => (
                                 <SelectItem key={seconds} value={String(seconds)}>
                                   {secondsLabel(seconds)}
                                 </SelectItem>
