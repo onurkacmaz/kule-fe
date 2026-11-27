@@ -710,7 +710,13 @@
       "publishAfterResolved": "Olay çözüldükten sonra yayımlanabilir",
       "publicBadge": "Herkese açık",
       "saved": "Postmortem kaydedildi.",
-      "published": "Postmortem yayımlandı."
+      "published": "Postmortem yayımlandı.",
+      "draftWithAi": "AI ile taslak oluştur",
+      "drafting": "Taslak oluşturuluyor…",
+      "draftNote": "AI taslağı, bilgileri kontrol edin",
+      "overwriteConfirm": "Mevcut postmortem AI taslağıyla değiştirilsin mi?",
+      "rateLimited": "Günlük taslak sınırına ulaştınız.",
+      "draftFailed": "Taslak oluşturulamadı. Tekrar deneyin."
     }
   },
   "statusPages": {
