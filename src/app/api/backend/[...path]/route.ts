@@ -54,6 +54,8 @@ async function forward(request: NextRequest, context: RouteContext<"/api/backend
     "content-type",
     "content-disposition",
     "cache-control",
+    // The public widget is fetched from customer sites, so its CORS answer must pass through.
+    "access-control-allow-origin",
     "retry-after",
     "x-ratelimit-limit",
     "x-ratelimit-remaining",

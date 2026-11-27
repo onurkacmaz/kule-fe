@@ -804,12 +804,13 @@
       "copyMarkdown": "Copy Markdown",
       "badgeHelp": "Add ?monitor=MONITOR_ID&metric=uptime for the uptime of one monitor.",
       "feed": "Atom feed",
+      "feedHelp": "Add this address to a feed reader or chat integration.",
       "subscribers": "E-mail subscribers",
       "subscribersCount": "{count, plural, =0 {No subscribers yet. Visitors can subscribe from the page.} one {# subscriber} other {# subscribers}}",
       "subscribersNeedPro": "Visitors can subscribe by e-mail on the Pro plan.",
       "privateNoBadge": "Badges and the feed are off while the page is password protected.",
       "widget": "Status widget",
-      "widgetHelp": "A small box with the current status, for your site or help center.",
+      "widgetHelp": "Paste this before the closing body tag on your site. It shows only the current status and a link to the page, not incident details.",
       "copyCode": "Copy code",
       "history": "Incident history"
     }

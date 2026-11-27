@@ -7,6 +7,7 @@ import { SettingsCard } from "@/components/settings/settings-card";
 import { useOrigin } from "@/hooks/use-origin";
 import type { StatusPage } from "@/lib/api/types";
 import { useMonitoringUsage } from "@/lib/queries";
+import { statusPageWidgetSnippet } from "@/lib/status-page-widget";
 
 /** Badges and the widget to embed, the feed, the history and the subscribers of a status page. */
 export function PageExtrasCard({ page }: { page: StatusPage }) {
@@ -33,16 +34,14 @@ export function PageExtrasCard({ page }: { page: StatusPage }) {
         {!page.is_private ? (
           <div className="grid gap-2">
             <p className="text-sm font-medium">{t("feed")}</p>
-            <CopyField value={`${origin}/status/${page.slug}/feed.xml`} />
+            <CopyField value={`${origin}/api/backend/public/status-pages/${page.slug}/feed.atom`} />
+            <p className="text-xs text-muted-foreground">{t("feedHelp")}</p>
           </div>
         ) : null}
         {!page.is_private ? (
           <div className="grid gap-2">
             <p className="text-sm font-medium">{t("widget")}</p>
-            <CopyField
-              value={`<iframe src="${origin}/status/${page.slug}/embed" title="${page.title.replaceAll('"', "&quot;")}" width="320" height="64" style="border:0" loading="lazy"></iframe>`}
-              label={t("copyCode")}
-            />
+            <CopyField value={statusPageWidgetSnippet(origin, page.slug)} label={t("copyCode")} />
             <p className="text-xs text-muted-foreground">{t("widgetHelp")}</p>
           </div>
         ) : null}
