@@ -207,7 +207,9 @@ export interface MonitoringUsage {
     advanced_alert_channels: boolean;
     status_page_subscribers?: boolean;
     status_page_private?: boolean;
+    ai_incident_summary?: boolean;
   };
+  ai_available?: boolean;
 }
 
 export type MonitorType = "http" | "api_flow" | "heartbeat" | "tcp" | "dns" | "ping" | "smtp" | "udp" | "grpc";

@@ -783,7 +783,14 @@
       "publishAfterResolved": "Can be published once the incident is resolved",
       "publicBadge": "Public",
       "saved": "Postmortem saved.",
-      "published": "Postmortem published."
+      "published": "Postmortem published.",
+      "draftWithAi": "Draft with AI",
+      "drafting": "Drafting…",
+      "draftNote": "AI draft, check the facts",
+      "overwriteTitle": "Replace the postmortem?",
+      "overwriteConfirm": "Replace the current postmortem with an AI draft?",
+      "rateLimited": "You have reached the daily draft limit.",
+      "draftFailed": "Could not generate a draft. Try again."
     }
   },
   "statusPages": {
