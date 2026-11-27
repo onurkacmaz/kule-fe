@@ -90,7 +90,7 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
                         className="hidden max-w-xs truncate pr-4 text-muted-foreground md:table-cell"
                         title={check.error ?? undefined}
                       >
-                        {check.response ? (
+                        {check.response || (check.steps && check.steps.length > 0) ? (
                           <button
                             type="button"
                             onClick={() => setInspected(check)}
@@ -130,6 +130,23 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
               </SheetHeader>
               <div className="grid gap-5 px-4 pb-6">
                 {inspected.error ? <p className="text-sm text-down">{inspected.error}</p> : null}
+                {inspected.steps && inspected.steps.length > 0 ? (
+                  <section className="grid gap-2">
+                    <h3 className="text-sm font-medium">{t("detail.steps")}</h3>
+                    <ol className="divide-y rounded-lg border">
+                      {inspected.steps.map((step, index) => (
+                        <li key={index} className="grid gap-1 px-3 py-2 sm:grid-cols-[1fr_auto] sm:items-center">
+                          <span className="min-w-0 truncate text-sm">{step.name}</span>
+                          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                            <span>{step.ok ? t("detail.stepPassed") : t("detail.stepFailed")}</span>
+                            <span className="font-mono">{step.status_code ?? t("detail.none")}</span>
+                            <span className="tabular-nums">{formatMs(step.response_time_ms, locale)}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                ) : null}
                 <section className="grid gap-2">
                   <h3 className="text-sm font-medium">{t("detail.responseHeaders")}</h3>
                   <dl className="grid gap-1 rounded-lg border bg-muted/30 p-3 font-mono text-xs">

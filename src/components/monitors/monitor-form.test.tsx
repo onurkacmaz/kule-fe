@@ -41,8 +41,8 @@ vi.mock("@/lib/queries", () => ({
       min_interval_seconds: 300,
       regions: [],
       ping_available: true,
-      available_types: ["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"],
-      features: { heartbeat_monitors: true },
+      available_types: ["http", "api_flow", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"],
+      features: { heartbeat_monitors: true, multi_step_checks: true },
     },
   }),
   useNotificationChannels: () => ({ data: [], isPending: false }),
@@ -105,5 +105,49 @@ describe("MonitorForm network types", () => {
       port: 587,
       smtp_security: "starttls",
     });
+  });
+
+  it("sends API flow steps with the expected shape", async () => {
+    const user = userEvent.setup();
+    renderForm();
+
+    await user.click(screen.getByRole("radio", { name: /API flow/ }));
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "Login flow");
+    await user.type(screen.getByRole("textbox", { name: "Step name" }), "Login");
+    await user.type(screen.getByRole("textbox", { name: "Request URL" }), "https://api.example.com/login");
+    await user.click(screen.getByRole("button", { name: "Create monitor" }));
+
+    await waitFor(() => expect(apiMock).toHaveBeenCalled());
+    const [, options] = apiMock.mock.calls[0] as [string, { body: Record<string, unknown> }];
+    expect(options.body).toMatchObject({
+      type: "api_flow",
+      steps: [
+        {
+          name: "Login",
+          method: "GET",
+          url: "https://api.example.com/login",
+          headers: {},
+          body: null,
+          expected_status: null,
+          extract: [],
+          assertions: [],
+          follow_redirects: false,
+        },
+      ],
+    });
+  });
+
+  it("shows validation feedback for incomplete API flow steps", async () => {
+    const user = userEvent.setup();
+    renderForm();
+
+    await user.click(screen.getByRole("radio", { name: /API flow/ }));
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "Login flow");
+    await user.click(screen.getByRole("button", { name: "Create monitor" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Check the step fields. Each step needs a name and a full public http(s) URL.",
+    );
+    expect(apiMock).not.toHaveBeenCalled();
   });
 });
