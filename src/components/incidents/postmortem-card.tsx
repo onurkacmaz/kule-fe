@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/app/session-provider";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +19,15 @@ import { keys, useMonitoringUsage } from "@/lib/queries";
 import { toastError } from "@/lib/toast-error";
 
 /** The root cause and what was done about it, published on status pages once the incident is resolved. */
-export function PostmortemCard({ incident, canManage, aiAvailable }: { incident: Incident; canManage: boolean; aiAvailable?: boolean }) {
+export function PostmortemCard({
+  incident,
+  canManage,
+  aiAvailable,
+}: {
+  incident: Incident;
+  canManage: boolean;
+  aiAvailable?: boolean;
+}) {
   const t = useTranslations("incidents.postmortem");
   const tc = useTranslations("common");
   const queryClient = useQueryClient();
@@ -28,6 +37,7 @@ export function PostmortemCard({ incident, canManage, aiAvailable }: { incident:
   const [text, setText] = useState(incident.postmortem ?? "");
   const [published, setPublished] = useState(Boolean(incident.postmortem_published_at));
   const [draftNote, setDraftNote] = useState(false);
+  const [overwriting, setOverwriting] = useState(false);
   const resolved = incident.status === "resolved";
 
   const save = useMutation({
@@ -44,9 +54,12 @@ export function PostmortemCard({ incident, canManage, aiAvailable }: { incident:
   });
 
   const draft = useMutation({
-    mutationFn: () => api<Envelope<{ summary: string; postmortem: string }>>(`/incidents/${incident.id}/postmortem/draft`, { method: "POST" }),
+    mutationFn: () =>
+      api<Envelope<{ summary: string; postmortem: string }>>(`/incidents/${incident.id}/postmortem/draft`, {
+        method: "POST",
+      }),
     onSuccess: (result) => {
-      setText(result.data.postmortem ?? result.data.summary ?? "");
+      setText(`${result.data.summary}\n\n${result.data.postmortem}`);
       setDraftNote(true);
     },
     onError: (error) => {
@@ -66,7 +79,8 @@ export function PostmortemCard({ incident, canManage, aiAvailable }: { incident:
 
   function handleDraft() {
     if (text.trim() !== "") {
-      if (!window.confirm(t("overwriteConfirm"))) return;
+      setOverwriting(true);
+      return;
     }
     draft.mutate();
   }
@@ -119,6 +133,17 @@ export function PostmortemCard({ incident, canManage, aiAvailable }: { incident:
           <p className="text-sm whitespace-pre-line">{incident.postmortem}</p>
         )}
       </CardContent>
+      <ConfirmDialog
+        open={overwriting}
+        onOpenChange={setOverwriting}
+        title={t("overwriteTitle")}
+        description={t("overwriteConfirm")}
+        confirmLabel={t("draftWithAi")}
+        confirmVariant="default"
+        onConfirm={async () => {
+          await draft.mutateAsync();
+        }}
+      />
     </Card>
   );
 }

@@ -714,6 +714,7 @@
       "draftWithAi": "Draft with AI",
       "drafting": "Drafting…",
       "draftNote": "AI draft, check the facts",
+      "overwriteTitle": "Replace the postmortem?",
       "overwriteConfirm": "Replace the current postmortem with an AI draft?",
       "rateLimited": "You have reached the daily draft limit.",
       "draftFailed": "Could not generate a draft. Try again."

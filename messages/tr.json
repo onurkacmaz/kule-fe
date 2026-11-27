@@ -714,6 +714,7 @@
       "draftWithAi": "AI ile taslak oluştur",
       "drafting": "Taslak oluşturuluyor…",
       "draftNote": "AI taslağı, bilgileri kontrol edin",
+      "overwriteTitle": "Postmortem değiştirilsin mi?",
       "overwriteConfirm": "Mevcut postmortem AI taslağıyla değiştirilsin mi?",
       "rateLimited": "Günlük taslak sınırına ulaştınız.",
       "draftFailed": "Taslak oluşturulamadı. Tekrar deneyin."
