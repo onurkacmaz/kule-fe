@@ -55,7 +55,7 @@ self.addEventListener("notificationclick", (event) => {
       await openApp(payload && payload.url ? payload.url : "/dashboard");
     })(),
   );
-});/** The alert the backend sent, or null when there is nothing worth showing. */
+}); /** The alert the backend sent, or null when there is nothing worth showing. */
 function parsePayload(data) {
   if (!data) {
     return null;
@@ -65,7 +65,7 @@ function parsePayload(data) {
 
   try {
     parsed = JSON.parse(data.text());
-  } catch (error) {
+  } catch {
     return null;
   }
 
