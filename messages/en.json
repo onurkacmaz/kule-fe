@@ -239,7 +239,8 @@
       "down": "Down",
       "pending": "Pending",
       "paused": "Paused",
-      "degraded": "Degraded"
+      "degraded": "Degraded",
+      "unknown": "Unknown"
     },
     "type": {
       "http": "HTTP",
@@ -251,6 +252,7 @@
       "smtp": "SMTP",
       "udp": "UDP",
       "grpc": "gRPC",
+      "browser": "Browser",
       "inbound": "Incoming alerts"
     },
     "interval": {
@@ -388,6 +390,9 @@
         },
         "empty": "No successful checks in this period yet."
       },
+      "screenshotTitle": "Screenshot of the failed check",
+      "screenshotAlt": "Screenshot of the failed check",
+      "stepsTitle": "Steps of this check",
       "inbound": {
         "url": "Incoming alert URL",
         "urlHelp": "Paste this URL as the webhook target. The token in it is the credential.",
@@ -489,7 +494,15 @@
         "hostRequired": "Enter a host.",
         "portRange": "Enter a port between 1 and 65535.",
         "smtpPort": "Use port 25 or the usual port {port} for this security mode.",
-        "hexInvalid": "Enter pairs of hexadecimal digits."
+        "hexInvalid": "Enter pairs of hexadecimal digits.",
+        "stepsRequired": "A browser check needs at least one step.",
+        "stepsTooMany": "A browser check allows at most {max} steps.",
+        "stepsStartWithGoto": "The first step must open the page.",
+        "stepUrlRequired": "Enter the page URL.",
+        "stepSelectorRequired": "Enter a selector.",
+        "stepValueRequired": "Enter the value to fill in.",
+        "stepKeyRequired": "Enter the key to press.",
+        "stepTextRequired": "Enter the text to look for."
       },
       "notifications": "Notifications",
       "notificationsHelp": "Team members who handle incidents get an e-mail. Pick the channels that should also receive this monitor's alerts.",
@@ -674,7 +687,42 @@
       "maxDurationHelp": "A run that pinged /start and has not finished after this long marks the monitor down.",
       "parentMonitor": "Depends on",
       "parentMonitorHelp": "While that monitor is down, outages of this one alert nobody. If this one is still down 5 minutes after it recovers, you are alerted then.",
-      "noParent": "Nothing"
+      "noParent": "Nothing",
+      "typeBrowser": "Browser flow",
+      "typeBrowserDescription": "Loads the page in a real browser and walks your steps.",
+      "browserNeedsPro": "Browser monitors are part of the Pro plan.",
+      "browserLimitReached": "You have used all {limit} browser monitors in your plan. Upgrade to add more.",
+      "steps": {
+        "help": "The steps the browser walks, one after the other. There is no way to run custom code: the list below is the whole vocabulary.",
+        "step": "Step {number}",
+        "type": "Step type",
+        "name": "Step name",
+        "namePlaceholder": "Shown in error messages",
+        "url": "Page URL",
+        "expectedUrl": "Expected address",
+        "selector": "Selector",
+        "value": "Value",
+        "valuePlaceholder": "What to type into the field",
+        "secretKept": "Saved. Type to replace it.",
+        "secret": "This value is a secret: it is never shown back or kept in screenshots.",
+        "key": "Key",
+        "waitFor": "Wait for this text",
+        "expectText": "Expect this text",
+        "moveUp": "Move step up",
+        "moveDown": "Move step down",
+        "remove": "Remove step",
+        "add": "Add step",
+        "limitReached": "The check is limited to 15 steps.",
+        "types": {
+          "goto": "Go to page",
+          "click": "Click",
+          "fill": "Fill field",
+          "press": "Press key",
+          "wait_for_text": "Wait for text",
+          "expect_text": "Expect text",
+          "expect_url": "Expect address"
+        }
+      }
     },
     "import": {
       "action": "Import",

@@ -96,6 +96,20 @@ export function filenameOf(disposition: string | null): string | null {
   return plain ? (plain[2] ?? plain[1]).trim() || null : null;
 }
 
+/**
+ * An image the backend serves (through the BFF route, so it carries the
+ * session's token), as an object URL for an <img src>. Revoke it when done.
+ */
+export async function imageObjectUrl(path: string, options: Omit<RequestOptions, "body"> = {}): Promise<string> {
+  const response = await send(path, options);
+
+  if (!response.ok) {
+    fail(response, await readBody(response));
+  }
+
+  return URL.createObjectURL(await response.blob());
+}
+
 function send(path: string, options: RequestOptions): Promise<Response> {
   const { method = "GET", body, query, signal } = options;
   const organizationId = options.organizationId === undefined ? currentOrganizationId : options.organizationId;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Pagination } from "@/components/pagination";
 import { QueryError } from "@/components/query-error";
@@ -10,10 +10,97 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import type { MonitorCheck } from "@/lib/api/types";
+import { imageObjectUrl } from "@/lib/api/client";
+import type { Monitor, MonitorCheck } from "@/lib/api/types";
 import { formatMs } from "@/lib/format";
-import { useMonitorChecks } from "@/lib/queries";
+import { useMonitor, useMonitorChecks } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+
+/** The step a browser check failed on, counted from 1; null when it did not. */
+function failingStep(check: MonitorCheck): number | null {
+  const match = /^Step (\d+)/.exec(check.error ?? "");
+
+  return match ? Number(match[1]) - 1 : null;
+}
+
+function CheckScreenshot({ monitorId, check }: { monitorId: string; check: MonitorCheck }) {
+  const t = useTranslations("monitors.detail");
+  const [src, setSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    let url: string | null = null;
+    let alive = true;
+
+    void imageObjectUrl(`/monitors/${monitorId}/checks/${check.id}/screenshot`)
+      .then((created) => {
+        if (!alive) {
+          URL.revokeObjectURL(created);
+          return;
+        }
+
+        url = created;
+        setSrc(created);
+      })
+      .catch(() => {});
+
+    return () => {
+      alive = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [monitorId, check.id]);
+
+  if (!src) {
+    return <Skeleton className="aspect-[16/9] w-full rounded-lg" />;
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- an object URL of the API's PNG, not a site the image optimizer can reach.
+    <img
+      src={src}
+      alt={t("screenshotAlt")}
+      className="w-full rounded-lg border"
+      // Only ever shown signed-in; nothing about the page is public.
+      loading="lazy"
+    />
+  );
+}
+
+function BrowserStepList({ monitor, check }: { monitor: Monitor; check: MonitorCheck }) {
+  const t = useTranslations("monitors");
+  const failed = failingStep(check);
+  const steps = monitor.browser_steps ?? [];
+
+  if (steps.length === 0) return null;
+
+  return (
+    <section className="grid gap-2">
+      <h3 className="text-sm font-medium">{t("detail.stepsTitle")}</h3>
+      <ol className="grid gap-1 rounded-lg border bg-muted/30 p-3 text-sm">
+        {steps.map((step, index) => {
+          const failedHere = failed === index;
+
+          return (
+            <li
+              key={index}
+              aria-current={failedHere ? "true" : undefined}
+              className={cn(
+                "grid gap-1 rounded px-2 py-1 sm:grid-cols-[6rem_minmax(0,1fr)]",
+                failedHere && "bg-down/10 font-medium text-down",
+                failed === null && "text-muted-foreground",
+              )}
+            >
+              <span className="font-mono text-xs">{t("form.steps.step", { number: index + 1 })}</span>
+              <span className="min-w-0 truncate">
+                {step.name || t(`form.steps.types.${step.type}`)}
+                {failedHere && check.error ? ` · ${check.error}` : ""}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
 
 export function MonitorChecks({ monitorId }: { monitorId: string }) {
   const t = useTranslations("monitors");
@@ -23,6 +110,7 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
   const [page, setPage] = useState(1);
   const [inspected, setInspected] = useState<MonitorCheck | null>(null);
   const checks = useMonitorChecks(monitorId, { status: failedOnly ? "down" : undefined, page, per_page: 20 });
+  const monitor = useMonitor(monitorId);
 
   return (
     <div className="grid gap-4">
@@ -71,7 +159,10 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
                       <TableCell>
                         <span className="inline-flex items-center gap-2">
                           <span
-                            className={cn("size-2 rounded-full", check.status === "up" ? "bg-up" : "bg-down")}
+                            className={cn(
+                              "size-2 rounded-full",
+                              check.status === "up" ? "bg-up" : check.status === "down" ? "bg-down" : "bg-muted",
+                            )}
                             aria-hidden="true"
                           />
                           {t(`status.${check.status}`)}
@@ -90,7 +181,10 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
                         className="hidden max-w-xs truncate pr-4 text-muted-foreground md:table-cell"
                         title={check.error ?? undefined}
                       >
-                        {check.response || (check.steps && check.steps.length > 0) ? (
+                        {check.response ||
+                        check.has_screenshot ||
+                        (check.steps && check.steps.length > 0) ||
+                        monitor.data?.type === "browser" ? (
                           <button
                             type="button"
                             onClick={() => setInspected(check)}
@@ -130,6 +224,16 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
               </SheetHeader>
               <div className="grid gap-5 px-4 pb-6">
                 {inspected.error ? <p className="text-sm text-down">{inspected.error}</p> : null}
+
+                {inspected.has_screenshot ? (
+                  <section className="grid gap-2">
+                    <h3 className="text-sm font-medium">{t("detail.screenshotTitle")}</h3>
+                    <CheckScreenshot monitorId={monitorId} check={inspected} />
+                  </section>
+                ) : null}
+
+                {monitor.data?.type === "browser" ? <BrowserStepList monitor={monitor.data} check={inspected} /> : null}
+
                 {inspected.steps && inspected.steps.length > 0 ? (
                   <section className="grid gap-2">
                     <h3 className="text-sm font-medium">{t("detail.steps")}</h3>
@@ -147,24 +251,28 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
                     </ol>
                   </section>
                 ) : null}
-                <section className="grid gap-2">
-                  <h3 className="text-sm font-medium">{t("detail.responseHeaders")}</h3>
-                  <dl className="grid gap-1 rounded-lg border bg-muted/30 p-3 font-mono text-xs">
-                    {Object.entries(inspected.response?.headers ?? {}).map(([name, value]) => (
-                      <div key={name} className="grid grid-cols-[minmax(0,10rem)_1fr] gap-2">
-                        <dt className="truncate text-muted-foreground">{name}</dt>
-                        <dd className="break-all">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-                <section className="grid gap-2">
-                  <h3 className="text-sm font-medium">{t("detail.responseBody")}</h3>
-                  <pre className="max-h-96 overflow-auto rounded-lg border bg-muted/30 p-3 font-mono text-xs break-all whitespace-pre-wrap">
-                    {inspected.response?.body || t("detail.emptyBody")}
-                  </pre>
-                  <p className="text-xs text-muted-foreground">{t("detail.responseBodyHelp")}</p>
-                </section>
+                {inspected.response ? (
+                  <>
+                    <section className="grid gap-2">
+                      <h3 className="text-sm font-medium">{t("detail.responseHeaders")}</h3>
+                      <dl className="grid gap-1 rounded-lg border bg-muted/30 p-3 font-mono text-xs">
+                        {Object.entries(inspected.response.headers ?? {}).map(([name, value]) => (
+                          <div key={name} className="grid grid-cols-[minmax(0,10rem)_1fr] gap-2">
+                            <dt className="truncate text-muted-foreground">{name}</dt>
+                            <dd className="break-all">{value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </section>
+                    <section className="grid gap-2">
+                      <h3 className="text-sm font-medium">{t("detail.responseBody")}</h3>
+                      <pre className="max-h-96 overflow-auto rounded-lg border bg-muted/30 p-3 font-mono text-xs break-all whitespace-pre-wrap">
+                        {inspected.response.body || t("detail.emptyBody")}
+                      </pre>
+                      <p className="text-xs text-muted-foreground">{t("detail.responseBodyHelp")}</p>
+                    </section>
+                  </>
+                ) : null}
               </div>
             </>
           ) : null}

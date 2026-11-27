@@ -187,6 +187,7 @@ export interface QuotaSummary {
 
 export interface MonitoringUsage {
   monitors: QuotaSummary;
+  browser_monitors?: QuotaSummary;
   status_pages: QuotaSummary;
   notification_channels: QuotaSummary;
   checks_this_month: number;
@@ -196,10 +197,13 @@ export interface MonitoringUsage {
   regions?: { id: string; name: string }[];
   /** Whether the server can send pings, which ping monitors need. */
   ping_available?: boolean;
+  /** Whether the browser runner is configured, which browser monitors need. */
+  browser_available?: boolean;
   /** Monitor types the plan and the server allow, in enum order. */
   available_types?: MonitorType[];
   features: {
     heartbeat_monitors: boolean;
+    browser_checks?: boolean;
     multi_step_checks: boolean;
     status_page_branding: boolean;
     status_page_custom_domain: boolean;
@@ -213,9 +217,33 @@ export interface MonitoringUsage {
 }
 
 export type MonitorType =
-  "http" | "api_flow" | "heartbeat" | "tcp" | "dns" | "ping" | "smtp" | "udp" | "grpc" | "inbound";
+  "http" | "api_flow" | "heartbeat" | "tcp" | "dns" | "ping" | "smtp" | "udp" | "grpc" | "inbound" | "browser";
 export type MonitorStatus = "pending" | "up" | "degraded" | "down";
 export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "OPTIONS";
+
+/** What a browser check may do; there is deliberately no step for custom code. */
+export type BrowserStepType = "goto" | "click" | "fill" | "press" | "wait_for_text" | "expect_text" | "expect_url";
+
+/** A step as the API accepts it. */
+export interface BrowserStepInput {
+  type: BrowserStepType;
+  name?: string;
+  url?: string;
+  selector?: string;
+  value?: string;
+  key?: string;
+  text?: string;
+  /** Fill steps only: the value is never shown back once saved. */
+  secret?: boolean;
+}
+
+/**
+ * A step as the API returns it: secret fill values are left out entirely, so
+ * `secret` being true means "a value is saved, type to replace it".
+ */
+export interface BrowserStep extends Omit<BrowserStepInput, "value"> {
+  value?: string;
+}
 
 export type AssertionSource = "body" | "json" | "header" | "status" | "response_time";
 export type AssertionComparison =
@@ -304,6 +332,8 @@ export interface Monitor {
   grpc?: { host: string; port: number; service: string | null; tls: boolean };
   ping?: { host: string };
   dns?: { host: string; record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS"; expected_value: string | null };
+  /** Browser monitors: the steps the headless browser walks, secrets redacted. */
+  browser_steps?: BrowserStep[];
   heartbeat?: {
     url: string;
     grace_seconds: number;
@@ -394,13 +424,15 @@ export interface PublicIncidentHistory {
 export interface MonitorCheck {
   id: Id;
   monitor_id: Id;
-  status: "up" | "down";
+  status: "up" | "down" | "unknown";
   status_code: number | null;
   response_time_ms: number | null;
   steps?: MonitorStepResult[] | null;
   error: string | null;
   /** What the server answered, for failed checks. */
   response?: { headers: Record<string, string>; body: string | null } | null;
+  /** Browser monitors: whether a screenshot of the failure was kept. */
+  has_screenshot?: boolean;
   /** Where the check ran, with several regions. */
   region?: string | null;
   checked_at: string;
