@@ -161,6 +161,8 @@ export function useMonitorPerformance(id: string, period: MonitorPerformance["pe
 export interface IncidentFilters {
   status?: IncidentStatus;
   monitor_id?: string;
+  /** Incidents of deleted monitors are left out unless this is true. */
+  include_deleted?: boolean;
   page?: number;
   per_page?: number;
 }

@@ -794,7 +794,8 @@
     "filters": {
       "all": "Tüm olaylar",
       "open": "Devam edenler",
-      "resolved": "Çözülenler"
+      "resolved": "Çözülenler",
+      "showDeleted": "Silinmiş monitörlerin olaylarını da göster"
     },
     "columns": {
       "status": "Durum",

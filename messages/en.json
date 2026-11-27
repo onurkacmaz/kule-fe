@@ -794,7 +794,8 @@
     "filters": {
       "all": "All incidents",
       "open": "Ongoing",
-      "resolved": "Resolved"
+      "resolved": "Resolved",
+      "showDeleted": "Show incidents of deleted monitors"
     },
     "columns": {
       "status": "Status",
