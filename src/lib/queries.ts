@@ -379,7 +379,7 @@ export function useNotificationChannels() {
 export function usePushConfig() {
   return useQuery({
     queryKey: keys.pushConfig,
-    queryFn: ({ signal }) => api<Envelope<PushConfig>>("push/config", { signal }).then((result) => result.data),
+    queryFn: ({ signal }) => api<Envelope<PushConfig>>("/push/config", { signal }).then((result) => result.data),
     staleTime: 5 * 60_000,
   });
 }
