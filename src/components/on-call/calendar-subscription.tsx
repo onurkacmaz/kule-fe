@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -15,12 +15,18 @@ import { toastError } from "@/lib/toast-error";
 export function CalendarSubscription({ scheduleId }: { scheduleId: string }) {
   const t = useTranslations("onCall.calendar");
   const tc = useTranslations("common");
-  const [url, setUrl] = useState<string | null>(null);
+  const [created, setCreated] = useState<string | null>(null);
   const [resetting, setResetting] = useState(false);
+  // Opening the page must never rotate the link: only read the one already handed out.
+  const existing = useQuery({
+    queryKey: ["on-call-schedules", scheduleId, "ical-link"],
+    queryFn: () => api<{ data: { url: string | null } }>(`/on-call-schedules/${scheduleId}/ical-token`),
+  });
+  const url = created ?? existing.data?.data.url ?? null;
   const token = useMutation({
     mutationFn: () => api<{ data: { url: string } }>(`/on-call-schedules/${scheduleId}/ical-token`, { method: "POST" }),
     onSuccess: (response) => {
-      setUrl(response.data.url);
+      setCreated(response.data.url);
       toast.success(t("created"));
     },
     onError: (error) => toastError(error, tc),
@@ -45,7 +51,13 @@ export function CalendarSubscription({ scheduleId }: { scheduleId: string }) {
           <CopyField value={url} label={t("copy")} />
         </div>
       ) : (
-        <Button type="button" variant="outline" size="sm" onClick={() => token.mutate()} disabled={token.isPending}>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => token.mutate()}
+          disabled={token.isPending || existing.isPending}
+        >
           {t("subscribe")}
         </Button>
       )}

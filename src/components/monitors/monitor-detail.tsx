@@ -140,7 +140,7 @@ export function MonitorDetail({ id }: { id: string }) {
 
   const data = monitor.data;
   const stats = data.stats;
-  const isHttp = data.type === "http";
+  const isHttp = data.type === "http" || data.type === "api_flow";
 
   return (
     <>
@@ -158,6 +158,11 @@ export function MonitorDetail({ id }: { id: string }) {
           <StatCard label={t("detail.uptime30d")} value={formatUptime(stats?.last_30d.uptime_percentage, locale)} />
           {isHttp ? (
             <StatCard label={t("detail.avgResponse")} value={formatMs(stats?.last_24h.avg_response_time_ms, locale)} />
+          ) : data.type === "inbound" ? (
+            <StatCard
+              label={t("detail.lastCheck")}
+              value={<RelativeTime value={data.last_checked_at} className="text-base font-medium" />}
+            />
           ) : (
             <StatCard
               label={t("detail.lastPing")}
@@ -200,7 +205,7 @@ export function MonitorDetail({ id }: { id: string }) {
           </Card>
         ) : null}
 
-        {data.type !== "heartbeat" ? (
+        {data.type !== "heartbeat" && data.type !== "inbound" ? (
           <PerformanceCard monitorId={data.id} timeZone={uptime.data?.timezone ?? "UTC"} />
         ) : null}
 

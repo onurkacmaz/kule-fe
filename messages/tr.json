@@ -243,13 +243,15 @@
     },
     "type": {
       "http": "HTTP",
+      "api_flow": "API akışı",
       "heartbeat": "Heartbeat",
       "tcp": "TCP",
       "dns": "DNS",
       "ping": "Ping",
       "smtp": "SMTP",
       "udp": "UDP",
-      "grpc": "gRPC"
+      "grpc": "gRPC",
+      "inbound": "Gelen uyarılar"
     },
     "interval": {
       "seconds": "her {count} saniyede",
@@ -316,6 +318,7 @@
       "allowedIps": "İzin verilen IP'ler",
       "anyIp": "Herhangi bir adres",
       "lastPing": "Son sinyal",
+      "lastCheck": "Son uyarı",
       "noChecks": "Henüz kontrol yok. İlk kontrol bir dakika içinde yapılır.",
       "failedOnly": "Yalnızca başarısızlar",
       "checkColumns": {
@@ -340,6 +343,12 @@
       "responseBody": "Gövde",
       "emptyBody": "(boş)",
       "responseBodyHelp": "İlk 4 KB; yalnızca başarısız kontroller için saklanır.",
+      "steps": "Adımlar",
+      "stepResult": "{name}: {status}, {time}",
+      "stepPassed": "Başarılı",
+      "stepFailed": "Başarısız",
+      "flowSteps": "API akış adımları",
+      "stepCount": "{count, plural, one {# API akış adımı} other {# API akış adımı}}",
       "host": "Sunucu",
       "port": "Port",
       "recordType": "Kayıt türü",
@@ -378,6 +387,37 @@
           "30d": "30 gün"
         },
         "empty": "Bu dönemde henüz başarılı kontrol yok."
+      },
+      "inbound": {
+        "url": "Gelen uyarı URL’si",
+        "urlHelp": "Bu adresi webhook hedefi olarak yapıştırın. Adresteki token kimlik bilgisidir.",
+        "provider": "Sağlayıcı",
+        "secret": "Webhook sırrı",
+        "secretSet": "Sır kayıtlı",
+        "secretNotSet": "Sır ayarlanmadı",
+        "stepsTitle": "{provider} kurulumu",
+        "steps": {
+          "sentry": {
+            "1": "Sentry’de Ayarlar, ardından Geliştirici Ayarları ve İç Entegrasyonlar bölümünü açıp yeni bir entegrasyon oluşturun.",
+            "2": "Bu adrese gönderi yapan bir uyarı eylemi ekleyin ve entegrasyon istemci sırrını imzalama sırrı olarak kullanın.",
+            "3": "Sorun ve ölçüm uyarılarını bu eyleme gönderin. Tetiklenen uyarı olay açar, çözülen uyarı olayı kapatır."
+          },
+          "grafana": {
+            "1": "Grafana’da Uyarılar, ardından Bildirim yapılandırması ve Bağlantı noktalarını açıp bir Webhook entegrasyonu ekleyin.",
+            "2": "Bu adresi webhook URL’si olarak yapıştırın. İsteğe bağlı ayarlarda sırrınızı temel kimlik doğrulama şifresi veya Authorization başlığı olarak girin.",
+            "3": "Bir bildirim politikasını bu bağlantı noktasına yönlendirin. Sır kayıtlıysa imzaların eşleşmesi için aynı sırla HMAC imzalamayı açın."
+          },
+          "datadog": {
+            "1": "Datadog’da Entegrasyonlar, ardından Webhooklar bölümünü açıp bu adresle bir webhook ekleyin.",
+            "2": "Yükünde $ALERT_TITLE, $ALERT_TRANSITION ve $ALERT_QUERY alanlarını bulundurun; sırrı X-Kule-Secret başlığında veya temel kimlik doğrulamada gönderin.",
+            "3": "Tetiklenme ve kurtarma bildirimlerinin Kule’ye ulaşması için izleme mesajına @webhook-AD ekleyin."
+          },
+          "generic": {
+            "1": "Aracınız tetiklendiğinde ve düzeldiğinde bu adrese JSON POST isteği gönderin.",
+            "2": "Olay açmak için '{\\\"status\\\":\\\"firing\\\",\\\"title\\\":\\\"...\\\"}', kapatmak için '{\\\"status\\\":\\\"resolved\\\",\\\"title\\\":\\\"...\\\"}' gönderin.",
+            "3": "Olayda görünmesini istiyorsanız bir detail alanı ekleyin. Sır kayıtlıysa X-Kule-Secret başlığı veya temel kimlik doğrulama şifresi olarak gönderin."
+          }
+        }
       }
     },
     "actions": {
@@ -399,6 +439,8 @@
       "typeLabel": "Monitör türü",
       "typeHttp": "HTTP isteği",
       "typeHttpDescription": "Bir URL'ye istek atar ve yanıtı kontrol eder.",
+      "typeApiFlow": "API akışı",
+      "typeApiFlowDescription": "Sıralı istekler çalıştırır ve değerleri adımlar arasında aktarır.",
       "typeHeartbeat": "Heartbeat",
       "typeHeartbeatDescription": "İşinizin zamanında bir URL'yi çağırmasını bekler.",
       "proFeature": "Pro",
@@ -435,6 +477,7 @@
       "created": "Monitör oluşturuldu",
       "saved": "Monitör güncellendi",
       "heartbeatNeedsPro": "Heartbeat monitörleri Pro planına dahildir.",
+      "multiStepNeedsPro": "Çok adımlı API kontrolleri Pro planına dahildir.",
       "limitReached": "Planınızdaki {limit} monitörün tamamını kullandınız. Daha fazlası için planınızı yükseltin.",
       "validation": {
         "nameRequired": "Bir ad girin.",
@@ -522,6 +565,82 @@
       "typeUdpDescription": "Bir datagram gönderir ve isteğe bağlı olarak yanıt baytlarını kontrol eder.",
       "typeGrpc": "gRPC sağlığı",
       "typeGrpcDescription": "Standart sağlık servisini çağırır ve durumunu kontrol eder.",
+      "typeInbound": "Gelen uyarılar",
+      "typeInboundDescription": "Diğer araçların gönderdiği uyarıları olaya dönüştürür.",
+      "provider": "Sağlayıcı",
+      "providerHelp": "Uyarı gönderen aracı seçin, kurulum adımları ona göre gösterilsin.",
+      "providerOptions": {
+        "sentry": "Sentry",
+        "grafana": "Grafana",
+        "datadog": "Datadog",
+        "generic": "Diğer araçlar"
+      },
+      "secret": "Webhook sırrı",
+      "secretHelp": "İsteğe bağlı. İmzalı sağlayıcılar uyarıları bu sırra göre doğrular. Kayıtlı sırrı korumak için boş bırakın.",
+      "secretSaved": "Bir sır kayıtlı. Korumak için boş bırakın.",
+      "apiFlow": {
+        "description": "Adımlar sırayla çalışır. Bir yanıttan çıkarılan değer sonraki istekte kullanılabilir.",
+        "validation": "Adım alanlarını kontrol edin. Her adımın bir ad ve tam bir herkese açık http(s) URL'si olmalı.",
+        "variables": "Kullanılabilir değişkenler:",
+        "stepTitle": "{number}. adım",
+        "name": "Adım adı",
+        "method": "Metot",
+        "expectedStatus": "Beklenen durum",
+        "url": "İstek URL'si",
+        "urlHelp": "Yol ya da sorgu içinde değişken kullanın. Şema ve sunucu sabit kalmalı.",
+        "headers": "Başlıklar",
+        "headerName": "Başlık adı",
+        "headerValue": "Başlık değeri",
+        "addHeader": "Başlık ekle",
+        "removeHeader": "Başlığı kaldır",
+        "body": "İstek gövdesi",
+        "bodyHelp": "İsteğe bağlı. Çıkarılan değişkenler burada da kullanılabilir.",
+        "followRedirects": "Yönlendirmeleri takip et",
+        "followRedirectsHelp": "En fazla beş yönlendirme; her biri herkese açık adres olarak kontrol edilir.",
+        "extract": "Değer çıkar",
+        "addExtraction": "Çıkarım ekle",
+        "variableName": "Değişken adı",
+        "extractFrom": "Çıkarım kaynağı",
+        "extractionSources": {
+          "json": "JSON değeri",
+          "header": "Başlık",
+          "body_regex": "Gövde regex"
+        },
+        "extractionPaths": {
+          "json": "JSON yolu",
+          "header": "Başlık adı",
+          "body_regex": "Düzenli ifade"
+        },
+        "removeExtraction": "Çıkarımı kaldır",
+        "assertions": "Doğrulamalar",
+        "addAssertion": "Doğrulama ekle",
+        "assertionSource": "Doğrulama kaynağı",
+        "assertionProperty": "Özellik veya yol",
+        "assertionComparison": "Karşılaştırma",
+        "assertionTarget": "Beklenen değer",
+        "assertionSources": {
+          "body": "Gövde",
+          "json": "JSON değeri",
+          "header": "Başlık",
+          "status": "Durum kodu",
+          "response_time": "Yanıt süresi (ms)"
+        },
+        "assertionComparisons": {
+          "equals": "eşittir",
+          "not_equals": "eşit değildir",
+          "contains": "içerir",
+          "not_contains": "içermez",
+          "matches": "regex ile eşleşir",
+          "less_than": "küçüktür",
+          "greater_than": "büyüktür",
+          "exists": "vardır"
+        },
+        "removeAssertion": "Doğrulamayı kaldır",
+        "addStep": "Adım ekle",
+        "moveUp": "{name} adımını yukarı taşı",
+        "moveDown": "{name} adımını aşağı taşı",
+        "remove": "{name} adımını kaldır"
+      },
       "connectionSecurity": "Bağlantı güvenliği",
       "starttlsOff": "Düz metin",
       "starttls": "STARTTLS",
@@ -710,7 +829,14 @@
       "publishAfterResolved": "Olay çözüldükten sonra yayımlanabilir",
       "publicBadge": "Herkese açık",
       "saved": "Postmortem kaydedildi.",
-      "published": "Postmortem yayımlandı."
+      "published": "Postmortem yayımlandı.",
+      "draftWithAi": "AI ile taslak oluştur",
+      "drafting": "Taslak oluşturuluyor…",
+      "draftNote": "AI taslağı, bilgileri kontrol edin",
+      "overwriteTitle": "Postmortem değiştirilsin mi?",
+      "overwriteConfirm": "Mevcut postmortem AI taslağıyla değiştirilsin mi?",
+      "rateLimited": "Günlük taslak sınırına ulaştınız.",
+      "draftFailed": "Taslak oluşturulamadı. Tekrar deneyin."
     }
   },
   "statusPages": {

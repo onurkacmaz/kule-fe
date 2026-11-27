@@ -32,7 +32,7 @@ import { type MonitorFilters, useMonitors } from "@/lib/queries";
 const STATES = ["up", "degraded", "down", "pending", "paused"] as const;
 type StateFilter = (typeof STATES)[number] | "all";
 
-const TYPES = ["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"] as const;
+const TYPES = ["http", "api_flow", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc", "inbound"] as const;
 
 function filtersFrom(
   state: StateFilter,
@@ -57,10 +57,22 @@ export function MonitorSubtitle({ monitor }: { monitor: Monitor }) {
   const t = useTranslations("monitors");
   const interval = useInterval();
 
+  if (monitor.type === "api_flow") {
+    return <span className="truncate">{t("detail.stepCount", { count: monitor.steps?.length ?? 0 })}</span>;
+  }
+
   if (monitor.type === "heartbeat") {
     return (
       <span className="truncate">
         {t("type.heartbeat")} · {interval(monitor.interval_seconds)}
+      </span>
+    );
+  }
+
+  if (monitor.type === "inbound") {
+    return (
+      <span className="truncate">
+        {t("type.inbound")} · {monitor.inbound?.provider ?? ""}
       </span>
     );
   }

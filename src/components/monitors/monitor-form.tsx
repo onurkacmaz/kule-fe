@@ -6,12 +6,14 @@ import {
   ActivityIcon,
   GlobeIcon,
   HeartPulseIcon,
+  ListOrderedIcon,
   MailIcon,
   NetworkIcon,
   RadarIcon,
   RadioIcon,
   ServerIcon,
   TriangleAlertIcon,
+  WebhookIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -23,6 +25,7 @@ import { z } from "zod";
 
 import { useSession } from "@/components/app/session-provider";
 import { Field, FormError } from "@/components/form/field";
+import { type ApiFlowStep, ApiFlowStepsEditor, emptyApiFlowStep } from "@/components/monitors/api-flow-steps";
 import {
   initialRequestOptions,
   type RequestOptions,
@@ -43,7 +46,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
-import type { Envelope, Monitor, MonitorType } from "@/lib/api/types";
+import type { ApiFlowStepConfig, Envelope, Monitor, MonitorType } from "@/lib/api/types";
 import { isIpOrCidr } from "@/lib/ip";
 import { splitList } from "@/lib/lists";
 import {
@@ -65,12 +68,41 @@ const THRESHOLDS = [1, 2, 3, 4, 5, 10];
 const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"] as const;
 const DNS_RECORD_TYPES = ["A", "AAAA", "CNAME", "MX", "TXT", "NS"] as const;
 const SMTP_SECURITIES = ["none", "starttls", "tls"] as const;
+const INBOUND_PROVIDERS = ["sentry", "grafana", "datadog", "generic"] as const;
 const HOST_TYPES = ["tcp", "dns", "ping", "smtp", "udp", "grpc"] as const;
 const PORT_TYPES = ["tcp", "smtp", "udp", "grpc"] as const;
 const SLO_TARGETS = ["99", "99.5", "99.9", "99.95", "99.99"];
 const DEGRADED_THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000];
 const CERTIFICATE_ALERT_DAYS = [7, 14, 21, 30];
 const DOMAIN_ALERT_DAYS = [14, 30, 60, 90];
+
+function apiFlowStepFromConfig(step: ApiFlowStepConfig): ApiFlowStep {
+  return {
+    name: step.name,
+    method: step.method,
+    url: step.url,
+    headers: step.headers ?? {},
+    body: step.body ?? "",
+    expected_status: step.expected_status === null ? "" : String(step.expected_status),
+    extract: step.extract ?? [],
+    assertions: step.assertions ?? [],
+    follow_redirects: step.follow_redirects ?? false,
+  };
+}
+
+function apiFlowStepToConfig(step: ApiFlowStep): ApiFlowStepConfig {
+  return {
+    name: step.name.trim(),
+    method: step.method,
+    url: step.url.trim(),
+    headers: step.headers,
+    body: step.body === "" ? null : step.body,
+    expected_status: step.expected_status === "" ? null : Number(step.expected_status),
+    extract: step.extract,
+    assertions: step.assertions,
+    follow_redirects: step.follow_redirects,
+  };
+}
 
 function useSecondsLabel() {
   const t = useTranslations("monitors.form");
@@ -165,6 +197,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   const minInterval = usage.data?.min_interval_seconds ?? 300;
   const regions = usage.data?.regions ?? [];
   const heartbeatAllowed = usage.data?.features.heartbeat_monitors ?? false;
+  const multiStepAllowed = usage.data?.features.multi_step_checks ?? false;
   const pingAvailable = usage.data?.ping_available ?? false;
   const availableTypes = usage.data?.available_types;
   const typeAvailable = (value: MonitorType) => !availableTypes || availableTypes.includes(value);
@@ -173,7 +206,9 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
 
   const schema = z
     .object({
-      type: z.enum(["http", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc"]),
+      type: z.enum(["http", "api_flow", "heartbeat", "tcp", "dns", "ping", "smtp", "udp", "grpc", "inbound"]),
+      inbound_provider: z.enum(INBOUND_PROVIDERS),
+      inbound_secret: z.string().trim().max(255),
       host: z.string().trim(),
       port: z.string().trim(),
       smtp_security: z.enum(SMTP_SECURITIES),
@@ -202,6 +237,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       slo_target: z.string(),
       regions: z.array(z.string()),
       request: z.custom<RequestOptions>(),
+      steps: z.array(z.custom<ApiFlowStep>()).min(1).max(10),
       degraded_threshold_ms: z.number().int().nullable(),
       certificate_alert_days: z.number().int().nullable(),
       domain_alert_days: z.number().int().nullable(),
@@ -224,6 +260,34 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
             context.addIssue({ code: "custom", path: ["expected_status"], message: t("form.validation.statusRange") });
           }
         }
+      }
+      if (values.type === "api_flow") {
+        values.steps.forEach((step, index) => {
+          let valid = false;
+          try {
+            const parsed = new URL(step.url);
+            valid = ["http:", "https:"].includes(parsed.protocol) && parsed.hostname !== "";
+          } catch {
+            valid = false;
+          }
+          if (!valid) {
+            context.addIssue({
+              code: "custom",
+              path: ["steps", index, "url"],
+              message: t("form.validation.urlInvalid"),
+            });
+          }
+          if (step.expected_status !== "") {
+            const status = Number(step.expected_status);
+            if (!Number.isInteger(status) || status < 100 || status > 599) {
+              context.addIssue({
+                code: "custom",
+                path: ["steps", index, "expected_status"],
+                message: t("form.validation.statusRange"),
+              });
+            }
+          }
+        });
       }
       if ((HOST_TYPES as readonly string[]).includes(values.type) && values.host === "") {
         context.addIssue({ code: "custom", path: ["host"], message: t("form.validation.hostRequired") });
@@ -306,7 +370,9 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       timeout_seconds: monitor?.timeout_seconds ?? 10,
       failure_threshold: monitor?.failure_threshold ?? 2,
       heartbeat_grace_seconds: monitor?.heartbeat?.grace_seconds ?? 300,
-      allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? "",
+      inbound_provider: monitor?.inbound?.provider ?? "generic",
+      inbound_secret: "",
+      allowed_ips: monitor?.heartbeat?.allowed_ips.join("\n") ?? monitor?.inbound?.allowed_ips.join("\n") ?? "",
       notification_channel_ids: monitor?.notification_channel_ids ?? [],
       escalation_policy_id: monitor?.escalation_policy_id ?? "none",
       parent_monitor_id: monitor?.parent_monitor_id ?? "none",
@@ -316,6 +382,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
       slo_target: monitor?.slo_target ? String(monitor.slo_target) : "none",
       regions: monitor?.regions ?? [],
       request: initialRequestOptions(monitor),
+      steps: monitor?.steps?.map(apiFlowStepFromConfig) ?? [emptyApiFlowStep()],
       degraded_threshold_ms: monitor?.degraded_threshold_ms ?? null,
       certificate_alert_days: monitor ? (monitor.certificate?.alert_days ?? null) : 14,
       domain_alert_days: monitor?.domain?.alert_days ?? null,
@@ -323,8 +390,10 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
   });
 
   const type = useWatch({ control: form.control, name: "type" }) as MonitorType;
+  const isInbound = type === "inbound";
   const TYPE_TITLES: Record<MonitorType, string> = {
     http: t("form.typeHttp"),
+    api_flow: t("form.typeApiFlow"),
     heartbeat: t("form.typeHeartbeat"),
     tcp: t("form.typeTcp"),
     dns: t("form.typeDns"),
@@ -332,6 +401,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
     smtp: t("form.typeSmtp"),
     udp: t("form.typeUdp"),
     grpc: t("form.typeGrpc"),
+    inbound: t("form.typeInbound"),
   };
   const url = useWatch({ control: form.control, name: "url" });
   const method = useWatch({ control: form.control, name: "method" });
@@ -354,15 +424,21 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         slo_target: values.slo_target === "none" ? null : Number(values.slo_target),
       };
 
-      if (values.type !== "heartbeat") {
+      if (values.type !== "heartbeat" && values.type !== "inbound") {
         body.slowdown_alerts = values.slowdown_alerts;
       }
 
-      if (values.type !== "heartbeat" && regions.length > 1) {
+      if (values.type !== "heartbeat" && values.type !== "inbound" && regions.length > 1) {
         body.regions = values.regions.length === 0 || values.regions.length === regions.length ? null : values.regions;
       }
 
-      if (values.type === "http") {
+      if (values.type === "api_flow") {
+        Object.assign(body, {
+          steps: values.steps.map(apiFlowStepToConfig),
+          timeout_seconds: values.timeout_seconds,
+          degraded_threshold_ms: values.degraded_threshold_ms,
+        });
+      } else if (values.type === "http") {
         Object.assign(body, {
           url: values.url,
           method: values.method,
@@ -408,12 +484,20 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           dns_expected_value: values.dns_expected_value === "" ? null : values.dns_expected_value,
           timeout_seconds: values.timeout_seconds,
         });
-      } else {
+      } else if (values.type === "heartbeat") {
         Object.assign(body, {
           heartbeat_grace_seconds: values.heartbeat_grace_seconds,
           heartbeat_max_duration_seconds: values.heartbeat_max_duration_seconds,
           allowed_ips: values.allowed_ips.split(/\s+/).filter(Boolean),
         });
+      } else {
+        Object.assign(body, {
+          inbound_provider: values.inbound_provider,
+          allowed_ips: values.allowed_ips.split(/\s+/).filter(Boolean),
+          failure_threshold: 1,
+        });
+        // The secret is write-only: an empty field keeps the saved one.
+        if (values.inbound_secret !== "") body.inbound_secret = values.inbound_secret;
       }
 
       return monitor
@@ -471,7 +555,13 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
         return;
       }
 
-      setFormError(error.status === 403 ? tc("errors.forbidden") : tc("errors.generic"));
+      setFormError(
+        error.status === 403
+          ? type === "api_flow"
+            ? t("form.multiStepNeedsPro")
+            : tc("errors.forbidden")
+          : tc("errors.generic"),
+      );
     },
   });
 
@@ -523,6 +613,15 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         icon={ActivityIcon}
                         title={t("form.typeHttp")}
                         description={t("form.typeHttpDescription")}
+                      />
+                      <TypeOption
+                        selected={type === "api_flow"}
+                        disabled={!multiStepAllowed}
+                        onSelect={() => form.setValue("type", "api_flow")}
+                        icon={ListOrderedIcon}
+                        title={t("form.typeApiFlow")}
+                        description={multiStepAllowed ? t("form.typeApiFlowDescription") : t("form.multiStepNeedsPro")}
+                        badge={multiStepAllowed ? undefined : t("form.proFeature")}
                       />
                       <TypeOption
                         selected={type === "heartbeat"}
@@ -584,6 +683,16 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         title={t("form.typeGrpc")}
                         description={t("form.typeGrpcDescription")}
                       />
+                      <TypeOption
+                        selected={isInbound}
+                        onSelect={() => {
+                          form.setValue("type", "inbound");
+                          form.setValue("failure_threshold", 1);
+                        }}
+                        icon={WebhookIcon}
+                        title={t("form.typeInbound")}
+                        description={t("form.typeInboundDescription")}
+                      />
                     </div>
                   </Section>
                   <Separator />
@@ -622,6 +731,21 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                     />
                   </Field>
                 </div>
+
+                {type === "api_flow" ? (
+                  <Controller
+                    control={form.control}
+                    name="steps"
+                    render={({ field }) => (
+                      <>
+                        <ApiFlowStepsEditor value={field.value} onChange={field.onChange} />
+                        {errors.steps ? (
+                          <FormError message={errors.steps.message ?? t("form.apiFlow.validation")} />
+                        ) : null}
+                      </>
+                    )}
+                  />
+                ) : null}
 
                 {(HOST_TYPES as readonly string[]).includes(type) ? (
                   <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
@@ -730,6 +854,43 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   </div>
                 ) : null}
 
+                {isInbound ? (
+                  <>
+                    <Field label={t("form.provider")} description={t("form.providerHelp")}>
+                      <Controller
+                        control={form.control}
+                        name="inbound_provider"
+                        render={({ field }) => (
+                          <Select value={field.value} onValueChange={field.onChange}>
+                            <SelectTrigger aria-label={t("form.provider")} className="w-full sm:w-1/2">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {INBOUND_PROVIDERS.map((provider) => (
+                                <SelectItem key={provider} value={provider}>
+                                  {t(`form.providerOptions.${provider}`)}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        )}
+                      />
+                    </Field>
+                    <Field
+                      label={t("form.secret")}
+                      description={monitor?.inbound?.secret_set ? t("form.secretSaved") : t("form.secretHelp")}
+                      error={errors.inbound_secret?.message}
+                    >
+                      <Input
+                        type="password"
+                        autoComplete="off"
+                        placeholder="••••••••"
+                        {...form.register("inbound_secret")}
+                      />
+                    </Field>
+                  </>
+                ) : null}
+
                 {type === "http" ? (
                   <>
                     <Field label={t("form.url")} error={errors.url?.message} description={t("form.urlHelp")}>
@@ -799,80 +960,88 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
               <Separator />
 
               <Section title={t("form.advanced")}>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field
-                    label={type !== "heartbeat" ? t("form.interval") : t("form.heartbeatInterval")}
-                    error={errors.interval_seconds?.message}
-                    description={
-                      type !== "heartbeat"
-                        ? t("form.intervalHelp", { min: secondsLabel(minInterval) })
-                        : t("form.heartbeatIntervalHelp")
-                    }
-                  >
-                    <Controller
-                      control={form.control}
-                      name="interval_seconds"
-                      render={({ field }) => (
-                        <Select value={String(field.value)} onValueChange={(value) => field.onChange(Number(value))}>
-                          <SelectTrigger className="w-full">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {intervals.map((seconds) => (
-                              <SelectItem key={seconds} value={String(seconds)}>
-                                {secondsLabel(seconds)}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      )}
-                    />
-                  </Field>
+                {type !== "inbound" ? (
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field
+                      label={type !== "heartbeat" ? t("form.interval") : t("form.heartbeatInterval")}
+                      error={errors.interval_seconds?.message}
+                      description={
+                        type !== "heartbeat"
+                          ? t("form.intervalHelp", { min: secondsLabel(minInterval) })
+                          : t("form.heartbeatIntervalHelp")
+                      }
+                    >
+                      <Controller
+                        control={form.control}
+                        name="interval_seconds"
+                        render={({ field }) => (
+                          <Select value={String(field.value)} onValueChange={(value) => field.onChange(Number(value))}>
+                            <SelectTrigger className="w-full">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {intervals.map((seconds) => (
+                                <SelectItem key={seconds} value={String(seconds)}>
+                                  {secondsLabel(seconds)}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        )}
+                      />
+                    </Field>
 
-                  {type !== "heartbeat" ? (
-                    <Field label={t("form.timeout")}>
-                      <Controller
-                        control={form.control}
-                        name="timeout_seconds"
-                        render={({ field }) => (
-                          <Select value={String(field.value)} onValueChange={(value) => field.onChange(Number(value))}>
-                            <SelectTrigger className="w-full">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {TIMEOUTS.map((seconds) => (
-                                <SelectItem key={seconds} value={String(seconds)}>
-                                  {secondsLabel(seconds)}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        )}
-                      />
-                    </Field>
-                  ) : (
-                    <Field label={t("form.grace")} description={t("form.graceHelp")}>
-                      <Controller
-                        control={form.control}
-                        name="heartbeat_grace_seconds"
-                        render={({ field }) => (
-                          <Select value={String(field.value)} onValueChange={(value) => field.onChange(Number(value))}>
-                            <SelectTrigger className="w-full">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {GRACE_PERIODS.map((seconds) => (
-                                <SelectItem key={seconds} value={String(seconds)}>
-                                  {secondsLabel(seconds)}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        )}
-                      />
-                    </Field>
-                  )}
-                </div>
+                    {type !== "heartbeat" ? (
+                      <Field label={t("form.timeout")}>
+                        <Controller
+                          control={form.control}
+                          name="timeout_seconds"
+                          render={({ field }) => (
+                            <Select
+                              value={String(field.value)}
+                              onValueChange={(value) => field.onChange(Number(value))}
+                            >
+                              <SelectTrigger className="w-full">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {TIMEOUTS.map((seconds) => (
+                                  <SelectItem key={seconds} value={String(seconds)}>
+                                    {secondsLabel(seconds)}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        />
+                      </Field>
+                    ) : (
+                      <Field label={t("form.grace")} description={t("form.graceHelp")}>
+                        <Controller
+                          control={form.control}
+                          name="heartbeat_grace_seconds"
+                          render={({ field }) => (
+                            <Select
+                              value={String(field.value)}
+                              onValueChange={(value) => field.onChange(Number(value))}
+                            >
+                              <SelectTrigger className="w-full">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {GRACE_PERIODS.map((seconds) => (
+                                  <SelectItem key={seconds} value={String(seconds)}>
+                                    {secondsLabel(seconds)}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        />
+                      </Field>
+                    )}
+                  </div>
+                ) : null}
 
                 <Field label={t("form.failureThreshold")} description={t("form.failureThresholdHelp")}>
                   <Controller
@@ -895,7 +1064,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   />
                 </Field>
 
-                {type === "http" ? (
+                {type === "http" || type === "api_flow" ? (
                   <Field label={t("form.degradedThreshold")} description={t("form.degradedThresholdHelp")}>
                     <Controller
                       control={form.control}
@@ -924,7 +1093,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   </Field>
                 ) : null}
 
-                {type !== "heartbeat" ? (
+                {type !== "heartbeat" && !isInbound ? (
                   <Controller
                     control={form.control}
                     name="slowdown_alerts"
@@ -973,7 +1142,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                   </Field>
                 ) : null}
 
-                {type === "heartbeat" ? (
+                {type === "heartbeat" || isInbound ? (
                   <Field
                     label={t("form.allowedIps")}
                     error={errors.allowed_ips?.message}
@@ -1014,7 +1183,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                 </>
               ) : null}
 
-              {type !== "heartbeat" && regions.length > 1 ? (
+              {type !== "heartbeat" && !isInbound && regions.length > 1 ? (
                 <>
                   <Separator />
                   <Section title={t("form.regions")}>
