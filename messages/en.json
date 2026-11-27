@@ -250,7 +250,8 @@
       "ping": "Ping",
       "smtp": "SMTP",
       "udp": "UDP",
-      "grpc": "gRPC"
+      "grpc": "gRPC",
+      "inbound": "Incoming alerts"
     },
     "interval": {
       "seconds": "every {count, plural, one {second} other {# seconds}}",
@@ -317,6 +318,7 @@
       "allowedIps": "Allowed IPs",
       "anyIp": "Any address",
       "lastPing": "Last ping",
+      "lastCheck": "Last alert",
       "noChecks": "No checks yet. The first check runs within a minute.",
       "failedOnly": "Failed only",
       "checkColumns": {
@@ -385,6 +387,37 @@
           "30d": "30 days"
         },
         "empty": "No successful checks in this period yet."
+      },
+      "inbound": {
+        "url": "Incoming alert URL",
+        "urlHelp": "Paste this URL as the webhook target. The token in it is the credential.",
+        "provider": "Provider",
+        "secret": "Webhook secret",
+        "secretSet": "Secret saved",
+        "secretNotSet": "No secret set",
+        "stepsTitle": "Set up {provider}",
+        "steps": {
+          "sentry": {
+            "1": "In Sentry, open Settings, then Developer Settings, then Internal Integrations, and create one.",
+            "2": "Add an alert action that posts to this URL and uses the integration client secret as its signing secret.",
+            "3": "Send issue and metric alerts to the action. A firing alert opens an incident and a resolved one clears it."
+          },
+          "grafana": {
+            "1": "In Grafana, open Alerting, then Notification configuration, then Contact points, and add a Webhook integration.",
+            "2": "Paste this URL as the webhook URL. In Optional settings, use the basic authentication password or the Authorization header credentials for your secret.",
+            "3": "Point a notification policy at the contact point. If a secret is saved, enable HMAC signing with the same secret so signatures match."
+          },
+          "datadog": {
+            "1": "In Datadog, open Integrations, then Webhooks, and add a webhook with this URL.",
+            "2": "Include $ALERT_TITLE, $ALERT_TRANSITION and $ALERT_QUERY in its payload, and send the secret in an X-Kule-Secret header or basic auth.",
+            "3": "Add @webhook-NAME to the monitor message so firing and recovery notices reach Kule."
+          },
+          "generic": {
+            "1": "Send a JSON POST request to this URL whenever your tool fires and recovers.",
+            "2": "Use '{\\\"status\\\":\\\"firing\\\",\\\"title\\\":\\\"...\\\"}' to open an incident and '{\\\"status\\\":\\\"resolved\\\",\\\"title\\\":\\\"...\\\"}' to clear it.",
+            "3": "Include a detail field if you want it on the incident. If a secret is saved, send it as X-Kule-Secret or basic auth password."
+          }
+        }
       }
     },
     "actions": {
@@ -532,6 +565,19 @@
       "typeUdpDescription": "Sends a datagram and optionally checks the reply bytes.",
       "typeGrpc": "gRPC health",
       "typeGrpcDescription": "Calls the standard health service and checks its status.",
+      "typeInbound": "Incoming alerts",
+      "typeInboundDescription": "Turn alerts posted by other tools into incidents.",
+      "provider": "Provider",
+      "providerHelp": "Choose the tool posting alerts, so the setup steps match it.",
+      "providerOptions": {
+        "sentry": "Sentry",
+        "grafana": "Grafana",
+        "datadog": "Datadog",
+        "generic": "Other tools"
+      },
+      "secret": "Webhook secret",
+      "secretHelp": "Optional. Signed providers verify alerts with this secret. Leave empty to keep the saved one.",
+      "secretSaved": "A secret is saved. Leave empty to keep it.",
       "apiFlow": {
         "description": "Steps run in order. Extract a value from one response to use it in a later request.",
         "validation": "Check the step fields. Each step needs a name and a full public http(s) URL.",
