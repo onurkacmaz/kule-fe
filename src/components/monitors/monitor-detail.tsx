@@ -140,7 +140,7 @@ export function MonitorDetail({ id }: { id: string }) {
 
   const data = monitor.data;
   const stats = data.stats;
-  const isHttp = data.type === "http";
+  const isHttp = data.type === "http" || data.type === "api_flow";
 
   return (
     <>

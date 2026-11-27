@@ -131,6 +131,35 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
     );
   }
 
+  if (monitor.type === "api_flow") {
+    return (
+      <div className="grid gap-6">
+        <ol className="divide-y rounded-lg border">
+          {(monitor.steps ?? []).map((step, index) => (
+            <li key={index} className="grid gap-2 p-4">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                <span className="font-medium">{step.name || t("flowSteps")}</span>
+                <span className="font-mono text-xs text-muted-foreground">{step.method}</span>
+                <span className="text-muted-foreground">
+                  {step.expected_status ? `HTTP ${step.expected_status}` : t("anySuccess")}
+                </span>
+              </div>
+              <code className="text-xs break-all text-muted-foreground">{step.url}</code>
+            </li>
+          ))}
+        </ol>
+        <dl className="divide-y">
+          <Row label={t("checkInterval")}>{interval(monitor.interval_seconds)}</Row>
+          <Row label={t("timeout")}>{duration(monitor.timeout_seconds)}</Row>
+          <Row label={t("failureThreshold")}>{t("failures", { count: monitor.failure_threshold })}</Row>
+          <Row label={t("degradedThreshold")}>
+            {monitor.degraded_threshold_ms ? t("slowerThan", { ms: monitor.degraded_threshold_ms }) : t("expiryOff")}
+          </Row>
+        </dl>
+      </div>
+    );
+  }
+
   if (
     (monitor.type === "tcp" && monitor.tcp) ||
     (monitor.type === "dns" && monitor.dns) ||
