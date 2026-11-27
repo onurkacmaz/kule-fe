@@ -196,6 +196,8 @@ export interface MonitoringUsage {
   regions?: { id: string; name: string }[];
   /** Whether the server can send pings, which ping monitors need. */
   ping_available?: boolean;
+  /** Monitor types the plan and the server allow, in enum order. */
+  available_types?: MonitorType[];
   features: {
     heartbeat_monitors: boolean;
     status_page_branding: boolean;
@@ -207,7 +209,7 @@ export interface MonitoringUsage {
   };
 }
 
-export type MonitorType = "http" | "heartbeat" | "tcp" | "dns" | "ping";
+export type MonitorType = "http" | "heartbeat" | "tcp" | "dns" | "ping" | "smtp" | "udp" | "grpc";
 export type MonitorStatus = "pending" | "up" | "degraded" | "down";
 export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "OPTIONS";
 
@@ -267,6 +269,9 @@ export interface Monitor {
   /** HTTP monitors: responses slower than this make the monitor degraded; null turns it off. */
   degraded_threshold_ms?: number | null;
   tcp?: { host: string; port: number };
+  smtp?: { host: string; port: number; security: "none" | "starttls" | "tls" };
+  udp?: { host: string; port: number; payload: string | null; expect: string | null };
+  grpc?: { host: string; port: number; service: string | null; tls: boolean };
   ping?: { host: string };
   dns?: { host: string; record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS"; expected_value: string | null };
   heartbeat?: {
