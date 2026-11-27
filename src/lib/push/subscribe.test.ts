@@ -92,11 +92,11 @@ beforeEach(() => {
   localStorage.clear();
   api.mockReset();
   api.mockImplementation(async (path: string) => {
-    if (path === "push/config") {
+    if (path === "/push/config") {
       return { data: { enabled: true, public_key: VAPID_KEY } };
     }
 
-    if (path === "push-subscriptions") {
+    if (path === "/push-subscriptions") {
       return { data: { id: SUBSCRIPTION_ID } };
     }
 
@@ -117,7 +117,7 @@ describe("subscribeToPush", () => {
     expect(options.userVisibleOnly).toBe(true);
     expect(new Uint8Array(options.applicationServerKey as ArrayBufferLike)).toHaveLength(65);
 
-    expect(api).toHaveBeenCalledWith("push-subscriptions", {
+    expect(api).toHaveBeenCalledWith("/push-subscriptions", {
       method: "POST",
       body: {
         endpoint: "https://fcm.googleapis.com/fcm/send/0:kule-test-device",
@@ -134,7 +134,7 @@ describe("subscribeToPush", () => {
 
     expect(pushManager.subscribe).not.toHaveBeenCalled();
     expect(api).toHaveBeenCalledWith(
-      "push-subscriptions",
+      "/push-subscriptions",
       expect.objectContaining({
         method: "POST",
         body: expect.objectContaining({ endpoint: "https://fcm.googleapis.com/fcm/send/0:kept" }),
@@ -146,7 +146,7 @@ describe("subscribeToPush", () => {
     fakeBrowser({ permission: "denied" });
 
     await expect(subscribeToPush()).resolves.toBe("denied");
-    expect(api).not.toHaveBeenCalledWith("push-subscriptions", expect.anything());
+    expect(api).not.toHaveBeenCalledWith("/push-subscriptions", expect.anything());
     expect(localStorage.getItem("um_push_subscription")).toBeNull();
   });
 
@@ -160,13 +160,13 @@ describe("subscribeToPush", () => {
   it("returns unsupported, without a permission prompt, when the server cannot push", async () => {
     fakeBrowser();
     api.mockImplementation(async (path: string) =>
-      path === "push/config" ? { data: { enabled: false, public_key: null } } : { data: null },
+      path === "/push/config" ? { data: { enabled: false, public_key: null } } : { data: null },
     );
 
     await expect(subscribeToPush()).resolves.toBe("unsupported");
 
     expect(globalThis.Notification.requestPermission).not.toHaveBeenCalled();
-    expect(api).not.toHaveBeenCalledWith("push-subscriptions", expect.anything());
+    expect(api).not.toHaveBeenCalledWith("/push-subscriptions", expect.anything());
   });
 
   it("tells an iPhone that is not installed to add the app to the home screen first", async () => {
@@ -190,7 +190,7 @@ describe("unsubscribeFromPush", () => {
 
     await expect(unsubscribeFromPush()).resolves.toBeUndefined();
 
-    expect(api).toHaveBeenCalledWith(`push-subscriptions/${SUBSCRIPTION_ID}`, { method: "DELETE" });
+    expect(api).toHaveBeenCalledWith(`/push-subscriptions/${SUBSCRIPTION_ID}`, { method: "DELETE" });
     expect(localStorage.getItem("um_push_subscription")).toBeNull();
   });
 

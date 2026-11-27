@@ -23,7 +23,7 @@ export async function subscribeToPush(): Promise<PushSubscribeResult> {
   }
 
   // Ask nothing before the server says it can push.
-  const config = await api<Envelope<PushConfig>>("push/config");
+  const config = await api<Envelope<PushConfig>>("/push/config");
 
   if (!config.data.enabled) {
     return "unsupported";
@@ -42,7 +42,7 @@ export async function subscribeToPush(): Promise<PushSubscribeResult> {
       applicationServerKey: applicationServerKey(config.data.public_key ?? ""),
     }));
 
-  const stored = await api<Envelope<{ id: string }>>("push-subscriptions", {
+  const stored = await api<Envelope<{ id: string }>>("/push-subscriptions", {
     method: "POST",
     body: {
       endpoint: subscription.endpoint,
@@ -68,7 +68,7 @@ export async function unsubscribeFromPush(): Promise<void> {
 
   if (id !== null) {
     localStorage.removeItem(SUBSCRIPTION_KEY);
-    await api(`push-subscriptions/${id}`, { method: "DELETE" }).catch(() => null);
+    await api(`/push-subscriptions/${id}`, { method: "DELETE" }).catch(() => null);
   }
 
   if (!("serviceWorker" in navigator)) {
