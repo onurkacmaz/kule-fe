@@ -36,7 +36,7 @@
     const span = document.createElement("span");
     span.append(link);
     tag.after(span);
-  } catch (_) {
+  } catch {
     // The host page must never break because of this widget.
   }
 })();
