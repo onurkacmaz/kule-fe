@@ -332,8 +332,9 @@ function AuditSheet({
   const t = useTranslations("audit.detail");
   const tc = useTranslations("common");
   const format = useFormatter();
+  // An entry with nothing changed may carry `changes: null` (or an empty list) instead of an object.
   const changes =
-    entry && !Array.isArray(entry.changes)
+    entry?.changes && typeof entry.changes === "object" && !Array.isArray(entry.changes)
       ? Object.entries(entry.changes as Record<string, { old?: unknown; new?: unknown }>)
       : [];
   const metadata = entry?.metadata && Object.keys(entry.metadata).length > 0 ? entry.metadata : null;
