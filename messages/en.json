@@ -82,6 +82,11 @@
       "owner": "Owner",
       "admin": "Admin",
       "member": "Member"
+    },
+    "datePicker": {
+      "placeholder": "Pick a date",
+      "clear": "Clear",
+      "time": "Time"
     }
   },
   "auth": {

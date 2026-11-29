@@ -22,6 +22,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { DateTimePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -273,10 +274,10 @@ function WindowDialog({ window, onClose }: { window?: MaintenanceWindow; onClose
           </Field>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={t("form.startsAt")} error={errors.starts_at}>
-              <Input type="datetime-local" value={startsAt} onChange={(event) => setStartsAt(event.target.value)} />
+              <DateTimePicker value={startsAt} onChange={setStartsAt} />
             </Field>
             <Field label={t("form.endsAt")} error={errors.ends_at}>
-              <Input type="datetime-local" value={endsAt} onChange={(event) => setEndsAt(event.target.value)} />
+              <DateTimePicker value={endsAt} onChange={setEndsAt} />
             </Field>
           </div>
           <Field label={t("form.descriptionLabel")} description={t("form.descriptionHelp")}>

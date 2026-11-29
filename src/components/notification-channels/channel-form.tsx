@@ -20,6 +20,7 @@ import {
 import { SettingsCard } from "@/components/settings/settings-card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { TimeInput } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -351,10 +352,10 @@ export function ChannelForm({ channel }: { channel?: NotificationChannel }) {
             {quiet ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={t("form.quietFrom")} error={errors.quiet_start?.message}>
-                  <Input type="time" {...form.register("quiet_start")} />
+                  <TimeInput {...form.register("quiet_start")} />
                 </Field>
                 <Field label={t("form.quietUntil")} error={errors.quiet_end?.message}>
-                  <Input type="time" {...form.register("quiet_end")} />
+                  <TimeInput {...form.register("quiet_end")} />
                 </Field>
                 <p className="text-xs text-muted-foreground sm:col-span-2">
                   {t("form.quietTimezone", {

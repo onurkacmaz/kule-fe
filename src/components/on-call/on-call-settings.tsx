@@ -25,6 +25,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { DateTimePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -311,7 +312,7 @@ function ScheduleDialog({ schedule, onClose }: { schedule?: OnCallSchedule; onCl
               </Select>
             </Field>
             <Field label={t("fields.firstShift")} error={errors.starts_at}>
-              <Input type="datetime-local" value={startsAt} onChange={(event) => setStartsAt(event.target.value)} />
+              <DateTimePicker value={startsAt} onChange={setStartsAt} />
             </Field>
           </div>
           <Field label={t("fields.timezone")}>
@@ -431,10 +432,10 @@ function OverrideDialog({ schedule, onClose }: { schedule: OnCallSchedule; onClo
           </Field>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={t("overrides.from")} error={errors.starts_at}>
-              <Input type="datetime-local" value={startsAt} onChange={(event) => setStartsAt(event.target.value)} />
+              <DateTimePicker value={startsAt} onChange={setStartsAt} />
             </Field>
             <Field label={t("overrides.to")} error={errors.ends_at}>
-              <Input type="datetime-local" value={endsAt} onChange={(event) => setEndsAt(event.target.value)} />
+              <DateTimePicker value={endsAt} onChange={setEndsAt} />
             </Field>
           </div>
           <Field label={t("overrides.note")} error={errors.note}>

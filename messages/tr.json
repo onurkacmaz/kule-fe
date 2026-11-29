@@ -82,6 +82,11 @@
       "owner": "Sahip",
       "admin": "Yönetici",
       "member": "Üye"
+    },
+    "datePicker": {
+      "placeholder": "Tarih seçin",
+      "clear": "Temizle",
+      "time": "Saat"
     }
   },
   "auth": {
