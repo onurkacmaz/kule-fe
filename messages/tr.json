@@ -82,6 +82,11 @@
       "owner": "Sahip",
       "admin": "Yönetici",
       "member": "Üye"
+    },
+    "datePicker": {
+      "placeholder": "Tarih seçin",
+      "clear": "Temizle",
+      "time": "Saat"
     }
   },
   "auth": {
@@ -2164,7 +2169,7 @@
       "membersDescription": "Oluşturduktan sonra ekibinizi davet edin. Bir hesap birden fazla organizasyona üye olabilir.",
       "planTitle": "Planı ve faturası",
       "planDescription": "Her organizasyonun kendi aboneliği ve limitleri vardır.",
-      "switchHint": "Organizasyonlar arasında kenar çubuğunun üstündeki menüden geçiş yapabilirsiniz."
+      "switchHint": "Organizasyonlar arasında üst çubukta logonun yanındaki menüden geçiş yapabilirsiniz."
     },
     "onboarding": {
       "title": "Hoş geldiniz, {name}",

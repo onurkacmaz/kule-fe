@@ -11,7 +11,7 @@ import { QueryError } from "@/components/query-error";
 import { SettingsCard } from "@/components/settings/settings-card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -189,22 +189,22 @@ export function AuditLog() {
         </div>
         <div className="grid gap-2">
           <Label htmlFor="audit-from">{t("filters.from")}</Label>
-          <Input
+          <DatePicker
             id="audit-from"
-            type="date"
             value={from}
             max={to || undefined}
-            onChange={(change) => changed(setFrom)(change.target.value)}
+            clearable
+            onChange={(value) => changed(setFrom)(value)}
           />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="audit-to">{t("filters.to")}</Label>
-          <Input
+          <DatePicker
             id="audit-to"
-            type="date"
             value={to}
             min={from || undefined}
-            onChange={(change) => changed(setTo)(change.target.value)}
+            clearable
+            onChange={(value) => changed(setTo)(value)}
           />
         </div>
       </div>
@@ -332,8 +332,9 @@ function AuditSheet({
   const t = useTranslations("audit.detail");
   const tc = useTranslations("common");
   const format = useFormatter();
+  // An entry with nothing changed may carry `changes: null` (or an empty list) instead of an object.
   const changes =
-    entry && !Array.isArray(entry.changes)
+    entry?.changes && typeof entry.changes === "object" && !Array.isArray(entry.changes)
       ? Object.entries(entry.changes as Record<string, { old?: unknown; new?: unknown }>)
       : [];
   const metadata = entry?.metadata && Object.keys(entry.metadata).length > 0 ? entry.metadata : null;

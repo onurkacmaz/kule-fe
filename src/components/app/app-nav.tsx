@@ -39,14 +39,16 @@ function NavTab({ item }: { item: NavItem }) {
       <span className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 transition-colors group-hover:bg-accent group-focus-visible:ring-[3px] group-focus-visible:ring-ring/50">
         {item.label}
         {item.count ? (
-          <span className="text-xs font-medium text-down tabular-nums">
+          // A solid counter, not a footnote. The fill is the light theme's deeper red in both themes, so the
+          // white figure clears 4.5:1 (the dark theme's brighter red only reaches 3.7:1).
+          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-down px-1 text-[11px] leading-none font-semibold text-white tabular-nums dark:bg-[oklch(0.577_0.215_27.3)]">
             <span aria-hidden="true">{item.count}</span>
             <span className="sr-only">{t("openIncidents", { count: item.count })}</span>
           </span>
         ) : null}
       </span>
-      {/* The active tab's indicator sits on the bar's bottom rule. */}
-      {active ? <span className="absolute inset-x-3.5 -bottom-px h-0.5 rounded-full bg-foreground" /> : null}
+      {/* The active tab's indicator sits just above the bar's bottom rule, inside the nav so it is never clipped. */}
+      {active ? <span className="absolute inset-x-3.5 bottom-0 h-0.5 rounded-full bg-foreground" /> : null}
     </Link>
   );
 }
@@ -70,7 +72,7 @@ export function AppNav() {
     <nav
       aria-label={t("main")}
       // Each tab pads its label by 14px, so this lines the first label up with the top bar's 20px / 40px gutter.
-      className="flex [scrollbar-width:none] overflow-x-auto px-1.5 sm:px-[26px] [&::-webkit-scrollbar]:hidden"
+      className="flex [scrollbar-width:none] overflow-x-auto overflow-y-hidden px-1.5 sm:px-[26px] [&::-webkit-scrollbar]:hidden"
     >
       {items.map((item) => (
         <NavTab key={item.href} item={item} />

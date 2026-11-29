@@ -30,19 +30,18 @@ export default async function NewOrganizationPage() {
           framed
           footerNote={t("footerNote")}
           actions={
-            <Button variant="outline" asChild>
+            <Button variant="ghost" className="text-muted-foreground hover:text-foreground" asChild>
               <Link href="/dashboard">{tc("cancel")}</Link>
             </Button>
           }
         />
-        <aside className="grid gap-5 rounded-xl border bg-muted/30 p-5">
+        {/* What a new organization keeps to itself, as a list of rows on one frame: bare marks, no tiles. */}
+        <aside className="grid gap-3">
           <h2 className="text-sm font-medium">{t("asideTitle")}</h2>
-          <ul className="grid gap-4">
+          <ul className="divide-y rounded-lg border">
             {separate.map(({ icon: Icon, title, description }) => (
-              <li key={title} className="grid grid-cols-[2rem_1fr] gap-3">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                  <Icon className="size-4" aria-hidden="true" />
-                </span>
+              <li key={title} className="grid grid-cols-[1rem_1fr] gap-3 px-4 py-3.5">
+                <Icon className="mt-0.5 size-4 text-muted-foreground" aria-hidden="true" />
                 <div className="grid gap-0.5">
                   <p className="text-sm font-medium">{title}</p>
                   <p className="text-sm text-pretty text-muted-foreground">{description}</p>
@@ -50,7 +49,7 @@ export default async function NewOrganizationPage() {
               </li>
             ))}
           </ul>
-          <p className="border-t pt-4 text-xs text-pretty text-muted-foreground">{t("switchHint")}</p>
+          <p className="text-xs text-pretty text-muted-foreground">{t("switchHint")}</p>
         </aside>
       </div>
     </>

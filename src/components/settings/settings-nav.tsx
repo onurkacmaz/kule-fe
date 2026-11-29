@@ -48,7 +48,10 @@ export function SettingsNav() {
     href === "/settings" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <nav aria-label={t("label")} className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
+    <nav
+      aria-label={t("label")}
+      className="-mx-4 overflow-x-auto overflow-y-hidden px-4 lg:mx-0 lg:overflow-visible lg:px-0"
+    >
       <div className="flex gap-1 border-b lg:grid lg:gap-6 lg:border-b-0">
         {groups.map((group) => (
           <div key={group.label} className="flex shrink-0 gap-1 lg:grid lg:gap-0.5">

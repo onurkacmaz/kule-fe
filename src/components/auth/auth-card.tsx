@@ -1,5 +1,8 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-
+/**
+ * The head and body of a sign-in step, set straight on the page: a large title,
+ * one line under it, the form, and a footer line (the way to the other step)
+ * under a rule. The name is kept from when it was a card, so every step uses it.
+ */
 export function AuthCard({
   title,
   description,
@@ -12,17 +15,15 @@ export function AuthCard({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-6">
-      <Card className="gap-6">
-        <CardHeader>
-          <CardTitle className="text-2xl tracking-[-0.03em]">
-            <h1>{title}</h1>
-          </CardTitle>
-          {description ? <CardDescription className="leading-relaxed">{description}</CardDescription> : null}
-        </CardHeader>
-        {children ? <CardContent>{children}</CardContent> : null}
-      </Card>
-      {footer ? <div className="text-center text-sm text-muted-foreground">{footer}</div> : null}
+    <div className="grid gap-8">
+      <div className="grid gap-2">
+        <h1 className="text-3xl leading-tight font-semibold tracking-[-0.035em] text-balance">{title}</h1>
+        {description ? (
+          <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
+        ) : null}
+      </div>
+      {children}
+      {footer ? <div className="border-t pt-6 text-sm text-muted-foreground">{footer}</div> : null}
     </div>
   );
 }

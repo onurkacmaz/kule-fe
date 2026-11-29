@@ -82,6 +82,11 @@
       "owner": "Owner",
       "admin": "Admin",
       "member": "Member"
+    },
+    "datePicker": {
+      "placeholder": "Pick a date",
+      "clear": "Clear",
+      "time": "Time"
     }
   },
   "auth": {
@@ -2164,7 +2169,7 @@
       "membersDescription": "Invite your team once it is created. One account can belong to several organizations.",
       "planTitle": "Plan and billing",
       "planDescription": "Each organization has its own subscription and limits.",
-      "switchHint": "Switch between organizations from the menu at the top of the sidebar."
+      "switchHint": "Switch between organizations from the menu next to the logo in the top bar."
     },
     "onboarding": {
       "title": "Welcome, {name}",

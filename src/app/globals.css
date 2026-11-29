@@ -123,13 +123,15 @@
   --pending: oklch(0.708 0 0);
 
   /*
-   * A neutral ramp for ordered series in the app's charts (p50, p95, p99 and
-   * single response time lines): one hue, strongest first. Checked with the
-   * dataviz validator: adjacent steps 18.5+ ΔE apart, all 3:1+ on the surface.
+   * A blue ramp for the app's charts, light to strong: p50, p95 and p99 are
+   * ordered values, so they are steps of one hue (step 2 also draws the single
+   * response time line). Blue is no status color, so a line never reads as up,
+   * down or paused. Monotonic in lightness, every step at least 2:1 on the
+   * surface (2.06, 4.13, 8.61), and the charts always carry a key.
    */
-  --ramp-1: #171717;
-  --ramp-2: #5e5e5e;
-  --ramp-3: #949494;
+  --series-1: #84b9f3;
+  --series-2: #257de0;
+  --series-3: #0f4a96;
 }
 
 .dark {
@@ -171,10 +173,10 @@
   --degraded: oklch(0.83 0.16 86);
   --pending: oklch(0.556 0 0);
 
-  /* The same ramp stepped for the dark surface: 20.5+ ΔE apart, all 3:1+. */
-  --ramp-1: #ededed;
-  --ramp-2: #a3a3a3;
-  --ramp-3: #666666;
+  /* The same ramp for the dark surface, strongest is brightest: 2.82, 5.76, 11.35 to 1. */
+  --series-1: #1757ac;
+  --series-2: #338ced;
+  --series-3: #9dc8f7;
 }
 
 @layer base {

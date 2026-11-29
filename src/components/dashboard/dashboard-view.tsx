@@ -139,7 +139,7 @@ export function DashboardView() {
 
       <div className="grid gap-6">
         {/* The verdict and the counts as one block of cells. */}
-        <div className="grid gap-px overflow-hidden rounded-lg border bg-border">
+        <div className="grid gap-px overflow-hidden rounded-lg border bg-border bg-clip-padding">
           {monitors.isPending ? <Skeleton className="h-[74px] rounded-none" /> : <Summary monitors={list} />}
           <div className="grid grid-cols-2 gap-px lg:grid-cols-4">
             <Stat

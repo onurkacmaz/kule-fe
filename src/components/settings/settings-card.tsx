@@ -47,12 +47,13 @@ export function SettingsCard({
       {hasFooter ? (
         <CardFooter
           className={cn(
-            "min-h-14 flex-wrap justify-between gap-3 rounded-b-xl border-t bg-muted/40 py-3 [.border-t]:pt-3",
+            // A rule, not a grey band: the footer sits on the card's own surface like every other cell.
+            "min-h-14 flex-wrap justify-between gap-3 rounded-b-lg border-t py-3 [.border-t]:pt-3",
             tone === "destructive" && "border-destructive/20 bg-destructive/5",
           )}
         >
           <p className="text-sm text-muted-foreground">{footerNote}</p>
-          {footer ? <div className="ml-auto flex items-center gap-2">{footer}</div> : null}
+          {footer ? <div className="ml-auto flex flex-wrap items-center justify-end gap-2">{footer}</div> : null}
         </CardFooter>
       ) : null}
     </Card>

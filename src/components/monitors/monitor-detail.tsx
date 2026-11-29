@@ -129,7 +129,7 @@ export function MonitorDetail({ id }: { id: string }) {
       <div className="grid gap-6">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-8 w-64" />
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border bg-clip-padding lg:grid-cols-4">
           {Array.from({ length: 4 }, (_, index) => (
             <Skeleton key={index} className="h-[92px] rounded-none" />
           ))}
@@ -154,7 +154,7 @@ export function MonitorDetail({ id }: { id: string }) {
       />
 
       <div className="grid gap-6">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border bg-clip-padding lg:grid-cols-4">
           <StatCard label={t("detail.uptime24h")} value={formatUptime(stats?.last_24h.uptime_percentage, locale)} />
           <StatCard label={t("detail.uptime7d")} value={formatUptime(stats?.last_7d.uptime_percentage, locale)} />
           <StatCard label={t("detail.uptime30d")} value={formatUptime(stats?.last_30d.uptime_percentage, locale)} />
@@ -184,7 +184,7 @@ export function MonitorDetail({ id }: { id: string }) {
           </CardHeader>
           <CardContent>
             {uptime.data ? (
-              <UptimeBars days={uptime.data.days} className="h-10" timeZone={uptime.data.timezone} quiet />
+              <UptimeBars days={uptime.data.days} className="h-10" timeZone={uptime.data.timezone} />
             ) : (
               <UptimeBarsSkeleton className="h-10" />
             )}

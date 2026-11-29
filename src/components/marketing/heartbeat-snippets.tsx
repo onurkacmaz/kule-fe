@@ -70,7 +70,7 @@ export function HeartbeatSnippets({ label }: { label: string }) {
       aria-label={label}
     >
       <div className="flex items-center gap-2 border-b pr-2 pl-1">
-        <TabsPrimitive.List className="flex min-w-0 flex-1 overflow-x-auto">
+        <TabsPrimitive.List className="flex min-w-0 flex-1 overflow-x-auto overflow-y-hidden">
           {SNIPPETS.map((snippet) => (
             <TabsPrimitive.Trigger
               key={snippet.key}
@@ -79,7 +79,7 @@ export function HeartbeatSnippets({ label }: { label: string }) {
                 "relative h-11 shrink-0 px-3 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground",
                 "focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset",
                 "data-[state=active]:text-foreground",
-                "after:absolute after:inset-x-3 after:-bottom-px after:h-px after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground",
+                "after:absolute after:inset-x-3 after:bottom-0 after:h-px after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground",
               )}
             >
               {snippet.label}

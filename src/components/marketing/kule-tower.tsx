@@ -89,7 +89,7 @@ const uptime = tiers.map(
 const GAP_HEIGHT = (HEIGHT - TIER_HEIGHT * TIERS.length) / (TIERS.length - 1);
 const LABEL_ROWS = TIERS.map(() => `${TIER_HEIGHT}fr`).join(` ${GAP_HEIGHT}fr `);
 
-function KuleTower({ className }: { className?: string }) {
+function KuleTower({ className, leaders = true }: { className?: string; leaders?: boolean }) {
   const outageTier = tiers[OUTAGE.tier];
 
   return (
@@ -129,7 +129,7 @@ function KuleTower({ className }: { className?: string }) {
       </defs>
 
       {/* Leader lines from each tier to its label, drawn only where the labels sit beside the tower. */}
-      <g className="max-lg:hidden">
+      <g className={leaders ? "max-lg:hidden" : "hidden"}>
         {tiers
           .filter((tier) => tier.x > 0)
           .map((tier) => (
@@ -194,8 +194,12 @@ function KuleTower({ className }: { className?: string }) {
   );
 }
 
-/** The tower with what it means: a caption and key above, each tier's monitor beside or below it. */
-export async function TowerDiagram() {
+/**
+ * The tower with what it means: a caption and key above, each tier's monitor
+ * beside or below it. `stacked` keeps the labels in the list below the tower at
+ * every width, for a frame narrower than the page (the sign-in panel).
+ */
+export async function TowerDiagram({ stacked = false }: { stacked?: boolean }) {
   const t = await getTranslations("marketing.tower");
   const format = await getFormatter();
 
@@ -230,7 +234,12 @@ export async function TowerDiagram() {
 
   return (
     <figure aria-label={t("label")} className="flex flex-1 flex-col">
-      <figcaption className="flex flex-col gap-4 px-5 pt-6 sm:flex-row sm:items-start sm:justify-between sm:px-10">
+      <figcaption
+        className={cn(
+          "flex flex-col gap-4 px-5 pt-6 sm:px-10",
+          !stacked && "sm:flex-row sm:items-start sm:justify-between",
+        )}
+      >
         <p className="max-w-sm text-sm text-pretty text-muted-foreground">{t("caption")}</p>
         <ul className="flex gap-4 text-xs text-muted-foreground" aria-hidden="true">
           {(
@@ -248,21 +257,28 @@ export async function TowerDiagram() {
         </ul>
       </figcaption>
 
-      <div className="mt-auto pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:px-10">
-        {/* On narrow screens the tower is drawn wider than the frame and its base runs off both sides. */}
-        <div className="flex justify-center overflow-hidden sm:px-10 lg:overflow-visible lg:px-0">
-          <KuleTower className="block h-auto w-[160%] max-w-4xl shrink-0 sm:w-full lg:max-w-none" />
+      {stacked ? (
+        // Drawn wider than the panel, its base running off both sides, so the tower holds the panel's height.
+        <div className="mt-auto flex justify-center overflow-hidden pt-6">
+          <KuleTower className="block h-auto w-[150%] shrink-0" leaders={false} />
         </div>
-        <ul className="hidden self-stretch pl-4 lg:grid" style={{ gridTemplateRows: LABEL_ROWS }}>
-          {tiers.map((tier) => (
-            <li key={tier.index} className="grid content-center gap-0.5" style={{ gridRow: tier.index * 2 + 1 }}>
-              {label(tier, false)}
-            </li>
-          ))}
-        </ul>
-      </div>
+      ) : (
+        <div className="mt-auto pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:px-10">
+          {/* On narrow screens the tower is drawn wider than the frame and its base runs off both sides. */}
+          <div className="flex justify-center overflow-hidden sm:px-10 lg:overflow-visible lg:px-0">
+            <KuleTower className="block h-auto w-[160%] max-w-4xl shrink-0 sm:w-full lg:max-w-none" />
+          </div>
+          <ul className="hidden self-stretch pl-4 lg:grid" style={{ gridTemplateRows: LABEL_ROWS }}>
+            {tiers.map((tier) => (
+              <li key={tier.index} className="grid content-center gap-0.5" style={{ gridRow: tier.index * 2 + 1 }}>
+                {label(tier, false)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-      <ul className="grid grid-cols-2 gap-px border-t bg-border lg:hidden">
+      <ul className={cn("grid grid-cols-2 gap-px border-t bg-border bg-clip-padding", !stacked && "lg:hidden")}>
         {tiers.map((tier) => (
           <li key={tier.index} className="grid content-start gap-0.5 bg-background px-5 py-4 sm:px-10">
             {label(tier, true)}

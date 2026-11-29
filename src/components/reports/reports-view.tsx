@@ -78,7 +78,7 @@ export function ReportsView() {
         title={t("title")}
         description={t("description")}
         actions={
-          <div className="flex gap-2 print:hidden">
+          <div className="flex flex-wrap gap-2 print:hidden">
             <Select value={month} onValueChange={setMonth}>
               <SelectTrigger className="w-44" aria-label={t("month")}>
                 <SelectValue />
@@ -110,7 +110,7 @@ export function ReportsView() {
           <Skeleton className="h-64 rounded-lg" />
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border bg-clip-padding lg:grid-cols-4">
               <Total label={t("totals.uptime")} value={formatUptime(report.data.totals.uptime_percentage, locale)} />
               <Total label={t("totals.monitors")} value={String(report.data.totals.monitors)} />
               <Total label={t("totals.incidents")} value={String(report.data.totals.incidents)} />

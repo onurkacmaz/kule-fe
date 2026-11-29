@@ -760,7 +760,7 @@ export interface AuditLog {
   user: Pick<User, "id" | "name" | "email"> | null;
   organization: Pick<Organization, "id" | "name"> | null;
   auditable: { type: string; id: Id } | null;
-  changes: Record<string, { old: unknown; new: unknown }> | unknown[];
+  changes: Record<string, { old: unknown; new: unknown }> | unknown[] | null;
   metadata: Record<string, unknown> | null;
   ip_address: string | null;
   user_agent: string | null;
