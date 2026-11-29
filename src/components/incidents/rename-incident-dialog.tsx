@@ -84,7 +84,7 @@ export function RenameIncidentDialog({ incident }: { incident: Incident }) {
             />
           </Field>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={rename.isPending}>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={rename.isPending}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" disabled={rename.isPending}>

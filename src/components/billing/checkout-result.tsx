@@ -32,9 +32,7 @@ export function CheckoutResult({ outcome }: { outcome: "success" | "cancel" }) {
 
   return (
     <div className="mx-auto grid max-w-md justify-items-center gap-5 py-16 text-center">
-      <span className="flex size-12 items-center justify-center rounded-full border bg-card shadow-xs">
-        <Icon className={success ? "size-6 text-up" : "size-6 text-muted-foreground"} aria-hidden="true" />
-      </span>
+      <Icon className={success ? "size-7 text-up" : "size-7 text-muted-foreground"} aria-hidden="true" />
       <div className="grid gap-2">
         <h1 className="text-xl font-semibold tracking-tight">{success ? t("successTitle") : t("cancelTitle")}</h1>
         <p className="text-sm text-pretty text-muted-foreground">

@@ -138,7 +138,7 @@ export function WebhookForm({ webhook }: { webhook?: Webhook }) {
           footer={
             <>
               {!webhook ? (
-                <Button type="button" variant="outline" size="sm" onClick={() => router.push("/settings/webhooks")}>
+                <Button type="button" variant="ghost" size="sm" onClick={() => router.push("/settings/webhooks")}>
                   {tc("actions.cancel")}
                 </Button>
               ) : null}

@@ -28,9 +28,9 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
   const regionNames = new Map((useMonitoringUsage().data?.regions ?? []).map((item) => [item.id, item.name]));
 
   const config = {
-    p50: { label: "p50", color: "var(--chart-2)" },
-    p95: { label: "p95", color: "var(--chart-4)" },
-    p99: { label: "p99", color: "var(--chart-5)" },
+    p50: { label: "p50", color: "var(--ramp-1)" },
+    p95: { label: "p95", color: "var(--ramp-2)" },
+    p99: { label: "p99", color: "var(--ramp-3)" },
   } satisfies ChartConfig;
 
   const data = performance.data?.buckets.map((bucket) => {
@@ -46,7 +46,7 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
 
   return (
     <Card className="gap-4">
-      <CardHeader>
+      <CardHeader className="max-sm:has-data-[slot=card-action]:grid-cols-1">
         <CardTitle>{t("title")}</CardTitle>
         <CardDescription>
           {summary && summary.checks > 0
@@ -57,7 +57,7 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
               })
             : t("description")}
         </CardDescription>
-        <CardAction className="flex flex-wrap items-center gap-2">
+        <CardAction className="flex flex-wrap items-center gap-2 max-sm:col-start-1 max-sm:row-span-1 max-sm:row-start-3 max-sm:mt-3 max-sm:justify-self-start">
           {performance.data && performance.data.regions.length > 1 ? (
             <Select value={region} onValueChange={setRegion}>
               <SelectTrigger size="sm" aria-label={t("region")}>
@@ -138,6 +138,17 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
             </LineChart>
           </ChartContainer>
         )}
+        {data && summary?.checks !== 0 ? (
+          // Three series in steps of one tone, so the key names them: color is never the only cue.
+          <ul className="mt-3 flex gap-4 text-xs text-muted-foreground" aria-hidden="true">
+            {(["p50", "p95", "p99"] as const).map((key) => (
+              <li key={key} className="flex items-center gap-1.5">
+                <span className="h-0.5 w-3 rounded-full" style={{ backgroundColor: config[key].color }} />
+                {config[key].label}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </CardContent>
     </Card>
   );

@@ -12,7 +12,6 @@ import { EmptyState } from "@/components/empty-state";
 import { Field, FormError } from "@/components/form/field";
 import { PageHeader } from "@/components/page-header";
 import { QueryError } from "@/components/query-error";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -63,8 +62,8 @@ export function MaintenanceView() {
         <QueryError error={windows.error} onRetry={() => windows.refetch()} />
       ) : windows.isPending ? (
         <div className="grid gap-3">
-          <Skeleton className="h-20 rounded-xl" />
-          <Skeleton className="h-20 rounded-xl" />
+          <Skeleton className="h-20 rounded-lg" />
+          <Skeleton className="h-20 rounded-lg" />
         </div>
       ) : windows.data.length === 0 ? (
         <EmptyState icon={WrenchIcon} title={t("empty.title")} description={t("empty.description")} action={create} />
@@ -117,7 +116,7 @@ function WindowCard({
   return (
     <article
       className={cn(
-        "grid gap-3 rounded-xl border bg-card p-5 shadow-xs",
+        "grid gap-3 rounded-lg border bg-background p-5",
         window.status === "completed" && "opacity-70",
         window.status === "in_progress" && "border-primary/30",
       )}
@@ -126,9 +125,21 @@ function WindowCard({
         <div className="grid min-w-0 gap-1">
           <div className="flex items-center gap-2">
             <h2 className="truncate font-medium">{window.title}</h2>
-            <Badge variant={window.status === "in_progress" ? "default" : "outline"}>
+            {/* As a dot and a word: work in progress is amber, like a paused monitor; the rest is quiet. */}
+            <span className="inline-flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
+              <span
+                className={cn(
+                  "size-2 rounded-full",
+                  window.status === "in_progress"
+                    ? "bg-paused"
+                    : window.status === "scheduled"
+                      ? "bg-pending"
+                      : "bg-up",
+                )}
+                aria-hidden="true"
+              />
               {t(`status.${window.status}`)}
-            </Badge>
+            </span>
           </div>
           <p className="text-sm text-muted-foreground">
             {format.dateTimeRange(new Date(window.starts_at), new Date(window.ends_at), {
@@ -154,13 +165,7 @@ function WindowCard({
         ) : null}
       </div>
       {window.description ? <p className="text-sm whitespace-pre-line">{window.description}</p> : null}
-      <div className="flex flex-wrap gap-1.5">
-        {window.monitors.map((monitor) => (
-          <Badge key={monitor.id} variant="secondary" className="font-normal">
-            {monitor.name}
-          </Badge>
-        ))}
-      </div>
+      <p className="text-xs text-muted-foreground">{window.monitors.map((monitor) => monitor.name).join(", ")}</p>
 
       <ConfirmDialog
         open={confirmDelete}
@@ -299,7 +304,7 @@ function WindowDialog({ window, onClose }: { window?: MaintenanceWindow; onClose
             {errors.monitor_ids ? <p className="text-sm text-destructive">{errors.monitor_ids}</p> : null}
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>
+            <Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" disabled={save.isPending}>

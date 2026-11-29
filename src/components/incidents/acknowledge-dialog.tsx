@@ -76,7 +76,7 @@ export function AcknowledgeDialog({ incident }: { incident: Incident }) {
             />
           </Field>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={acknowledge.isPending}>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={acknowledge.isPending}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" disabled={acknowledge.isPending}>

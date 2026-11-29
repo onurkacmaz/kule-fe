@@ -220,7 +220,7 @@ export function ChannelForm({ channel }: { channel?: NotificationChannel }) {
         footer={
           <>
             {!editing ? (
-              <Button type="button" variant="outline" size="sm" onClick={() => router.push("/settings/notifications")}>
+              <Button type="button" variant="ghost" size="sm" onClick={() => router.push("/settings/notifications")}>
                 {tc("actions.cancel")}
               </Button>
             ) : null}

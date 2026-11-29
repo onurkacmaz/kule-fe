@@ -57,7 +57,7 @@ export function EditStatusPage({ id }: { id: string }) {
     return (
       <div className="grid gap-6">
         <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-96 rounded-xl" />
+        <Skeleton className="h-96 rounded-lg" />
       </div>
     );
   }
@@ -461,7 +461,7 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
 
           {canManage ? (
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={() => router.push("/status-pages")}>
+              <Button type="button" variant="ghost" onClick={() => router.push("/status-pages")}>
                 {tc("actions.cancel")}
               </Button>
               <Button type="submit">

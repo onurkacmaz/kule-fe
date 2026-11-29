@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Brand } from "@/components/brand";
-import { pillButton } from "@/components/marketing/frame";
+import { pillButton } from "@/components/frame";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";

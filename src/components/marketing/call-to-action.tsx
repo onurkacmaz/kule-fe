@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { displayHeading, FrameSection, pillButton } from "@/components/marketing/frame";
+import { displayHeading, FrameSection, pillButton } from "@/components/frame";
 import { Button } from "@/components/ui/button";
 
 /** The last frame before the footer: the promise on the left, the one action on the right. */

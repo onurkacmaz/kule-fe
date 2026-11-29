@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { CallToAction } from "@/components/marketing/call-to-action";
 import { Faq } from "@/components/marketing/faq";
-import { FrameSection } from "@/components/marketing/frame";
+import { FrameSection } from "@/components/frame";
 import { PricingTable } from "@/components/marketing/pricing-table";
 import { SESSION_COOKIE } from "@/lib/config";
 import { getPublicPlans } from "@/lib/public-plans";

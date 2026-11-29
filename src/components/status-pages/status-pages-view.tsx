@@ -53,7 +53,7 @@ export function StatusPagesView() {
       ) : pages.isPending ? (
         <div className="grid gap-4 md:grid-cols-2">
           {Array.from({ length: 2 }, (_, index) => (
-            <Skeleton key={index} className="h-40 rounded-xl" />
+            <Skeleton key={index} className="h-40 rounded-lg" />
           ))}
         </div>
       ) : pages.data.length === 0 ? (
@@ -85,14 +85,10 @@ export function StatusPagesView() {
                     {t("monitorCount", { count: page.monitors.length })}
                   </span>
                 </div>
-                <span
-                  className={cn(
-                    "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset",
-                    page.is_public ? "bg-up/10 text-up ring-up/20" : "bg-muted text-muted-foreground ring-border",
-                  )}
-                >
+                {/* Visibility as a dot and a word, like every other state in the app. */}
+                <span className="inline-flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
                   <span
-                    className={cn("size-1.5 rounded-full", page.is_public ? "bg-up" : "bg-pending")}
+                    className={cn("size-2 rounded-full", page.is_public ? "bg-up" : "bg-pending")}
                     aria-hidden="true"
                   />
                   {page.is_public ? t("public") : t("private")}
@@ -110,15 +106,15 @@ export function StatusPagesView() {
                 ) : null}
               </div>
               {page.monitors.length > 0 ? (
-                <ul className="flex flex-wrap gap-1.5">
-                  {page.monitors.slice(0, 6).map((monitor) => (
-                    <li key={monitor.id} className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                // The monitors on the page as a quiet list of names, not a row of chips.
+                <ul className="flex flex-wrap gap-x-1 text-xs text-muted-foreground">
+                  {page.monitors.slice(0, 6).map((monitor, index, shown) => (
+                    <li key={monitor.id}>
                       {monitor.name}
+                      {index < shown.length - 1 || page.monitors.length > 6 ? <span aria-hidden="true">,</span> : null}
                     </li>
                   ))}
-                  {page.monitors.length > 6 ? (
-                    <li className="px-1 py-0.5 text-xs text-muted-foreground">+{page.monitors.length - 6}</li>
-                  ) : null}
+                  {page.monitors.length > 6 ? <li>+{page.monitors.length - 6}</li> : null}
                 </ul>
               ) : null}
             </Card>

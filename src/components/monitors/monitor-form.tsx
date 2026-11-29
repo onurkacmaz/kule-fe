@@ -185,7 +185,7 @@ export function EditMonitor({ id }: { id: string }) {
     return (
       <div className="grid gap-6">
         <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-96 rounded-xl" />
+        <Skeleton className="h-96 rounded-lg" />
       </div>
     );
   }
@@ -1395,7 +1395,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           </Card>
 
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => router.push(back.href)}>
+            <Button type="button" variant="ghost" onClick={() => router.push(back.href)}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit">

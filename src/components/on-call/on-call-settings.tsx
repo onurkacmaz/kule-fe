@@ -343,7 +343,7 @@ function ScheduleDialog({ schedule, onClose }: { schedule?: OnCallSchedule; onCl
             {errors.participants ? <p className="text-sm text-destructive">{errors.participants}</p> : null}
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>
+            <Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" disabled={save.isPending}>
@@ -446,7 +446,7 @@ function OverrideDialog({ schedule, onClose }: { schedule: OnCallSchedule; onClo
             />
           </Field>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>
+            <Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" disabled={save.isPending}>
@@ -680,7 +680,7 @@ function PolicyDialog({ policy, onClose }: { policy?: EscalationPolicy; onClose:
           ) : null}
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>
+            <Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" disabled={save.isPending}>

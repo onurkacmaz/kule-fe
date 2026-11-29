@@ -13,9 +13,9 @@ export function AuthCard({
 }) {
   return (
     <div className="grid gap-6">
-      <Card className="gap-6 shadow-sm">
+      <Card className="gap-6">
         <CardHeader>
-          <CardTitle className="text-xl">
+          <CardTitle className="text-2xl tracking-[-0.03em]">
             <h1>{title}</h1>
           </CardTitle>
           {description ? <CardDescription className="leading-relaxed">{description}</CardDescription> : null}

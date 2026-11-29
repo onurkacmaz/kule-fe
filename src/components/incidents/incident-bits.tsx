@@ -10,14 +10,18 @@ export function IncidentStatusBadge({ status, className }: { status: Incident["s
   const t = useTranslations("incidents.status");
 
   return (
+    // As a dot and a word: an open incident is red, a resolved one is quiet.
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset",
-        status === "open" ? "bg-down/10 text-down ring-down/25" : "bg-muted text-muted-foreground ring-border",
+        "inline-flex items-center gap-2 text-sm whitespace-nowrap",
+        status === "open" ? "text-down" : "text-muted-foreground",
         className,
       )}
     >
-      <span className={cn("size-1.5 rounded-full", status === "open" ? "bg-down" : "bg-up")} aria-hidden="true" />
+      <span
+        className={cn("size-2 shrink-0 rounded-full", status === "open" ? "bg-down" : "bg-up")}
+        aria-hidden="true"
+      />
       {t(status)}
     </span>
   );

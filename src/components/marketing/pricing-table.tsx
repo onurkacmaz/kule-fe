@@ -11,7 +11,7 @@ import {
   plansForInterval,
   yearlySavings,
 } from "@/components/billing/plan-features";
-import { pillButton } from "@/components/marketing/frame";
+import { pillButton } from "@/components/frame";
 import { Button } from "@/components/ui/button";
 import type { Plan } from "@/lib/api/types";
 import { LEGAL } from "@/lib/config";

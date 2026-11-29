@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { Brand } from "@/components/brand";
-import { pillButton } from "@/components/marketing/frame";
+import { pillButton } from "@/components/frame";
 import { MobileNav } from "@/components/marketing/mobile-nav";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { Button } from "@/components/ui/button";

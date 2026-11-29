@@ -131,7 +131,7 @@ export function MonitorChecks({ monitorId }: { monitorId: string }) {
       {checks.isError ? (
         <QueryError error={checks.error} onRetry={() => checks.refetch()} />
       ) : (
-        <div className="overflow-hidden rounded-xl border">
+        <div className="overflow-hidden rounded-lg border">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">

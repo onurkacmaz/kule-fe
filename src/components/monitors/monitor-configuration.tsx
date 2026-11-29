@@ -74,7 +74,7 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
   if (monitor.type === "inbound" && monitor.inbound) {
     return (
       <div className="grid gap-6">
-        <div className="grid gap-3 rounded-xl border p-4">
+        <div className="grid gap-3 rounded-lg border p-4">
           <p className="text-sm font-medium">{t("inbound.url")}</p>
           <CopyField value={monitor.inbound.url} />
           <p className="text-sm text-muted-foreground">{t("inbound.urlHelp")}</p>
@@ -114,7 +114,7 @@ export function MonitorConfiguration({ monitor }: { monitor: Monitor }) {
 
     return (
       <div className="grid gap-6">
-        <div className="grid gap-3 rounded-xl border p-4">
+        <div className="grid gap-3 rounded-lg border p-4">
           <p className="text-sm font-medium">{t("heartbeatUrl")}</p>
           <CopyField value={monitor.heartbeat.url} />
           <p className="text-sm text-muted-foreground">{t("heartbeatHelp")}</p>

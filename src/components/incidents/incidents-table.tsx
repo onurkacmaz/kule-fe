@@ -28,7 +28,7 @@ export function IncidentsTable({
   const columns = showMonitor ? 5 : 4;
 
   return (
-    <div className="overflow-hidden rounded-xl border bg-card">
+    <div className="overflow-hidden rounded-lg border bg-background">
       <Table>
         <TableHeader>
           <TableRow className="hover:bg-transparent">

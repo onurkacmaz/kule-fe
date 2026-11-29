@@ -13,7 +13,7 @@ export function ResponseTimeChart({ days, timeZone }: { days: UptimeDay[]; timeZ
   const locale = useLocale();
 
   const config = {
-    avg_response_time_ms: { label: t("responseTime"), color: "var(--chart-2)" },
+    avg_response_time_ms: { label: t("responseTime"), color: "var(--ramp-1)" },
   } satisfies ChartConfig;
 
   const data = days.map((day) => ({ date: day.date, avg_response_time_ms: day.avg_response_time_ms }));
@@ -25,7 +25,7 @@ export function ResponseTimeChart({ days, timeZone }: { days: UptimeDay[]; timeZ
       <AreaChart data={data} margin={{ left: 4, right: 12, top: 8 }}>
         <defs>
           <linearGradient id="response-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--color-avg_response_time_ms)" stopOpacity={0.25} />
+            <stop offset="0%" stopColor="var(--color-avg_response_time_ms)" stopOpacity={0.12} />
             <stop offset="100%" stopColor="var(--color-avg_response_time_ms)" stopOpacity={0} />
           </linearGradient>
         </defs>

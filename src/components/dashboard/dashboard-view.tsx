@@ -1,6 +1,6 @@
 "use client";
 
-import { ActivityIcon, ArrowRightIcon, CircleCheckIcon, PlusIcon, TriangleAlertIcon } from "lucide-react";
+import { ActivityIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
@@ -21,9 +21,10 @@ import { cn } from "@/lib/utils";
 
 const ORDER: Record<string, number> = { down: 0, pending: 1, up: 2, paused: 3 };
 
+/** One cell of the stats strip: a label and a large number. */
 function Stat({ label, value, tone }: { label: string; value: React.ReactNode; tone?: "up" | "down" | "paused" }) {
   return (
-    <Card className="gap-1 px-5 py-4">
+    <div className="grid content-start gap-1.5 bg-background px-5 py-4">
       <span className="flex items-center gap-2 text-sm text-muted-foreground">
         {tone ? (
           <span
@@ -33,11 +34,12 @@ function Stat({ label, value, tone }: { label: string; value: React.ReactNode; t
         ) : null}
         {label}
       </span>
-      <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
-    </Card>
+      <span className="text-3xl font-semibold tracking-[-0.03em] tabular-nums">{value}</span>
+    </div>
   );
 }
 
+/** The verdict across all monitors, as the stats block's first row: a dot and a sentence. */
 function Summary({ monitors }: { monitors: Monitor[] }) {
   const t = useTranslations("dashboard");
   const active = monitors.filter((monitor) => !monitor.is_paused);
@@ -48,19 +50,12 @@ function Summary({ monitors }: { monitors: Monitor[] }) {
   }
 
   return (
-    <div
-      className={cn(
-        "flex items-start gap-3 rounded-xl border px-5 py-4",
-        down > 0 ? "border-down/30 bg-down/5" : "border-up/30 bg-up/5",
-      )}
-    >
-      {down > 0 ? (
-        <TriangleAlertIcon className="mt-0.5 size-5 shrink-0 text-down" aria-hidden="true" />
-      ) : (
-        <CircleCheckIcon className="mt-0.5 size-5 shrink-0 text-up" aria-hidden="true" />
-      )}
+    <div className="flex items-start gap-3 bg-background px-5 py-4">
+      <span className={cn("mt-2 size-2 shrink-0 rounded-full", down > 0 ? "bg-down" : "bg-up")} aria-hidden="true" />
       <div className="grid gap-0.5">
-        <p className="font-medium">{down > 0 ? t("someDown", { count: down }) : t("allOperational")}</p>
+        <p className={cn("font-medium", down > 0 && "text-down")}>
+          {down > 0 ? t("someDown", { count: down }) : t("allOperational")}
+        </p>
         <p className="text-sm text-muted-foreground">
           {down > 0 ? t("someDownDescription") : t("allOperationalDescription", { count: active.length })}
         </p>
@@ -69,10 +64,23 @@ function Summary({ monitors }: { monitors: Monitor[] }) {
   );
 }
 
+/** A card's "view all" link: plain text in the header, no arrow. */
+function ViewAll({ href }: { href: string }) {
+  const tc = useTranslations("common");
+
+  return (
+    <Link
+      href={href}
+      className="rounded-sm text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      {tc("actions.viewAll")}
+    </Link>
+  );
+}
+
 export function DashboardView() {
   const t = useTranslations("dashboard");
   const tm = useTranslations("monitors");
-  const tc = useTranslations("common");
   const format = useFormatter();
   const { organization } = useSession();
   const can = useCan();
@@ -130,29 +138,31 @@ export function DashboardView() {
       <PageHeader title={t("title")} description={organization.name} />
 
       <div className="grid gap-6">
-        {monitors.isPending ? <Skeleton className="h-[74px] rounded-xl" /> : <Summary monitors={list} />}
-
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Stat
-            label={t("stats.up")}
-            tone="up"
-            value={monitors.isPending ? <Skeleton className="h-8 w-10" /> : counts.up}
-          />
-          <Stat
-            label={t("stats.down")}
-            tone="down"
-            value={monitors.isPending ? <Skeleton className="h-8 w-10" /> : counts.down}
-          />
-          <Stat
-            label={t("stats.openIncidents")}
-            value={openIncidents.isPending ? <Skeleton className="h-8 w-10" /> : (openIncidents.data ?? 0)}
-          />
-          <Stat
-            label={t("stats.checksThisMonth")}
-            value={
-              usage.isPending ? <Skeleton className="h-8 w-16" /> : format.number(usage.data?.checks_this_month ?? 0)
-            }
-          />
+        {/* The verdict and the counts as one block of cells. */}
+        <div className="grid gap-px overflow-hidden rounded-lg border bg-border">
+          {monitors.isPending ? <Skeleton className="h-[74px] rounded-none" /> : <Summary monitors={list} />}
+          <div className="grid grid-cols-2 gap-px lg:grid-cols-4">
+            <Stat
+              label={t("stats.up")}
+              tone="up"
+              value={monitors.isPending ? <Skeleton className="h-8 w-10" /> : counts.up}
+            />
+            <Stat
+              label={t("stats.down")}
+              tone="down"
+              value={monitors.isPending ? <Skeleton className="h-8 w-10" /> : counts.down}
+            />
+            <Stat
+              label={t("stats.openIncidents")}
+              value={openIncidents.isPending ? <Skeleton className="h-8 w-10" /> : (openIncidents.data ?? 0)}
+            />
+            <Stat
+              label={t("stats.checksThisMonth")}
+              value={
+                usage.isPending ? <Skeleton className="h-8 w-16" /> : format.number(usage.data?.checks_this_month ?? 0)
+              }
+            />
+          </div>
         </div>
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -161,12 +171,7 @@ export function DashboardView() {
               <CardTitle>{t("monitors")}</CardTitle>
               <CardDescription>{t("monitorsDescription")}</CardDescription>
               <CardAction>
-                <Button asChild variant="ghost" size="sm">
-                  <Link href="/monitors">
-                    {tc("actions.viewAll")}
-                    <ArrowRightIcon />
-                  </Link>
-                </Button>
+                <ViewAll href="/monitors" />
               </CardAction>
             </CardHeader>
             <CardContent className="px-2">
@@ -205,12 +210,7 @@ export function DashboardView() {
               <CardTitle>{t("incidents")}</CardTitle>
               <CardDescription>{t("incidentsDescription")}</CardDescription>
               <CardAction>
-                <Button asChild variant="ghost" size="sm">
-                  <Link href="/incidents">
-                    {tc("actions.viewAll")}
-                    <ArrowRightIcon />
-                  </Link>
-                </Button>
+                <ViewAll href="/incidents" />
               </CardAction>
             </CardHeader>
             <CardContent className="px-2">

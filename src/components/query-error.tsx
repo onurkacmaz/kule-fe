@@ -28,7 +28,7 @@ export function QueryError({
 
   return (
     <div
-      className={cn("flex flex-col items-center gap-3 rounded-xl border px-6 py-10 text-center", className)}
+      className={cn("flex flex-col items-center gap-3 rounded-lg border px-6 py-10 text-center", className)}
       role="alert"
     >
       <CircleAlertIcon className="size-5 text-destructive" aria-hidden="true" />

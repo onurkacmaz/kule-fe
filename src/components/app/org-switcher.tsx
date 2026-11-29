@@ -65,17 +65,17 @@ export function OrgSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger
         disabled={pending}
-        className="flex w-full items-center gap-2.5 rounded-md p-2 text-left outline-none hover:bg-sidebar-accent focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 disabled:opacity-60 data-[state=open]:bg-sidebar-accent"
+        className="flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60 data-[state=open]:bg-accent"
         aria-label={t("switcher")}
       >
-        <OrganizationAvatar name={organization.name} />
-        <span className="grid min-w-0 flex-1 leading-tight">
-          <span className="truncate text-sm font-medium">{organization.name}</span>
-          {role ? <span className="truncate text-xs text-muted-foreground">{roleName(role)}</span> : null}
-        </span>
-        <ChevronsUpDownIcon className="size-4 shrink-0 text-muted-foreground" />
+        <OrganizationAvatar name={organization.name} className="size-5 rounded-[5px] text-[9px]" />
+        <span className="truncate text-sm font-medium">{organization.name}</span>
+        {role ? (
+          <span className="hidden truncate text-xs text-muted-foreground sm:inline">{roleName(role)}</span>
+        ) : null}
+        <ChevronsUpDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-60">
+      <DropdownMenuContent align="start" className="min-w-60">
         <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{t("list")}</DropdownMenuLabel>
         {organizations.map((candidate) => (
           <DropdownMenuItem key={candidate.id} onSelect={() => select(candidate.id)} className="gap-2.5">

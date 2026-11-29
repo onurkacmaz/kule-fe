@@ -24,6 +24,20 @@ export function uptimeTone(value: number | null): string {
 }
 
 /**
+ * The same scale for the app, where a healthy day is quiet so that only the
+ * days with trouble draw the eye, as on the landing page's tower. Public status
+ * pages keep the green their visitors expect.
+ */
+export function quietUptimeTone(value: number | null): string {
+  if (value === null) return "bg-muted";
+  // Keep the quiet day visible: this neutral step still clears 3:1 on both themes.
+  if (value >= 99.9) return "bg-foreground/45";
+  if (value >= 98) return "bg-degraded";
+  if (value >= 95) return "bg-paused";
+  return "bg-down";
+}
+
+/**
  * One bar per day. Days are listed oldest first; missing days are padded so the
  * strip always has `days` bars.
  */
@@ -33,13 +47,17 @@ export function UptimeBars({
   className,
   barClassName,
   timeZone,
+  quiet = false,
 }: {
   days: UptimeBarDay[];
   count?: number;
   className?: string;
   barClassName?: string;
   timeZone?: string;
+  /** Healthy days in a neutral tone instead of green; see quietUptimeTone. */
+  quiet?: boolean;
 }) {
+  const tone = quiet ? quietUptimeTone : uptimeTone;
   const t = useTranslations("monitors.day");
   const format = useFormatter();
   const locale = useLocale();
@@ -60,7 +78,7 @@ export function UptimeBars({
                 aria-label={`${day.date}: ${day.uptime_percentage === null ? t("noData") : formatUptime(day.uptime_percentage, locale)}`}
                 className={cn(
                   "min-w-0 flex-1 rounded-[2px] transition-opacity hover:opacity-80",
-                  uptimeTone(day.uptime_percentage),
+                  tone(day.uptime_percentage),
                   barClassName,
                 )}
               />

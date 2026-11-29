@@ -77,7 +77,7 @@ export function DevicePush() {
   });
 
   if (config.isPending) {
-    return <Skeleton className="h-32 rounded-xl" />;
+    return <Skeleton className="h-32 rounded-lg" />;
   }
 
   // A server without the web push keys never offers the option.

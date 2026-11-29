@@ -14,7 +14,6 @@ import { Field } from "@/components/form/field";
 import { RelativeTime } from "@/components/relative-time";
 import { Section } from "@/components/status-pages/form-section";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -29,12 +28,20 @@ import { cn } from "@/lib/utils";
 /** How often a domain waiting for its DNS records is looked at again. */
 const REFRESH_MS = 30_000;
 
-const statusTones: Record<CustomDomainStatus, string> = {
-  pending: "bg-paused/10 text-paused ring-paused/30",
-  provisioning: "bg-paused/10 text-paused ring-paused/30",
-  active: "bg-up/10 text-up ring-up/20",
-  failed: "bg-down/10 text-down ring-down/20",
-  suspended: "bg-muted text-muted-foreground ring-border",
+const statusDots: Record<CustomDomainStatus, string> = {
+  pending: "bg-paused",
+  provisioning: "bg-paused",
+  active: "bg-up",
+  failed: "bg-down",
+  suspended: "bg-pending",
+};
+
+const statusLabels: Record<CustomDomainStatus, string> = {
+  pending: "text-muted-foreground",
+  provisioning: "text-muted-foreground",
+  active: "text-foreground",
+  failed: "text-down",
+  suspended: "text-muted-foreground",
 };
 
 export function CustomDomainCard({ page }: { page: StatusPage }) {
@@ -123,16 +130,17 @@ export function CustomDomainCard({ page }: { page: StatusPage }) {
                   <span className="truncate font-mono text-sm font-medium">{domain.domain}</span>
                   <span
                     className={cn(
-                      "inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset",
-                      statusTones[domain.status],
+                      "inline-flex shrink-0 items-center gap-2 text-sm whitespace-nowrap",
+                      statusLabels[domain.status],
                     )}
                   >
+                    <span className={cn("size-2 rounded-full", statusDots[domain.status])} aria-hidden="true" />
                     {t(`status.${domain.status}`)}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {domain.status === "active" ? (
-                    <Button variant="outline" size="sm" asChild>
+                    <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground" asChild>
                       <a href={`https://${domain.domain}`} target="_blank" rel="noreferrer">
                         <ExternalLinkIcon />
                         {t("open")}
@@ -146,7 +154,12 @@ export function CustomDomainCard({ page }: { page: StatusPage }) {
                     </Button>
                   ) : null}
                   {canManage ? (
-                    <Button variant="outline" size="sm" onClick={() => setConfirmRemove(true)}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-muted-foreground hover:text-foreground"
+                      onClick={() => setConfirmRemove(true)}
+                    >
                       {t("remove")}
                     </Button>
                   ) : null}
@@ -194,9 +207,7 @@ export function CustomDomainCard({ page }: { page: StatusPage }) {
                         {domain.dns_records.map((record) => (
                           <TableRow key={`${record.type}-${record.name}-${record.value}`}>
                             <TableCell className="align-top">
-                              <Badge variant="secondary" className="font-mono">
-                                {record.type}
-                              </Badge>
+                              <span className="font-mono text-xs font-medium">{record.type}</span>
                               <p className="mt-1 text-xs whitespace-normal text-muted-foreground">
                                 {t(`purpose.${record.purpose}`)}
                               </p>
@@ -230,7 +241,7 @@ export function CustomDomainCard({ page }: { page: StatusPage }) {
             <>
               {!allowed && usage.data ? (
                 <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                  <Badge variant="secondary">Pro</Badge>
+                  <span className="font-medium text-foreground">Pro</span>
                   {t("needsPro")}
                   {isAdmin ? (
                     <Link href="/plans" className="font-medium text-foreground underline-offset-4 hover:underline">
