@@ -304,7 +304,7 @@ function WindowDialog({ window, onClose }: { window?: MaintenanceWindow; onClose
             {errors.monitor_ids ? <p className="text-sm text-destructive">{errors.monitor_ids}</p> : null}
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>
+            <Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" disabled={save.isPending}>

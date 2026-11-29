@@ -232,7 +232,7 @@ function DeleteNowDialog({ open, onOpenChange }: { open: boolean; onOpenChange: 
             />
           </Field>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" variant="destructive" disabled={remove.isPending}>

@@ -500,7 +500,7 @@ function SetupDialog({
               ) : null}
             </div>
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
                 {tc("actions.cancel")}
               </Button>
               <Button type="submit" disabled={!setup || confirm.isPending}>
@@ -652,7 +652,7 @@ function DisableDialog({
             />
           </Field>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" variant="destructive" disabled={disable.isPending}>

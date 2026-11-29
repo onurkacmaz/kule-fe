@@ -1395,7 +1395,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
           </Card>
 
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => router.push(back.href)}>
+            <Button type="button" variant="ghost" onClick={() => router.push(back.href)}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 
 import { useOpenIncidentCount } from "@/lib/queries";
 import { cn } from "@/lib/utils";
@@ -18,9 +19,16 @@ function NavTab({ item }: { item: NavItem }) {
   const t = useTranslations("shell.nav");
   const pathname = usePathname();
   const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const ref = useRef<HTMLAnchorElement>(null);
+
+  // On narrow screens the tabs scroll sideways: bring the current one into view.
+  useEffect(() => {
+    if (active) ref.current?.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }, [active]);
 
   return (
     <Link
+      ref={ref}
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(

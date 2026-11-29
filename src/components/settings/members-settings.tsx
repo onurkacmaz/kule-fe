@@ -310,7 +310,7 @@ function InviteDialog({
             )}
           />
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               {tc("actions.cancel")}
             </Button>
             <Button type="submit" disabled={invite.isPending}>

@@ -103,7 +103,7 @@ function UpdateForm({
       </div>
       <div className="flex flex-wrap justify-end gap-2">
         {onCancel ? (
-          <Button type="button" variant="outline" onClick={onCancel} disabled={pending}>
+          <Button type="button" variant="ghost" onClick={onCancel} disabled={pending}>
             {tc("actions.cancel")}
           </Button>
         ) : null}

@@ -461,7 +461,7 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
 
           {canManage ? (
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={() => router.push("/status-pages")}>
+              <Button type="button" variant="ghost" onClick={() => router.push("/status-pages")}>
                 {tc("actions.cancel")}
               </Button>
               <Button type="submit">
