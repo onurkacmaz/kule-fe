@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { getMessages, getTranslations } from "next-intl/server";
 
 import { CallToAction } from "@/components/marketing/call-to-action";
-import { displayHeading, FrameSection } from "@/components/marketing/frame";
+import { displayHeading, FrameSection } from "@/components/frame";
 import { SESSION_COOKIE } from "@/lib/config";
 import { cn } from "@/lib/utils";
 

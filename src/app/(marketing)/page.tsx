@@ -7,7 +7,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { CallToAction } from "@/components/marketing/call-to-action";
 import { Customers } from "@/components/marketing/customers";
 import { Faq } from "@/components/marketing/faq";
-import { displayHeading, FrameMarks, FrameSection, pillButton } from "@/components/marketing/frame";
+import { displayHeading, FrameMarks, FrameSection, pillButton } from "@/components/frame";
 import { HeartbeatSnippets } from "@/components/marketing/heartbeat-snippets";
 import { TowerDiagram } from "@/components/marketing/kule-tower";
 import { PricingTable } from "@/components/marketing/pricing-table";

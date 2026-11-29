@@ -2,7 +2,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
-import { FrameSection } from "@/components/marketing/frame";
+import { FrameSection } from "@/components/frame";
 import { APP_NAME } from "@/lib/config";
 import { CUSTOMERS } from "@/lib/customers";
 

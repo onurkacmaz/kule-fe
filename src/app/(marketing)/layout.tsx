@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-import { Rails } from "@/components/marketing/frame";
+import { Rails } from "@/components/frame";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { FlagsProvider } from "@/components/providers/flags-provider";

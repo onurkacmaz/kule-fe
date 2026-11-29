@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { Brand } from "@/components/brand";
-import { FrameSection, Rails } from "@/components/marketing/frame";
+import { FrameSection, Rails } from "@/components/frame";
 import { APP_NAME } from "@/lib/config";
 
 /**

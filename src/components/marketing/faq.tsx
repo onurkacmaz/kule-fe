@@ -1,7 +1,7 @@
 import { PlusIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import { displayHeading, FrameSection } from "@/components/marketing/frame";
+import { displayHeading, FrameSection } from "@/components/frame";
 
 const QUESTIONS = ["card", "interval", "falseAlarms", "change", "heartbeat", "team"] as const;
 
