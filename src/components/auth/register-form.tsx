@@ -88,7 +88,7 @@ export function RegisterForm({ next }: { next?: string }) {
       <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? t("register.submitting") : t("register.submit")}
       </Button>
-      <p className="text-center text-xs text-pretty text-muted-foreground">
+      <p className="text-xs text-pretty text-muted-foreground">
         {t.rich("register.agreement", {
           terms: (chunks) => (
             <Link href="/terms" className="underline underline-offset-4 hover:text-foreground">

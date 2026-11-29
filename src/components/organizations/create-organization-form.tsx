@@ -70,10 +70,11 @@ export function CreateOrganizationForm({
       </Field>
     </>
   );
+  // In a card the action sits at the end of the footer; on its own (first sign-in) it spans the form like the sign-in button.
   const buttons = (
-    <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+    <div className={cn("flex flex-wrap items-center gap-2", framed ? "ml-auto justify-end" : "w-full")}>
       {actions}
-      <Button type="submit" disabled={create.isPending || create.isSuccess}>
+      <Button type="submit" disabled={create.isPending || create.isSuccess} className={framed ? undefined : "w-full"}>
         {t("submit")}
       </Button>
     </div>
@@ -85,7 +86,7 @@ export function CreateOrganizationForm({
       <form onSubmit={submit} noValidate className={className}>
         <Card className="gap-0 overflow-hidden py-0">
           <CardContent className="grid gap-5 py-6">{fields}</CardContent>
-          <CardFooter className="flex-wrap justify-between gap-3 border-t bg-muted/40 py-3 [.border-t]:pt-3">
+          <CardFooter className="flex-wrap justify-between gap-3 border-t py-3 [.border-t]:pt-3">
             {footerNote ? <p className="text-sm text-muted-foreground">{footerNote}</p> : null}
             {buttons}
           </CardFooter>
