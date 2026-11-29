@@ -1,7 +1,7 @@
-import { ChevronLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { AuthBackLink } from "@/components/auth/auth-back-link";
 import { Brand } from "@/components/brand";
 import { FrameMarks, Rails } from "@/components/frame";
 import { TowerDiagram } from "@/components/marketing/kule-tower";
@@ -64,10 +64,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
               >
                 <Brand />
               </Link>
-              <Link href="/" className={`${quietLink} hidden items-center gap-1 text-sm text-muted-foreground lg:flex`}>
-                <ChevronLeftIcon className="size-4" aria-hidden="true" />
-                {t("nav.home")}
-              </Link>
+              <AuthBackLink className="hidden lg:flex" />
               <div className="flex items-center gap-1">
                 <LocaleSwitcher />
                 <ThemeSwitcher />
