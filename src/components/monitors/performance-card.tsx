@@ -46,7 +46,7 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
 
   return (
     <Card className="gap-4">
-      <CardHeader>
+      <CardHeader className="max-sm:has-data-[slot=card-action]:grid-cols-1">
         <CardTitle>{t("title")}</CardTitle>
         <CardDescription>
           {summary && summary.checks > 0
@@ -57,7 +57,7 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
               })
             : t("description")}
         </CardDescription>
-        <CardAction className="flex flex-wrap items-center gap-2">
+        <CardAction className="flex flex-wrap items-center gap-2 max-sm:col-start-1 max-sm:row-span-1 max-sm:row-start-3 max-sm:mt-3 max-sm:justify-self-start">
           {performance.data && performance.data.regions.length > 1 ? (
             <Select value={region} onValueChange={setRegion}>
               <SelectTrigger size="sm" aria-label={t("region")}>

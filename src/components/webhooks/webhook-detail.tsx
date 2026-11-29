@@ -213,22 +213,24 @@ function SigningSecret({ webhook }: { webhook: Webhook }) {
   );
 }
 
-const DELIVERY_TONES: Record<WebhookDelivery["status"], string> = {
-  success: "bg-up/10 text-up ring-up/25",
-  failed: "bg-down/10 text-down ring-down/25",
-  pending: "bg-muted text-muted-foreground ring-border",
+const DELIVERY_DOTS: Record<WebhookDelivery["status"], string> = {
+  success: "bg-up",
+  failed: "bg-down",
+  pending: "bg-pending",
+};
+
+const DELIVERY_LABELS: Record<WebhookDelivery["status"], string> = {
+  success: "text-foreground",
+  failed: "text-down",
+  pending: "text-muted-foreground",
 };
 
 function DeliveryStatus({ status }: { status: WebhookDelivery["status"] }) {
   const t = useTranslations("webhooks.deliveries.status");
 
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset",
-        DELIVERY_TONES[status],
-      )}
-    >
+    <span className={cn("inline-flex items-center gap-2 text-sm whitespace-nowrap", DELIVERY_LABELS[status])}>
+      <span className={cn("size-2 shrink-0 rounded-full", DELIVERY_DOTS[status])} aria-hidden="true" />
       {t(status)}
     </span>
   );

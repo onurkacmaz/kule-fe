@@ -184,9 +184,7 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
                 <TabsTrigger value="yearly">
                   {t("plans.yearly")}
                   {savings > 0 ? (
-                    <span className="ml-1.5 rounded-sm bg-up/15 px-1 text-[11px] font-semibold text-up">
-                      −{savings}%
-                    </span>
+                    <span className="ml-1.5 text-xs text-muted-foreground tabular-nums">−{savings}%</span>
                   ) : null}
                 </TabsTrigger>
               </TabsList>

@@ -30,7 +30,8 @@ export function uptimeTone(value: number | null): string {
  */
 export function quietUptimeTone(value: number | null): string {
   if (value === null) return "bg-muted";
-  if (value >= 99.9) return "bg-foreground/20";
+  // Keep the quiet day visible: this neutral step still clears 3:1 on both themes.
+  if (value >= 99.9) return "bg-foreground/45";
   if (value >= 98) return "bg-degraded";
   if (value >= 95) return "bg-paused";
   return "bg-down";

@@ -23,12 +23,20 @@ import { keys, useMonitoringUsage, useSubscription, useUsage } from "@/lib/queri
 import { toastError } from "@/lib/toast-error";
 import { cn } from "@/lib/utils";
 
-const STATUS_TONES: Record<Subscription["status"], string> = {
-  active: "bg-up/10 text-up ring-up/25",
-  trialing: "bg-primary/5 text-foreground ring-border",
-  past_due: "bg-down/10 text-down ring-down/25",
-  canceled: "bg-muted text-muted-foreground ring-border",
-  expired: "bg-muted text-muted-foreground ring-border",
+const STATUS_DOTS: Record<Subscription["status"], string> = {
+  active: "bg-up",
+  trialing: "bg-pending",
+  past_due: "bg-down",
+  canceled: "bg-pending",
+  expired: "bg-pending",
+};
+
+const STATUS_LABELS: Record<Subscription["status"], string> = {
+  active: "text-foreground",
+  trialing: "text-muted-foreground",
+  past_due: "text-down",
+  canceled: "text-muted-foreground",
+  expired: "text-muted-foreground",
 };
 
 export function BillingSettings() {
@@ -115,8 +123,9 @@ function PlanCard() {
         <>
           {billed ? (
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
+              className="text-muted-foreground hover:text-foreground"
               disabled={portal.isPending || portal.isSuccess}
               onClick={() => portal.mutate()}
             >
@@ -125,7 +134,12 @@ function PlanCard() {
             </Button>
           ) : null}
           {billed && !ending ? (
-            <Button variant="outline" size="sm" onClick={() => setConfirmCancel(true)}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground hover:text-foreground"
+              onClick={() => setConfirmCancel(true)}
+            >
               {t("cancel.action")}
             </Button>
           ) : null}
@@ -143,10 +157,11 @@ function PlanCard() {
               {current ? (
                 <span
                   className={cn(
-                    "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset",
-                    STATUS_TONES[current.status],
+                    "inline-flex items-center gap-2 text-sm whitespace-nowrap",
+                    STATUS_LABELS[current.status],
                   )}
                 >
+                  <span className={cn("size-2 rounded-full", STATUS_DOTS[current.status])} aria-hidden="true" />
                   {ending ? t("status.ending") : t(`status.${current.status}`)}
                 </span>
               ) : null}
