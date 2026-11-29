@@ -183,7 +183,7 @@ export function MonitorDetail({ id }: { id: string }) {
           </CardHeader>
           <CardContent>
             {uptime.data ? (
-              <UptimeBars days={uptime.data.days} className="h-10" timeZone={uptime.data.timezone} />
+              <UptimeBars days={uptime.data.days} className="h-10" timeZone={uptime.data.timezone} quiet />
             ) : (
               <UptimeBarsSkeleton className="h-10" />
             )}

@@ -19,37 +19,29 @@ const dotColor: Record<MonitorState, string> = {
   paused: "bg-paused",
 };
 
+/** A plain dot in the state's color. It does not pulse: an outage is told by color and text, not motion. */
 export function StatusDot({ state, className }: { state: MonitorState; className?: string }) {
   return (
-    <span className={cn("relative inline-flex size-2.5 shrink-0", className)} aria-hidden="true">
-      {state === "down" ? (
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-down opacity-60 motion-reduce:hidden" />
-      ) : null}
-      <span className={cn("relative inline-flex size-2.5 rounded-full", dotColor[state])} />
-    </span>
+    <span className={cn("inline-flex size-2 shrink-0 rounded-full", dotColor[state], className)} aria-hidden="true" />
   );
 }
 
-const badgeTone: Record<MonitorState, string> = {
-  up: "bg-up/10 text-up ring-up/20",
-  degraded: "bg-degraded/15 text-foreground ring-degraded/40",
-  down: "bg-down/10 text-down ring-down/25",
-  pending: "bg-muted text-muted-foreground ring-border",
-  paused: "bg-paused/10 text-paused ring-paused/25",
+/** Only a down monitor colors its label; the other states let the dot carry the color. */
+const labelTone: Record<MonitorState, string> = {
+  up: "text-foreground",
+  degraded: "text-foreground",
+  down: "text-down",
+  pending: "text-muted-foreground",
+  paused: "text-muted-foreground",
 };
 
+/** The state as a dot and a word, not a tinted pill. */
 export function MonitorStatusBadge({ state, className }: { state: MonitorState; className?: string }) {
   const t = useTranslations("monitors.status");
 
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset",
-        badgeTone[state],
-        className,
-      )}
-    >
-      <span className={cn("size-1.5 rounded-full", dotColor[state])} aria-hidden="true" />
+    <span className={cn("inline-flex items-center gap-2 text-sm whitespace-nowrap", labelTone[state], className)}>
+      <span className={cn("size-2 shrink-0 rounded-full", dotColor[state])} aria-hidden="true" />
       {t(state)}
     </span>
   );
