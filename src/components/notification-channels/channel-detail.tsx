@@ -69,7 +69,7 @@ export function ChannelDetail({ id }: { id: string }) {
     return (
       <div className="grid gap-6">
         <Skeleton className="h-12 w-72" />
-        <Skeleton className="h-80 rounded-xl" />
+        <Skeleton className="h-80 rounded-lg" />
       </div>
     );
   }

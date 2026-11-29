@@ -134,7 +134,7 @@ export function MonitorDetail({ id }: { id: string }) {
             <Skeleton key={index} className="h-[92px] rounded-none" />
           ))}
         </div>
-        <Skeleton className="h-40 rounded-xl" />
+        <Skeleton className="h-40 rounded-lg" />
       </div>
     );
   }

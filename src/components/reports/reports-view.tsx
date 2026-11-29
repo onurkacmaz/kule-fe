@@ -107,10 +107,10 @@ export function ReportsView() {
         {report.isError ? (
           <QueryError error={report.error} onRetry={() => report.refetch()} />
         ) : report.isPending ? (
-          <Skeleton className="h-64 rounded-xl" />
+          <Skeleton className="h-64 rounded-lg" />
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-4">
               <Total label={t("totals.uptime")} value={formatUptime(report.data.totals.uptime_percentage, locale)} />
               <Total label={t("totals.monitors")} value={String(report.data.totals.monitors)} />
               <Total label={t("totals.incidents")} value={String(report.data.totals.incidents)} />
@@ -120,7 +120,8 @@ export function ReportsView() {
               <Table>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
-                    <TableHead className="pl-4">{t("columns.monitor")}</TableHead>
+                    {/* The name cell truncates (max-w-0), so the column claims its width here. */}
+                    <TableHead className="w-1/3 pl-4">{t("columns.monitor")}</TableHead>
                     <TableHead className="text-right">{t("columns.uptime")}</TableHead>
                     <TableHead className="hidden text-right sm:table-cell">{t("columns.incidents")}</TableHead>
                     <TableHead className="hidden text-right md:table-cell">{t("columns.downtime")}</TableHead>
@@ -193,9 +194,9 @@ export function ReportsView() {
 
 function Total({ label, value }: { label: string; value: string }) {
   return (
-    <Card className="gap-1 px-5 py-4">
+    <div className="grid content-start gap-1.5 bg-background px-5 py-4">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="text-xl font-semibold tabular-nums">{value}</p>
-    </Card>
+      <p className="text-3xl font-semibold tracking-[-0.03em] tabular-nums">{value}</p>
+    </div>
   );
 }

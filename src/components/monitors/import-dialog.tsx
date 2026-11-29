@@ -71,7 +71,8 @@ export function ImportDialog() {
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="outline">
+        {/* A quiet secondary action beside the page's one solid button, not an outlined twin of it. */}
+        <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
           <UploadIcon />
           {t("action")}
         </Button>

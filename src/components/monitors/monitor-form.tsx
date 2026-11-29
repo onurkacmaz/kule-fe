@@ -185,7 +185,7 @@ export function EditMonitor({ id }: { id: string }) {
     return (
       <div className="grid gap-6">
         <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-96 rounded-xl" />
+        <Skeleton className="h-96 rounded-lg" />
       </div>
     );
   }

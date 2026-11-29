@@ -43,7 +43,7 @@ export function AcknowledgeByLink({ token, incident: initial }: { token: string;
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-muted/30 px-4">
-      <div className="grid w-full max-w-md gap-5 rounded-xl border bg-card p-6 shadow-xs">
+      <div className="grid w-full max-w-md gap-5 rounded-lg border bg-background p-6">
         <div className="grid gap-2">
           <Icon className={done ? "size-6 text-up" : "size-6 text-down"} aria-hidden="true" />
           <h1 className="text-lg font-semibold tracking-tight">{incident.title}</h1>

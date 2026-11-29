@@ -199,8 +199,8 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
         <QueryError error={plans.error} onRetry={() => plans.refetch()} />
       ) : plans.isPending || subscription.isPending ? (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Skeleton className="h-112 rounded-xl" />
-          <Skeleton className="h-112 rounded-xl" />
+          <Skeleton className="h-112 rounded-lg" />
+          <Skeleton className="h-112 rounded-lg" />
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:max-w-4xl">
@@ -224,8 +224,8 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
               <section
                 key={plan.id}
                 className={cn(
-                  "flex flex-col gap-6 rounded-xl border bg-card p-6 shadow-xs",
-                  current && "border-foreground/25 ring-1 ring-foreground/10",
+                  "flex flex-col gap-6 rounded-lg border bg-background p-6",
+                  current && "border-foreground/40",
                 )}
                 aria-labelledby={`plan-${plan.id}`}
               >
@@ -235,7 +235,7 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
                       {displayName(plan)}
                     </h2>
                     {current || comingSoon ? (
-                      <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {current ? t("plans.current") : requestHref ? t("plans.earlyAccess") : t("plans.comingSoon")}
                       </span>
                     ) : null}
@@ -249,7 +249,7 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
                     <span className="text-sm text-muted-foreground">{t(`per.${plan.interval}`)}</span>
                   ) : null}
                 </p>
-                <PlanFeatures plan={plan} className="flex-1" />
+                <PlanFeatures plan={plan} className="flex-1 [&_.text-up]:text-foreground" />
                 {requestHref && isAdmin ? (
                   <div className="grid gap-2">
                     <Button asChild>

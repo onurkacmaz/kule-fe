@@ -46,8 +46,8 @@ export function GeneralSettings() {
         <QueryError error={settings.error} onRetry={() => settings.refetch()} />
       ) : settings.isPending ? (
         <>
-          <Skeleton className="h-80 rounded-xl" />
-          <Skeleton className="h-32 rounded-xl" />
+          <Skeleton className="h-80 rounded-lg" />
+          <Skeleton className="h-32 rounded-lg" />
         </>
       ) : (
         <>

@@ -76,7 +76,7 @@ function PlanCard() {
   }
 
   if (subscription.isPending) {
-    return <Skeleton className="h-48 rounded-xl" />;
+    return <Skeleton className="h-48 rounded-lg" />;
   }
 
   const current = subscription.data;

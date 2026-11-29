@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
@@ -81,7 +80,7 @@ export function IncidentDetail({ id }: { id: string }) {
       <div className="grid gap-6">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-64 rounded-xl" />
+        <Skeleton className="h-64 rounded-lg" />
       </div>
     );
   }
@@ -203,10 +202,7 @@ export function IncidentDetail({ id }: { id: string }) {
             </dl>
             {data.monitor ? (
               <Button asChild variant="outline" size="sm" className="w-fit">
-                <Link href={`/monitors/${data.monitor.id}`}>
-                  {t("detail.viewMonitor")}
-                  <ArrowRightIcon />
-                </Link>
+                <Link href={`/monitors/${data.monitor.id}`}>{t("detail.viewMonitor")}</Link>
               </Button>
             ) : null}
           </CardContent>
