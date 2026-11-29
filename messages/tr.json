@@ -2210,26 +2210,39 @@
       "secondary": "Fiyatları gör",
       "note": "Ücretsiz plan, kredi kartı gerekmez. Bir dakikada kurulur."
     },
-    "preview": {
-      "label": "İzleyiciler panelinin önizlemesi",
-      "title": "İzleyiciler",
-      "summary": "3 çalışıyor · 1 çöktü",
-      "uptime": "Çalışırlık",
-      "response": "Yanıt",
-      "lastPingValue": "3 sa önce",
-      "down": "Çöktü",
-      "monitors": {
-        "site": "Tanıtım sitesi",
-        "api": "Herkese açık API",
-        "checkout": "Ödeme sayfası",
-        "backup": "Gece yedeği"
+    "tower": {
+      "label": "Kontrollerden bir kule: her kare bir kontrol, her kat bir izleyici",
+      "caption": "Her kare bir kontrol. Her kat bir izleyici; en üstteki, müşterilerinizin gördüğü durum sayfası.",
+      "legend": {
+        "up": "Çalışıyor",
+        "slow": "Yavaş",
+        "down": "Başarısız"
       },
-      "incident": {
-        "title": "Ödeme sayfası çöktü",
-        "body": "HTTP 503 Service Unavailable, art arda 3 kontrolle doğrulandı.",
-        "time": "2 dk önce",
-        "notified": "Nöbetçi ekibe e-posta ve webhook gönderildi"
+      "monitors": {
+        "status": {
+          "name": "Durum sayfası",
+          "meta": "Tüm sistemler çalışıyor"
+        },
+        "api": {
+          "name": "Herkese açık API",
+          "meta": "HTTP · 30 saniyede bir"
+        },
+        "checkout": {
+          "name": "Ödeme sayfası",
+          "meta": "Anahtar kelime · dakikada bir",
+          "incident": "{time} · {count} başarısız kontrol · ekip uyarıldı"
+        },
+        "backup": {
+          "name": "Gece yedeği",
+          "meta": "Heartbeat · günde bir"
+        }
       }
+    },
+    "heartbeat": {
+      "title": "Zamanlanmış işinizin sonuna tek satır",
+      "description": "Yedeklemeler, içe aktarmalar ve worker'lar sessizce bozulur. İş bittiğinde bir heartbeat izleyicisine sinyal göndersin; sinyal zamanında gelmezse olay açalım.",
+      "note": "Her heartbeat izleyicisinin kendi adresi vardır. Örneklerde <code>KULE_HEARTBEAT_URL</code> yazan yere onu koyun.",
+      "label": "Heartbeat örnekleri"
     },
     "features": {
       "eyebrow": "İzleme",
@@ -2367,7 +2380,8 @@
       "comingSoonNote": "Ödemeler çok yakında açılıyor",
       "earlyAccess": "Erken erişim",
       "earlyAccessNote": "Ödemeler açılana kadar e-postayla talep üzerine tanımlanıyor",
-      "requestAccess": "Erişim iste"
+      "requestAccess": "Erişim iste",
+      "interval": "Faturalama dönemi"
     },
     "faq": {
       "title": "Sıkça sorulan sorular",

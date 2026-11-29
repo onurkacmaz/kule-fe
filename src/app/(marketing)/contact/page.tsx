@@ -14,7 +14,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="border-b bg-muted/30">
+      <section className="border-b">
         <div className="mx-auto grid max-w-3xl gap-3 px-4 py-14 sm:px-6 sm:py-16">
           <h1 className="text-4xl font-semibold tracking-tight text-balance">{t("title")}</h1>
           <p className="text-lg text-pretty text-muted-foreground">{t("description")}</p>

@@ -2,8 +2,13 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { Brand } from "@/components/brand";
+import { FrameSection, Rails } from "@/components/marketing/frame";
 import { APP_NAME } from "@/lib/config";
 
+/**
+ * The frame's last section: links on the rails' grid, then the name set as
+ * large as the frame allows, sitting on the bottom edge of the page.
+ */
 export async function SiteFooter() {
   const t = await getTranslations("marketing");
 
@@ -34,37 +39,47 @@ export async function SiteFooter() {
   ];
 
   return (
-    <footer className="border-t bg-muted/30">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto_auto_auto] md:gap-16">
-        <div className="grid max-w-xs content-start gap-3">
-          <Link
-            href="/"
-            className="w-fit rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-          >
-            <Brand />
-          </Link>
-          <p className="text-sm text-pretty text-muted-foreground">{t("footer.tagline")}</p>
-        </div>
-        {columns.map((column) => (
-          <div key={column.title} className="grid content-start gap-3">
-            <h2 className="text-sm font-medium">{column.title}</h2>
-            <ul className="grid gap-2 text-sm text-muted-foreground">
-              {column.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="underline-offset-4 hover:text-foreground hover:underline">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+    <Rails>
+      <FrameSection>
+        <div className="grid gap-10 px-5 pt-14 sm:grid-cols-3 sm:px-10 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
+          <div className="grid content-start gap-3 sm:col-span-3 lg:col-span-1">
+            <Link
+              href="/"
+              className="w-fit rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              <Brand />
+            </Link>
+            <p className="max-w-xs text-sm text-pretty text-muted-foreground">{t("footer.tagline")}</p>
           </div>
-        ))}
-      </div>
-      <div className="border-t">
-        <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted-foreground sm:px-6">
+          {columns.map((column) => (
+            <div key={column.title} className="grid content-start gap-3">
+              <h2 className="text-sm font-medium">{column.title}</h2>
+              <ul className="grid gap-2 text-sm text-muted-foreground">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="transition-colors hover:text-foreground">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="px-5 pt-12 text-xs text-muted-foreground sm:px-10">
           {t("footer.rights", { year: new Date().getFullYear(), app: APP_NAME })}
         </p>
-      </div>
-    </footer>
+        {/* The name, whole on top and sides, its baseline sunk just past the page's bottom edge. */}
+        <div className="overflow-hidden">
+          <p
+            aria-hidden="true"
+            className="mt-6 -mb-[0.07em] text-center text-[min(29vw,20rem)] leading-[0.8] font-semibold tracking-[-0.07em] text-foreground/[0.07] select-none"
+          >
+            {APP_NAME.toLowerCase()}
+            <span className="text-up/70">.</span>
+          </p>
+        </div>
+      </FrameSection>
+    </Rails>
   );
 }

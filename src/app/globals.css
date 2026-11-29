@@ -64,6 +64,22 @@
       opacity: 0;
     }
   }
+
+  /*
+   * The landing page tower's beam: it crosses the 766-unit-wide tower from 180
+   * units off its left edge to off its right edge (766 + 180 = 946), then waits.
+   */
+  --animate-kule-sweep: kule-sweep 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+
+  @keyframes kule-sweep {
+    0% {
+      transform: translateX(0);
+    }
+    70%,
+    100% {
+      transform: translateX(946px);
+    }
+  }
 }
 
 :root {
