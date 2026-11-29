@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 
+import { Rails } from "@/components/marketing/frame";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { FlagsProvider } from "@/components/providers/flags-provider";
@@ -14,7 +15,9 @@ export default async function MarketingLayout({ children }: LayoutProps<"/">) {
     <FlagsProvider flags={flags}>
       <div className="flex min-h-dvh flex-col">
         <SiteHeader signedIn={signedIn} />
-        <main className="flex-1">{children}</main>
+        <Rails className="flex flex-1 flex-col *:flex-1">
+          <main>{children}</main>
+        </Rails>
         <SiteFooter />
       </div>
     </FlagsProvider>

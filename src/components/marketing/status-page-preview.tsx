@@ -1,7 +1,6 @@
-import { CircleCheckIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import { SampleBars, sampleDays } from "@/components/marketing/product-preview";
+import { SampleBars, sampleDays } from "@/components/marketing/sample-bars";
 
 const COMPONENTS = [
   { key: "website", days: sampleDays([47], [], 90) },
@@ -14,36 +13,26 @@ export async function StatusPagePreview() {
   const t = await getTranslations("marketing.statusPage.mock");
 
   return (
-    <figure aria-label={t("label")} className="overflow-hidden rounded-xl border bg-card shadow-xl shadow-foreground/5">
-      <div className="grid gap-5 p-5 sm:p-6">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-7 items-center justify-center rounded-md bg-foreground text-xs font-bold text-background">
-            A
-          </span>
-          <p className="font-semibold tracking-tight">{t("company")}</p>
-        </div>
-        <div className="flex items-center gap-3 rounded-lg bg-up/10 px-4 py-3 text-up">
-          <CircleCheckIcon className="size-5 shrink-0" aria-hidden="true" />
-          <div>
-            <p className="text-sm font-semibold">{t("operational")}</p>
-            <p className="text-xs opacity-80">{t("updated")}</p>
-          </div>
-        </div>
-        <ul className="grid gap-4">
-          {COMPONENTS.map((component) => (
-            <li key={component.key} className="grid gap-2">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium">{t(`components.${component.key}`)}</span>
-                <span className="size-2 rounded-full bg-up" aria-hidden="true" />
-              </div>
-              <SampleBars days={[...component.days]} className="h-7" />
-            </li>
-          ))}
-        </ul>
-        <div className="flex justify-between text-xs text-muted-foreground" aria-hidden="true">
-          <span>{t("past")}</span>
-          <span>{t("today")}</span>
-        </div>
+    <figure aria-label={t("label")} className="grid gap-6 rounded-lg border bg-background p-5 sm:p-7">
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="font-semibold tracking-tight">{t("company")}</p>
+        <p className="text-xs text-muted-foreground">{t("updated")}</p>
+      </div>
+      <p className="flex items-center gap-2.5 text-lg font-medium tracking-tight">
+        <span className="size-2 shrink-0 rounded-full bg-up" aria-hidden="true" />
+        {t("operational")}
+      </p>
+      <ul className="grid gap-5">
+        {COMPONENTS.map((component) => (
+          <li key={component.key} className="grid gap-2">
+            <span className="text-sm font-medium">{t(`components.${component.key}`)}</span>
+            <SampleBars days={[...component.days]} className="h-7 gap-[2px]" />
+          </li>
+        ))}
+      </ul>
+      <div className="flex justify-between text-xs text-muted-foreground" aria-hidden="true">
+        <span>{t("past")}</span>
+        <span>{t("today")}</span>
       </div>
     </figure>
   );

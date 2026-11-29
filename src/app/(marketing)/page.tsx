@@ -1,20 +1,4 @@
-import {
-  ActivityIcon,
-  ArrowRightIcon,
-  BellRingIcon,
-  Building2Icon,
-  CheckIcon,
-  FileDownIcon,
-  GlobeIcon,
-  HeartPulseIcon,
-  KeyRoundIcon,
-  LanguagesIcon,
-  type LucideIcon,
-  ScrollTextIcon,
-  SirenIcon,
-  TextSearchIcon,
-  UsersIcon,
-} from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
@@ -23,13 +7,16 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { CallToAction } from "@/components/marketing/call-to-action";
 import { Customers } from "@/components/marketing/customers";
 import { Faq } from "@/components/marketing/faq";
+import { displayHeading, FrameMarks, FrameSection, pillButton } from "@/components/marketing/frame";
+import { HeartbeatSnippets } from "@/components/marketing/heartbeat-snippets";
+import { TowerDiagram } from "@/components/marketing/kule-tower";
 import { PricingTable } from "@/components/marketing/pricing-table";
-import { ProductPreview } from "@/components/marketing/product-preview";
-import { SectionHeading } from "@/components/marketing/section-heading";
+import { SampleBars, sampleDays } from "@/components/marketing/sample-bars";
 import { StatusPagePreview } from "@/components/marketing/status-page-preview";
 import { Button } from "@/components/ui/button";
 import { APP_NAME, SESSION_COOKIE } from "@/lib/config";
 import { getPublicPlans } from "@/lib/public-plans";
+import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("marketing.meta");
@@ -37,31 +24,71 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: t("title", { app: APP_NAME }) }, description: t("description") };
 }
 
-const FEATURES: { key: "http" | "keyword" | "heartbeat" | "alerts" | "incidents" | "statusPages"; icon: LucideIcon }[] =
-  [
-    { key: "http", icon: ActivityIcon },
-    { key: "keyword", icon: TextSearchIcon },
-    { key: "heartbeat", icon: HeartPulseIcon },
-    { key: "alerts", icon: BellRingIcon },
-    { key: "incidents", icon: SirenIcon },
-    { key: "statusPages", icon: GlobeIcon },
-  ];
-
-const STEPS = ["add", "alert", "share"] as const;
-
-const TEAM: {
-  key: "roles" | "organizations" | "twoFactor" | "audit" | "privacy" | "languages";
-  icon: LucideIcon;
-}[] = [
-  { key: "roles", icon: UsersIcon },
-  { key: "organizations", icon: Building2Icon },
-  { key: "twoFactor", icon: KeyRoundIcon },
-  { key: "audit", icon: ScrollTextIcon },
-  { key: "privacy", icon: FileDownIcon },
-  { key: "languages", icon: LanguagesIcon },
-];
-
+const FEATURES = ["http", "keyword", "heartbeat", "alerts", "incidents", "statusPages"] as const;
+const TEAM = ["roles", "organizations", "twoFactor", "audit", "privacy", "languages"] as const;
 const STATUS_POINTS = ["live", "history", "branding"] as const;
+
+/** Each feature cell opens with a small picture of the data it deals in, not an icon. */
+function FeatureSample({ feature }: { feature: (typeof FEATURES)[number] }) {
+  const mono = "font-mono text-[12.5px] leading-6";
+
+  switch (feature) {
+    case "http":
+      return (
+        <p className={mono}>
+          <span className="text-muted-foreground">GET</span> acme.com/health
+          <br />
+          <span className="text-up">200 OK</span> <span className="text-muted-foreground">· 94 ms</span>
+        </p>
+      );
+    case "keyword":
+      return (
+        <p className={mono}>
+          <span className="text-muted-foreground">&lt;h1&gt;</span>
+          <mark className="rounded-[3px] bg-foreground/10 px-1 text-foreground">Order confirmed</mark>
+          <span className="text-muted-foreground">&lt;/h1&gt;</span>
+          <br />
+          <span className="text-up">found</span> <span className="text-muted-foreground">· 1 match</span>
+        </p>
+      );
+    case "heartbeat":
+      // Pings arrive on schedule, then one is missing.
+      return (
+        <div className="flex h-12 items-end gap-[5px]" aria-hidden="true">
+          {Array.from({ length: 22 }, (_, index) => (
+            <span
+              key={index}
+              className={cn(
+                "w-[3px] rounded-full",
+                index === 17 ? "h-12 bg-down" : index > 17 ? "h-6 bg-foreground/15" : "h-6 bg-foreground/35",
+              )}
+            />
+          ))}
+        </div>
+      );
+    case "alerts":
+      return (
+        <p className={mono}>
+          <span className="text-muted-foreground">POST</span> /hooks/kule
+          <br />
+          <span className="text-muted-foreground">X-Webhook-Signature: 9f2c4e…</span>
+        </p>
+      );
+    case "incidents":
+      return (
+        <dl className={cn(mono, "grid grid-cols-[auto_1fr] gap-x-4")}>
+          <dt className="text-muted-foreground tabular-nums">14:02</dt>
+          <dd className="text-down">monitor.down</dd>
+          <dt className="text-muted-foreground tabular-nums">14:05</dt>
+          <dd>incident.acknowledged</dd>
+          <dt className="text-muted-foreground tabular-nums">14:19</dt>
+          <dd className="text-up">monitor.up</dd>
+        </dl>
+      );
+    case "statusPages":
+      return <SampleBars days={sampleDays([9], [21], 36)} className="h-12 w-full gap-[3px]" />;
+  }
+}
 
 export default async function LandingPage() {
   const t = await getTranslations("marketing");
@@ -70,154 +97,137 @@ export default async function LandingPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] mask-[radial-gradient(ellipse_at_top,black_20%,transparent_70%)] bg-size-[48px_48px] opacity-60"
-        />
-        <div className="mx-auto grid max-w-6xl gap-14 px-4 pt-16 pb-24 sm:px-6 sm:pt-24 md:pb-32">
-          <div className="mx-auto grid max-w-3xl justify-items-center gap-6 text-center">
-            <Link
-              href="/features"
-              className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs transition-colors hover:text-foreground"
-            >
-              <span className="size-1.5 rounded-full bg-up" aria-hidden="true" />
-              {t("hero.badge")}
-              <ArrowRightIcon className="size-3" aria-hidden="true" />
-            </Link>
-            <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              {t("hero.title")}
-            </h1>
-            <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
-              {t("hero.description", { app: APP_NAME })}
-            </p>
-            <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-              <Button size="lg" asChild>
+      {/* Hero: the headline across the frame, the action beneath it, the tower standing on the rail. */}
+      {/* It fills the first screen, up to a height past which the space above the tower would only be empty. */}
+      <FrameSection marks={false} className="flex min-h-[min(calc(100svh-4rem),52rem)] flex-col border-t-0">
+        <div className="grid gap-10 px-5 pt-14 pb-10 sm:px-10 sm:pt-16">
+          <h1 className="max-w-[20ch] text-[2rem] leading-[1.04] font-semibold tracking-[-0.045em] text-balance min-[420px]:text-[2.5rem] sm:text-6xl lg:text-[4.75rem]">
+            {t("hero.title")}
+          </h1>
+          <div className="grid gap-8 md:grid-cols-[minmax(0,34rem)_1fr] md:items-end">
+            <p className="text-lg text-pretty text-muted-foreground">{t("hero.description", { app: APP_NAME })}</p>
+            <div className="grid justify-items-start gap-3 md:justify-items-end">
+              <Button size="lg" asChild className={pillButton}>
                 <Link href={signedIn ? "/dashboard" : "/register"}>
                   {signedIn ? t("nav.dashboard") : t("hero.primary")}
-                  <ArrowRightIcon />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="#pricing">{t("hero.secondary")}</Link>
-              </Button>
+              <p className="text-sm text-muted-foreground">{t("hero.note")}</p>
             </div>
-            <p className="text-sm text-muted-foreground">{t("hero.note")}</p>
-          </div>
-          <div className="mx-auto w-full max-w-5xl">
-            <ProductPreview />
           </div>
         </div>
-      </section>
+        <div className="relative flex flex-1 flex-col border-t">
+          <FrameMarks />
+          <TowerDiagram />
+        </div>
+      </FrameSection>
 
-      {/* Features */}
-      <section aria-labelledby="features" className="border-t bg-muted/30">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24">
-          <SectionHeading
-            id="features"
-            eyebrow={t("features.eyebrow")}
-            title={t("features.title")}
-            description={t("features.description")}
-          />
-          <ul className="grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ key, icon: Icon }) => (
-              <li key={key} className="grid content-start gap-3 bg-background p-6 sm:p-8">
-                <span className="flex size-10 items-center justify-center rounded-lg border bg-muted/50">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="font-semibold">{t(`features.items.${key}.title`)}</h3>
+      {/* What it checks: one cell per feature, each with the data it deals in. */}
+      <FrameSection aria-labelledby="features">
+        <div className="grid gap-6 px-5 py-14 sm:px-10 sm:py-20 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end md:gap-16">
+          <h2 id="features" className={displayHeading}>
+            {t("features.title")}
+          </h2>
+          <p className="max-w-md text-pretty text-muted-foreground">{t("features.description")}</p>
+        </div>
+        <ul className="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((key) => (
+            <li key={key} className="grid grid-rows-[3rem_auto] content-start gap-8 bg-background p-6 sm:p-8">
+              <div className="flex items-end" aria-hidden="true">
+                <FeatureSample feature={key} />
+              </div>
+              <div className="grid gap-1.5">
+                <h3 className="font-medium">{t(`features.items.${key}.title`)}</h3>
                 <p className="text-sm text-pretty text-muted-foreground">{t(`features.items.${key}.description`)}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section aria-labelledby="steps" className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24">
-        <SectionHeading id="steps" eyebrow={t("steps.eyebrow")} title={t("steps.title")} />
-        <ol className="grid gap-8 md:grid-cols-3">
-          {STEPS.map((key, index) => (
-            <li key={key} className="grid content-start gap-3">
-              <span className="flex size-9 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background tabular-nums">
-                {index + 1}
-              </span>
-              <h3 className="text-lg font-semibold">{t(`steps.items.${key}.title`)}</h3>
-              <p className="text-sm text-pretty text-muted-foreground">{t(`steps.items.${key}.description`)}</p>
+              </div>
             </li>
           ))}
-        </ol>
-      </section>
+        </ul>
+      </FrameSection>
+
+      {/* Heartbeats: the one line a scheduled job needs. */}
+      <FrameSection aria-labelledby="heartbeat">
+        <div className="grid gap-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+          <div className="grid content-start gap-5">
+            <h2 id="heartbeat" className={displayHeading}>
+              {t("heartbeat.title")}
+            </h2>
+            <p className="max-w-md text-pretty text-muted-foreground">{t("heartbeat.description")}</p>
+            <p className="max-w-md text-sm text-pretty text-muted-foreground">
+              {t.rich("heartbeat.note", {
+                code: (chunks) => <code className="font-mono text-[13px] text-foreground">{chunks}</code>,
+              })}
+            </p>
+          </div>
+          <HeartbeatSnippets label={t("heartbeat.label")} />
+        </div>
+      </FrameSection>
 
       {/* Status pages */}
-      <section aria-labelledby="status-pages" className="border-y bg-muted/30">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16">
-          <div className="grid gap-8">
-            <SectionHeading
-              id="status-pages"
-              align="start"
-              eyebrow={t("statusPage.eyebrow")}
-              title={t("statusPage.title")}
-              description={t("statusPage.description")}
-            />
-            <ul className="grid gap-3">
+      <FrameSection aria-labelledby="status-pages">
+        <div className="grid gap-6 px-5 pt-14 sm:px-10 sm:pt-20 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end md:gap-16">
+          <h2 id="status-pages" className={displayHeading}>
+            {t("statusPage.title")}
+          </h2>
+          <div className="grid gap-5">
+            <p className="max-w-md text-pretty text-muted-foreground">{t("statusPage.description")}</p>
+            <ul className="grid gap-2.5">
               {STATUS_POINTS.map((key) => (
                 <li key={key} className="flex items-start gap-3 text-sm">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-up" aria-hidden="true" />
+                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   {t(`statusPage.points.${key}`)}
                 </li>
               ))}
             </ul>
           </div>
+        </div>
+        {/* A status page is a wide, quiet page; it gets the frame's full width. */}
+        <div className="px-5 pt-10 pb-14 sm:px-10 sm:pb-20">
           <StatusPagePreview />
         </div>
-      </section>
+      </FrameSection>
 
       <Customers />
 
       {/* Teams */}
-      <section aria-labelledby="teams" className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24">
-        <SectionHeading
-          id="teams"
-          eyebrow={t("security.eyebrow")}
-          title={t("security.title")}
-          description={t("security.description")}
-        />
-        <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {TEAM.map(({ key, icon: Icon }) => (
-            <li key={key} className="flex gap-4">
-              <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-              <div className="grid gap-1">
-                <h3 className="font-semibold">{t(`security.items.${key}.title`)}</h3>
-                <p className="text-sm text-pretty text-muted-foreground">{t(`security.items.${key}.description`)}</p>
-              </div>
+      <FrameSection aria-labelledby="teams">
+        <div className="grid gap-6 px-5 py-14 sm:px-10 sm:py-20 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end md:gap-16">
+          <h2 id="teams" className={displayHeading}>
+            {t("security.title")}
+          </h2>
+          <p className="max-w-md text-pretty text-muted-foreground">{t("security.description")}</p>
+        </div>
+        <ul className="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {TEAM.map((key) => (
+            <li key={key} className="grid content-start gap-1.5 bg-background p-6 sm:p-8">
+              <h3 className="font-medium">{t(`security.items.${key}.title`)}</h3>
+              <p className="text-sm text-pretty text-muted-foreground">{t(`security.items.${key}.description`)}</p>
             </li>
           ))}
         </ul>
-      </section>
+      </FrameSection>
 
       {/* Pricing */}
-      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-20 border-t bg-muted/30">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24">
-          <SectionHeading
-            id="pricing-title"
-            eyebrow={t("pricing.eyebrow")}
-            title={t("pricing.title")}
-            description={t("pricing.description")}
-          />
-          {plans && plans.length > 0 ? (
-            <PricingTable plans={plans} signedIn={signedIn} />
-          ) : (
-            <p className="mx-auto max-w-md text-center text-sm text-muted-foreground">{t("pricing.unavailable")}</p>
-          )}
-          <p className="text-center text-sm text-muted-foreground">
-            <Link href="/pricing" className="font-medium text-foreground underline-offset-4 hover:underline">
-              {t("pricing.seeAll")}
-            </Link>
-          </p>
+      <FrameSection id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16">
+        <div className="grid gap-6 px-5 py-14 sm:px-10 sm:py-20 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end md:gap-16">
+          <h2 id="pricing-title" className={displayHeading}>
+            {t("pricing.title")}
+          </h2>
+          <p className="max-w-md text-pretty text-muted-foreground">{t("pricing.description")}</p>
         </div>
-      </section>
+        {plans && plans.length > 0 ? (
+          <PricingTable plans={plans} signedIn={signedIn} />
+        ) : (
+          <p className="border-t px-5 py-14 text-center text-sm text-muted-foreground sm:px-10">
+            {t("pricing.unavailable")}
+          </p>
+        )}
+        <p className="border-t px-5 py-5 text-sm text-muted-foreground sm:px-10">
+          <Link href="/pricing" className="font-medium text-foreground transition-colors hover:text-muted-foreground">
+            {t("pricing.seeAll")}
+          </Link>
+        </p>
+      </FrameSection>
 
       <Faq />
       <CallToAction signedIn={signedIn} />

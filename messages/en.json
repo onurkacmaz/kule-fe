@@ -2210,26 +2210,39 @@
       "secondary": "See pricing",
       "note": "Free plan, no credit card. Set up in under a minute."
     },
-    "preview": {
-      "label": "Preview of the monitors dashboard",
-      "title": "Monitors",
-      "summary": "3 up · 1 down",
-      "uptime": "Uptime",
-      "response": "Response",
-      "lastPingValue": "3h ago",
-      "down": "Down",
-      "monitors": {
-        "site": "Marketing site",
-        "api": "Public API",
-        "checkout": "Checkout",
-        "backup": "Nightly backup"
+    "tower": {
+      "label": "A tower of checks: each square is one check, each tier one monitor",
+      "caption": "Each square is one check. Every tier is a monitor, and the top one is the status page your customers see.",
+      "legend": {
+        "up": "Up",
+        "slow": "Slow",
+        "down": "Failed"
       },
-      "incident": {
-        "title": "Checkout is down",
-        "body": "HTTP 503 Service Unavailable, confirmed by 3 checks in a row.",
-        "time": "2 min ago",
-        "notified": "Email and webhook sent to the on-call team"
+      "monitors": {
+        "status": {
+          "name": "Status page",
+          "meta": "All systems operational"
+        },
+        "api": {
+          "name": "Public API",
+          "meta": "HTTP · every 30 seconds"
+        },
+        "checkout": {
+          "name": "Checkout",
+          "meta": "Keyword · every minute",
+          "incident": "{time} · {count} failed checks · team alerted"
+        },
+        "backup": {
+          "name": "Nightly backup",
+          "meta": "Heartbeat · once a day"
+        }
       }
+    },
+    "heartbeat": {
+      "title": "One line at the end of your cron job",
+      "description": "Backups, imports and workers fail quietly. Have them ping a heartbeat monitor when they finish, and we open an incident when the ping does not arrive in time.",
+      "note": "Every heartbeat monitor has its own URL. Use it where the examples say <code>KULE_HEARTBEAT_URL</code>.",
+      "label": "Heartbeat examples"
     },
     "features": {
       "eyebrow": "Monitoring",
@@ -2367,7 +2380,8 @@
       "comingSoonNote": "Payments open soon",
       "earlyAccess": "Early access",
       "earlyAccessNote": "Granted on request by e-mail until payments open",
-      "requestAccess": "Request access"
+      "requestAccess": "Request access",
+      "interval": "Billing period"
     },
     "faq": {
       "title": "Frequently asked questions",

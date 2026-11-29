@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Brand } from "@/components/brand";
+import { pillButton } from "@/components/marketing/frame";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -41,7 +42,7 @@ export function MobileNav({ signedIn }: { signedIn: boolean }) {
               key={link.href}
               href={link.href}
               onClick={close}
-              className="rounded-md px-3 py-2 text-sm font-medium hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               {t(link.key)}
             </Link>
@@ -49,23 +50,25 @@ export function MobileNav({ signedIn }: { signedIn: boolean }) {
         </nav>
         <div className="mt-auto grid gap-2 border-t p-4">
           {signedIn ? (
-            <Button asChild>
+            <Button asChild className={pillButton}>
               <Link href="/dashboard" onClick={close}>
                 {t("dashboard")}
               </Link>
             </Button>
           ) : (
             <>
-              <Button asChild>
+              <Button asChild className={pillButton}>
                 <Link href="/register" onClick={close}>
                   {t("getStarted")}
                 </Link>
               </Button>
-              <Button variant="outline" asChild>
-                <Link href="/login" onClick={close}>
-                  {t("signIn")}
-                </Link>
-              </Button>
+              <Link
+                href="/login"
+                onClick={close}
+                className="rounded-md py-2 text-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+              >
+                {t("signIn")}
+              </Link>
             </>
           )}
           <div className="flex items-center justify-between pt-2">
