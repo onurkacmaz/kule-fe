@@ -154,7 +154,7 @@ export function AuditLog() {
 
   return (
     <SettingsCard title={t("title")} description={t("description")} className="pb-2" contentClassName="px-0">
-      <div className="grid gap-3 px-6 pb-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto_auto] lg:items-end">
+      <div className="grid gap-3 px-6 pb-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_10rem_10rem] lg:items-end">
         <div className="grid gap-2">
           <Label htmlFor="audit-event">{t("filters.event")}</Label>
           <Select value={event} onValueChange={changed(setEvent)}>

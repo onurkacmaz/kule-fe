@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Opening an audit log entry that recorded no changes (the API sends `changes: null`) no longer crashes the page.
+- The audit log's From and To date filters no longer collapse to a sliver on wide screens; each has room for a full date.
 
 ### Security
 
