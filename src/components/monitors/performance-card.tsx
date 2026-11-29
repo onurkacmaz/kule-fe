@@ -28,9 +28,9 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
   const regionNames = new Map((useMonitoringUsage().data?.regions ?? []).map((item) => [item.id, item.name]));
 
   const config = {
-    p50: { label: "p50", color: "var(--ramp-1)" },
-    p95: { label: "p95", color: "var(--ramp-2)" },
-    p99: { label: "p99", color: "var(--ramp-3)" },
+    p50: { label: "p50", color: "var(--series-1)" },
+    p95: { label: "p95", color: "var(--series-2)" },
+    p99: { label: "p99", color: "var(--series-3)" },
   } satisfies ChartConfig;
 
   const data = performance.data?.buckets.map((bucket) => {

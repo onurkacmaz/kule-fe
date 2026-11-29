@@ -71,7 +71,7 @@ export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boo
 
       <div
         className={cn(
-          "grid gap-px bg-border",
+          "grid gap-px bg-border bg-clip-padding",
           hasYearly && "border-t",
           shown.length === 2 && "md:grid-cols-2",
           shown.length >= 3 && "lg:grid-cols-3",

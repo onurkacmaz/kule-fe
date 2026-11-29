@@ -29,7 +29,7 @@ function TabsList({
         data-variant={variant}
         className={cn(
           variant === "line"
-            ? "flex w-full items-center gap-1 overflow-x-auto border-b text-muted-foreground"
+            ? "flex w-full items-center gap-1 overflow-x-auto overflow-y-hidden border-b text-muted-foreground"
             : "inline-flex h-9 w-fit items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground",
           className,
         )}
@@ -45,7 +45,7 @@ const triggerBase =
 const triggerVariants: Record<TabsVariant, string> = {
   segmented:
     "h-[calc(100%-1px)] flex-1 rounded-md border border-transparent px-2 py-1 text-foreground transition-[color,box-shadow] focus-visible:border-ring focus-visible:outline-1 focus-visible:outline-ring data-[state=active]:bg-background data-[state=active]:shadow-sm dark:text-muted-foreground dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 dark:data-[state=active]:text-foreground",
-  line: "relative h-10 shrink-0 rounded-md px-3 transition-colors hover:text-foreground data-[state=active]:text-foreground after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground",
+  line: "relative h-10 shrink-0 rounded-md px-3 transition-colors hover:text-foreground data-[state=active]:text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground",
 };
 
 function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {

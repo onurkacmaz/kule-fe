@@ -130,7 +130,7 @@ export default async function LandingPage() {
           </h2>
           <p className="max-w-md text-pretty text-muted-foreground">{t("features.description")}</p>
         </div>
-        <ul className="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-px border-t bg-border bg-clip-padding sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((key) => (
             <li key={key} className="grid grid-rows-[3rem_auto] content-start gap-8 bg-background p-6 sm:p-8">
               <div className="flex items-end" aria-hidden="true">
@@ -197,7 +197,7 @@ export default async function LandingPage() {
           </h2>
           <p className="max-w-md text-pretty text-muted-foreground">{t("security.description")}</p>
         </div>
-        <ul className="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-px border-t bg-border bg-clip-padding sm:grid-cols-2 lg:grid-cols-3">
           {TEAM.map((key) => (
             <li key={key} className="grid content-start gap-1.5 bg-background p-6 sm:p-8">
               <h3 className="font-medium">{t(`security.items.${key}.title`)}</h3>

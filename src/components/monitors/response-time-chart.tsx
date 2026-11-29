@@ -13,7 +13,7 @@ export function ResponseTimeChart({ days, timeZone }: { days: UptimeDay[]; timeZ
   const locale = useLocale();
 
   const config = {
-    avg_response_time_ms: { label: t("responseTime"), color: "var(--ramp-1)" },
+    avg_response_time_ms: { label: t("responseTime"), color: "var(--series-2)" },
   } satisfies ChartConfig;
 
   const data = days.map((day) => ({ date: day.date, avg_response_time_ms: day.avg_response_time_ms }));

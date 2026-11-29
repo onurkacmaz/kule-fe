@@ -16,7 +16,7 @@ export function MonitorRowUptime({ uptime, days = 30 }: { uptime: MonitorUptimeS
 
   return (
     <div className="flex items-center gap-3">
-      <UptimeBars days={uptime.days} count={days} className="h-5 flex-1" timeZone={uptime.timezone} quiet />
+      <UptimeBars days={uptime.days} count={days} className="h-5 flex-1" timeZone={uptime.timezone} />
       <span className="w-14 shrink-0 text-right text-xs font-medium tabular-nums">
         {formatUptime(uptime.uptime_percentage, locale)}
       </span>

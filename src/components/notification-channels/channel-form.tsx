@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 import { useSession } from "@/components/app/session-provider";
 import { Field, FormError } from "@/components/form/field";
+import { OptionCell, OptionGrid } from "@/components/form/option-grid";
 import {
   ALERT_KIND_KEYS,
   ALERT_KINDS,
@@ -17,7 +18,6 @@ import {
   type ChannelField,
 } from "@/components/notification-channels/channel-types";
 import { SettingsCard } from "@/components/settings/settings-card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -236,36 +236,23 @@ export function ChannelForm({ channel }: { channel?: NotificationChannel }) {
           {!editing ? (
             <div className="grid gap-3">
               <Label>{t("form.type")}</Label>
-              <div role="radiogroup" aria-label={t("form.type")} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {CHANNEL_TYPES.map((option) => {
-                  const Icon = option.icon;
-                  const locked = option.advanced && !advancedAllowed;
-                  const selected = type === option.type;
-
-                  return (
-                    <button
-                      key={option.type}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      disabled={locked}
-                      onClick={() => {
-                        form.setValue("type", option.type);
-                        form.setValue("config", initialConfig(undefined, option.type));
-                        form.clearErrors("config");
-                      }}
-                      className={cn(
-                        "flex items-center gap-3 rounded-lg border p-3 text-left text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60",
-                        selected ? "border-primary bg-primary/[0.03] ring-1 ring-primary" : "hover:bg-muted/50",
-                      )}
-                    >
-                      <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                      <span className="flex-1 font-medium">{t(`types.${option.type}.name`)}</span>
-                      {locked ? <Badge variant="secondary">{t("form.pro")}</Badge> : null}
-                    </button>
-                  );
-                })}
-              </div>
+              <OptionGrid label={t("form.type")} columns={3}>
+                {CHANNEL_TYPES.map((option) => (
+                  <OptionCell
+                    key={option.type}
+                    selected={type === option.type}
+                    disabled={option.advanced && !advancedAllowed}
+                    onSelect={() => {
+                      form.setValue("type", option.type);
+                      form.setValue("config", initialConfig(undefined, option.type));
+                      form.clearErrors("config");
+                    }}
+                    icon={option.icon}
+                    title={t(`types.${option.type}.name`)}
+                    note={option.advanced && !advancedAllowed ? t("form.pro") : undefined}
+                  />
+                ))}
+              </OptionGrid>
             </div>
           ) : null}
 

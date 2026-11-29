@@ -33,6 +33,7 @@ import {
   type BrowserStepValue,
 } from "@/components/monitors/browser-steps";
 import { Field, FormError } from "@/components/form/field";
+import { OptionCell, OptionGrid } from "@/components/form/option-grid";
 import { type ApiFlowStep, ApiFlowStepsEditor, emptyApiFlowStep } from "@/components/monitors/api-flow-steps";
 import {
   initialRequestOptions,
@@ -43,7 +44,6 @@ import {
 import { PageHeader } from "@/components/page-header";
 import { QueryError } from "@/components/query-error";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -65,7 +65,6 @@ import {
   useMonitors,
   useNotificationChannels,
 } from "@/lib/queries";
-import { cn } from "@/lib/utils";
 
 const HTTP_INTERVALS = [30, 60, 120, 300, 600, 900, 1800, 3600, 21600, 43200, 86400];
 const HEARTBEAT_INTERVALS = [60, 300, 600, 900, 1800, 3600, 7200, 21600, 43200, 86400];
@@ -151,26 +150,15 @@ function TypeOption({
   badge?: string;
 }) {
   return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={selected}
+    <OptionCell
+      selected={selected}
       disabled={disabled}
-      onClick={onSelect}
-      className={cn(
-        "flex gap-3 rounded-lg border p-4 text-left transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60",
-        selected ? "border-primary bg-primary/[0.03] ring-1 ring-primary" : "hover:bg-muted/50",
-      )}
-    >
-      <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      <span className="grid gap-1">
-        <span className="flex items-center gap-2 text-sm font-medium">
-          {title}
-          {badge ? <Badge variant="secondary">{badge}</Badge> : null}
-        </span>
-        <span className="text-sm text-muted-foreground">{description}</span>
-      </span>
-    </button>
+      onSelect={onSelect}
+      icon={Icon}
+      title={title}
+      description={description}
+      note={badge}
+    />
   );
 }
 
@@ -715,7 +703,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
               {!editing ? (
                 <>
                   <Section title={t("form.typeLabel")}>
-                    <div role="radiogroup" aria-label={t("form.typeLabel")} className="grid gap-3 sm:grid-cols-2">
+                    <OptionGrid label={t("form.typeLabel")}>
                       <TypeOption
                         selected={type === "http"}
                         onSelect={() => form.setValue("type", "http")}
@@ -821,7 +809,7 @@ export function MonitorForm({ monitor }: { monitor?: Monitor }) {
                         title={t("form.typeInbound")}
                         description={t("form.typeInboundDescription")}
                       />
-                    </div>
+                    </OptionGrid>
                   </Section>
                   <Separator />
                 </>

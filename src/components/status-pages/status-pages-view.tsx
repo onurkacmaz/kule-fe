@@ -66,7 +66,7 @@ export function StatusPagesView() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {pages.data.map((page) => (
-            <Card key={page.id} className="gap-4 px-5 py-5">
+            <Card key={page.id} className="min-w-0 gap-4 px-5 py-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="grid min-w-0 gap-1">
                   <div className="flex items-center gap-2">
