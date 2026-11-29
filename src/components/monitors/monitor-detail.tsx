@@ -27,12 +27,13 @@ import type { Monitor } from "@/lib/api/types";
 import { formatMs, formatUptime } from "@/lib/format";
 import { useIncidents, useMonitor, useMonitorUptime } from "@/lib/queries";
 
+/** One cell of the stats strip. */
 function StatCard({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <Card className="gap-1 px-5 py-4">
+    <div className="grid content-start gap-1.5 bg-background px-5 py-4">
       <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
-    </Card>
+      <span className="text-3xl font-semibold tracking-[-0.03em] tabular-nums">{value}</span>
+    </div>
   );
 }
 
@@ -128,9 +129,9 @@ export function MonitorDetail({ id }: { id: string }) {
       <div className="grid gap-6">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-8 w-64" />
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-4">
           {Array.from({ length: 4 }, (_, index) => (
-            <Skeleton key={index} className="h-[86px] rounded-xl" />
+            <Skeleton key={index} className="h-[92px] rounded-none" />
           ))}
         </div>
         <Skeleton className="h-40 rounded-xl" />
@@ -153,7 +154,7 @@ export function MonitorDetail({ id }: { id: string }) {
       />
 
       <div className="grid gap-6">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-4">
           <StatCard label={t("detail.uptime24h")} value={formatUptime(stats?.last_24h.uptime_percentage, locale)} />
           <StatCard label={t("detail.uptime7d")} value={formatUptime(stats?.last_7d.uptime_percentage, locale)} />
           <StatCard label={t("detail.uptime30d")} value={formatUptime(stats?.last_30d.uptime_percentage, locale)} />
@@ -211,7 +212,7 @@ export function MonitorDetail({ id }: { id: string }) {
         ) : null}
 
         <Tabs defaultValue={isHttp || isBrowser ? "checks" : "configuration"} className="gap-4">
-          <TabsList>
+          <TabsList variant="line">
             {isHttp || isBrowser ? <TabsTrigger value="checks">{t("detail.checks")}</TabsTrigger> : null}
             <TabsTrigger value="incidents">{t("detail.incidents")}</TabsTrigger>
             <TabsTrigger value="configuration">{t("detail.configuration")}</TabsTrigger>
@@ -254,7 +255,10 @@ function SloCard({ slo }: { slo: NonNullable<NonNullable<Monitor["stats"]>["slo"
           role="img"
           aria-label={t("used", { value: slo.budget_used_percentage })}
         >
-          <div className={slo.met ? "h-full bg-up" : "h-full bg-down"} style={{ width: `${used}%` }} />
+          <div
+            className={slo.met ? "h-full rounded-full bg-foreground/70" : "h-full rounded-full bg-down"}
+            style={{ width: `${used}%` }}
+          />
         </div>
         <div className="flex flex-wrap justify-between gap-2 text-sm">
           <span>{t("used", { value: slo.budget_used_percentage })}</span>

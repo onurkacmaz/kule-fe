@@ -28,9 +28,9 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
   const regionNames = new Map((useMonitoringUsage().data?.regions ?? []).map((item) => [item.id, item.name]));
 
   const config = {
-    p50: { label: "p50", color: "var(--chart-2)" },
-    p95: { label: "p95", color: "var(--chart-4)" },
-    p99: { label: "p99", color: "var(--chart-5)" },
+    p50: { label: "p50", color: "var(--ramp-1)" },
+    p95: { label: "p95", color: "var(--ramp-2)" },
+    p99: { label: "p99", color: "var(--ramp-3)" },
   } satisfies ChartConfig;
 
   const data = performance.data?.buckets.map((bucket) => {
@@ -138,6 +138,17 @@ export function PerformanceCard({ monitorId, timeZone }: { monitorId: string; ti
             </LineChart>
           </ChartContainer>
         )}
+        {data && summary?.checks !== 0 ? (
+          // Three series in steps of one tone, so the key names them: color is never the only cue.
+          <ul className="mt-3 flex gap-4 text-xs text-muted-foreground" aria-hidden="true">
+            {(["p50", "p95", "p99"] as const).map((key) => (
+              <li key={key} className="flex items-center gap-1.5">
+                <span className="h-0.5 w-3 rounded-full" style={{ backgroundColor: config[key].color }} />
+                {config[key].label}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </CardContent>
     </Card>
   );
