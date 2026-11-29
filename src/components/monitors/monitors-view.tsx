@@ -11,7 +11,7 @@ import { EmptyState } from "@/components/empty-state";
 import { BulkToolbar } from "@/components/monitors/bulk-toolbar";
 import { ImportDialog } from "@/components/monitors/import-dialog";
 import { MonitorRowUptime } from "@/components/monitors/monitor-row-uptime";
-import { MonitorStatusBadge, monitorState, StatusDot } from "@/components/monitors/status";
+import { MonitorStatusBadge, monitorState } from "@/components/monitors/status";
 import { PageHeader } from "@/components/page-header";
 import { Pagination } from "@/components/pagination";
 import { QueryError } from "@/components/query-error";
@@ -316,7 +316,7 @@ export function MonitorsView() {
                             ) : null}
                             <TableCell className={canManage ? "max-w-0 py-3" : "max-w-0 py-3 pl-4"}>
                               <div className="flex min-w-0 items-center gap-3">
-                                <StatusDot state={monitorStatus} />
+                                {/* The state is in its own column, so the name needs no dot of its own. */}
                                 <div className="grid min-w-0 gap-0.5">
                                   <Link
                                     href={`/monitors/${monitor.id}`}
@@ -331,7 +331,7 @@ export function MonitorsView() {
                                         key={item}
                                         type="button"
                                         onClick={() => update({ tag: item })}
-                                        className="shrink-0 rounded bg-muted px-1.5 text-xs hover:text-foreground"
+                                        className="shrink-0 rounded-sm text-xs transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                       >
                                         #{item}
                                       </button>
