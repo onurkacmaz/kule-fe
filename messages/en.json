@@ -142,7 +142,7 @@
       "signIn": "Sign in",
       "passwordHint": "At least 8 characters.",
       "emailTaken": "An account with this email already exists.",
-      "agreement": "By creating an account, you accept the <terms>Terms of Service</terms>. How we process your personal data is explained in the <privacy>Privacy Policy</privacy> and the <kvkk>KVKK notice</kvkk>."
+      "agreement": "By creating an account, you accept the <terms>Terms of Service</terms>. How we process your personal data is explained in the <privacy>Privacy Policy</privacy> and the <kvkk>Turkish data protection notice (KVKK)</kvkk>."
     },
     "forgotPassword": {
       "title": "Reset your password",
@@ -2206,7 +2206,7 @@
       "legal": "Legal",
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
-      "kvkk": "KVKK notice",
+      "kvkk": "Turkish data protection notice (KVKK)",
       "cookies": "Cookie Policy",
       "refunds": "Refunds and cancellation",
       "contact": "Contact"
@@ -2587,7 +2587,7 @@
           "title": "Legal bases",
           "paragraphs": {
             "p1": "We process account, organization and billing data to perform our contract with you (GDPR Art. 6(1)(b), KVKK Art. 5(2)(c)), keep billing records to meet legal obligations (GDPR Art. 6(1)(c), KVKK Art. 5(2)(ç)), and process technical and security data for our legitimate interest in keeping the Service and your account secure (GDPR Art. 6(1)(f), KVKK Art. 5(2)(f)). No processing relies on your consent.",
-            "p2": "If you are in Türkiye, the KVKK notice sets out the same in the form the law requires."
+            "p2": "As we are based in Türkiye, our Turkish data protection notice (KVKK) sets out the same in the form Turkish law requires."
           }
         },
         "processors": {
