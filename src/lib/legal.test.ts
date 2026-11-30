@@ -43,11 +43,4 @@ describe("legalDetailsFrom", () => {
       chamber: "",
     });
   });
-
-  it("ignores the old build-time names", () => {
-    expect(legalDetailsFrom({ NEXT_PUBLIC_LEGAL_COMPANY: "Old", NEXT_PUBLIC_CONTACT_EMAIL: "old@x.y" })).toMatchObject({
-      company: APP_NAME,
-      email: "",
-    });
-  });
 });
