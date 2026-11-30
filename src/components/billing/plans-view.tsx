@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { MailIcon } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useLocale, useTranslations } from "next-intl";
@@ -280,6 +281,23 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
       )}
 
       {!isAdmin ? <p className="mt-6 text-sm text-muted-foreground">{t("plans.adminOnly")}</p> : null}
+      {isAdmin && plans.isSuccess ? (
+        // Shown before checkout: paid plans renew on their own, under the terms and the refund policy.
+        <p className="mt-6 max-w-4xl text-xs text-pretty text-muted-foreground">
+          {t.rich("plans.legalNote", {
+            terms: (chunks) => (
+              <Link href="/terms" className="underline underline-offset-4 hover:text-foreground">
+                {chunks}
+              </Link>
+            ),
+            refunds: (chunks) => (
+              <Link href="/refunds" className="underline underline-offset-4 hover:text-foreground">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
+      ) : null}
 
       <ConfirmDialog
         open={downgrade !== null}

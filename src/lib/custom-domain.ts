@@ -9,6 +9,17 @@ function appHosts(): string[] | null {
   return hosts && hosts.length > 0 ? hosts : null;
 }
 
+/**
+ * The app's own address, e.g. `https://kule.watch`, from the first of
+ * APP_HOSTS: links from a customer's domain back to the app's pages need it,
+ * since that domain serves nothing but the status page. Null without APP_HOSTS.
+ */
+export function appOrigin(): string | null {
+  const host = appHosts()?.[0];
+
+  return host ? `https://${host}` : null;
+}
+
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 /** Lower case, without port and trailing dot. */

@@ -1,16 +1,19 @@
 import { getMessages, getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
-import { LEGAL } from "@/lib/config";
+import { APP_NAME, LEGAL } from "@/lib/config";
 
-export type LegalDocument = "terms" | "privacy" | "refunds";
+export type LegalDocument = "terms" | "privacy" | "refunds" | "kvkk" | "cookies";
 
-type Sections = Record<string, { title: string; paragraphs: Record<string, string> }>;
+type Sections = Record<string, { title: string; paragraphs?: Record<string, string>; items?: Record<string, string> }>;
 
 /**
  * A legal document from the `legal.<document>` messages, in the order of the
- * messages file. Section paragraphs are plain text, without placeholders.
+ * messages file: each section's paragraphs, then its items as a list. Both are
+ * plain text, without placeholders. `children` come after the sections, before
+ * the operator's details.
  */
-export async function LegalPage({ document }: { document: LegalDocument }) {
+export async function LegalPage({ document, children }: { document: LegalDocument; children?: ReactNode }) {
   const t = await getTranslations("legal");
   const sections = (await getMessages()).legal[document].sections as Sections;
 
@@ -19,7 +22,7 @@ export async function LegalPage({ document }: { document: LegalDocument }) {
       <section className="border-b">
         <div className="mx-auto grid max-w-3xl gap-3 px-4 py-14 sm:px-6 sm:py-16">
           <h1 className="text-4xl font-semibold tracking-tight text-balance">{t(`${document}.title`)}</h1>
-          <p className="text-sm text-muted-foreground">{t("updated", { date: t("updatedDate") })}</p>
+          <p className="text-sm text-muted-foreground">{t("updated", { date: t(`${document}.updatedDate`) })}</p>
         </div>
       </section>
 
@@ -32,48 +35,75 @@ export async function LegalPage({ document }: { document: LegalDocument }) {
             <h2 id={`${document}-${key}`} className="text-xl font-semibold tracking-tight">
               {section.title}
             </h2>
-            {Object.entries(section.paragraphs).map(([paragraph, text]) => (
+            {Object.entries(section.paragraphs ?? {}).map(([paragraph, text]) => (
               <p key={paragraph} className="text-sm leading-relaxed text-pretty sm:text-base">
                 {text}
               </p>
             ))}
+            {section.items ? (
+              <ul className="grid list-disc gap-2 pl-5 text-sm leading-relaxed text-pretty marker:text-muted-foreground sm:text-base">
+                {Object.entries(section.items).map(([item, text]) => (
+                  <li key={item}>{text}</li>
+                ))}
+              </ul>
+            ) : null}
           </section>
         ))}
+        {children}
         <ContactDetails />
       </article>
     </>
   );
 }
 
-/** The operator's legal name, address and e-mail, as far as they are configured. */
+/**
+ * The operator's details, as far as they are configured: the ones Türkiye's
+ * e-commerce regulation (2022, art. 5) asks for under "Contact".
+ */
 export async function ContactDetails() {
   const t = await getTranslations("legal.contact");
+
+  const rows: { label: string; value: ReactNode }[] = [
+    { label: t("company"), value: LEGAL.company },
+    LEGAL.company !== APP_NAME ? { label: t("brand"), value: APP_NAME } : null,
+    LEGAL.mersis ? { label: t("mersis"), value: LEGAL.mersis } : null,
+    LEGAL.taxId ? { label: t("taxId"), value: LEGAL.taxId } : null,
+    LEGAL.address ? { label: t("address"), value: LEGAL.address } : null,
+    LEGAL.phone
+      ? {
+          label: t("phone"),
+          value: <ContactLink href={`tel:${LEGAL.phone.replace(/[^\d+]/g, "")}`}>{LEGAL.phone}</ContactLink>,
+        }
+      : null,
+    LEGAL.email
+      ? { label: t("email"), value: <ContactLink href={`mailto:${LEGAL.email}`}>{LEGAL.email}</ContactLink> }
+      : null,
+    LEGAL.kep ? { label: t("kep"), value: LEGAL.kep } : null,
+    LEGAL.chamber ? { label: t("chamber"), value: LEGAL.chamber } : null,
+  ].filter((row) => row !== null);
 
   return (
     <section aria-labelledby="legal-contact" className="grid gap-3 rounded-xl border bg-card p-6">
       <h2 id="legal-contact" className="text-lg font-semibold tracking-tight">
         {t("detailsTitle")}
       </h2>
-      <dl className="grid gap-3 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-8">
-        <dt className="text-muted-foreground">{t("company")}</dt>
-        <dd>{LEGAL.company}</dd>
-        {LEGAL.address ? (
-          <>
-            <dt className="text-muted-foreground">{t("address")}</dt>
-            <dd className="whitespace-pre-line">{LEGAL.address}</dd>
-          </>
-        ) : null}
-        {LEGAL.email ? (
-          <>
-            <dt className="text-muted-foreground">{t("email")}</dt>
-            <dd>
-              <a href={`mailto:${LEGAL.email}`} className="underline underline-offset-4 hover:text-foreground">
-                {LEGAL.email}
-              </a>
-            </dd>
-          </>
-        ) : null}
+      <dl className="grid gap-4 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-8 sm:gap-y-3">
+        {/* Each pair stacks tight on a phone; from sm up both sit on the list's two columns. */}
+        {rows.map((row) => (
+          <div key={row.label} className="grid gap-0.5 sm:contents">
+            <dt className="text-muted-foreground">{row.label}</dt>
+            <dd className="break-words whitespace-pre-line">{row.value}</dd>
+          </div>
+        ))}
       </dl>
     </section>
+  );
+}
+
+function ContactLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className="underline underline-offset-4 hover:text-foreground">
+      {children}
+    </a>
   );
 }

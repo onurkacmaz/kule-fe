@@ -32,6 +32,8 @@ export async function SiteFooter() {
       links: [
         { href: "/terms", label: t("footer.terms") },
         { href: "/privacy", label: t("footer.privacy") },
+        { href: "/kvkk", label: t("footer.kvkk") },
+        { href: "/cookies", label: t("footer.cookies") },
         { href: "/refunds", label: t("footer.refunds") },
         { href: "/contact", label: t("footer.contact") },
       ],

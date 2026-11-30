@@ -100,6 +100,11 @@ export function RegisterForm({ next }: { next?: string }) {
               {chunks}
             </Link>
           ),
+          kvkk: (chunks) => (
+            <Link href="/kvkk" className="underline underline-offset-4 hover:text-foreground">
+              {chunks}
+            </Link>
+          ),
         })}
       </p>
     </form>
