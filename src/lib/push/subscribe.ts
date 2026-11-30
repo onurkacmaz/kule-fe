@@ -5,7 +5,7 @@ import type { Envelope, PushConfig } from "@/lib/api/types";
 export type PushSubscribeResult = "subscribed" | "denied" | "unsupported" | "needs-install";
 
 /** The id of this device's subscription, kept to turn the alerts off again. */
-const SUBSCRIPTION_KEY = "um_push_subscription";
+export const SUBSCRIPTION_KEY = "um_push_subscription";
 
 /**
  * Turns on native notifications for this device: registers the service

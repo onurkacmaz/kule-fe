@@ -1,6 +1,24 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { customDomainOf, normalizeHost, publicHref } from "./custom-domain";
+import { appOrigin, customDomainOf, normalizeHost, publicHref } from "./custom-domain";
+
+describe("appOrigin", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("is the first of the app's hosts, over https", () => {
+    vi.stubEnv("APP_HOSTS", " Kule.watch:443, www.kule.watch");
+
+    expect(appOrigin()).toBe("https://kule.watch");
+  });
+
+  it("is null without APP_HOSTS", () => {
+    vi.stubEnv("APP_HOSTS", "");
+
+    expect(appOrigin()).toBeNull();
+  });
+});
 
 describe("customDomainOf", () => {
   afterEach(() => {

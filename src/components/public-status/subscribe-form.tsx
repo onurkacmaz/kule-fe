@@ -12,9 +12,10 @@ type Channel = "email" | "slack" | "webhook";
 
 /**
  * Subscription to a status page: by e-mail (the API sends a confirmation
- * first), or with a Slack or generic webhook, subscribed at once.
+ * first), or with a Slack or generic webhook, subscribed at once. An e-mail
+ * subscription says what the address is used for, with the privacy policy.
  */
-export function SubscribeForm({ slug }: { slug: string }) {
+export function SubscribeForm({ slug, privacyHref }: { slug: string; privacyHref: string }) {
   const t = useTranslations("publicStatus.subscribe");
   const [channel, setChannel] = useState<Channel>("email");
   const [value, setValue] = useState("");
@@ -30,7 +31,7 @@ export function SubscribeForm({ slug }: { slug: string }) {
 
   return (
     <form
-      className="grid gap-3 rounded-xl border bg-card px-5 py-4 shadow-xs sm:flex sm:items-center"
+      className="grid gap-3 rounded-xl border bg-card px-5 py-4 shadow-xs sm:flex sm:flex-wrap sm:items-center"
       onSubmit={async (event) => {
         event.preventDefault();
         setState("pending");
@@ -84,6 +85,22 @@ export function SubscribeForm({ slug }: { slug: string }) {
         {t("submit")}
       </Button>
       {state === "error" ? <p className="text-sm text-destructive sm:basis-full">{t("failed")}</p> : null}
+      {channel === "email" ? (
+        <p className="text-xs text-pretty text-muted-foreground sm:basis-full">
+          {t.rich("notice", {
+            privacy: (chunks) => (
+              <a
+                href={privacyHref}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                {chunks}
+              </a>
+            ),
+          })}
+        </p>
+      ) : null}
     </form>
   );
 }

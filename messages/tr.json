@@ -142,7 +142,7 @@
       "signIn": "Giriş yapın",
       "passwordHint": "En az 8 karakter.",
       "emailTaken": "Bu e-posta adresiyle kayıtlı bir hesap zaten var.",
-      "agreement": "Hesap oluşturarak <terms>Kullanım Koşulları</terms>'nı ve <privacy>Gizlilik Politikası</privacy>'nı kabul etmiş olursunuz."
+      "agreement": "Hesap oluşturarak <terms>Kullanım Koşulları</terms>'nı kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği <privacy>Gizlilik Politikası</privacy> ve <kvkk>KVKK Aydınlatma Metni</kvkk>'nde açıklanmıştır."
     },
     "forgotPassword": {
       "title": "Şifrenizi sıfırlayın",
@@ -1161,7 +1161,8 @@
         "slack": "Slack",
         "webhook": "Webhook"
       },
-      "webhookSent": "Abone olundu: güncellemeler webhook'a gönderilecek."
+      "webhookSent": "Abone olundu: güncellemeler webhook'a gönderilecek.",
+      "notice": "E-posta adresiniz yalnızca bu sayfanın güncellemelerini göndermek için kullanılır; her e-postada abonelikten çıkma bağlantısı bulunur. <privacy>Gizlilik Politikası</privacy>"
     },
     "subscriptions": {
       "back": "Durum sayfasına dön",
@@ -1453,7 +1454,8 @@
       "request": "{plan} planını e-postayla iste",
       "requestNote": "Ödemeler henüz açık değil. E-postayı gönderin, bu organizasyonu plana elle geçirelim.",
       "requestSubject": "{organization} için {plan}",
-      "requestBody": "Merhaba,\n\nOrganizasyonumuzu {plan} planına geçirmek istiyoruz.\n\nOrganizasyon: {organization}\nOrganizasyon ID: {id}\n\nTeşekkürler!"
+      "requestBody": "Merhaba,\n\nOrganizasyonumuzu {plan} planına geçirmek istiyoruz.\n\nOrganizasyon: {organization}\nOrganizasyon ID: {id}\n\nTeşekkürler!",
+      "legalNote": "Ücretli planlar peşin faturalanır ve siz iptal edene kadar her dönemin sonunda otomatik olarak yenilenir. Plan seçerek <terms>Kullanım Koşulları</terms>'nı ve <refunds>İade ve İptal Politikası</refunds>'nı kabul etmiş olursunuz."
     },
     "checkout": {
       "successTitle": "Plan güncellendi",
@@ -2204,6 +2206,8 @@
       "legal": "Yasal",
       "terms": "Kullanım Koşulları",
       "privacy": "Gizlilik Politikası",
+      "kvkk": "KVKK Aydınlatma Metni",
+      "cookies": "Çerez Politikası",
       "refunds": "İade ve İptal",
       "contact": "İletişim"
     },
@@ -2487,7 +2491,6 @@
   },
   "legal": {
     "updated": "Son güncelleme: {date}",
-    "updatedDate": "28 Ekim 2026",
     "terms": {
       "title": "Kullanım Koşulları",
       "description": "Hizmeti kullanırken geçerli olan koşullar.",
@@ -2556,7 +2559,8 @@
             "p1": "Bu koşulları güncelleyebiliriz. Önemli değişiklikleri yürürlüğe girmeden önce e-posta veya uygulama içi bildirimle duyururuz. Değişiklikten sonra Hizmeti kullanmaya devam etmeniz, güncel koşulları kabul ettiğiniz anlamına gelir."
           }
         }
-      }
+      },
+      "updatedDate": "28 Ekim 2026"
     },
     "privacy": {
       "title": "Gizlilik Politikası",
@@ -2579,17 +2583,31 @@
             "p2": "Verilerinizi satmayız ve reklam amacıyla kullanmayız."
           }
         },
+        "bases": {
+          "title": "Hukuki sebepler",
+          "paragraphs": {
+            "p1": "Hesap, organizasyon ve fatura verilerini sizinle yaptığımız sözleşmeyi ifa etmek için (GDPR md. 6(1)(b), KVKK md. 5/2-c), fatura kayıtlarını hukuki yükümlülüklerimizi yerine getirmek için (GDPR md. 6(1)(c), KVKK md. 5/2-ç), teknik ve güvenlik verilerini ise Hizmeti ve hesabınızı güvende tutmaya yönelik meşru menfaatimiz için (GDPR md. 6(1)(f), KVKK md. 5/2-f) işleriz. Hiçbir işleme rızanıza dayanmaz.",
+            "p2": "Türkiye'deyseniz aynı bilgiler, kanunun öngördüğü biçimde KVKK Aydınlatma Metni'nde yer alır."
+          }
+        },
         "processors": {
           "title": "Hizmet sağlayıcılar",
           "paragraphs": {
-            "p1": "Hizmeti sunabilmek için verilerin bir kısmını, yalnızca bu amaçla ve sözleşmeyle bağlı olarak çalıştığımız sağlayıcılarla paylaşırız: ödemeler için Polar, e-posta gönderimi için e-posta sağlayıcımız ve altyapı için barındırma sağlayıcımız.",
+            "p1": "Hizmeti sunabilmek için verilerin bir kısmını, yalnızca bu amaçla ve sözleşmeyle bağlı olarak çalıştığımız sağlayıcılarla paylaşırız: ödemeler için Polar, e-posta gönderimi için e-posta sağlayıcımız, altyapı için barındırma sağlayıcılarımız ve özellikleri kademeli olarak açmak için özellik bayrağı sağlayıcımız; bu sonuncusu yalnızca kullanıcı ve organizasyon kimlik numaralarını ve dil tercihinizi alır.",
             "p2": "Bu sağlayıcıların bazıları verileri Türkiye ya da Avrupa Ekonomik Alanı dışında işleyebilir; bu aktarımlar yürürlükteki mevzuatın öngördüğü güvencelerle yapılır."
+          }
+        },
+        "subscribers": {
+          "title": "Durum sayfası aboneleri",
+          "paragraphs": {
+            "p1": "Hizmet üzerinde yayınlanan bir durum sayfasına abone olduğunuzda, e-posta adresinizin veri sorumlusu sayfayı yayınlayan organizasyondur; biz bu adresi onun adına, yalnızca size o sayfanın güncellemelerini göndermek için işleriz. Başka hiçbir amaçla kullanmayız.",
+            "p2": "Her güncelleme e-postasında, aboneliği hemen sonlandıran bir bağlantı bulunur. Aboneliğinizle ilgili diğer talepleriniz için sayfayı yayınlayan organizasyona ya da aşağıdaki iletişim bilgilerinden bize ulaşabilirsiniz."
           }
         },
         "cookies": {
           "title": "Çerezler",
           "paragraphs": {
-            "p1": "Yalnızca oturumunuzu, seçtiğiniz organizasyonu ve dil tercihinizi hatırlamak için zorunlu çerezler kullanırız. Reklam veya üçüncü taraf izleme çerezi kullanmayız."
+            "p1": "Yalnızca zorunlu çerezler kullanırız: oturumunuz ve giriş güvenliği, çalıştığınız organizasyon, dil tercihiniz ve saat diliminiz için. Analitik, reklam veya üçüncü taraf izleme çerezi kullanmayız. Her biri Çerez Politikası'nda listelenmiştir."
           }
         },
         "retention": {
@@ -2602,7 +2620,8 @@
           "title": "Haklarınız",
           "paragraphs": {
             "p1": "KVKK ve GDPR kapsamında verilerinize erişme, düzeltilmesini, silinmesini veya taşınmasını isteme ve işlenmesine itiraz etme haklarına sahipsiniz.",
-            "p2": "Verilerinizi ayarlardaki gizlilik bölümünden dışa aktarabilir ve hesabınızı silebilirsiniz. Diğer talepleriniz için aşağıdaki iletişim bilgilerinden bize ulaşabilirsiniz."
+            "p2": "Verilerinizi ayarlardaki gizlilik bölümünden dışa aktarabilir ve hesabınızı silebilirsiniz. Diğer talepleriniz için aşağıdaki iletişim bilgilerinden bize ulaşabilirsiniz.",
+            "p3": "Verilerinizin hukuka aykırı işlendiğini düşünüyorsanız yaşadığınız ülkedeki veri koruma otoritesine, Türkiye'de ise Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz."
           }
         },
         "security": {
@@ -2611,7 +2630,8 @@
             "p1": "Veriler aktarım sırasında şifrelenir; şifreler geri döndürülemez biçimde saklanır, iki adımlı doğrulama ve denetim kayıtları sunulur. Hiçbir sistem tamamen güvenli olmasa da verilerinizi korumak için makul teknik ve idari önlemleri alırız."
           }
         }
-      }
+      },
+      "updatedDate": "30 Kasım 2026"
     },
     "refunds": {
       "title": "İade ve İptal Politikası",
@@ -2652,16 +2672,170 @@
             "p2": "Tüketici olarak yürürlükteki mevzuattan doğan haklarınız bu politikadan etkilenmez."
           }
         }
-      }
+      },
+      "updatedDate": "28 Ekim 2026"
+    },
+    "kvkk": {
+      "title": "KVKK Aydınlatma Metni",
+      "description": "Kişisel verilerinizi 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında nasıl işlediğimiz.",
+      "intro": "Veri sorumlusu sıfatıyla {company} olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca, Hizmeti kullanırken işlediğimiz kişisel verileriniz hakkında sizi bilgilendiririz.",
+      "sections": {
+        "controller": {
+          "title": "Veri sorumlusu",
+          "paragraphs": {
+            "p1": "Veri sorumlusu, bilgileri bu sayfanın sonunda yer alan Hizmet işleticisidir.",
+            "p2": "Müşterilerimizin başka kişiler hakkında Hizmete eklediği veriler bakımından, örneğin durum sayfası aboneleri veya nöbet çizelgesindeki kişiler için, veri sorumlusu ilgili müşteridir. Bu verileri müşterimiz adına ve talimatıyla, veri işleyen olarak işleriz."
+          }
+        },
+        "data": {
+          "title": "İşlenen veriler, amaçlar ve hukuki sebepler",
+          "paragraphs": {
+            "p1": "Aşağıdaki verileri, her birinin yanında yazan amaç ve hukuki sebeplerle işleriz. Açık rızanıza dayanan bir işlememiz yoktur; verilerinizi pazarlama veya reklam amacıyla kullanmayız."
+          },
+          "items": {
+            "i1": "Kimlik ve iletişim (ad soyad, e-posta adresi): hesabınızı açmak, oturum açmanızı sağlamak ve Hizmetle ilgili bildirimleri göndermek için. Hukuki sebep: sözleşmenin ifası (KVKK md. 5/2-c).",
+            "i2": "Müşteri işlem (organizasyonlar, üyeler, monitörler, olaylar, durum sayfaları, bildirim kanalları): Hizmeti sunmak için. Hukuki sebep: sözleşmenin ifası (md. 5/2-c).",
+            "i3": "Finans (abonelik durumu, Polar müşteri ve abonelik kimlikleri, fatura kayıtları): aboneliğinizi faturalamak, vergi ve muhasebe mevzuatına uymak için. Hukuki sebepler: sözleşmenin ifası ve hukuki yükümlülük (md. 5/2-c ve ç).",
+            "i4": "İşlem güvenliği (IP adresi, tarayıcı bilgisi, istek ve denetim kayıtları, şifre özeti, iki adımlı doğrulama ayarları): hesabınızı ve Hizmeti korumak, kötüye kullanımı önlemek ve olası bir uyuşmazlıkta haklarımızı korumak için. Hukuki sebepler: meşru menfaat ile bir hakkın tesisi, kullanılması veya korunması (md. 5/2-f ve e).",
+            "i5": "Talep ve şikâyet (destek yazışmaları): sorularınızı ve taleplerinizi yanıtlamak için. Hukuki sebepler: sözleşmenin ifası ve meşru menfaat (md. 5/2-c ve f)."
+          }
+        },
+        "method": {
+          "title": "Toplama yöntemi",
+          "paragraphs": {
+            "p1": "Verilerinizi elektronik ortamda, kısmen otomatik yollarla toplarız: kayıt ve uygulama içi formlar, API ve entegrasyonlar, sunucu ve güvenlik kayıtları, zorunlu çerezler ve ödeme sağlayıcımızın bize gönderdiği bildirimler aracılığıyla."
+          }
+        },
+        "transfer": {
+          "title": "Aktarım",
+          "paragraphs": {
+            "p1": "Verilerinizi, yalnızca yukarıdaki amaçların gerektirdiği ölçüde şu alıcılara aktarırız: siparişleri ve ödemeleri yürüten satıcımız (Merchant of Record) Polar; e-posta gönderim sağlayıcımız; barındırma ve altyapı sağlayıcılarımız; yalnızca kullanıcı ve organizasyon kimlik numaralarını ve dil tercihinizi alan özellik bayrağı sağlayıcımız; kanunen yetkili kamu kurum ve kuruluşları, kanunun gerektirdiği hâllerde.",
+            "p2": "Bu sağlayıcıların bir kısmı verileri Türkiye dışında işler. Bu aktarımlar KVKK'nın 9. maddesi uyarınca; yeterlilik kararına, standart sözleşme gibi uygun güvencelere ya da kanunda sayılan istisnai hâllerden birine dayanılarak yapılır."
+          }
+        },
+        "retention": {
+          "title": "Saklama süresi",
+          "paragraphs": {
+            "p1": "Verilerinizi hesabınız açık olduğu sürece saklarız. Hesabınızı sildiğinizde verileriniz silinir ya da anonim hâle getirilir; fatura ve muhasebe kayıtları vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır."
+          }
+        },
+        "rights": {
+          "title": "Haklarınız",
+          "paragraphs": {
+            "p1": "KVKK'nın 11. maddesi uyarınca şu haklara sahipsiniz:"
+          },
+          "items": {
+            "i1": "Kişisel verilerinizin işlenip işlenmediğini öğrenme",
+            "i2": "İşlenmişse buna ilişkin bilgi talep etme",
+            "i3": "İşlenme amacını ve verilerin amacına uygun kullanılıp kullanılmadığını öğrenme",
+            "i4": "Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme",
+            "i5": "Eksik veya yanlış işlenmişse düzeltilmesini isteme",
+            "i6": "KVKK'nın 7. maddesindeki şartlar çerçevesinde silinmesini veya yok edilmesini isteme",
+            "i7": "Düzeltme, silme veya yok etme işlemlerinin, verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme",
+            "i8": "Verilerinizin münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme",
+            "i9": "Kanuna aykırı işleme sebebiyle zarara uğrarsanız zararın giderilmesini talep etme"
+          }
+        },
+        "apply": {
+          "title": "Başvuru",
+          "paragraphs": {
+            "p1": "Talebinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak iletebilirsiniz: Hizmette kayıtlı e-posta adresinizden aşağıdaki e-posta adresimize, KEP adresimize, güvenli elektronik veya mobil imzayla ya da yazılı olarak adresimize. Başvurunuzda Tebliğ'in istediği kimlik ve iletişim bilgilerini ve talebinizin konusunu belirtin.",
+            "p2": "Talebinizi en geç 30 gün içinde ücretsiz olarak sonuçlandırırız. İşlem ayrıca bir maliyet gerektirirse Kişisel Verileri Koruma Kurulu'nun belirlediği tarifedeki ücret alınabilir. Başvurunuz reddedilir, yanıtı yetersiz bulursanız ya da süresinde yanıt verilmezse Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.",
+            "p3": "Verilerinizi dışa aktarmak ve hesabınızı silmek için başvuru yapmanız gerekmez: ikisini de ayarlardaki Gizlilik bölümünden kendiniz yapabilirsiniz."
+          }
+        }
+      },
+      "updatedDate": "30 Kasım 2026"
+    },
+    "cookies": {
+      "title": "Çerez Politikası",
+      "description": "Sitenin ve uygulamanın kullandığı çerezler ve tarayıcı depolaması, ve nedenleri.",
+      "intro": "Bu politika, {company} olarak web sitemizde ve uygulamamızda kullandığımız çerezleri ve benzeri teknolojileri açıklar.",
+      "sections": {
+        "what": {
+          "title": "Çerez nedir",
+          "paragraphs": {
+            "p1": "Çerezler, bir sitenin tarayıcınıza kaydettiği küçük metin dosyalarıdır. Yerel depolama (local storage) da tarayıcınızda benzer biçimde veri tutar; bu politika ikisini birlikte kapsar."
+          }
+        },
+        "essential": {
+          "title": "Yalnızca zorunlu çerezler",
+          "paragraphs": {
+            "p1": "Kullandığımız her çerez, istediğiniz hizmeti sunabilmemiz için zorunludur: oturumunuzu açık tutar, girişi güvende tutar ya da yaptığınız bir seçimi hatırlar. Analitik, reklam veya üçüncü taraf izleme çerezi kullanmayız.",
+            "p2": "Zorunlu çerezler açık rızaya tabi olmadığından sitede çerez onay penceresi gösterilmez."
+          }
+        },
+        "payments": {
+          "title": "Ödeme sayfası",
+          "paragraphs": {
+            "p1": "Ücretli bir plana geçtiğinizde ödeme sayfası, satıcımız (Merchant of Record) Polar'ın alan adında açılır. Orada kullanılan çerezler Polar'ın kendi çerez ve gizlilik politikalarına tabidir."
+          }
+        },
+        "manage": {
+          "title": "Çerezleri yönetme",
+          "paragraphs": {
+            "p1": "Çerezleri tarayıcınızın ayarlarından silebilir veya engelleyebilirsiniz. Zorunlu çerezleri engellerseniz oturum açamaz ve uygulamayı kullanamazsınız; durum sayfaları ise açılmaya devam eder."
+          }
+        }
+      },
+      "table": {
+        "title": "Kullandığımız çerezler",
+        "name": "Ad",
+        "purpose": "Amaç",
+        "duration": "Süre",
+        "cookie": "Çerez",
+        "storage": "Yerel depolama",
+        "rows": {
+          "session": {
+            "purpose": "Oturumunuzu açık tutar. Sayfadaki betikler tarafından okunamaz.",
+            "duration": "30 gün"
+          },
+          "challenge": {
+            "purpose": "İki adımlı doğrulama kodunu girerken bekleyen girişi tutar.",
+            "duration": "5 dakika"
+          },
+          "organization": {
+            "purpose": "Çalıştığınız organizasyonu hatırlar.",
+            "duration": "30 gün"
+          },
+          "locale": {
+            "purpose": "Dil tercihinizi hatırlar.",
+            "duration": "1 yıl"
+          },
+          "timeZone": {
+            "purpose": "Saatleri yerel saatinizle göstermek için tarayıcınızın saat dilimini tutar.",
+            "duration": "1 yıl"
+          },
+          "statusPage": {
+            "purpose": "Şifreyle korunan bir durum sayfasını, şifreyi yeniden sormadan açar.",
+            "duration": "30 gün"
+          },
+          "theme": {
+            "purpose": "Açık veya koyu tema seçiminizi hatırlar.",
+            "duration": "Siz silene kadar"
+          },
+          "push": {
+            "purpose": "Bu cihazda açtığınız anlık bildirimleri tanır.",
+            "duration": "Siz silene kadar"
+          }
+        }
+      },
+      "updatedDate": "30 Kasım 2026"
     },
     "contact": {
       "title": "İletişim",
       "description": "Destek, fatura ve yasal konular için bize ulaşın.",
       "body": "Hesabınız, faturanız, iade talepleriniz veya kişisel verilerinizle ilgili sorularınız için bize e-postayla ulaşabilirsiniz. İş günlerinde genellikle bir gün içinde yanıt veririz.",
       "detailsTitle": "İletişim bilgileri",
-      "company": "Şirket",
+      "company": "Unvan",
       "address": "Adres",
-      "email": "E-posta"
+      "email": "E-posta",
+      "brand": "İşletme adı",
+      "mersis": "MERSİS numarası",
+      "taxId": "Vergi kimlik numarası",
+      "phone": "Telefon",
+      "kep": "KEP adresi",
+      "chamber": "Meslek odası"
     }
   },
   "acknowledgeLink": {

@@ -11,6 +11,7 @@ import { PublicLocale, publicPageLocale } from "@/components/public-status/publi
 import { SubscribeForm } from "@/components/public-status/subscribe-form";
 import type { PublicStatusPage } from "@/lib/api/types";
 import { APP_NAME } from "@/lib/config";
+import { appOrigin } from "@/lib/custom-domain";
 import { formatUptime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -180,7 +181,10 @@ export async function PublicStatusView({ page, historyHref }: { page: PublicStat
             </div>
           ) : null}
 
-          {page.subscriptions_enabled ? <SubscribeForm slug={page.slug} /> : null}
+          {page.subscriptions_enabled ? (
+            // Absolute: a customer's domain serves the status page only, not the app's legal pages.
+            <SubscribeForm slug={page.slug} privacyHref={`${appOrigin() ?? ""}/privacy`} />
+          ) : null}
 
           <section className="grid gap-3">
             <div className="flex items-center justify-between gap-4">
