@@ -80,12 +80,9 @@ jobs:
           tags: |
             ${{ github.ref == 'refs/heads/main' && 'ghcr.io/onurkacmaz/kule-web:latest' || '' }}
             ghcr.io/onurkacmaz/kule-web:${{ github.sha }}
-          # Read at build time by Next.js; set them as repository variables.
+          # Read at build time by Next.js; set it as a repository variable.
           build-args: |
             NEXT_PUBLIC_APP_NAME=${{ vars.NEXT_PUBLIC_APP_NAME }}
-            NEXT_PUBLIC_LEGAL_COMPANY=${{ vars.NEXT_PUBLIC_LEGAL_COMPANY }}
-            NEXT_PUBLIC_LEGAL_ADDRESS=${{ vars.NEXT_PUBLIC_LEGAL_ADDRESS }}
-            NEXT_PUBLIC_CONTACT_EMAIL=${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

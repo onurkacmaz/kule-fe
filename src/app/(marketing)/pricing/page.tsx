@@ -7,6 +7,7 @@ import { Faq } from "@/components/marketing/faq";
 import { FrameSection } from "@/components/frame";
 import { PricingTable } from "@/components/marketing/pricing-table";
 import { SESSION_COOKIE } from "@/lib/config";
+import { getLegalDetails } from "@/lib/legal";
 import { getPublicPlans } from "@/lib/public-plans";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,6 +20,7 @@ export default async function PricingPage() {
   const t = await getTranslations("marketing");
   const signedIn = (await cookies()).has(SESSION_COOKIE);
   const plans = await getPublicPlans(await getLocale());
+  const { email } = await getLegalDetails();
 
   return (
     <>
@@ -30,7 +32,7 @@ export default async function PricingPage() {
           <p className="max-w-xl text-lg text-pretty text-muted-foreground">{t("pricingPage.description")}</p>
         </div>
         {plans && plans.length > 0 ? (
-          <PricingTable plans={plans} signedIn={signedIn} />
+          <PricingTable plans={plans} signedIn={signedIn} contactEmail={email} />
         ) : (
           <p className="border-t px-5 py-14 text-center text-sm text-muted-foreground sm:px-10">
             {t("pricing.unavailable")}

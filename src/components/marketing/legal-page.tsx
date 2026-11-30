@@ -1,7 +1,8 @@
 import { getMessages, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { APP_NAME, LEGAL } from "@/lib/config";
+import { APP_NAME } from "@/lib/config";
+import { getLegalDetails } from "@/lib/legal";
 
 export type LegalDocument = "terms" | "privacy" | "refunds" | "kvkk" | "cookies";
 
@@ -16,6 +17,7 @@ type Sections = Record<string, { title: string; paragraphs?: Record<string, stri
 export async function LegalPage({ document, children }: { document: LegalDocument; children?: ReactNode }) {
   const t = await getTranslations("legal");
   const sections = (await getMessages()).legal[document].sections as Sections;
+  const { company } = await getLegalDetails();
 
   return (
     <>
@@ -27,9 +29,7 @@ export async function LegalPage({ document, children }: { document: LegalDocumen
       </section>
 
       <article className="mx-auto grid max-w-3xl gap-10 px-4 py-12 sm:px-6 sm:py-16">
-        <p className="text-base text-pretty text-muted-foreground">
-          {t(`${document}.intro`, { company: LEGAL.company })}
-        </p>
+        <p className="text-base text-pretty text-muted-foreground">{t(`${document}.intro`, { company })}</p>
         {Object.entries(sections).map(([key, section]) => (
           <section key={key} aria-labelledby={`${document}-${key}`} className="grid gap-3">
             <h2 id={`${document}-${key}`} className="text-xl font-semibold tracking-tight">
@@ -57,29 +57,30 @@ export async function LegalPage({ document, children }: { document: LegalDocumen
 }
 
 /**
- * The operator's details, as far as they are configured: the ones Türkiye's
- * e-commerce regulation (2022, art. 5) asks for under "Contact".
+ * The operator's details, as far as the server's environment sets them: the
+ * ones Türkiye's e-commerce regulation (2022, art. 5) asks for under "Contact".
  */
 export async function ContactDetails() {
   const t = await getTranslations("legal.contact");
+  const legal = await getLegalDetails();
 
   const rows: { label: string; value: ReactNode }[] = [
-    { label: t("company"), value: LEGAL.company },
-    LEGAL.company !== APP_NAME ? { label: t("brand"), value: APP_NAME } : null,
-    LEGAL.mersis ? { label: t("mersis"), value: LEGAL.mersis } : null,
-    LEGAL.taxId ? { label: t("taxId"), value: LEGAL.taxId } : null,
-    LEGAL.address ? { label: t("address"), value: LEGAL.address } : null,
-    LEGAL.phone
+    { label: t("company"), value: legal.company },
+    legal.company !== APP_NAME ? { label: t("brand"), value: APP_NAME } : null,
+    legal.mersis ? { label: t("mersis"), value: legal.mersis } : null,
+    legal.taxId ? { label: t("taxId"), value: legal.taxId } : null,
+    legal.address ? { label: t("address"), value: legal.address } : null,
+    legal.phone
       ? {
           label: t("phone"),
-          value: <ContactLink href={`tel:${LEGAL.phone.replace(/[^\d+]/g, "")}`}>{LEGAL.phone}</ContactLink>,
+          value: <ContactLink href={`tel:${legal.phone.replace(/[^\d+]/g, "")}`}>{legal.phone}</ContactLink>,
         }
       : null,
-    LEGAL.email
-      ? { label: t("email"), value: <ContactLink href={`mailto:${LEGAL.email}`}>{LEGAL.email}</ContactLink> }
+    legal.email
+      ? { label: t("email"), value: <ContactLink href={`mailto:${legal.email}`}>{legal.email}</ContactLink> }
       : null,
-    LEGAL.kep ? { label: t("kep"), value: LEGAL.kep } : null,
-    LEGAL.chamber ? { label: t("chamber"), value: LEGAL.chamber } : null,
+    legal.kep ? { label: t("kep"), value: legal.kep } : null,
+    legal.chamber ? { label: t("chamber"), value: legal.chamber } : null,
   ].filter((row) => row !== null);
 
   return (
