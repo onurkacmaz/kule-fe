@@ -14,7 +14,6 @@ import {
 import { pillButton } from "@/components/frame";
 import { Button } from "@/components/ui/button";
 import type { Plan } from "@/lib/api/types";
-import { LEGAL } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 type Interval = "monthly" | "yearly";
@@ -26,9 +25,18 @@ const quietPill = "h-10 rounded-full bg-muted px-5 text-foreground shadow-none h
  * The plan catalogue for visitors, drawn as columns of the marketing frame. Every
  * plan starts from sign-up: new accounts begin on the free plan and pick a paid
  * one from the app. Each column is a subgrid row span, so names, prices, buttons
- * and feature lists line up across columns whatever their length.
+ * and feature lists line up across columns whatever their length. `contactEmail`
+ * comes from the server (CONTACT_EMAIL): paid plans can be asked for by e-mail.
  */
-export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boolean }) {
+export function PricingTable({
+  plans,
+  signedIn,
+  contactEmail,
+}: {
+  plans: Plan[];
+  signedIn: boolean;
+  contactEmail: string;
+}) {
   const t = useTranslations("marketing.pricing");
   const tb = useTranslations("billing");
   const locale = useLocale();
@@ -40,7 +48,7 @@ export function PricingTable({ plans, signedIn }: { plans: Plan[]; signedIn: boo
   const featured = shown.find((plan) => plan.price > 0);
   const href = signedIn ? "/plans" : "/register";
   // While paid plans are off, they are asked for by e-mail from the app's plans page.
-  const requestable = LEGAL.email !== "";
+  const requestable = contactEmail !== "";
 
   return (
     <div className="border-t">

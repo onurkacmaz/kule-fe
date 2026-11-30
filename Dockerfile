@@ -8,15 +8,10 @@ RUN npm ci --no-audit --no-fund
 FROM node:22-alpine AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
-# NEXT_PUBLIC_* values are read at build time, so they arrive as build args.
+# NEXT_PUBLIC_* values are read at build time, so they arrive as build args. The operator's legal
+# details are not among them: the server reads them from web.env on each request.
 ARG NEXT_PUBLIC_APP_NAME=Kule
-ARG NEXT_PUBLIC_LEGAL_COMPANY=
-ARG NEXT_PUBLIC_LEGAL_ADDRESS=
-ARG NEXT_PUBLIC_CONTACT_EMAIL=
-ENV NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME \
-    NEXT_PUBLIC_LEGAL_COMPANY=$NEXT_PUBLIC_LEGAL_COMPANY \
-    NEXT_PUBLIC_LEGAL_ADDRESS=$NEXT_PUBLIC_LEGAL_ADDRESS \
-    NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL
+ENV NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME
 # The build renders nothing from the API; any address will do.
 ENV BACKEND_URL=http://127.0.0.1:8000
 COPY --from=deps /app/node_modules ./node_modules

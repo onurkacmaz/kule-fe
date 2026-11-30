@@ -15,6 +15,7 @@ import { SampleBars, sampleDays } from "@/components/marketing/sample-bars";
 import { StatusPagePreview } from "@/components/marketing/status-page-preview";
 import { Button } from "@/components/ui/button";
 import { APP_NAME, SESSION_COOKIE } from "@/lib/config";
+import { getLegalDetails } from "@/lib/legal";
 import { getPublicPlans } from "@/lib/public-plans";
 import { cn } from "@/lib/utils";
 
@@ -94,6 +95,7 @@ export default async function LandingPage() {
   const t = await getTranslations("marketing");
   const signedIn = (await cookies()).has(SESSION_COOKIE);
   const plans = await getPublicPlans(await getLocale());
+  const { email } = await getLegalDetails();
 
   return (
     <>
@@ -216,7 +218,7 @@ export default async function LandingPage() {
           <p className="max-w-md text-pretty text-muted-foreground">{t("pricing.description")}</p>
         </div>
         {plans && plans.length > 0 ? (
-          <PricingTable plans={plans} signedIn={signedIn} />
+          <PricingTable plans={plans} signedIn={signedIn} contactEmail={email} />
         ) : (
           <p className="border-t px-5 py-14 text-center text-sm text-muted-foreground sm:px-10">
             {t("pricing.unavailable")}

@@ -48,7 +48,14 @@ interface Checkout {
  * and opens the transaction the API answers with. Without it (Stripe, or
  * Paddle.js not loaded), the browser goes to the checkout's address.
  */
-export function PlansView({ paddle = null }: { paddle?: { token: string; environment: PaddleEnvironment } | null }) {
+export function PlansView({
+  paddle = null,
+  contactEmail,
+}: {
+  paddle?: { token: string; environment: PaddleEnvironment } | null;
+  /** Where paid plans are asked for while they cannot be bought (CONTACT_EMAIL); empty for none. */
+  contactEmail: string;
+}) {
   const t = useTranslations("billing");
   const tc = useTranslations("common");
   const locale = useLocale();
@@ -209,14 +216,17 @@ export function PlansView({ paddle = null }: { paddle?: { token: string; environ
             const pending = subscribe.isPending && subscribe.variables?.id === plan.id;
             // While paid plans are off, they are granted by hand on request.
             const requestHref = comingSoon
-              ? planRequestHref({
-                  subject: t("plans.requestSubject", { plan: displayName(plan), organization: organization.name }),
-                  body: t("plans.requestBody", {
-                    plan: displayName(plan),
-                    organization: organization.name,
-                    id: organization.id,
-                  }),
-                })
+              ? planRequestHref(
+                  {
+                    subject: t("plans.requestSubject", { plan: displayName(plan), organization: organization.name }),
+                    body: t("plans.requestBody", {
+                      plan: displayName(plan),
+                      organization: organization.name,
+                      id: organization.id,
+                    }),
+                  },
+                  contactEmail,
+                )
               : null;
 
             return (
