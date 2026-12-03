@@ -3,6 +3,8 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import type { PointerEvent } from "react";
 
 import { useSession } from "@/components/app/session-provider";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -15,10 +17,14 @@ function share({ current, limit }: { current: number; limit: number }): number {
   return limit <= 0 ? 0 : Math.min(100, (current / limit) * 100);
 }
 
-/** A thin allowance bar: neutral until it nears the limit, amber from 80%, red when full. */
+/**
+ * A thin allowance bar: neutral until it nears the limit, amber from 80%, red when full.
+ * The track is a tint of the ink, not `bg-muted`: muted and accent are the same tone, so on the
+ * trigger's hover the track would vanish into the background.
+ */
 function Meter({ value, className }: { value: number; className?: string }) {
   return (
-    <span className={cn("block h-1 overflow-hidden rounded-full bg-muted", className)} aria-hidden="true">
+    <span className={cn("block h-1 overflow-hidden rounded-full bg-foreground/10", className)} aria-hidden="true">
       <span
         className={cn(
           "block h-full rounded-full",
@@ -84,6 +90,63 @@ function PlanUsage() {
   );
 }
 
+const HOVER_OPEN_DELAY = 120;
+const HOVER_CLOSE_DELAY = 200;
+
+/**
+ * A popover that also opens while a mouse rests on its trigger, and stays open while the pointer
+ * crosses into the content. Click, touch and keyboard keep the ordinary popover behaviour: a click
+ * on a hover-opened popover pins it open instead of toggling it shut.
+ */
+function useHoverPopover() {
+  const [open, setOpen] = useState(false);
+  const byHover = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const schedule = (next: boolean, delay: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      if (next && !open) byHover.current = true;
+      setOpen(next);
+    }, delay);
+  };
+
+  const onPointerEnter = (event: PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    if (open && !byHover.current) return clearTimeout(timer.current);
+    schedule(true, open ? 0 : HOVER_OPEN_DELAY);
+  };
+
+  const onPointerLeave = (event: PointerEvent) => {
+    if (event.pointerType !== "mouse" || (open && !byHover.current)) return;
+    schedule(false, HOVER_CLOSE_DELAY);
+  };
+
+  return {
+    open,
+    onOpenChange: (next: boolean) => {
+      clearTimeout(timer.current);
+      byHover.current = false;
+      setOpen(next);
+    },
+    hover: { onPointerEnter, onPointerLeave },
+    /** On the trigger: a click on a popover the mouse opened pins it rather than closing it. */
+    onTriggerClick: (event: { preventDefault: () => void }) => {
+      if (open && byHover.current) {
+        event.preventDefault();
+        clearTimeout(timer.current);
+        byHover.current = false;
+      }
+    },
+    /** Hover should not pull focus into the content, nor push it back onto the trigger. */
+    onAutoFocus: (event: Event) => {
+      if (byHover.current) event.preventDefault();
+    },
+  };
+}
+
 /**
  * The plan and its monitor allowance, compact for the top bar: "Pro ▬ 8/50".
  * For admins it opens the plan's usage and the way to upgrade or manage it.
@@ -93,6 +156,7 @@ export function PlanMeter() {
   const { isAdmin } = useSession();
   const subscription = useSubscription();
   const usage = useMonitoringUsage();
+  const popover = useHoverPopover();
 
   const plan = subscription.data?.plan;
   const monitors = usage.data?.monitors;
@@ -125,10 +189,12 @@ export function PlanMeter() {
   if (!isAdmin) return <span className={className}>{content}</span>;
 
   return (
-    <Popover>
+    <Popover open={popover.open} onOpenChange={popover.onOpenChange}>
       <PopoverTrigger asChild>
         <button
           type="button"
+          onClick={popover.onTriggerClick}
+          {...popover.hover}
           className={cn(
             className,
             "transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=open]:bg-accent data-[state=open]:text-foreground",
@@ -137,7 +203,13 @@ export function PlanMeter() {
           {content}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-72 p-0">
+      <PopoverContent
+        align="end"
+        className="w-72 p-0"
+        onOpenAutoFocus={popover.onAutoFocus}
+        onCloseAutoFocus={popover.onAutoFocus}
+        {...popover.hover}
+      >
         <p className="border-b px-4 py-3 text-sm font-medium">{t("label", { plan: plan.name })}</p>
         <PlanUsage />
         <PopoverClose asChild>
