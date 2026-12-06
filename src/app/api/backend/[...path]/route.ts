@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-import { LOCALE_COOKIE } from "@/i18n/config";
+import { isLocale, LOCALE_COOKIE, negotiateLocale } from "@/i18n/config";
 import { ORGANIZATION_COOKIE, SESSION_COOKIE } from "@/lib/config";
 import { backendUrl } from "@/lib/api/server";
 
@@ -19,8 +19,9 @@ async function forward(request: NextRequest, context: RouteContext<"/api/backend
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const organizationId =
     request.headers.get("x-organization-id") ?? request.cookies.get(ORGANIZATION_COOKIE)?.value ?? null;
-  // The language the interface is shown in: the chosen one, else the browser's.
-  const locale = request.cookies.get(LOCALE_COOKIE)?.value ?? request.headers.get("accept-language");
+  // The language the interface is shown in: the chosen one if it is offered, else the browser's best match.
+  const chosen = request.cookies.get(LOCALE_COOKIE)?.value;
+  const locale = isLocale(chosen) ? chosen : negotiateLocale(request.headers.get("accept-language"));
   const forwardedFor = request.headers.get("x-forwarded-for");
   const userAgent = request.headers.get("user-agent");
 

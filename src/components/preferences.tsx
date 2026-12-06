@@ -15,7 +15,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { locales, type Locale } from "@/i18n/config";
+import { hasLocaleChoice, locales, type Locale } from "@/i18n/config";
 
 export async function changeLocale(locale: Locale) {
   await fetch("/api/session/locale", {
@@ -30,6 +30,8 @@ export function LocaleSwitcher() {
   const locale = useLocale();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+
+  if (!hasLocaleChoice) return null;
 
   return (
     <DropdownMenu>

@@ -41,9 +41,15 @@ describe("applySignInResult", () => {
   });
 
   it("adopts the account's language when the browser has none", () => {
+    const response = applySignInResult(request(), { result: "authenticated", token: "tok", locale: "en" }, "/");
+
+    expect(response.cookies.get("NEXT_LOCALE")?.value).toBe("en");
+  });
+
+  it("ignores an account language the interface does not offer", () => {
     const response = applySignInResult(request(), { result: "authenticated", token: "tok", locale: "tr" }, "/");
 
-    expect(response.cookies.get("NEXT_LOCALE")?.value).toBe("tr");
+    expect(response.cookies.get("NEXT_LOCALE")).toBeUndefined();
   });
 
   it("sets the challenge cookie and goes to the two-factor step", () => {

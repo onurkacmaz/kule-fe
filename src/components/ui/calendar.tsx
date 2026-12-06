@@ -7,6 +7,8 @@ import { enUS, tr } from "react-day-picker/locale";
 
 import { cn } from "@/lib/utils";
 
+const DAY_PICKER_LOCALES: Record<string, typeof enUS> = { en: enUS, tr };
+
 const navButton =
   "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40";
 
@@ -20,7 +22,7 @@ export function Calendar({ className, classNames, ...props }: React.ComponentPro
 
   return (
     <DayPicker
-      locale={locale === "tr" ? tr : enUS}
+      locale={DAY_PICKER_LOCALES[locale] ?? enUS}
       showOutsideDays
       className={cn("p-3", className)}
       classNames={{

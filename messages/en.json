@@ -2462,6 +2462,10 @@
         "languages": {
           "title": "English and Turkish",
           "description": "The app, e-mails and status pages speak your team's language."
+        },
+        "signIn": {
+          "title": "Passkeys, Google and GitHub",
+          "description": "Sign in with a passkey or a Google or GitHub account, with two-factor on top where it's turned on."
         }
       }
     },

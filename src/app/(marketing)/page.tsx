@@ -8,6 +8,7 @@ import { CallToAction } from "@/components/marketing/call-to-action";
 import { Customers } from "@/components/marketing/customers";
 import { Faq } from "@/components/marketing/faq";
 import { displayHeading, FrameMarks, FrameSection, pillButton } from "@/components/frame";
+import { hasLocaleChoice } from "@/i18n/config";
 import { HeartbeatSnippets } from "@/components/marketing/heartbeat-snippets";
 import { TowerDiagram } from "@/components/marketing/kule-tower";
 import { PricingTable } from "@/components/marketing/pricing-table";
@@ -26,7 +27,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const FEATURES = ["http", "keyword", "heartbeat", "alerts", "incidents", "statusPages"] as const;
-const TEAM = ["roles", "organizations", "twoFactor", "audit", "privacy", "languages"] as const;
+// The last cell names the languages only while there is a choice of them; it keeps the grid at six.
+const TEAM = [
+  "roles",
+  "organizations",
+  "twoFactor",
+  "audit",
+  "privacy",
+  hasLocaleChoice ? "languages" : "signIn",
+] as const;
 const STATUS_POINTS = ["live", "history", "branding"] as const;
 
 /** Each feature cell opens with a small picture of the data it deals in, not an icon. */

@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The interface is English only for now. Turkish browsers, a saved `tr` language cookie, an account's or a status page's Turkish language all get English; the language switchers (header, sign-in screens, status pages, account menu) and the status page language field are hidden, and API requests carry `Accept-Language: en`. Saved language choices are left as they are and `messages/tr.json` stays maintained, so adding `"tr"` back to `locales` turns Turkish on again. The landing page's "English and Turkish" cell shows passkey, Google and GitHub sign-in meanwhile.
 - The mark is redrawn on a 1024 grid and sits on its optical center instead of low in its tile, and the favicon's green matches the app's "up" green. The favicon, home screen and maskable icons are regenerated from the same geometry as the `BrandMark` component.
 - The sign-in page says "Choose how you want to sign in", and the two-factor card no longer says the code comes after the password: it is asked after Google and GitHub too, and never after a passkey.
 - The operator's legal details are read from the server's environment on each request instead of being built into the image: `LEGAL_COMPANY`, `LEGAL_ADDRESS`, `CONTACT_EMAIL`, `LEGAL_MERSIS`, `LEGAL_TAX_ID`, `LEGAL_PHONE`, `LEGAL_KEP` and `LEGAL_CHAMBER` replace the `NEXT_PUBLIC_` variables, so a change takes effect without a rebuild.

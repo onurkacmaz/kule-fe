@@ -37,6 +37,7 @@ import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { hasLocaleChoice } from "@/i18n/config";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import { publicHref } from "@/lib/custom-domain";
@@ -316,24 +317,27 @@ export function StatusPageForm({ page }: { page?: StatusPage }) {
                 <Field label={t("form.descriptionLabel")} error={errors.description?.message}>
                   <Textarea rows={2} placeholder={t("form.descriptionPlaceholder")} {...form.register("description")} />
                 </Field>
-                <Field label={t("form.language")} description={t("form.languageHelp")}>
-                  <Controller
-                    control={form.control}
-                    name="language"
-                    render={({ field }) => (
-                      <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger className="w-full sm:w-1/2">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="organization">{t("form.languageOrganization")}</SelectItem>
-                          <SelectItem value="en">English</SelectItem>
-                          <SelectItem value="tr">Türkçe</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    )}
-                  />
-                </Field>
+                {/* Hidden while there is one language; a saved language stays as it is. */}
+                {hasLocaleChoice ? (
+                  <Field label={t("form.language")} description={t("form.languageHelp")}>
+                    <Controller
+                      control={form.control}
+                      name="language"
+                      render={({ field }) => (
+                        <Select value={field.value} onValueChange={field.onChange}>
+                          <SelectTrigger className="w-full sm:w-1/2">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="organization">{t("form.languageOrganization")}</SelectItem>
+                            <SelectItem value="en">English</SelectItem>
+                            <SelectItem value="tr">Türkçe</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                ) : null}
                 <div className="flex items-start justify-between gap-4 rounded-lg border p-4">
                   <div className="grid gap-1">
                     <Label htmlFor="is-public">{t("form.publicLabel")}</Label>

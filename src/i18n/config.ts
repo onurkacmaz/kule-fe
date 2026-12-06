@@ -1,4 +1,13 @@
-export const locales = ["en", "tr"] as const;
+/**
+ * The languages the interface is offered in. English only for now: messages/tr.json
+ * is kept up to date, so adding "tr" back here turns Turkish on again. Saved
+ * choices (the locale cookie, an account's or a status page's language) that are
+ * not in this list are ignored, not overwritten.
+ */
+export const locales = ["en"] as const;
+
+/** Whether there is a language to choose: the switchers and language fields hide without one. */
+export const hasLocaleChoice = (locales as readonly string[]).length > 1;
 
 export type Locale = (typeof locales)[number];
 

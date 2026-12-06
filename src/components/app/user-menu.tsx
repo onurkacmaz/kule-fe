@@ -24,7 +24,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { locales, type Locale } from "@/i18n/config";
+import { hasLocaleChoice, locales, type Locale } from "@/i18n/config";
 import { initials } from "@/lib/format";
 import { logout } from "@/lib/session-client";
 
@@ -88,26 +88,28 @@ export function UserMenu() {
             </DropdownMenuRadioGroup>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger>{t("common.language.label")}</DropdownMenuSubTrigger>
-          <DropdownMenuSubContent>
-            <DropdownMenuRadioGroup
-              value={locale}
-              onValueChange={(value) =>
-                startTransition(async () => {
-                  await changeLocale(value as Locale);
-                  router.refresh();
-                })
-              }
-            >
-              {locales.map((option) => (
-                <DropdownMenuRadioItem key={option} value={option}>
-                  {t(`common.language.${option}`)}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
+        {hasLocaleChoice ? (
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>{t("common.language.label")}</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuRadioGroup
+                value={locale}
+                onValueChange={(value) =>
+                  startTransition(async () => {
+                    await changeLocale(value as Locale);
+                    router.refresh();
+                  })
+                }
+              >
+                {locales.map((option) => (
+                  <DropdownMenuRadioItem key={option} value={option}>
+                    {t(`common.language.${option}`)}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={signOut} disabled={pending}>
           <LogOutIcon />

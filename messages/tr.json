@@ -2462,6 +2462,10 @@
         "languages": {
           "title": "Türkçe ve İngilizce",
           "description": "Uygulama, e-postalar ve durum sayfaları ekibinizin dilini konuşur."
+        },
+        "signIn": {
+          "title": "Passkey, Google ve GitHub",
+          "description": "Passkey ya da Google veya GitHub hesabıyla giriş; açıksa iki adımlı doğrulama da üstüne eklenir."
         }
       }
     },
