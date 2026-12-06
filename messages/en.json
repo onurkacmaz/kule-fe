@@ -2305,7 +2305,8 @@
       "kvkk": "Turkish data protection notice (KVKK)",
       "cookies": "Cookie Policy",
       "refunds": "Refunds and cancellation",
-      "contact": "Contact"
+      "contact": "Contact",
+      "brand": "Brand"
     },
     "hero": {
       "badge": "Public status pages included on every plan",
@@ -2583,6 +2584,54 @@
       "noscript": "Checkout needs JavaScript. Turn it on and reload this page.",
       "loadFailed": "The checkout could not be loaded. Check your connection, then reload this page.",
       "back": "Back to plans"
+    },
+    "brandPage": {
+      "title": "Brand",
+      "description": "The {app} logo, colors and type, ready to download. Use them as they are.",
+      "construction": {
+        "label": "How the mark is built",
+        "caption": "Four uptime bars in 1:2:3:4 steps, the top one green because the service is up. The tower sits on its optical center, a third of the way from its box center towards its weight, so it never looks like it is sinking.",
+        "boxCentre": "box center",
+        "opticalCentre": "optical center"
+      },
+      "logos": {
+        "title": "Logos",
+        "lockupInk": "Logo, for light backgrounds",
+        "lockupWhite": "Logo, for dark backgrounds",
+        "markInk": "Mark, ink",
+        "markWhite": "Mark, white",
+        "tileDark": "App icon",
+        "tileLight": "App icon, dark theme",
+        "svg": "SVG",
+        "png": "PNG"
+      },
+      "colors": {
+        "title": "Colors",
+        "ink": "Ink",
+        "paper": "Paper",
+        "night": "Night",
+        "up": "Up",
+        "upDark": "Up, on dark",
+        "copy": "Copy {hex}"
+      },
+      "type": {
+        "title": "Type",
+        "body": "The name is Geist SemiBold, lower case, tracked in by 4%, and always ends in a green full stop."
+      },
+      "rules": {
+        "title": "A few rules",
+        "space": "Leave at least one bar height of clear space around the mark.",
+        "green": "Green belongs to the top bar and the full stop, nowhere else in the logo.",
+        "effects": "Don't stretch, rotate, outline, recolor or add effects.",
+        "contrast": "Use the ink logo on light backgrounds and the white logo on dark ones."
+      },
+      "banners": {
+        "title": "Banners",
+        "og": "Link preview, 1200×630",
+        "x": "X header, 1500×500 at 2x",
+        "github": "GitHub social preview, 1280×640",
+        "download": "Download"
+      }
     }
   },
   "legal": {

@@ -2305,7 +2305,8 @@
       "kvkk": "KVKK Aydınlatma Metni",
       "cookies": "Çerez Politikası",
       "refunds": "İade ve İptal",
-      "contact": "İletişim"
+      "contact": "İletişim",
+      "brand": "Marka"
     },
     "hero": {
       "badge": "Her planda herkese açık durum sayfası",
@@ -2583,6 +2584,54 @@
       "noscript": "Ödeme için JavaScript gerekiyor. Açıp sayfayı yenileyin.",
       "loadFailed": "Ödeme yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.",
       "back": "Planlara dön"
+    },
+    "brandPage": {
+      "title": "Marka",
+      "description": "{app} logosu, renkleri ve yazı karakteri, indirmeye hazır. Olduğu gibi kullanın.",
+      "construction": {
+        "label": "İşaret nasıl kuruldu",
+        "caption": "1:2:3:4 oranında dört uptime çubuğu; en üstteki yeşil, çünkü servis ayakta. Kule kutusunun merkezinde değil, optik merkezinde durur: kutu merkezinden ağırlık merkezine doğru üçte bir yukarıda. Bu yüzden hiçbir zaman batıyormuş gibi görünmez.",
+        "boxCentre": "kutu merkezi",
+        "opticalCentre": "optik merkez"
+      },
+      "logos": {
+        "title": "Logolar",
+        "lockupInk": "Logo, açık zeminler için",
+        "lockupWhite": "Logo, koyu zeminler için",
+        "markInk": "İşaret, koyu",
+        "markWhite": "İşaret, beyaz",
+        "tileDark": "Uygulama ikonu",
+        "tileLight": "Koyu tema ikonu",
+        "svg": "SVG",
+        "png": "PNG"
+      },
+      "colors": {
+        "title": "Renkler",
+        "ink": "Mürekkep",
+        "paper": "Kâğıt",
+        "night": "Gece",
+        "up": "Çalışıyor",
+        "upDark": "Çalışıyor, koyu zeminde",
+        "copy": "{hex} kopyala"
+      },
+      "type": {
+        "title": "Yazı",
+        "body": "İsim Geist SemiBold ile, küçük harfle, %4 sıkıştırılmış harf aralığıyla yazılır ve her zaman yeşil bir noktayla biter."
+      },
+      "rules": {
+        "title": "Birkaç kural",
+        "space": "İşaretin çevresinde en az bir çubuk yüksekliği kadar boşluk bırakın.",
+        "green": "Yeşil yalnızca en üstteki çubuğa ve noktaya aittir, logonun başka hiçbir yerinde kullanılmaz.",
+        "effects": "Logoyu esnetmeyin, döndürmeyin, kontur eklemeyin, rengini değiştirmeyin, efekt eklemeyin.",
+        "contrast": "Açık zeminlerde koyu logoyu, koyu zeminlerde beyaz logoyu kullanın."
+      },
+      "banners": {
+        "title": "Banner'lar",
+        "og": "Link önizlemesi, 1200×630",
+        "x": "X kapak görseli, 1500×500, 2x",
+        "github": "GitHub sosyal önizleme, 1280×640",
+        "download": "İndir"
+      }
     }
   },
   "legal": {

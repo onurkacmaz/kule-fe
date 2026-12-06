@@ -18,6 +18,7 @@ export async function SiteFooter() {
       links: [
         { href: "/features", label: t("nav.features") },
         { href: "/pricing", label: t("nav.pricing") },
+        { href: "/brand", label: t("footer.brand") },
       ],
     },
     {
