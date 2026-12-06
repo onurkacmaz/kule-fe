@@ -10,6 +10,15 @@ export const SESSION_COOKIE = "um_session";
 /** Cookie holding the pending two-factor challenge between both login steps. */
 export const CHALLENGE_COOKIE = "um_2fa";
 
+/** Cookie holding the OAuth state, provider, intent and next path during a Google/GitHub round trip. */
+export const OAUTH_COOKIE = "um_oauth";
+
+/** Cookie holding the ticket that links a Google/GitHub sign-in to an existing account. */
+export const LINK_COOKIE = "um_link";
+
+/** Cookie holding the passkey challenge id between the options and the sign-in request. */
+export const PASSKEY_COOKIE = "um_pk";
+
 /** Cookie remembering the organization the user works in. */
 export const ORGANIZATION_COOKIE = "um_org";
 
