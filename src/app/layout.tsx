@@ -6,13 +6,17 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { Providers } from "@/components/providers/providers";
 import { APP_NAME } from "@/lib/config";
+import { appOrigin } from "@/lib/custom-domain";
 
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
+  const origin = appOrigin();
 
   return {
+    // Share images are relative files: crawlers need them as absolute URLs.
+    metadataBase: origin ? new URL(origin) : undefined,
     title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
     description: t("appDescription"),
     // The home screen icon iOS installs the PWA with.
