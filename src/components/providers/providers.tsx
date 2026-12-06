@@ -2,6 +2,7 @@
 
 import { ThemeProvider } from "next-themes";
 
+import { ConfirmIdentityProvider } from "@/components/auth/confirm-identity-dialog";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { TimeZoneCookie } from "@/components/providers/time-zone-cookie";
 import { Toaster } from "@/components/ui/sonner";
@@ -27,9 +28,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
     >
       <QueryProvider>
         <TooltipProvider delayDuration={200}>
-          {children}
-          <TimeZoneCookie />
-          <Toaster position="bottom-right" closeButton />
+          <ConfirmIdentityProvider>
+            {children}
+            <TimeZoneCookie />
+            <Toaster position="bottom-right" closeButton />
+          </ConfirmIdentityProvider>
         </TooltipProvider>
       </QueryProvider>
     </ThemeProvider>

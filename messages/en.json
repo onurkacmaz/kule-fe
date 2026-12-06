@@ -109,7 +109,7 @@
     },
     "login": {
       "title": "Sign in",
-      "description": "Enter your email and password to continue.",
+      "description": "Choose how you want to sign in.",
       "submit": "Sign in",
       "submitting": "Signing in…",
       "forgotPassword": "Forgot your password?",
@@ -190,7 +190,65 @@
       "expires": "Expires {date}"
     },
     "logout": "Sign out",
-    "logoutEverywhere": "Sign out on all devices"
+    "logoutEverywhere": "Sign out on all devices",
+    "alternatives": {
+      "google": "Continue with Google",
+      "github": "Continue with GitHub",
+      "passkey": "Sign in with a passkey",
+      "passkeyWaiting": "Waiting for your passkey…",
+      "passkeyRejected": "That passkey did not work. Try again, or sign in another way.",
+      "throttled": "Too many attempts. Try again in a minute.",
+      "withEmail": "Or with your e-mail"
+    },
+    "oauthErrors": {
+      "interrupted": "The sign-in was interrupted. Please try again.",
+      "cancelled": "The sign-in was cancelled.",
+      "unverified_email": "Your e-mail address is not verified with that provider. Verify it there, then try again.",
+      "already_linked": "That account is already connected to another user.",
+      "failed": "We could not sign you in with that provider. Please try again."
+    },
+    "linkAccount": {
+      "pageTitle": "Connect your account",
+      "title": "Connect {provider}",
+      "description": "{email} already has an account here. Confirm it's yours and {provider} will sign you in to it from now on.",
+      "password": "Password",
+      "code": "Code",
+      "codeSent": "We sent a 6-digit code to {email}.",
+      "sendCode": "E-mail me a code",
+      "submit": "Confirm and connect {provider}",
+      "submitting": "Connecting…",
+      "usePasskey": "Confirm with a passkey",
+      "usePasskeyInstead": "Use a passkey instead",
+      "usePasswordInstead": "Use your password instead",
+      "useCodeInstead": "E-mail me a code instead",
+      "notConfirmed": "We could not confirm that it's you. Check and try again.",
+      "throttled": "Too many attempts. Try again in a minute.",
+      "notYou": "Not your account? Sign in another way",
+      "expiredTitle": "This step has expired",
+      "expired": "Connecting the account took too long. Sign in again to start over.",
+      "backToLogin": "Back to sign in"
+    },
+    "confirmIdentity": {
+      "title": "Confirm it's you",
+      "description": "This change needs a fresh check. You won't be asked again for 10 minutes.",
+      "loading": "Loading…",
+      "password": "Password",
+      "totp": "Code from your authenticator app",
+      "emailCode": "Code from your e-mail",
+      "codeSent": "We sent a 6-digit code to your e-mail address.",
+      "sendCode": "E-mail me a code",
+      "submit": "Confirm",
+      "submitting": "Confirming…",
+      "usePasskey": "Confirm with a passkey",
+      "usePasskeyInstead": "Use a passkey instead",
+      "use": {
+        "password": "Use your password instead",
+        "totp": "Use your authenticator app instead",
+        "email_code": "E-mail me a code instead"
+      },
+      "notConfirmed": "We could not confirm that it's you. Check and try again.",
+      "throttled": "Too many attempts. Try again in a minute."
+    }
   },
   "shell": {
     "nav": {
@@ -2048,11 +2106,15 @@
       "wrong": "This is not your current password.",
       "note": "Other devices are signed out when you change it.",
       "submit": "Change password",
-      "changed": "Password changed. Other devices were signed out."
+      "changed": "Password changed. Other devices were signed out.",
+      "set": "Password set. You can now sign in with it.",
+      "setTitle": "Set a password",
+      "setDescription": "Your account has no password yet. Set one to sign in with your e-mail address too.",
+      "setSubmit": "Set password"
     },
     "twoFactor": {
       "title": "Two-factor authentication",
-      "description": "Ask for a code from an authenticator app after the password when signing in.",
+      "description": "Ask for a code from an authenticator app when signing in. A passkey does not need one.",
       "on": "On",
       "off": "Off",
       "onHelp": "Keep your recovery codes somewhere safe.",
@@ -2094,8 +2156,10 @@
         "required": "Enter your password.",
         "wrong": "This is not your password.",
         "submit": "Turn off",
-        "done": "Two-factor authentication is off."
-      }
+        "done": "Two-factor authentication is off.",
+        "descriptionNoPassword": "Signing in will no longer ask for a code. You may be asked to confirm it's you."
+      },
+      "verifyFirst": "Verify your e-mail address before turning this on."
     },
     "sessions": {
       "title": "Sessions",
@@ -2103,6 +2167,32 @@
       "action": "Sign out everywhere",
       "confirmTitle": "Sign out everywhere?",
       "confirmDescription": "Every device is signed out, this one too. You will need to sign in again."
+    },
+    "signInMethods": {
+      "title": "Sign-in methods",
+      "description": "Every way into your account. Keep at least two, so losing one does not lock you out.",
+      "password": "Password",
+      "passwordSet": "In use",
+      "passwordNotSet": "Not set. You can set one below.",
+      "passkeyName": "Passkey name",
+      "passkeyUsed": "Added {added}, last used {used}",
+      "passkeyNeverUsed": "Added {added}, not used yet",
+      "rename": "Rename",
+      "remove": "Remove",
+      "addPasskey": "Add a passkey",
+      "addingPasskey": "Waiting for your passkey…",
+      "passkeyAdded": "Passkey added.",
+      "passkeyNotAdded": "This passkey could not be added. Please try again.",
+      "passkeyRemoved": "Passkey removed.",
+      "connectedAs": "{email}, connected {date}",
+      "notConnected": "Not connected",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "connected": "{provider} is connected. You can sign in with it now.",
+      "disconnected": "{provider} is disconnected.",
+      "lastMethod": "This is your last way to sign in. Add another one before removing it.",
+      "lastMethodNote": "This is your only way to sign in, so it cannot be removed. Add another one first.",
+      "verifyFirst": "Verify your e-mail address before adding a way to sign in."
     }
   },
   "privacy": {
@@ -2144,7 +2234,8 @@
         "password": "Password",
         "required": "Enter your password.",
         "wrong": "This is not your password.",
-        "submit": "Delete my account"
+        "submit": "Delete my account",
+        "descriptionNoPassword": "This cannot be undone. You may be asked to confirm it's you."
       }
     }
   },

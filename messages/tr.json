@@ -109,7 +109,7 @@
     },
     "login": {
       "title": "Giriş yap",
-      "description": "Devam etmek için e-posta adresinizi ve şifrenizi girin.",
+      "description": "Nasıl giriş yapmak istediğinizi seçin.",
       "submit": "Giriş yap",
       "submitting": "Giriş yapılıyor…",
       "forgotPassword": "Şifrenizi mi unuttunuz?",
@@ -190,7 +190,65 @@
       "expires": "Son geçerlilik: {date}"
     },
     "logout": "Çıkış yap",
-    "logoutEverywhere": "Tüm cihazlarda çıkış yap"
+    "logoutEverywhere": "Tüm cihazlarda çıkış yap",
+    "alternatives": {
+      "google": "Google ile devam et",
+      "github": "GitHub ile devam et",
+      "passkey": "Passkey ile giriş yap",
+      "passkeyWaiting": "Passkey bekleniyor…",
+      "passkeyRejected": "Bu passkey ile giriş yapılamadı. Tekrar deneyin ya da başka bir yolla giriş yapın.",
+      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin.",
+      "withEmail": "Ya da e-posta adresinizle"
+    },
+    "oauthErrors": {
+      "interrupted": "Giriş yarıda kaldı. Lütfen tekrar deneyin.",
+      "cancelled": "Giriş iptal edildi.",
+      "unverified_email": "E-posta adresiniz bu sağlayıcıda doğrulanmamış. Önce orada doğrulayın, sonra tekrar deneyin.",
+      "already_linked": "Bu hesap başka bir kullanıcıya bağlı.",
+      "failed": "Bu sağlayıcıyla giriş yapılamadı. Lütfen tekrar deneyin."
+    },
+    "linkAccount": {
+      "pageTitle": "Hesabınızı bağlayın",
+      "title": "{provider} hesabını bağlayın",
+      "description": "{email} adresiyle burada zaten bir hesap var. Hesabın size ait olduğunu doğrulayın, bundan sonra {provider} ile bu hesaba giriş yaparsınız.",
+      "password": "Şifre",
+      "code": "Kod",
+      "codeSent": "{email} adresine 6 haneli bir kod gönderdik.",
+      "sendCode": "Bana e-postayla kod gönder",
+      "submit": "Doğrula ve {provider} hesabını bağla",
+      "submitting": "Bağlanıyor…",
+      "usePasskey": "Passkey ile doğrula",
+      "usePasskeyInstead": "Bunun yerine passkey kullan",
+      "usePasswordInstead": "Bunun yerine şifremi kullan",
+      "useCodeInstead": "Bunun yerine e-postayla kod gönder",
+      "notConfirmed": "Hesabın size ait olduğunu doğrulayamadık. Kontrol edip tekrar deneyin.",
+      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin.",
+      "notYou": "Hesap sizin değil mi? Başka bir yolla giriş yapın",
+      "expiredTitle": "Bu adımın süresi doldu",
+      "expired": "Hesabı bağlamak çok uzun sürdü. Baştan başlamak için tekrar giriş yapın.",
+      "backToLogin": "Girişe dön"
+    },
+    "confirmIdentity": {
+      "title": "Kimliğinizi doğrulayın",
+      "description": "Bu değişiklik için kimliğinizi yeniden doğrulamanız gerekiyor. 10 dakika boyunca tekrar sorulmayacak.",
+      "loading": "Yükleniyor…",
+      "password": "Şifre",
+      "totp": "Doğrulama uygulamanızdaki kod",
+      "emailCode": "E-postanıza gelen kod",
+      "codeSent": "E-posta adresinize 6 haneli bir kod gönderdik.",
+      "sendCode": "Bana e-postayla kod gönder",
+      "submit": "Doğrula",
+      "submitting": "Doğrulanıyor…",
+      "usePasskey": "Passkey ile doğrula",
+      "usePasskeyInstead": "Bunun yerine passkey kullan",
+      "use": {
+        "password": "Bunun yerine şifremi kullan",
+        "totp": "Bunun yerine doğrulama uygulamasını kullan",
+        "email_code": "Bunun yerine e-postayla kod gönder"
+      },
+      "notConfirmed": "Kimliğinizi doğrulayamadık. Kontrol edip tekrar deneyin.",
+      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin."
+    }
   },
   "shell": {
     "nav": {
@@ -2048,11 +2106,15 @@
       "wrong": "Mevcut şifreniz bu değil.",
       "note": "Değiştirdiğinizde diğer cihazlardaki oturumlar kapanır.",
       "submit": "Şifreyi değiştir",
-      "changed": "Şifre değiştirildi. Diğer cihazlardaki oturumlar kapatıldı."
+      "changed": "Şifre değiştirildi. Diğer cihazlardaki oturumlar kapatıldı.",
+      "set": "Şifre belirlendi. Artık onunla da giriş yapabilirsiniz.",
+      "setTitle": "Şifre belirleyin",
+      "setDescription": "Hesabınızın henüz bir şifresi yok. E-posta adresinizle de giriş yapabilmek için bir şifre belirleyin.",
+      "setSubmit": "Şifreyi belirle"
     },
     "twoFactor": {
       "title": "İki adımlı doğrulama",
-      "description": "Girişte şifreden sonra bir doğrulama uygulamasındaki kodu da isteyin.",
+      "description": "Girişte bir doğrulama uygulamasındaki kodu da isteyin. Passkey ile girişte kod gerekmez.",
       "on": "Açık",
       "off": "Kapalı",
       "onHelp": "Kurtarma kodlarınızı güvenli bir yerde saklayın.",
@@ -2094,8 +2156,10 @@
         "required": "Şifrenizi girin.",
         "wrong": "Şifreniz bu değil.",
         "submit": "Kapat",
-        "done": "İki adımlı doğrulama kapatıldı."
-      }
+        "done": "İki adımlı doğrulama kapatıldı.",
+        "descriptionNoPassword": "Girişte artık kod sorulmaz. Kimliğinizi doğrulamanız istenebilir."
+      },
+      "verifyFirst": "Bunu açmadan önce e-posta adresinizi doğrulayın."
     },
     "sessions": {
       "title": "Oturumlar",
@@ -2103,6 +2167,32 @@
       "action": "Her yerden çıkış yap",
       "confirmTitle": "Her yerden çıkış yapılsın mı?",
       "confirmDescription": "Bu cihaz dahil tüm cihazlardaki oturumlar kapanır. Yeniden giriş yapmanız gerekir."
+    },
+    "signInMethods": {
+      "title": "Giriş yöntemleri",
+      "description": "Hesabınıza girebileceğiniz tüm yollar. Birini kaybettiğinizde dışarıda kalmamak için en az iki tane tutun.",
+      "password": "Şifre",
+      "passwordSet": "Kullanımda",
+      "passwordNotSet": "Belirlenmedi. Aşağıdan belirleyebilirsiniz.",
+      "passkeyName": "Passkey adı",
+      "passkeyUsed": "{added} tarihinde eklendi, en son {used} tarihinde kullanıldı",
+      "passkeyNeverUsed": "{added} tarihinde eklendi, henüz kullanılmadı",
+      "rename": "Yeniden adlandır",
+      "remove": "Kaldır",
+      "addPasskey": "Passkey ekle",
+      "addingPasskey": "Passkey bekleniyor…",
+      "passkeyAdded": "Passkey eklendi.",
+      "passkeyNotAdded": "Bu passkey eklenemedi. Lütfen tekrar deneyin.",
+      "passkeyRemoved": "Passkey kaldırıldı.",
+      "connectedAs": "{email}, {date} tarihinde bağlandı",
+      "notConnected": "Bağlı değil",
+      "connect": "Bağla",
+      "disconnect": "Bağlantıyı kes",
+      "connected": "{provider} bağlandı. Artık onunla giriş yapabilirsiniz.",
+      "disconnected": "{provider} bağlantısı kesildi.",
+      "lastMethod": "Bu, hesabınıza girmenin son yolu. Kaldırmadan önce başka bir yöntem ekleyin.",
+      "lastMethodNote": "Hesabınıza girmenin tek yolu bu, bu yüzden kaldırılamaz. Önce başka bir yöntem ekleyin.",
+      "verifyFirst": "Yeni bir giriş yöntemi eklemeden önce e-posta adresinizi doğrulayın."
     }
   },
   "privacy": {
@@ -2144,7 +2234,8 @@
         "password": "Şifre",
         "required": "Şifrenizi girin.",
         "wrong": "Şifreniz bu değil.",
-        "submit": "Hesabımı sil"
+        "submit": "Hesabımı sil",
+        "descriptionNoPassword": "Bu işlem geri alınamaz. Kimliğinizi doğrulamanız istenebilir."
       }
     }
   },

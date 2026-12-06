@@ -4,7 +4,15 @@ import type { NextRequest, NextResponse } from "next/server";
 
 import { isLocale, LOCALE_COOKIE } from "@/i18n/config";
 import type { User } from "@/lib/api/types";
-import { CHALLENGE_COOKIE, ORGANIZATION_COOKIE, SESSION_COOKIE, SESSION_MAX_AGE } from "@/lib/config";
+import {
+  CHALLENGE_COOKIE,
+  LINK_COOKIE,
+  OAUTH_COOKIE,
+  ORGANIZATION_COOKIE,
+  PASSKEY_COOKIE,
+  SESSION_COOKIE,
+  SESSION_MAX_AGE,
+} from "@/lib/config";
 
 const secure = process.env.NODE_ENV === "production";
 
@@ -62,4 +70,96 @@ export function clearSessionCookies(response: NextResponse) {
   response.cookies.delete(SESSION_COOKIE);
   response.cookies.delete(CHALLENGE_COOKIE);
   response.cookies.delete(ORGANIZATION_COOKIE);
+}
+
+export type SocialProvider = "google" | "github";
+export type OAuthIntent = "login" | "connect";
+
+export interface OAuthCookie {
+  state: string;
+  provider: SocialProvider;
+  intent: OAuthIntent;
+  next?: string;
+}
+
+export function isSocialProvider(value: unknown): value is SocialProvider {
+  return value === "google" || value === "github";
+}
+
+/**
+ * Lax, not strict: the browser comes back from Google or GitHub with a
+ * top-level navigation, which a strict cookie would not ride along with.
+ */
+export function setOAuthCookie(response: NextResponse, value: OAuthCookie) {
+  response.cookies.set(OAUTH_COOKIE, JSON.stringify(value), {
+    httpOnly: true,
+    secure,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 10,
+  });
+}
+
+/** The pending OAuth round trip, or null when the cookie is missing or not one we wrote. */
+export function readOAuthCookie(request: NextRequest): OAuthCookie | null {
+  const raw = request.cookies.get(OAUTH_COOKIE)?.value;
+  if (!raw) {
+    return null;
+  }
+
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+
+  if (typeof value !== "object" || value === null) {
+    return null;
+  }
+
+  const { state, provider, intent, next } = value as Record<string, unknown>;
+  if (typeof state !== "string" || state === "" || !isSocialProvider(provider)) {
+    return null;
+  }
+  if (intent !== "login" && intent !== "connect") {
+    return null;
+  }
+
+  return { state, provider, intent, ...(typeof next === "string" ? { next } : {}) };
+}
+
+export function clearOAuthCookie(response: NextResponse) {
+  response.cookies.delete(OAUTH_COOKIE);
+}
+
+export function setLinkCookie(response: NextResponse, ticket: string) {
+  // Lax, not Strict: it is set on the way back from Google/GitHub, and the
+  // browser drops Strict cookies on that redirect, so /link-account would
+  // never see it. httpOnly and ten minutes keep the ticket's reach small.
+  response.cookies.set(LINK_COOKIE, ticket, {
+    httpOnly: true,
+    secure,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 10,
+  });
+}
+
+export function clearLinkCookie(response: NextResponse) {
+  response.cookies.delete(LINK_COOKIE);
+}
+
+export function setPasskeyCookie(response: NextResponse, challengeId: string) {
+  response.cookies.set(PASSKEY_COOKIE, challengeId, {
+    httpOnly: true,
+    secure,
+    sameSite: "strict",
+    path: "/",
+    maxAge: 60 * 5,
+  });
+}
+
+export function clearPasskeyCookie(response: NextResponse) {
+  response.cookies.delete(PASSKEY_COOKIE);
 }

@@ -771,3 +771,36 @@ export interface TwoFactorSetup {
   secret: string;
   totp_uri: string;
 }
+
+/** A way the person can prove who they are before a sensitive change. */
+export type ConfirmMethod = "password" | "passkey" | "totp" | "email_code";
+
+/** What the backend answers after a Google/GitHub callback or a confirmed link. */
+export type SignInResult =
+  | { result: "authenticated"; token: string; new_user?: boolean; locale?: string | null }
+  | { result: "two_factor_required"; token: string }
+  | { result: "link_required"; ticket: string; email: string; provider: string; methods: ConfirmMethod[] }
+  | { result: "connected"; provider: string };
+
+export interface Passkey {
+  id: Id;
+  name: string;
+  created_at: string;
+  last_used_at: string | null;
+}
+
+export interface ConnectedProvider {
+  provider: "google" | "github";
+  email: string | null;
+  connected_at: string;
+}
+
+/** `GET /auth/sign-in-methods`. */
+export interface SignInMethods {
+  has_password: boolean;
+  email_verified: boolean;
+  two_factor_enabled: boolean;
+  passkeys: Passkey[];
+  providers: ConnectedProvider[];
+  available_providers: ("google" | "github")[];
+}
