@@ -124,11 +124,7 @@ function AccountCard({ hasPassword }: { hasPassword: boolean }) {
         method: "PUT",
         organizationId: null,
         body:
-          values.email === user.email
-            ? { name: values.name }
-            : hasPassword
-              ? { ...values, current_password }
-              : values,
+          values.email === user.email ? { name: values.name } : hasPassword ? { ...values, current_password } : values,
       }),
     onSuccess: (result) => {
       form.reset({ name: result.data.name, email: result.data.email, current_password: "" });

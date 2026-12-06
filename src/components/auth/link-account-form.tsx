@@ -122,8 +122,7 @@ export function LinkAccountForm({
     } else if (mode === "email_code" && codeSent) {
       if (code.trim() === "") return setError(tv("codeInvalid"));
       void confirm({ email_code: code });
-    }
-    else if (mode === "email_code") void sendCode();
+    } else if (mode === "email_code") void sendCode();
   };
 
   return (
@@ -177,7 +176,11 @@ export function LinkAccountForm({
 
         {mode ? (
           <Button type="submit" disabled={busy} className="w-full">
-            {mode === "email_code" && !codeSent ? t("sendCode") : busy ? t("submitting") : t("submit", { provider: name })}
+            {mode === "email_code" && !codeSent
+              ? t("sendCode")
+              : busy
+                ? t("submitting")
+                : t("submit", { provider: name })}
           </Button>
         ) : null}
 

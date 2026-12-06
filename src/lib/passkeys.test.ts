@@ -124,9 +124,7 @@ describe("getPasskeyAssertion", () => {
     const controller = new AbortController();
     controller.abort();
 
-    await expect(
-      getPasskeyAssertion("/api/auth/passkeys/options", { signal: controller.signal }),
-    ).resolves.toBeNull();
+    await expect(getPasskeyAssertion("/api/auth/passkeys/options", { signal: controller.signal })).resolves.toBeNull();
     expect(webauthn.started).toHaveLength(0);
   });
 });

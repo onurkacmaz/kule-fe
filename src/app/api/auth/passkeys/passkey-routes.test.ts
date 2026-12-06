@@ -49,7 +49,10 @@ describe("POST /api/auth/passkeys/options", () => {
 
     const response = await options();
 
-    expect(api.calls[0]).toEqual(["/auth/passkeys/assertion-options", expect.objectContaining({ method: "POST", token: null })]);
+    expect(api.calls[0]).toEqual([
+      "/auth/passkeys/assertion-options",
+      expect.objectContaining({ method: "POST", token: null }),
+    ]);
     expect(await response.json()).toEqual({ options: { challenge: "abc" } });
     expect(response.cookies.get("um_pk")?.value).toBe("ch1");
   });

@@ -132,9 +132,7 @@ describe("POST /api/auth/oauth/[provider] (connect)", () => {
   });
 
   it("passes a 423 on so the caller can confirm the identity", async () => {
-    rejectWith(
-      new ApiError(423, "Confirm your identity to continue.", { data: { confirmation_required: true } }),
-    );
+    rejectWith(new ApiError(423, "Confirm your identity to continue.", { data: { confirmation_required: true } }));
 
     const response = await startConnect(request("/api/auth/oauth/github", { method: "POST" }), params("github"));
 
@@ -271,7 +269,13 @@ describe("GET /api/auth/oauth/[provider]/callback", () => {
 
   it("goes to the linking page when an account already has the address", async () => {
     respondWith({
-      data: { result: "link_required", ticket: "tkt", email: "a@example.com", provider: "google", methods: ["password"] },
+      data: {
+        result: "link_required",
+        ticket: "tkt",
+        email: "a@example.com",
+        provider: "google",
+        methods: ["password"],
+      },
     });
 
     const response = await callback(

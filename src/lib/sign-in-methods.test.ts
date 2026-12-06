@@ -22,7 +22,9 @@ const github = { provider: "github" as const, email: "a@example.com", connected_
 
 describe("methodCount", () => {
   it("counts the password, each passkey and each provider", () => {
-    expect(methodCount(methods({ has_password: true, passkeys: [passkey("a"), passkey("b")], providers: [google] }))).toBe(4);
+    expect(
+      methodCount(methods({ has_password: true, passkeys: [passkey("a"), passkey("b")], providers: [google] })),
+    ).toBe(4);
     expect(methodCount(methods())).toBe(0);
   });
 });

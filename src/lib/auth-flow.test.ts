@@ -101,12 +101,14 @@ describe("oauth cookie", () => {
     });
   });
 
-  it.each(["not json", "{}", JSON.stringify({ state: "s", provider: "gitlab", intent: "login" }), JSON.stringify({ state: "s", provider: "google", intent: "admin" })])(
-    "rejects a malformed value: %s",
-    (value) => {
-      expect(readOAuthCookie(request({ um_oauth: value }))).toBeNull();
-    },
-  );
+  it.each([
+    "not json",
+    "{}",
+    JSON.stringify({ state: "s", provider: "gitlab", intent: "login" }),
+    JSON.stringify({ state: "s", provider: "google", intent: "admin" }),
+  ])("rejects a malformed value: %s", (value) => {
+    expect(readOAuthCookie(request({ um_oauth: value }))).toBeNull();
+  });
 
   it("is null without the cookie", () => {
     expect(readOAuthCookie(request())).toBeNull();

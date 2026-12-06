@@ -45,7 +45,10 @@ describe("AlternativeSignIn", () => {
   it("links without next when there is none", () => {
     renderWith();
 
-    expect(screen.getByRole("link", { name: "Continue with GitHub" })).toHaveAttribute("href", "/api/auth/oauth/github");
+    expect(screen.getByRole("link", { name: "Continue with GitHub" })).toHaveAttribute(
+      "href",
+      "/api/auth/oauth/github",
+    );
   });
 
   it("shows no button for a provider that is off", () => {

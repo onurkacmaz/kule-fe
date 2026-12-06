@@ -15,7 +15,12 @@ import { Input } from "@/components/ui/input";
 import { ApiError } from "@/lib/api/errors";
 import { authRequest } from "@/lib/auth-client";
 import { safeNext } from "@/lib/navigation";
-import { cancelPasskeyRequest, finishPasskeySignIn, getPasskeyAssertion, passkeyAutofillSupported } from "@/lib/passkeys";
+import {
+  cancelPasskeyRequest,
+  finishPasskeySignIn,
+  getPasskeyAssertion,
+  passkeyAutofillSupported,
+} from "@/lib/passkeys";
 
 export function LoginForm({ next, expired }: { next?: string; expired?: boolean }) {
   const t = useTranslations("auth");

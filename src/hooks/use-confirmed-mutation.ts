@@ -101,5 +101,6 @@ export function useConfirmedMutation<TData = unknown, TError = Error, TVariables
 
 /** A 422 naming one of these fields: the API wanted a password the account does not have. */
 export function missingPassword(...fields: string[]): (error: unknown) => boolean {
-  return (error) => error instanceof ApiError && error.status === 422 && fields.some((field) => field in error.fieldErrors);
+  return (error) =>
+    error instanceof ApiError && error.status === 422 && fields.some((field) => field in error.fieldErrors);
 }

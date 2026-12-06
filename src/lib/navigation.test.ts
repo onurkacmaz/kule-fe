@@ -20,10 +20,7 @@ describe("safeNext", () => {
     "",
     null,
     undefined,
-  ])(
-    "falls back for %s",
-    (value) => {
-      expect(safeNext(value)).toBe("/dashboard");
-    },
-  );
+  ])("falls back for %s", (value) => {
+    expect(safeNext(value)).toBe("/dashboard");
+  });
 });
