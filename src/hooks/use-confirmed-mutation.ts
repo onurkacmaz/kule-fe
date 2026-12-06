@@ -1,0 +1,67 @@
+"use client";
+
+import { type UseMutationOptions, useMutation } from "@tanstack/react-query";
+import { createContext, useContext } from "react";
+
+import { ApiError } from "@/lib/api/errors";
+
+/** A sensitive change the API refused until the person confirms who they are. */
+export function isConfirmationRequired(error: unknown): boolean {
+  if (!(error instanceof ApiError) || error.status !== 423) {
+    return false;
+  }
+
+  const data = (error.body as { data?: { confirmation_required?: unknown } } | null)?.data;
+  return data?.confirmation_required === true;
+}
+
+/**
+ * Wraps a mutation function: on a 423 it asks for confirmation, then runs the
+ * mutation once more. A cancelled confirmation rejects with the original
+ * error; a second refusal is not asked about again.
+ */
+export function retryAfterConfirmation<TVariables, TData>(
+  mutationFn: (variables: TVariables) => Promise<TData>,
+  requestConfirmation: () => Promise<void>,
+): (variables: TVariables) => Promise<TData> {
+  return async (variables) => {
+    try {
+      return await mutationFn(variables);
+    } catch (error) {
+      if (!isConfirmationRequired(error)) throw error;
+
+      try {
+        await requestConfirmation();
+      } catch {
+        throw error;
+      }
+
+      return mutationFn(variables);
+    }
+  };
+}
+
+/** Opens the confirmation dialog; resolves once confirmed, rejects when cancelled. */
+export const ConfirmIdentityContext = createContext<(() => Promise<void>) | null>(null);
+
+export function useRequestConfirmation(): () => Promise<void> {
+  const request = useContext(ConfirmIdentityContext);
+  if (!request) {
+    throw new Error("useRequestConfirmation needs a ConfirmIdentityProvider above it.");
+  }
+  return request;
+}
+
+/** `useMutation`, but a 423 opens the confirmation dialog and retries once. */
+export function useConfirmedMutation<TData = unknown, TError = Error, TVariables = void, TContext = unknown>(
+  options: UseMutationOptions<TData, TError, TVariables, TContext> & {
+    mutationFn: (variables: TVariables) => Promise<TData>;
+  },
+) {
+  const requestConfirmation = useRequestConfirmation();
+
+  return useMutation({
+    ...options,
+    mutationFn: retryAfterConfirmation(options.mutationFn, requestConfirmation),
+  });
+}

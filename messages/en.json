@@ -227,6 +227,27 @@
       "expiredTitle": "This step has expired",
       "expired": "Connecting the account took too long. Sign in again to start over.",
       "backToLogin": "Back to sign in"
+    },
+    "confirmIdentity": {
+      "title": "Confirm it's you",
+      "description": "This change needs a fresh check. You won't be asked again for 10 minutes.",
+      "loading": "Loading…",
+      "password": "Password",
+      "totp": "Code from your authenticator app",
+      "emailCode": "Code from your e-mail",
+      "codeSent": "We sent a 6-digit code to your e-mail address.",
+      "sendCode": "E-mail me a code",
+      "submit": "Confirm",
+      "submitting": "Confirming…",
+      "usePasskey": "Confirm with a passkey",
+      "usePasskeyInstead": "Use a passkey instead",
+      "use": {
+        "password": "Use your password instead",
+        "totp": "Use your authenticator app instead",
+        "email_code": "E-mail me a code instead"
+      },
+      "notConfirmed": "We could not confirm that it's you. Check and try again.",
+      "throttled": "Too many attempts. Try again in a minute."
     }
   },
   "shell": {

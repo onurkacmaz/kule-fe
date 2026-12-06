@@ -227,6 +227,27 @@
       "expiredTitle": "Bu adımın süresi doldu",
       "expired": "Hesabı bağlamak çok uzun sürdü. Baştan başlamak için tekrar giriş yapın.",
       "backToLogin": "Girişe dön"
+    },
+    "confirmIdentity": {
+      "title": "Kimliğinizi doğrulayın",
+      "description": "Bu değişiklik için kimliğinizi yeniden doğrulamanız gerekiyor. 10 dakika boyunca tekrar sorulmayacak.",
+      "loading": "Yükleniyor…",
+      "password": "Şifre",
+      "totp": "Doğrulama uygulamanızdaki kod",
+      "emailCode": "E-postanıza gelen kod",
+      "codeSent": "E-posta adresinize 6 haneli bir kod gönderdik.",
+      "sendCode": "Bana e-postayla kod gönder",
+      "submit": "Doğrula",
+      "submitting": "Doğrulanıyor…",
+      "usePasskey": "Passkey ile doğrula",
+      "usePasskeyInstead": "Bunun yerine passkey kullan",
+      "use": {
+        "password": "Bunun yerine şifremi kullan",
+        "totp": "Bunun yerine doğrulama uygulamasını kullan",
+        "email_code": "Bunun yerine e-postayla kod gönder"
+      },
+      "notConfirmed": "Kimliğinizi doğrulayamadık. Kontrol edip tekrar deneyin.",
+      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin."
     }
   },
   "shell": {

@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+
+import { ApiError } from "@/lib/api/errors";
+
+import { isConfirmationRequired, retryAfterConfirmation } from "./use-confirmed-mutation";
+
+const locked = () => new ApiError(423, "Confirm your identity to continue.", { data: { confirmation_required: true } });
+
+/** A mutation function that answers from a script, one answer per call. */
+function scripted(...answers: (unknown | Error)[]) {
+  const calls: unknown[] = [];
+  const fn = async (variables: unknown) => {
+    calls.push(variables);
+    const answer = answers.shift();
+    if (answer instanceof Error) throw answer;
+    return answer;
+  };
+  return { fn, calls };
+}
+
+describe("isConfirmationRequired", () => {
+  it("is true only for a 423 asking for confirmation", () => {
+    expect(isConfirmationRequired(locked())).toBe(true);
+    expect(isConfirmationRequired(new ApiError(423, "Locked", null))).toBe(false);
+    expect(isConfirmationRequired(new ApiError(422, "invalid", { data: { confirmation_required: true } }))).toBe(false);
+    expect(isConfirmationRequired(new Error("boom"))).toBe(false);
+  });
+});
+
+describe("retryAfterConfirmation", () => {
+  it("asks for confirmation on a 423 and calls the mutation exactly twice", async () => {
+    const mutation = scripted(locked(), { ok: true });
+    let asked = 0;
+
+    const run = retryAfterConfirmation(mutation.fn, async () => {
+      asked += 1;
+    });
+
+    await expect(run({ id: 1 })).resolves.toEqual({ ok: true });
+    expect(asked).toBe(1);
+    expect(mutation.calls).toEqual([{ id: 1 }, { id: 1 }]);
+  });
+
+  it("rejects with the original error when the person cancels", async () => {
+    const original = locked();
+    const mutation = scripted(original);
+
+    const run = retryAfterConfirmation(mutation.fn, async () => {
+      throw new Error("cancelled");
+    });
+
+    await expect(run(undefined)).rejects.toBe(original);
+    expect(mutation.calls).toHaveLength(1);
+  });
+
+  it("passes any other error through without asking", async () => {
+    const failure = new ApiError(422, "invalid", { errors: { name: ["required"] } });
+    const mutation = scripted(failure);
+    let asked = 0;
+
+    const run = retryAfterConfirmation(mutation.fn, async () => {
+      asked += 1;
+    });
+
+    await expect(run(undefined)).rejects.toBe(failure);
+    expect(asked).toBe(0);
+  });
+
+  it("does not loop when the retry is refused again", async () => {
+    const second = locked();
+    const mutation = scripted(locked(), second);
+    let asked = 0;
+
+    const run = retryAfterConfirmation(mutation.fn, async () => {
+      asked += 1;
+    });
+
+    await expect(run(undefined)).rejects.toBe(second);
+    expect(asked).toBe(1);
+    expect(mutation.calls).toHaveLength(2);
+  });
+});
