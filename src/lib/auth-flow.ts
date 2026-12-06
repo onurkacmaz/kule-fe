@@ -13,7 +13,10 @@ export function signInDestination(result: SignInResult, next: string): string {
 
   switch (result.result) {
     case "authenticated":
-      return result.new_user ? `/onboarding?${new URLSearchParams({ next: target })}` : target;
+      // A new account has no organization yet; the app sends it to onboarding
+      // itself, the same way it does after a password sign-up. Going to `next`
+      // first lets an invitation link end on the invitation.
+      return target;
     case "two_factor_required":
       return `/two-factor?${new URLSearchParams({ next: target })}`;
     case "link_required":
@@ -52,4 +55,31 @@ export function applySignInResult(request: NextRequest, result: SignInResult, ne
   const response = NextResponse.redirect(`${publicOrigin(request)}${signInDestination(result, next)}`, 303);
   storeSignInResult(request, response, result);
   return response;
+}
+
+export type OAuthErrorCode = "interrupted" | "cancelled" | "unverified_email" | "already_linked" | "failed";
+
+/** The callback URL registered with Google/GitHub, built from the address the visitor used. */
+export function oauthCallbackUrl(request: NextRequest, provider: string): string {
+  return `${publicOrigin(request)}/api/auth/oauth/${provider}/callback`;
+}
+
+/**
+ * Back to where the round trip started, with a code the page translates: the
+ * login page for a sign-in (keeping `next`), the security settings for a connect.
+ */
+export function oauthErrorRedirect(
+  request: NextRequest,
+  intent: "login" | "connect",
+  code: OAuthErrorCode,
+  next?: string,
+): NextResponse {
+  const query = new URLSearchParams({ oauth_error: code });
+  const path = intent === "connect" ? "/settings/security" : "/login";
+
+  if (intent === "login" && next && safeNext(next) !== "/dashboard") {
+    query.set("next", safeNext(next));
+  }
+
+  return NextResponse.redirect(`${publicOrigin(request)}${path}?${query}`, 303);
 }

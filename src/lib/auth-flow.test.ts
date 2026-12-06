@@ -29,16 +29,14 @@ describe("applySignInResult", () => {
     expect(location(response)).toMatchObject({ origin: "https://kule.watch", path: "/monitors" });
   });
 
-  it("sends a new user to onboarding, keeping next", () => {
+  it("sends a new user straight to next, like a password sign-up", () => {
     const response = applySignInResult(
       request(),
       { result: "authenticated", token: "tok", new_user: true },
       "/invitations/abc",
     );
 
-    const target = location(response);
-    expect(target.path).toBe("/onboarding");
-    expect(target.params.get("next")).toBe("/invitations/abc");
+    expect(location(response).path).toBe("/invitations/abc");
     expect(response.cookies.get("um_session")?.value).toBe("tok");
   });
 
