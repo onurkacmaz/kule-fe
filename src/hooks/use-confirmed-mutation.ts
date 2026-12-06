@@ -16,19 +16,21 @@ export function isConfirmationRequired(error: unknown): boolean {
 }
 
 /**
- * Wraps a mutation function: on a 423 it asks for confirmation, then runs the
- * mutation once more. A cancelled confirmation rejects with the original
- * error; a second refusal is not asked about again.
+ * Wraps a mutation function: on a 423 (or an error `alsoWhen` matches) it asks
+ * for confirmation, then runs the mutation once more. A cancelled
+ * confirmation rejects with the original error; a second refusal is not asked
+ * about again.
  */
 export function retryAfterConfirmation<TVariables, TData>(
   mutationFn: (variables: TVariables) => Promise<TData>,
   requestConfirmation: () => Promise<void>,
+  alsoWhen: (error: unknown) => boolean = () => false,
 ): (variables: TVariables) => Promise<TData> {
   return async (variables) => {
     try {
       return await mutationFn(variables);
     } catch (error) {
-      if (!isConfirmationRequired(error)) throw error;
+      if (!isConfirmationRequired(error) && !alsoWhen(error)) throw error;
 
       try {
         await requestConfirmation();
@@ -52,16 +54,27 @@ export function useRequestConfirmation(): () => Promise<void> {
   return request;
 }
 
-/** `useMutation`, but a 423 opens the confirmation dialog and retries once. */
-export function useConfirmedMutation<TData = unknown, TError = Error, TVariables = void, TContext = unknown>(
-  options: UseMutationOptions<TData, TError, TVariables, TContext> & {
-    mutationFn: (variables: TVariables) => Promise<TData>;
-  },
-) {
+/**
+ * `useMutation`, but a 423 opens the confirmation dialog and retries once.
+ * `confirmWhen` adds errors that mean the same, e.g. a password-less account
+ * told its missing current password is required.
+ */
+export function useConfirmedMutation<TData = unknown, TError = Error, TVariables = void, TContext = unknown>({
+  confirmWhen,
+  ...options
+}: UseMutationOptions<TData, TError, TVariables, TContext> & {
+  mutationFn: (variables: TVariables) => Promise<TData>;
+  confirmWhen?: (error: unknown) => boolean;
+}) {
   const requestConfirmation = useRequestConfirmation();
 
   return useMutation({
     ...options,
-    mutationFn: retryAfterConfirmation(options.mutationFn, requestConfirmation),
+    mutationFn: retryAfterConfirmation(options.mutationFn, requestConfirmation, confirmWhen),
   });
+}
+
+/** A 422 naming one of these fields: the API wanted a password the account does not have. */
+export function missingPassword(...fields: string[]): (error: unknown) => boolean {
+  return (error) => error instanceof ApiError && error.status === 422 && fields.some((field) => field in error.fieldErrors);
 }

@@ -1,12 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CopyIcon, DownloadIcon, ShieldCheckIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrcode.react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -18,6 +18,7 @@ import { CopyField } from "@/components/copy-button";
 import { Field, FormError } from "@/components/form/field";
 import { PasswordInput } from "@/components/form/password-input";
 import { SettingsCard } from "@/components/settings/settings-card";
+import { SIGN_IN_METHODS_KEY, SignInMethodsCard } from "@/components/settings/sign-in-methods";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,25 +33,60 @@ import {
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { missingPassword, useConfirmedMutation } from "@/hooks/use-confirmed-mutation";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
-import type { Envelope, TwoFactorSetup, User } from "@/lib/api/types";
+import type { Envelope, SignInMethods, TwoFactorSetup, User } from "@/lib/api/types";
 import { initials } from "@/lib/format";
 import { logout } from "@/lib/session-client";
 import { toastError } from "@/lib/toast-error";
 
+const OAUTH_ERRORS = ["interrupted", "cancelled", "unverified_email", "already_linked", "failed"] as const;
+
 export function SecuritySettings() {
+  const methods = useQuery({
+    queryKey: SIGN_IN_METHODS_KEY,
+    queryFn: () => api<Envelope<SignInMethods>>("/auth/sign-in-methods", { organizationId: null }).then((r) => r.data),
+  });
+  // Until it is known, assume a password: the forms then ask for it, as before.
+  const hasPassword = methods.data?.has_password ?? true;
+
+  useConnectResult();
+
   return (
     <div className="grid gap-6">
-      <AccountCard />
-      <PasswordCard />
-      <TwoFactorCard />
+      <AccountCard hasPassword={hasPassword} />
+      <SignInMethodsCard methods={methods.data} />
+      <PasswordCard hasPassword={hasPassword} />
+      <TwoFactorCard hasPassword={hasPassword} />
       <SessionsCard />
     </div>
   );
 }
 
-function AccountCard() {
+/** Says how a Google/GitHub connect ended (`?connected=` / `?oauth_error=`), once, then tidies the URL. */
+function useConnectResult() {
+  const t = useTranslations("security.signInMethods");
+  const ta = useTranslations("auth.oauthErrors");
+  const params = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const connected = params.get("connected");
+  const error = params.get("oauth_error");
+
+  useEffect(() => {
+    if (!connected && !error) return;
+
+    if (connected === "google" || connected === "github") {
+      toast.success(t("connected", { provider: connected === "google" ? "Google" : "GitHub" }));
+    } else if (OAUTH_ERRORS.includes(error as (typeof OAUTH_ERRORS)[number])) {
+      toast.error(ta(error as (typeof OAUTH_ERRORS)[number]));
+    }
+    router.replace(pathname, { scroll: false });
+  }, [connected, error, pathname, router, t, ta]);
+}
+
+function AccountCard({ hasPassword }: { hasPassword: boolean }) {
   const t = useTranslations("security.account");
   const tc = useTranslations("common");
   const format = useFormatter();
@@ -68,7 +104,7 @@ function AccountCard() {
         .pipe(z.email(t("emailInvalid"))),
       current_password: z.string(),
     })
-    .refine((values) => values.email === user.email || values.current_password !== "", {
+    .refine((values) => !hasPassword || values.email === user.email || values.current_password !== "", {
       path: ["current_password"],
       message: t("passwordRequired"),
     });
@@ -80,12 +116,19 @@ function AccountCard() {
   });
   const changesEmail = useWatch({ control: form.control, name: "email" }).trim().toLowerCase() !== user.email;
 
-  const save = useMutation({
+  const save = useConfirmedMutation({
+    // Without a password, an e-mail change is allowed after confirming the identity.
+    confirmWhen: hasPassword ? undefined : missingPassword("current_password"),
     mutationFn: ({ current_password, ...values }: z.output<typeof schema>) =>
       api<Envelope<User> & { message: string }>("/auth/profile", {
         method: "PUT",
         organizationId: null,
-        body: values.email === user.email ? { name: values.name } : { ...values, current_password },
+        body:
+          values.email === user.email
+            ? { name: values.name }
+            : hasPassword
+              ? { ...values, current_password }
+              : values,
       }),
     onSuccess: (result) => {
       form.reset({ name: result.data.name, email: result.data.email, current_password: "" });
@@ -161,7 +204,7 @@ function AccountCard() {
             >
               <Input type="email" autoComplete="email" spellCheck={false} {...form.register("email")} />
             </Field>
-            {changesEmail ? (
+            {changesEmail && hasPassword ? (
               <Field
                 label={t("password")}
                 description={t("passwordHelp")}
@@ -177,14 +220,17 @@ function AccountCard() {
   );
 }
 
-function PasswordCard() {
+export function PasswordCard({ hasPassword }: { hasPassword: boolean }) {
   const t = useTranslations("security.password");
   const tc = useTranslations("common");
+  const queryClient = useQueryClient();
   const [formError, setFormError] = useState<string | null>(null);
 
+  // A password-less account (made with Google, GitHub or a passkey) sets its
+  // first password: no current one to type, an identity confirmation instead.
   const schema = z
     .object({
-      current_password: z.string().min(1, t("currentRequired")),
+      current_password: hasPassword ? z.string().min(1, t("currentRequired")) : z.string(),
       password: z.string().min(8, t("tooShort")).max(255),
       password_confirmation: z.string(),
     })
@@ -192,7 +238,7 @@ function PasswordCard() {
       path: ["password_confirmation"],
       message: t("mismatch"),
     })
-    .refine((values) => values.password !== values.current_password, {
+    .refine((values) => !hasPassword || values.password !== values.current_password, {
       path: ["password"],
       message: t("same"),
     });
@@ -203,15 +249,24 @@ function PasswordCard() {
     defaultValues: { current_password: "", password: "", password_confirmation: "" },
   });
 
-  const change = useMutation({
-    mutationFn: (values: Values) => api("/auth/password", { method: "PUT", body: values, organizationId: null }),
+  const change = useConfirmedMutation({
+    confirmWhen: hasPassword ? undefined : missingPassword("current_password"),
+    mutationFn: ({ current_password, ...values }: Values) =>
+      api("/auth/password", {
+        method: "PUT",
+        body: hasPassword ? { current_password, ...values } : values,
+        organizationId: null,
+      }),
     onSuccess: () => {
       form.reset();
-      toast.success(t("changed"));
+      toast.success(hasPassword ? t("changed") : t("set"));
+      void queryClient.invalidateQueries({ queryKey: SIGN_IN_METHODS_KEY });
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 422) {
-        if (error.fieldErrors.current_password) return form.setError("current_password", { message: t("wrong") });
+        if (error.fieldErrors.current_password && hasPassword) {
+          return form.setError("current_password", { message: t("wrong") });
+        }
         if (error.fieldErrors.password) return form.setError("password", { message: error.fieldErrors.password[0] });
         return setFormError(error.message);
       }
@@ -228,20 +283,22 @@ function PasswordCard() {
       noValidate
     >
       <SettingsCard
-        title={t("title")}
-        description={t("description")}
+        title={hasPassword ? t("title") : t("setTitle")}
+        description={hasPassword ? t("description") : t("setDescription")}
         footerNote={t("note")}
         footer={
           <Button type="submit" size="sm" disabled={change.isPending}>
-            {t("submit")}
+            {hasPassword ? t("submit") : t("setSubmit")}
           </Button>
         }
       >
         <div className="grid gap-5 md:max-w-lg">
           <FormError message={formError} />
-          <Field label={t("current")} error={form.formState.errors.current_password?.message}>
-            <PasswordInput autoComplete="current-password" {...form.register("current_password")} />
-          </Field>
+          {hasPassword ? (
+            <Field label={t("current")} error={form.formState.errors.current_password?.message}>
+              <PasswordInput autoComplete="current-password" {...form.register("current_password")} />
+            </Field>
+          ) : null}
           <Field label={t("new")} description={t("rules")} error={form.formState.errors.password?.message}>
             <PasswordInput autoComplete="new-password" {...form.register("password")} />
           </Field>
@@ -254,12 +311,14 @@ function PasswordCard() {
   );
 }
 
-function TwoFactorCard() {
+function TwoFactorCard({ hasPassword }: { hasPassword: boolean }) {
   const t = useTranslations("security.twoFactor");
   const tc = useTranslations("common");
   const router = useRouter();
   const { user } = useSession();
   const enabled = user.two_factor_enabled && user.two_factor_verified;
+  // Turning 2FA on adds a sign-in factor, which the API allows only with a verified e-mail.
+  const verified = Boolean(user.email_verified_at);
   const [setupOpen, setSetupOpen] = useState(false);
   const [codes, setCodes] = useState<string[] | null>(null);
   const [disableOpen, setDisableOpen] = useState(false);
@@ -287,7 +346,7 @@ function TwoFactorCard() {
             <Badge variant="secondary">{t("off")}</Badge>
           )
         }
-        footerNote={enabled ? t("onHelp") : t("offHelp")}
+        footerNote={enabled ? t("onHelp") : verified ? t("offHelp") : t("verifyFirst")}
         footer={
           enabled ? (
             <>
@@ -299,7 +358,7 @@ function TwoFactorCard() {
               </Button>
             </>
           ) : (
-            <Button size="sm" onClick={() => setSetupOpen(true)}>
+            <Button size="sm" disabled={!verified} onClick={() => setSetupOpen(true)}>
               {t("enable")}
             </Button>
           )
@@ -339,6 +398,7 @@ function TwoFactorCard() {
         }}
       />
       <DisableDialog
+        hasPassword={hasPassword}
         open={disableOpen}
         onOpenChange={setDisableOpen}
         onDone={() => {
@@ -592,10 +652,12 @@ function RecoveryCodesDialog({
 }
 
 function DisableDialog({
+  hasPassword,
   open,
   onOpenChange,
   onDone,
 }: {
+  hasPassword: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onDone: () => void;
@@ -605,8 +667,10 @@ function DisableDialog({
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const disable = useMutation({
-    mutationFn: () => api("/2fa/disable", { method: "POST", body: { password }, organizationId: null }),
+  const disable = useConfirmedMutation({
+    confirmWhen: hasPassword ? undefined : missingPassword("password"),
+    mutationFn: () =>
+      api("/2fa/disable", { method: "POST", body: hasPassword ? { password } : {}, organizationId: null }),
     onSuccess: () => {
       toast.success(t("done"));
       setPassword("");
@@ -634,23 +698,25 @@ function DisableDialog({
           className="grid gap-5"
           onSubmit={(event) => {
             event.preventDefault();
-            if (!password) return setError(t("required"));
+            if (hasPassword && !password) return setError(t("required"));
             setError(null);
             disable.mutate();
           }}
         >
           <DialogHeader>
             <DialogTitle>{t("title")}</DialogTitle>
-            <DialogDescription>{t("description")}</DialogDescription>
+            <DialogDescription>{hasPassword ? t("description") : t("descriptionNoPassword")}</DialogDescription>
           </DialogHeader>
-          <Field label={t("password")} error={error ?? undefined}>
-            <PasswordInput
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              autoFocus
-            />
-          </Field>
+          {hasPassword ? (
+            <Field label={t("password")} error={error ?? undefined}>
+              <PasswordInput
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                autoFocus
+              />
+            </Field>
+          ) : null}
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               {tc("actions.cancel")}

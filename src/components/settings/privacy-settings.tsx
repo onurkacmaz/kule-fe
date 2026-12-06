@@ -10,6 +10,7 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Field } from "@/components/form/field";
 import { PasswordInput } from "@/components/form/password-input";
 import { SettingsCard } from "@/components/settings/settings-card";
+import { SIGN_IN_METHODS_KEY } from "@/components/settings/sign-in-methods";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,9 +22,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { missingPassword, useConfirmedMutation } from "@/hooks/use-confirmed-mutation";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
-import type { Envelope } from "@/lib/api/types";
+import type { Envelope, SignInMethods } from "@/lib/api/types";
 import { keys } from "@/lib/queries";
 import { logout } from "@/lib/session-client";
 import { toastError } from "@/lib/toast-error";
@@ -183,9 +185,18 @@ function DeleteNowDialog({ open, onOpenChange }: { open: boolean; onOpenChange: 
   const tc = useTranslations("common");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const methods = useQuery({
+    queryKey: SIGN_IN_METHODS_KEY,
+    queryFn: () => api<Envelope<SignInMethods>>("/auth/sign-in-methods", { organizationId: null }).then((r) => r.data),
+    enabled: open,
+  });
+  // A password-less account confirms its identity instead of typing a password.
+  const hasPassword = methods.data?.has_password ?? true;
 
-  const remove = useMutation({
-    mutationFn: () => api("/gdpr/delete", { method: "DELETE", body: { password }, organizationId: null }),
+  const remove = useConfirmedMutation({
+    confirmWhen: hasPassword ? undefined : missingPassword("password"),
+    mutationFn: () =>
+      api("/gdpr/delete", { method: "DELETE", body: hasPassword ? { password } : {}, organizationId: null }),
     onSuccess: async () => {
       await logout();
       // A full load leaves nothing of the deleted account on screen.
@@ -214,23 +225,25 @@ function DeleteNowDialog({ open, onOpenChange }: { open: boolean; onOpenChange: 
           className="grid gap-5"
           onSubmit={(event) => {
             event.preventDefault();
-            if (!password) return setError(t("required"));
+            if (hasPassword && !password) return setError(t("required"));
             setError(null);
             remove.mutate();
           }}
         >
           <DialogHeader>
             <DialogTitle>{t("title")}</DialogTitle>
-            <DialogDescription>{t("description")}</DialogDescription>
+            <DialogDescription>{hasPassword ? t("description") : t("descriptionNoPassword")}</DialogDescription>
           </DialogHeader>
-          <Field label={t("password")} error={error ?? undefined}>
-            <PasswordInput
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              autoFocus
-            />
-          </Field>
+          {hasPassword ? (
+            <Field label={t("password")} error={error ?? undefined}>
+              <PasswordInput
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                autoFocus
+              />
+            </Field>
+          ) : null}
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               {tc("actions.cancel")}

@@ -80,3 +80,39 @@ describe("retryAfterConfirmation", () => {
     expect(mutation.calls).toHaveLength(2);
   });
 });
+
+describe("retryAfterConfirmation with an extra condition", () => {
+  const missingPassword = () => new ApiError(422, "invalid", { errors: { current_password: ["required"] } });
+
+  it("also asks when the condition matches, e.g. a password-less account", async () => {
+    const mutation = scripted(missingPassword(), { ok: true });
+    let asked = 0;
+
+    const run = retryAfterConfirmation(
+      mutation.fn,
+      async () => {
+        asked += 1;
+      },
+      (error) => error instanceof ApiError && "current_password" in error.fieldErrors,
+    );
+
+    await expect(run(undefined)).resolves.toEqual({ ok: true });
+    expect(asked).toBe(1);
+  });
+
+  it("still asks on a 423", async () => {
+    const mutation = scripted(locked(), { ok: true });
+    let asked = 0;
+
+    const run = retryAfterConfirmation(
+      mutation.fn,
+      async () => {
+        asked += 1;
+      },
+      () => false,
+    );
+
+    await expect(run(undefined)).resolves.toEqual({ ok: true });
+    expect(asked).toBe(1);
+  });
+});

@@ -2106,7 +2106,11 @@
       "wrong": "Mevcut şifreniz bu değil.",
       "note": "Değiştirdiğinizde diğer cihazlardaki oturumlar kapanır.",
       "submit": "Şifreyi değiştir",
-      "changed": "Şifre değiştirildi. Diğer cihazlardaki oturumlar kapatıldı."
+      "changed": "Şifre değiştirildi. Diğer cihazlardaki oturumlar kapatıldı.",
+      "set": "Şifre belirlendi. Artık onunla da giriş yapabilirsiniz.",
+      "setTitle": "Şifre belirleyin",
+      "setDescription": "Hesabınızın henüz bir şifresi yok. E-posta adresinizle de giriş yapabilmek için bir şifre belirleyin.",
+      "setSubmit": "Şifreyi belirle"
     },
     "twoFactor": {
       "title": "İki adımlı doğrulama",
@@ -2152,8 +2156,10 @@
         "required": "Şifrenizi girin.",
         "wrong": "Şifreniz bu değil.",
         "submit": "Kapat",
-        "done": "İki adımlı doğrulama kapatıldı."
-      }
+        "done": "İki adımlı doğrulama kapatıldı.",
+        "descriptionNoPassword": "Girişte artık kod sorulmaz. Kimliğinizi doğrulamanız istenebilir."
+      },
+      "verifyFirst": "Bunu açmadan önce e-posta adresinizi doğrulayın."
     },
     "sessions": {
       "title": "Oturumlar",
@@ -2161,6 +2167,32 @@
       "action": "Her yerden çıkış yap",
       "confirmTitle": "Her yerden çıkış yapılsın mı?",
       "confirmDescription": "Bu cihaz dahil tüm cihazlardaki oturumlar kapanır. Yeniden giriş yapmanız gerekir."
+    },
+    "signInMethods": {
+      "title": "Giriş yöntemleri",
+      "description": "Hesabınıza girebileceğiniz tüm yollar. Birini kaybettiğinizde dışarıda kalmamak için en az iki tane tutun.",
+      "password": "Şifre",
+      "passwordSet": "Kullanımda",
+      "passwordNotSet": "Belirlenmedi. Aşağıdan belirleyebilirsiniz.",
+      "passkeyName": "Passkey adı",
+      "passkeyUsed": "{added} tarihinde eklendi, en son {used} tarihinde kullanıldı",
+      "passkeyNeverUsed": "{added} tarihinde eklendi, henüz kullanılmadı",
+      "rename": "Yeniden adlandır",
+      "remove": "Kaldır",
+      "addPasskey": "Passkey ekle",
+      "addingPasskey": "Passkey bekleniyor…",
+      "passkeyAdded": "Passkey eklendi.",
+      "passkeyNotAdded": "Bu passkey eklenemedi. Lütfen tekrar deneyin.",
+      "passkeyRemoved": "Passkey kaldırıldı.",
+      "connectedAs": "{email}, {date} tarihinde bağlandı",
+      "notConnected": "Bağlı değil",
+      "connect": "Bağla",
+      "disconnect": "Bağlantıyı kes",
+      "connected": "{provider} bağlandı. Artık onunla giriş yapabilirsiniz.",
+      "disconnected": "{provider} bağlantısı kesildi.",
+      "lastMethod": "Bu, hesabınıza girmenin son yolu. Kaldırmadan önce başka bir yöntem ekleyin.",
+      "lastMethodNote": "Hesabınıza girmenin tek yolu bu, bu yüzden kaldırılamaz. Önce başka bir yöntem ekleyin.",
+      "verifyFirst": "Yeni bir giriş yöntemi eklemeden önce e-posta adresinizi doğrulayın."
     }
   },
   "privacy": {
@@ -2202,7 +2234,8 @@
         "password": "Şifre",
         "required": "Şifrenizi girin.",
         "wrong": "Şifreniz bu değil.",
-        "submit": "Hesabımı sil"
+        "submit": "Hesabımı sil",
+        "descriptionNoPassword": "Bu işlem geri alınamaz. Kimliğinizi doğrulamanız istenebilir."
       }
     }
   },

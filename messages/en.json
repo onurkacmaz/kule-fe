@@ -2106,7 +2106,11 @@
       "wrong": "This is not your current password.",
       "note": "Other devices are signed out when you change it.",
       "submit": "Change password",
-      "changed": "Password changed. Other devices were signed out."
+      "changed": "Password changed. Other devices were signed out.",
+      "set": "Password set. You can now sign in with it.",
+      "setTitle": "Set a password",
+      "setDescription": "Your account has no password yet. Set one to sign in with your e-mail address too.",
+      "setSubmit": "Set password"
     },
     "twoFactor": {
       "title": "Two-factor authentication",
@@ -2152,8 +2156,10 @@
         "required": "Enter your password.",
         "wrong": "This is not your password.",
         "submit": "Turn off",
-        "done": "Two-factor authentication is off."
-      }
+        "done": "Two-factor authentication is off.",
+        "descriptionNoPassword": "Signing in will no longer ask for a code. You may be asked to confirm it's you."
+      },
+      "verifyFirst": "Verify your e-mail address before turning this on."
     },
     "sessions": {
       "title": "Sessions",
@@ -2161,6 +2167,32 @@
       "action": "Sign out everywhere",
       "confirmTitle": "Sign out everywhere?",
       "confirmDescription": "Every device is signed out, this one too. You will need to sign in again."
+    },
+    "signInMethods": {
+      "title": "Sign-in methods",
+      "description": "Every way into your account. Keep at least two, so losing one does not lock you out.",
+      "password": "Password",
+      "passwordSet": "In use",
+      "passwordNotSet": "Not set. You can set one below.",
+      "passkeyName": "Passkey name",
+      "passkeyUsed": "Added {added}, last used {used}",
+      "passkeyNeverUsed": "Added {added}, not used yet",
+      "rename": "Rename",
+      "remove": "Remove",
+      "addPasskey": "Add a passkey",
+      "addingPasskey": "Waiting for your passkey…",
+      "passkeyAdded": "Passkey added.",
+      "passkeyNotAdded": "This passkey could not be added. Please try again.",
+      "passkeyRemoved": "Passkey removed.",
+      "connectedAs": "{email}, connected {date}",
+      "notConnected": "Not connected",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "connected": "{provider} is connected. You can sign in with it now.",
+      "disconnected": "{provider} is disconnected.",
+      "lastMethod": "This is your last way to sign in. Add another one before removing it.",
+      "lastMethodNote": "This is your only way to sign in, so it cannot be removed. Add another one first.",
+      "verifyFirst": "Verify your e-mail address before adding a way to sign in."
     }
   },
   "privacy": {
@@ -2202,7 +2234,8 @@
         "password": "Password",
         "required": "Enter your password.",
         "wrong": "This is not your password.",
-        "submit": "Delete my account"
+        "submit": "Delete my account",
+        "descriptionNoPassword": "This cannot be undone. You may be asked to confirm it's you."
       }
     }
   },
