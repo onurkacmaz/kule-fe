@@ -16,7 +16,7 @@ vi.mock("@simplewebauthn/browser", () => ({
   WebAuthnAbortService: { cancelCeremony: () => (webauthn.cancelled += 1) },
 }));
 
-import { getPasskeyAssertion, passkeysSupported } from "./passkeys";
+import { finishPasskeySignIn, getPasskeyAssertion, passkeysSupported } from "./passkeys";
 
 const fetches: [string, RequestInit | undefined][] = [];
 
@@ -126,5 +126,25 @@ describe("getPasskeyAssertion", () => {
 
     await expect(getPasskeyAssertion("/api/auth/passkeys/options", { signal: controller.signal })).resolves.toBeNull();
     expect(webauthn.started).toHaveLength(0);
+  });
+});
+
+describe("finishPasskeySignIn", () => {
+  it("tells the sign-in route which challenge slot an autofill pick belongs to", async () => {
+    serve({ redirect: "/monitors" });
+
+    expect(await finishPasskeySignIn({ id: "cred" }, "/monitors", { autofill: true })).toBe("/monitors");
+    expect(JSON.parse(String(fetches[0][1]?.body))).toEqual({
+      credential: { id: "cred" },
+      next: "/monitors",
+      autofill: true,
+    });
+  });
+
+  it("leaves the slot alone for the passkey button", async () => {
+    serve({ redirect: "/dashboard" });
+
+    await finishPasskeySignIn({ id: "cred" });
+    expect(JSON.parse(String(fetches[0][1]?.body))).not.toHaveProperty("autofill");
   });
 });

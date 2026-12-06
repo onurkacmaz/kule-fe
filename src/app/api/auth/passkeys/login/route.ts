@@ -3,9 +3,8 @@ import { type NextRequest, NextResponse } from "next/server";
 import { ApiError } from "@/lib/api/errors";
 import { backend } from "@/lib/api/server";
 import type { Envelope, User } from "@/lib/api/types";
-import { PASSKEY_COOKIE } from "@/lib/config";
 import { safeNext } from "@/lib/navigation";
-import { adoptAccountLocale, clearPasskeyCookie, setSessionCookie } from "@/lib/session-cookies";
+import { adoptAccountLocale, clearPasskeyCookie, readPasskeyCookie, setSessionCookie } from "@/lib/session-cookies";
 
 type PasskeyLogin = Envelope<User & { token: string }>;
 
@@ -15,12 +14,12 @@ type PasskeyLogin = Envelope<User & { token: string }>;
  * whatever the outcome.
  */
 export async function POST(request: NextRequest) {
-  const challengeId = request.cookies.get(PASSKEY_COOKIE)?.value;
+  const body = (await request.json().catch(() => ({}))) as { credential?: unknown; next?: unknown; autofill?: unknown };
+  const slot = body.autofill === true ? "autofill" : "modal";
+  const challengeId = readPasskeyCookie(request, slot);
   if (!challengeId) {
     return NextResponse.json({ message: "challenge_expired" }, { status: 419 });
   }
-
-  const body = (await request.json().catch(() => ({}))) as { credential?: unknown; next?: unknown };
 
   try {
     const { data } = await backend<PasskeyLogin>("/auth/passkeys/login", {
@@ -33,14 +32,14 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({ redirect: safeNext(typeof body.next === "string" ? body.next : null) });
     setSessionCookie(response, data.token);
     adoptAccountLocale(request, response, data);
-    clearPasskeyCookie(response);
+    clearPasskeyCookie(response, slot);
     return response;
   } catch (error) {
     const response =
       error instanceof ApiError
         ? NextResponse.json(error.body ?? { message: error.message }, { status: error.status })
         : NextResponse.json({ message: "The API is not reachable." }, { status: 502 });
-    clearPasskeyCookie(response);
+    clearPasskeyCookie(response, slot);
     return response;
   }
 }

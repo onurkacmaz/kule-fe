@@ -47,7 +47,7 @@ describe("POST /api/auth/passkeys/options", () => {
   it("keeps the challenge id in a cookie and returns only the options", async () => {
     api.answer = async () => ({ data: { challenge_id: "ch1", options: { challenge: "abc" } } });
 
-    const response = await options();
+    const response = await options(request("/api/auth/passkeys/options"));
 
     expect(api.calls[0]).toEqual([
       "/auth/passkeys/assertion-options",
@@ -57,12 +57,21 @@ describe("POST /api/auth/passkeys/options", () => {
     expect(response.cookies.get("um_pk")?.value).toBe("ch1");
   });
 
+  it("keeps the autofill challenge apart, so the passkey button cannot overwrite it", async () => {
+    api.answer = async () => ({ data: { challenge_id: "auto1", options: { challenge: "abc" } } });
+
+    const response = await options(request("/api/auth/passkeys/options?autofill=1"));
+
+    expect(response.cookies.get("um_pk_auto")?.value).toBe("auto1");
+    expect(response.cookies.get("um_pk")).toBeUndefined();
+  });
+
   it("passes a throttle on", async () => {
     api.answer = async () => {
       throw new ApiError(429, "Too Many Attempts.", { message: "Too Many Attempts." });
     };
 
-    const response = await options();
+    const response = await options(request("/api/auth/passkeys/options"));
 
     expect(response.status).toBe(429);
   });
@@ -112,5 +121,26 @@ describe("POST /api/auth/passkeys/login", () => {
     expect(response.status).toBe(422);
     expect(response.cookies.get("um_session")).toBeUndefined();
     expect(clears(response, "um_pk")).toBe(true);
+  });
+});
+
+describe("POST /api/auth/passkeys/login with autofill", () => {
+  it("finishes the autofill challenge from its own cookie", async () => {
+    api.answer = async () => ({ data: { id: "u1", token: "tok", locale: "en" } });
+
+    const response = await login(
+      request(
+        "/api/auth/passkeys/login",
+        { credential: { id: "c" }, autofill: true },
+        { um_pk: "modal1", um_pk_auto: "auto1" },
+      ),
+    );
+
+    expect(response.status).toBe(200);
+    expect(api.calls[0][1]).toEqual(
+      expect.objectContaining({ body: { challenge_id: "auto1", credential: { id: "c" } } }),
+    );
+    expect(clears(response, "um_pk_auto")).toBe(true);
+    expect(clears(response, "um_pk")).toBe(false);
   });
 });

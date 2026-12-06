@@ -2192,7 +2192,12 @@
       "disconnected": "{provider} is disconnected.",
       "lastMethod": "This is your last way to sign in. Add another one before removing it.",
       "lastMethodNote": "This is your only way to sign in, so it cannot be removed. Add another one first.",
-      "verifyFirst": "Verify your e-mail address before adding a way to sign in."
+      "verifyFirst": "Verify your e-mail address before adding a way to sign in.",
+      "renameTitle": "Rename passkey",
+      "renameDescription": "A name you will recognize, such as the device it is on.",
+      "nameRequired": "Enter a name.",
+      "renamed": "Passkey renamed.",
+      "passkeyPressAgain": "Confirmed. Press Add a passkey once more to finish."
     }
   },
   "privacy": {

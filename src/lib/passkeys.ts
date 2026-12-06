@@ -95,11 +95,15 @@ export async function getPasskeyAssertion(
  * Exchanges a passkey for a session through the BFF. Returns where to go next;
  * throws the BFF's error (419 when the challenge expired, 422 when rejected).
  */
-export async function finishPasskeySignIn(credential: unknown, next?: string): Promise<string> {
+export async function finishPasskeySignIn(
+  credential: unknown,
+  next?: string,
+  init: { autofill?: boolean } = {},
+): Promise<string> {
   const response = await fetch("/api/auth/passkeys/login", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ credential, next }),
+    body: JSON.stringify(init.autofill ? { credential, next, autofill: true } : { credential, next }),
   });
   const data = (await response.json().catch(() => null)) as { redirect?: string } | null;
 

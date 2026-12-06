@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import en from "../../../messages/en.json";
 import { ConfirmIdentityContext } from "@/hooks/use-confirmed-mutation";
@@ -16,6 +16,35 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/components/app/session-provider", () => ({
   useSession: () => ({ user: { email_verified_at: "2026-12-01T00:00:00Z" } }),
 }));
+
+const backend = vi.hoisted(() => ({ calls: [] as string[], optionsAnswers: [] as ("locked" | "ok")[] }));
+const browser = vi.hoisted(() => ({ attempts: [] as unknown[], refuseFirst: false }));
+
+vi.mock("@simplewebauthn/browser", async (original) => ({
+  ...(await original<typeof import("@simplewebauthn/browser")>()),
+  browserSupportsWebAuthn: () => true,
+  startRegistration: async (args: unknown) => {
+    browser.attempts.push(args);
+    if (browser.refuseFirst && browser.attempts.length === 1) {
+      throw Object.assign(new Error("not allowed"), { name: "NotAllowedError" });
+    }
+    return { id: "new-credential" };
+  },
+}));
+vi.mock("@/lib/api/client", async () => {
+  const { ApiError } = await import("@/lib/api/errors");
+  return {
+    api: async (path: string, init?: { method?: string }) => {
+      backend.calls.push(`${init?.method ?? "GET"} ${path}`);
+      if (path === "/auth/passkeys/registration-options") {
+        if (backend.optionsAnswers.shift() === "locked")
+          throw new ApiError(423, "Confirm", { data: { confirmation_required: true } });
+        return { data: { challenge_id: "ch1", options: { challenge: "abc" } } };
+      }
+      return { data: {} };
+    },
+  };
+});
 
 import { PasswordCard } from "./security-settings";
 import { SignInMethodsCard } from "./sign-in-methods";
@@ -88,6 +117,53 @@ describe("SignInMethodsCard", () => {
       expect(button).toBeDisabled();
     }
     expect(screen.getByText(en.security.signInMethods.verifyFirst)).toBeInTheDocument();
+  });
+});
+
+describe("Adding a passkey right after confirming", () => {
+  beforeEach(() => {
+    backend.calls = [];
+    backend.optionsAnswers = ["locked", "ok"];
+    browser.attempts = [];
+    browser.refuseFirst = true;
+  });
+
+  it("lets the next press finish with the same challenge when the browser wanted a fresh click", async () => {
+    wrap(<SignInMethodsCard methods={methods({ has_password: true })} />);
+    const add = () => screen.getByRole("button", { name: en.security.signInMethods.addPasskey });
+
+    fireEvent.click(add());
+    await waitFor(() => expect(browser.attempts).toHaveLength(1));
+    await waitFor(() => expect(add()).toBeEnabled());
+
+    fireEvent.click(add());
+
+    await waitFor(() => expect(backend.calls).toContain("POST /auth/passkeys"));
+    expect(browser.attempts).toHaveLength(2);
+    expect(backend.calls.filter((call) => call.endsWith("/registration-options"))).toHaveLength(2);
+  });
+});
+
+describe("Renaming a passkey", () => {
+  it("opens a dialog with the current name instead of editing the row in place", () => {
+    wrap(<SignInMethodsCard methods={methods({ has_password: true, passkeys: [passkey] })} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Rename" }));
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent(en.security.signInMethods.renameTitle);
+    expect(screen.getByLabelText("Passkey name")).toHaveValue("Chrome on macOS");
+    expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
+  });
+
+  it("asks for a name before saving an empty one", () => {
+    wrap(<SignInMethodsCard methods={methods({ has_password: true, passkeys: [passkey] })} />);
+    fireEvent.click(screen.getByRole("button", { name: "Rename" }));
+
+    fireEvent.change(screen.getByLabelText("Passkey name"), { target: { value: "  " } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    expect(screen.getByText(en.security.signInMethods.nameRequired)).toBeInTheDocument();
   });
 });
 
