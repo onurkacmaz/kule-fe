@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
+import { AlternativeSignIn } from "@/components/auth/alternative-sign-in";
 import { AuthCard } from "@/components/auth/auth-card";
 import { RegisterForm } from "@/components/auth/register-form";
+import { enabledProviders } from "@/lib/auth-providers";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("auth.register");
@@ -14,6 +16,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
   const t = await getTranslations("auth.register");
   const params = await searchParams;
   const next = typeof params.next === "string" ? params.next : undefined;
+  const providers = await enabledProviders();
 
   return (
     <AuthCard
@@ -31,7 +34,11 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
         </>
       }
     >
-      <RegisterForm next={next} />
+      <div className="grid gap-6">
+        {/* Sign-up offers Google and GitHub only: a passkey belongs to an account that exists. */}
+        <AlternativeSignIn providers={providers} next={next} passkey={false} />
+        <RegisterForm next={next} />
+      </div>
     </AuthCard>
   );
 }

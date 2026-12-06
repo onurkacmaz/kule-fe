@@ -190,7 +190,23 @@
       "expires": "Son geçerlilik: {date}"
     },
     "logout": "Çıkış yap",
-    "logoutEverywhere": "Tüm cihazlarda çıkış yap"
+    "logoutEverywhere": "Tüm cihazlarda çıkış yap",
+    "alternatives": {
+      "google": "Google ile devam et",
+      "github": "GitHub ile devam et",
+      "passkey": "Passkey ile giriş yap",
+      "passkeyWaiting": "Passkey bekleniyor…",
+      "passkeyRejected": "Bu passkey ile giriş yapılamadı. Tekrar dene ya da başka bir yolla giriş yap.",
+      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar dene.",
+      "withEmail": "Ya da e-posta adresinle"
+    },
+    "oauthErrors": {
+      "interrupted": "Giriş yarıda kaldı. Lütfen tekrar dene.",
+      "cancelled": "Giriş iptal edildi.",
+      "unverified_email": "E-posta adresin bu sağlayıcıda doğrulanmamış. Önce orada doğrula, sonra tekrar dene.",
+      "already_linked": "Bu hesap başka bir kullanıcıya bağlı.",
+      "failed": "Bu sağlayıcıyla giriş yapılamadı. Lütfen tekrar dene."
+    }
   },
   "shell": {
     "nav": {
