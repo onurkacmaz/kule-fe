@@ -1,0 +1,13 @@
+{
+  "name": "kule-brand-scripts",
+  "private": true,
+  "description": "Regenerates the logo, icons, banners and OG image. sharp and playwright come from kule-fe's own node_modules.",
+  "scripts": {
+    "gen": "node gen.mjs",
+    "site": "node site.mjs",
+    "colors": "node colors.mjs"
+  },
+  "dependencies": {
+    "opentype.js": "1.3.4"
+  }
+}
