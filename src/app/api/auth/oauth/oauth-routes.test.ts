@@ -281,5 +281,8 @@ describe("GET /api/auth/oauth/[provider]/callback", () => {
 
     expect(target(response).path).toBe("/link-account");
     expect(response.cookies.get("um_link")?.value).toBe("tkt");
+    // The redirect to /link-account ends a chain that started at Google/GitHub:
+    // browsers only send a Lax (not Strict) cookie on it, and the page reads it.
+    expect(response.cookies.get("um_link")?.sameSite).toBe("lax");
   });
 });

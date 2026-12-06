@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import { ApiError } from "@/lib/api/errors";
 
-import { isConfirmationRequired, retryAfterConfirmation } from "./use-confirmed-mutation";
+import {
+  isConfirmationCancelled,
+  isConfirmationRequired,
+  quietOnCancel,
+  retryAfterConfirmation,
+  toCancellation,
+} from "./use-confirmed-mutation";
 
 const locked = () => new ApiError(423, "Confirm your identity to continue.", { data: { confirmation_required: true } });
 
@@ -41,7 +47,7 @@ describe("retryAfterConfirmation", () => {
     expect(mutation.calls).toEqual([{ id: 1 }, { id: 1 }]);
   });
 
-  it("rejects with the original error when the person cancels", async () => {
+  it("rejects with a cancellation carrying the original error when the person cancels", async () => {
     const original = locked();
     const mutation = scripted(original);
 
@@ -49,8 +55,28 @@ describe("retryAfterConfirmation", () => {
       throw new Error("cancelled");
     });
 
-    await expect(run(undefined)).rejects.toBe(original);
+    const failure = await run(undefined).catch((error: unknown) => error);
+    expect(isConfirmationCancelled(failure)).toBe(true);
+    expect((failure as Error).cause).toBe(original);
     expect(mutation.calls).toHaveLength(1);
+  });
+
+  it("does not call a cancellation anything else", () => {
+    expect(isConfirmationCancelled(locked())).toBe(false);
+    expect(isConfirmationCancelled(new Error("cancelled"))).toBe(false);
+  });
+
+  it("leaves a cancelled confirmation out of the caller's error handler", () => {
+    const seen: unknown[] = [];
+    const onError = quietOnCancel((error: unknown) => {
+      seen.push(error);
+    });
+    const other = new ApiError(500, "boom", null);
+
+    onError?.(toCancellation(locked()));
+    onError?.(other);
+
+    expect(seen).toEqual([other]);
   });
 
   it("passes any other error through without asking", async () => {

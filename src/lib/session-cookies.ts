@@ -134,10 +134,13 @@ export function clearOAuthCookie(response: NextResponse) {
 }
 
 export function setLinkCookie(response: NextResponse, ticket: string) {
+  // Lax, not Strict: it is set on the way back from Google/GitHub, and the
+  // browser drops Strict cookies on that redirect, so /link-account would
+  // never see it. httpOnly and ten minutes keep the ticket's reach small.
   response.cookies.set(LINK_COOKIE, ticket, {
     httpOnly: true,
     secure,
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/",
     maxAge: 60 * 10,
   });

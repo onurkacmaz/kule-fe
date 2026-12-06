@@ -15,11 +15,35 @@ export function isConfirmationRequired(error: unknown): boolean {
   return data?.confirmation_required === true;
 }
 
+/** The person closed the confirmation dialog: nothing went wrong, so nothing to report. */
+class ConfirmationCancelled extends Error {
+  constructor(original: unknown) {
+    super("Confirmation cancelled", { cause: original });
+    this.name = "ConfirmationCancelled";
+  }
+}
+
+export function toCancellation(original: unknown): Error {
+  return new ConfirmationCancelled(original);
+}
+
+export function isConfirmationCancelled(error: unknown): boolean {
+  return error instanceof ConfirmationCancelled;
+}
+
+/** Wraps a mutation's onError so a cancelled confirmation shows no error. */
+export function quietOnCancel<E, R extends unknown[], T>(
+  onError: ((error: E, ...rest: R) => T) | undefined,
+): ((error: E, ...rest: R) => T | undefined) | undefined {
+  if (!onError) return undefined;
+  return (error, ...rest) => (isConfirmationCancelled(error) ? undefined : onError(error, ...rest));
+}
+
 /**
  * Wraps a mutation function: on a 423 (or an error `alsoWhen` matches) it asks
  * for confirmation, then runs the mutation once more. A cancelled
- * confirmation rejects with the original error; a second refusal is not asked
- * about again.
+ * confirmation rejects with a ConfirmationCancelled (the original error as its
+ * cause); a second refusal is not asked about again.
  */
 export function retryAfterConfirmation<TVariables, TData>(
   mutationFn: (variables: TVariables) => Promise<TData>,
@@ -35,7 +59,7 @@ export function retryAfterConfirmation<TVariables, TData>(
       try {
         await requestConfirmation();
       } catch {
-        throw error;
+        throw toCancellation(error);
       }
 
       return mutationFn(variables);
@@ -70,6 +94,7 @@ export function useConfirmedMutation<TData = unknown, TError = Error, TVariables
 
   return useMutation({
     ...options,
+    onError: quietOnCancel(options.onError),
     mutationFn: retryAfterConfirmation(options.mutationFn, requestConfirmation, confirmWhen),
   });
 }
