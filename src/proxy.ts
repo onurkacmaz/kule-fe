@@ -19,7 +19,7 @@ const PROTECTED = [
 ];
 
 /** Pages for signed-out users only. */
-const GUEST_ONLY = ["/login", "/register", "/forgot-password", "/two-factor"];
+const GUEST_ONLY = ["/login", "/register", "/forgot-password", "/two-factor", "/link-account"];
 
 /** Paths the routing below leaves alone on the app's own hosts. */
 const UNROUTED = ["/api", "/status"];

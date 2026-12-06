@@ -196,16 +196,37 @@
       "github": "GitHub ile devam et",
       "passkey": "Passkey ile giriş yap",
       "passkeyWaiting": "Passkey bekleniyor…",
-      "passkeyRejected": "Bu passkey ile giriş yapılamadı. Tekrar dene ya da başka bir yolla giriş yap.",
-      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar dene.",
-      "withEmail": "Ya da e-posta adresinle"
+      "passkeyRejected": "Bu passkey ile giriş yapılamadı. Tekrar deneyin ya da başka bir yolla giriş yapın.",
+      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin.",
+      "withEmail": "Ya da e-posta adresinizle"
     },
     "oauthErrors": {
-      "interrupted": "Giriş yarıda kaldı. Lütfen tekrar dene.",
+      "interrupted": "Giriş yarıda kaldı. Lütfen tekrar deneyin.",
       "cancelled": "Giriş iptal edildi.",
-      "unverified_email": "E-posta adresin bu sağlayıcıda doğrulanmamış. Önce orada doğrula, sonra tekrar dene.",
+      "unverified_email": "E-posta adresiniz bu sağlayıcıda doğrulanmamış. Önce orada doğrulayın, sonra tekrar deneyin.",
       "already_linked": "Bu hesap başka bir kullanıcıya bağlı.",
-      "failed": "Bu sağlayıcıyla giriş yapılamadı. Lütfen tekrar dene."
+      "failed": "Bu sağlayıcıyla giriş yapılamadı. Lütfen tekrar deneyin."
+    },
+    "linkAccount": {
+      "pageTitle": "Hesabınızı bağlayın",
+      "title": "{provider} hesabını bağlayın",
+      "description": "{email} adresiyle burada zaten bir hesap var. Hesabın size ait olduğunu doğrulayın, bundan sonra {provider} ile bu hesaba giriş yaparsınız.",
+      "password": "Şifre",
+      "code": "Kod",
+      "codeSent": "{email} adresine 6 haneli bir kod gönderdik.",
+      "sendCode": "Bana e-postayla kod gönder",
+      "submit": "Doğrula ve {provider} hesabını bağla",
+      "submitting": "Bağlanıyor…",
+      "usePasskey": "Passkey ile doğrula",
+      "usePasskeyInstead": "Bunun yerine passkey kullan",
+      "usePasswordInstead": "Bunun yerine şifremi kullan",
+      "useCodeInstead": "Bunun yerine e-postayla kod gönder",
+      "notConfirmed": "Hesabın size ait olduğunu doğrulayamadık. Kontrol edip tekrar deneyin.",
+      "throttled": "Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin.",
+      "notYou": "Hesap sizin değil mi? Başka bir yolla giriş yapın",
+      "expiredTitle": "Bu adımın süresi doldu",
+      "expired": "Hesabı bağlamak çok uzun sürdü. Baştan başlamak için tekrar giriş yapın.",
+      "backToLogin": "Girişe dön"
     }
   },
   "shell": {

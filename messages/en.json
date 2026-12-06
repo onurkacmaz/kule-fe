@@ -206,6 +206,27 @@
       "unverified_email": "Your e-mail address is not verified with that provider. Verify it there, then try again.",
       "already_linked": "That account is already connected to another user.",
       "failed": "We could not sign you in with that provider. Please try again."
+    },
+    "linkAccount": {
+      "pageTitle": "Connect your account",
+      "title": "Connect {provider}",
+      "description": "{email} already has an account here. Confirm it's yours and {provider} will sign you in to it from now on.",
+      "password": "Password",
+      "code": "Code",
+      "codeSent": "We sent a 6-digit code to {email}.",
+      "sendCode": "E-mail me a code",
+      "submit": "Confirm and connect {provider}",
+      "submitting": "Connecting…",
+      "usePasskey": "Confirm with a passkey",
+      "usePasskeyInstead": "Use a passkey instead",
+      "usePasswordInstead": "Use your password instead",
+      "useCodeInstead": "E-mail me a code instead",
+      "notConfirmed": "We could not confirm that it's you. Check and try again.",
+      "throttled": "Too many attempts. Try again in a minute.",
+      "notYou": "Not your account? Sign in another way",
+      "expiredTitle": "This step has expired",
+      "expired": "Connecting the account took too long. Sign in again to start over.",
+      "backToLogin": "Back to sign in"
     }
   },
   "shell": {
