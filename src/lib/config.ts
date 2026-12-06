@@ -18,6 +18,8 @@ export const LINK_COOKIE = "um_link";
 
 /** Cookie holding the passkey challenge id between the options and the sign-in request. */
 export const PASSKEY_COOKIE = "um_pk";
+/** The e-mail field's passkey autofill waits in the background: its own slot, so the passkey button cannot overwrite it. */
+export const PASSKEY_AUTOFILL_COOKIE = "um_pk_auto";
 
 /** Cookie remembering the organization the user works in. */
 export const ORGANIZATION_COOKIE = "um_org";

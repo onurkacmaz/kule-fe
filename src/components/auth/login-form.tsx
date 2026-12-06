@@ -36,13 +36,15 @@ export function LoginForm({ next, expired }: { next?: string; expired?: boolean 
     (async () => {
       if (!(await passkeyAutofillSupported())) return;
 
-      const assertion = await getPasskeyAssertion("/api/auth/passkeys/options", {
+      // Its own challenge slot: pressing the passkey button meanwhile must not
+      // replace the challenge this offer is waiting on.
+      const assertion = await getPasskeyAssertion("/api/auth/passkeys/options?autofill=1", {
         conditional: true,
         signal: controller.signal,
       });
       if (!assertion || controller.signal.aborted) return;
 
-      router.replace(await finishPasskeySignIn(assertion.credential, next));
+      router.replace(await finishPasskeySignIn(assertion.credential, next, { autofill: true }));
       router.refresh();
     })().catch((error: unknown) => {
       // Autofill is an offer, not a step: only a passkey the person picked and

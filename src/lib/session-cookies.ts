@@ -9,6 +9,7 @@ import {
   LINK_COOKIE,
   OAUTH_COOKIE,
   ORGANIZATION_COOKIE,
+  PASSKEY_AUTOFILL_COOKIE,
   PASSKEY_COOKIE,
   SESSION_COOKIE,
   SESSION_MAX_AGE,
@@ -150,8 +151,18 @@ export function clearLinkCookie(response: NextResponse) {
   response.cookies.delete(LINK_COOKIE);
 }
 
-export function setPasskeyCookie(response: NextResponse, challengeId: string) {
-  response.cookies.set(PASSKEY_COOKIE, challengeId, {
+export type PasskeySlot = "modal" | "autofill";
+
+function passkeyCookieName(slot: PasskeySlot) {
+  return slot === "autofill" ? PASSKEY_AUTOFILL_COOKIE : PASSKEY_COOKIE;
+}
+
+export function readPasskeyCookie(request: NextRequest, slot: PasskeySlot = "modal") {
+  return request.cookies.get(passkeyCookieName(slot))?.value;
+}
+
+export function setPasskeyCookie(response: NextResponse, challengeId: string, slot: PasskeySlot = "modal") {
+  response.cookies.set(passkeyCookieName(slot), challengeId, {
     httpOnly: true,
     secure,
     sameSite: "strict",
@@ -160,6 +171,6 @@ export function setPasskeyCookie(response: NextResponse, challengeId: string) {
   });
 }
 
-export function clearPasskeyCookie(response: NextResponse) {
-  response.cookies.delete(PASSKEY_COOKIE);
+export function clearPasskeyCookie(response: NextResponse, slot: PasskeySlot = "modal") {
+  response.cookies.delete(passkeyCookieName(slot));
 }

@@ -244,6 +244,9 @@ function ConfirmIdentityForm({ onConfirmed }: { onConfirmed: () => void }) {
                   setChosen(other);
                   setValue("");
                   setError(null);
+                  // Coming back to the e-mail code starts at "send": a code
+                  // field with no fresh code behind it is a dead end.
+                  setCodeSent(false);
                 }}
               >
                 {t(`use.${other}`)}

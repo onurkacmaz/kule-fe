@@ -2192,7 +2192,12 @@
       "disconnected": "{provider} bağlantısı kesildi.",
       "lastMethod": "Bu, hesabınıza girmenin son yolu. Kaldırmadan önce başka bir yöntem ekleyin.",
       "lastMethodNote": "Hesabınıza girmenin tek yolu bu, bu yüzden kaldırılamaz. Önce başka bir yöntem ekleyin.",
-      "verifyFirst": "Yeni bir giriş yöntemi eklemeden önce e-posta adresinizi doğrulayın."
+      "verifyFirst": "Yeni bir giriş yöntemi eklemeden önce e-posta adresinizi doğrulayın.",
+      "renameTitle": "Passkey'i yeniden adlandırın",
+      "renameDescription": "Tanıyacağınız bir ad, örneğin bulunduğu cihazın adı.",
+      "nameRequired": "Bir ad girin.",
+      "renamed": "Passkey'in adı değiştirildi.",
+      "passkeyPressAgain": "Onaylandı. Bitirmek için Passkey ekle'ye bir kez daha basın."
     }
   },
   "privacy": {

@@ -188,6 +188,17 @@ describe("GET /api/auth/oauth/[provider]/callback", () => {
     expect(target(response).params.get("oauth_error")).toBe("interrupted");
   });
 
+  it("sends a signed-in person back to the settings, where connecting starts, when the cookie is gone", async () => {
+    const response = await callback(
+      request("/api/auth/oauth/google/callback?code=c&state=st", { cookies: { um_session: "tok" } }),
+      params("google"),
+    );
+
+    expect(api.calls).toHaveLength(0);
+    expect(target(response).path).toBe("/settings/security");
+    expect(target(response).params.get("oauth_error")).toBe("interrupted");
+  });
+
   it("is interrupted when the state does not match", async () => {
     const response = await callback(
       request("/api/auth/oauth/google/callback?code=c&state=other", { cookies: cookie }),

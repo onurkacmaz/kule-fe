@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 
 import { ApiError } from "@/lib/api/errors";
 import { backend } from "@/lib/api/server";
+import { SESSION_COOKIE } from "@/lib/config";
 import type { Envelope, SignInResult } from "@/lib/api/types";
 import { applySignInResult, oauthCallbackUrl, type OAuthErrorCode, oauthErrorRedirect } from "@/lib/auth-flow";
 import { clearOAuthCookie, isSocialProvider, readOAuthCookie } from "@/lib/session-cookies";
@@ -41,7 +42,10 @@ export async function GET(request: NextRequest, { params }: Context) {
 
   // No cookie (blocked, another browser, the back button), or not this round trip.
   if (!pending || pending.provider !== provider || pending.state !== search.get("state")) {
-    return finish(oauthErrorRedirect(request, pending?.intent ?? "login", "interrupted", pending?.next));
+    // Without the cookie the intent is lost; a signed-in person was connecting
+    // from the settings, so that is where the error belongs.
+    const intent = pending?.intent ?? (request.cookies.has(SESSION_COOKIE) ? "connect" : "login");
+    return finish(oauthErrorRedirect(request, intent, "interrupted", pending?.next));
   }
 
   const code = search.get("code");
