@@ -3,7 +3,19 @@ import { getTranslations } from "next-intl/server";
 
 import { Brand } from "@/components/brand";
 import { FrameSection, Rails } from "@/components/frame";
-import { APP_NAME } from "@/lib/config";
+import { APP_NAME, X_HANDLE, X_URL } from "@/lib/config";
+
+/** The X logo as X publishes it, in the current text color. */
+function XLogo({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path
+        fill="currentColor"
+        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+      />
+    </svg>
+  );
+}
 
 /**
  * The frame's last section: links on the rails' grid, then the name set as
@@ -53,6 +65,15 @@ export async function SiteFooter() {
               <Brand />
             </Link>
             <p className="max-w-xs text-sm text-pretty text-muted-foreground">{t("footer.tagline")}</p>
+            <a
+              href={X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <XLogo className="size-3.5" />
+              {X_HANDLE}
+            </a>
           </div>
           {columns.map((column) => (
             <div key={column.title} className="grid content-start gap-3">

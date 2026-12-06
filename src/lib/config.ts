@@ -25,3 +25,7 @@ export const PASSKEY_AUTOFILL_COOKIE = "um_pk_auto";
 export const ORGANIZATION_COOKIE = "um_org";
 
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
+
+/** Kule's own account on X, linked from the marketing footer and named in share cards. */
+export const X_HANDLE = "@kulewatch";
+export const X_URL = "https://x.com/kulewatch";
