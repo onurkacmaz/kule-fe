@@ -109,7 +109,7 @@
     },
     "login": {
       "title": "Sign in",
-      "description": "Enter your email and password to continue.",
+      "description": "Choose how you want to sign in.",
       "submit": "Sign in",
       "submitting": "Signing in…",
       "forgotPassword": "Forgot your password?",
@@ -2114,7 +2114,7 @@
     },
     "twoFactor": {
       "title": "Two-factor authentication",
-      "description": "Ask for a code from an authenticator app after the password when signing in.",
+      "description": "Ask for a code from an authenticator app when signing in. A passkey does not need one.",
       "on": "On",
       "off": "Off",
       "onHelp": "Keep your recovery codes somewhere safe.",

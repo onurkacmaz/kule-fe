@@ -109,7 +109,7 @@
     },
     "login": {
       "title": "Giriş yap",
-      "description": "Devam etmek için e-posta adresinizi ve şifrenizi girin.",
+      "description": "Nasıl giriş yapmak istediğinizi seçin.",
       "submit": "Giriş yap",
       "submitting": "Giriş yapılıyor…",
       "forgotPassword": "Şifrenizi mi unuttunuz?",
@@ -2114,7 +2114,7 @@
     },
     "twoFactor": {
       "title": "İki adımlı doğrulama",
-      "description": "Girişte şifreden sonra bir doğrulama uygulamasındaki kodu da isteyin.",
+      "description": "Girişte bir doğrulama uygulamasındaki kodu da isteyin. Passkey ile girişte kod gerekmez.",
       "on": "Açık",
       "off": "Kapalı",
       "onHelp": "Kurtarma kodlarınızı güvenli bir yerde saklayın.",

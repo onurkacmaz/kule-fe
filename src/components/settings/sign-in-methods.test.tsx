@@ -69,6 +69,12 @@ describe("SignInMethodsCard", () => {
     expect(screen.queryByText(en.security.signInMethods.lastMethodNote)).not.toBeInTheDocument();
   });
 
+  it("does not warn a password-only account about removing something it cannot remove here", () => {
+    wrap(<SignInMethodsCard methods={methods({ has_password: true })} />);
+
+    expect(screen.queryByText(en.security.signInMethods.lastMethodNote)).not.toBeInTheDocument();
+  });
+
   it("offers to connect a provider that is not connected", () => {
     wrap(<SignInMethodsCard methods={methods({ has_password: true })} />);
 

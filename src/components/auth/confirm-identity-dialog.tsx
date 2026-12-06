@@ -89,6 +89,7 @@ export function ConfirmIdentityDialog({
 function ConfirmIdentityForm({ onConfirmed }: { onConfirmed: () => void }) {
   const t = useTranslations("auth.confirmIdentity");
   const tc = useTranslations("common");
+  const tv = useTranslations("auth.validation");
   const passkeysHere = usePasskeysSupported();
   const query = useQuery({
     queryKey: ["auth", "confirm-methods"],
@@ -153,6 +154,9 @@ function ConfirmIdentityForm({ onConfirmed }: { onConfirmed: () => void }) {
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
+    const empty = value.trim() === "";
+    if (mode === "password" && empty) return setError(tv("passwordRequired"));
+    if ((mode === "totp" || (mode === "email_code" && codeSent)) && empty) return setError(tv("codeInvalid"));
     if (mode === "password") void confirm({ password: value });
     else if (mode === "totp") void confirm({ code: value });
     else if (mode === "email_code" && codeSent) void confirm({ email_code: value });
@@ -209,7 +213,7 @@ function ConfirmIdentityForm({ onConfirmed }: { onConfirmed: () => void }) {
       {mode === "email_code" && codeSent ? code("confirm-email-code", t("emailCode"), t("codeSent")) : null}
 
       {mode ? (
-        <Button type="submit" disabled={busy || (mode !== "email_code" && value === "")} className="w-full">
+        <Button type="submit" disabled={busy} className="w-full">
           {mode === "email_code" && !codeSent ? t("sendCode") : busy ? t("submitting") : t("submit")}
         </Button>
       ) : null}

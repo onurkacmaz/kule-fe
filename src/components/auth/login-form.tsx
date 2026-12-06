@@ -17,21 +17,11 @@ import { authRequest } from "@/lib/auth-client";
 import { safeNext } from "@/lib/navigation";
 import { cancelPasskeyRequest, finishPasskeySignIn, getPasskeyAssertion, passkeyAutofillSupported } from "@/lib/passkeys";
 
-const OAUTH_ERRORS = ["interrupted", "cancelled", "unverified_email", "already_linked", "failed"] as const;
-type OAuthError = (typeof OAUTH_ERRORS)[number];
-
-function isOAuthError(value: string | undefined): value is OAuthError {
-  return OAUTH_ERRORS.includes(value as OAuthError);
-}
-
-export function LoginForm({ next, expired, oauthError }: { next?: string; expired?: boolean; oauthError?: string }) {
+export function LoginForm({ next, expired }: { next?: string; expired?: boolean }) {
   const t = useTranslations("auth");
   const tc = useTranslations("common");
   const router = useRouter();
-  const [formError, setFormError] = useState<string | null>(() => {
-    if (isOAuthError(oauthError)) return t(`oauthErrors.${oauthError}`);
-    return expired ? t("login.sessionExpired") : null;
-  });
+  const [formError, setFormError] = useState<string | null>(expired ? t("login.sessionExpired") : null);
 
   // Offer saved passkeys in the e-mail field's autofill list. Picking one signs
   // in straight away; typing a password instead cancels the pending request.

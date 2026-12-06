@@ -42,6 +42,7 @@ export function LinkAccountForm({
 }) {
   const t = useTranslations("auth.linkAccount");
   const tc = useTranslations("common");
+  const tv = useTranslations("auth.validation");
   const router = useRouter();
   const passkeys = usePasskeysSupported() && methods.includes("passkey");
   const modes = (["password", "email_code"] as const).filter((mode) => methods.includes(mode));
@@ -115,8 +116,13 @@ export function LinkAccountForm({
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (mode === "password") void confirm({ password });
-    else if (mode === "email_code" && codeSent) void confirm({ email_code: code });
+    if (mode === "password") {
+      if (password === "") return setError(tv("passwordRequired"));
+      void confirm({ password });
+    } else if (mode === "email_code" && codeSent) {
+      if (code.trim() === "") return setError(tv("codeInvalid"));
+      void confirm({ email_code: code });
+    }
     else if (mode === "email_code") void sendCode();
   };
 
@@ -170,7 +176,7 @@ export function LinkAccountForm({
         ) : null}
 
         {mode ? (
-          <Button type="submit" disabled={busy || (mode === "password" && password === "")} className="w-full">
+          <Button type="submit" disabled={busy} className="w-full">
             {mode === "email_code" && !codeSent ? t("sendCode") : busy ? t("submitting") : t("submit", { provider: name })}
           </Button>
         ) : null}

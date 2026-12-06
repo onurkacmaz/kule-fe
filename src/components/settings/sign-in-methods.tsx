@@ -2,6 +2,7 @@
 
 import { startRegistration } from "@simplewebauthn/browser";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { KeyRoundIcon, RectangleEllipsisIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -26,6 +27,9 @@ export const SIGN_IN_METHODS_KEY = ["auth", "sign-in-methods"] as const;
 const PROVIDERS = ["google", "github"] as const;
 const PROVIDER_NAMES = { google: "Google", github: "GitHub" } as const;
 
+/** One mark per row, all the same size, so every row's text starts on the same line. */
+const MARK = "size-[18px] shrink-0";
+
 function isCancel(error: unknown) {
   return error instanceof Error && (error.name === "NotAllowedError" || error.name === "AbortError");
 }
@@ -47,10 +51,9 @@ export function SignInMethodsCard({ methods }: { methods: SignInMethods | undefi
 
   const addPasskey = useConfirmedMutation({
     mutationFn: async () => {
-      const { data } = await api<Envelope<{ challenge_id: string; options: Parameters<typeof startRegistration>[0]["optionsJSON"] }>>(
-        "/auth/passkeys/registration-options",
-        { method: "POST", organizationId: null },
-      );
+      const { data } = await api<
+        Envelope<{ challenge_id: string; options: Parameters<typeof startRegistration>[0]["optionsJSON"] }>
+      >("/auth/passkeys/registration-options", { method: "POST", organizationId: null });
       const credential = await startRegistration({ optionsJSON: data.options });
       await api("/auth/passkeys", {
         method: "POST",
@@ -85,7 +88,8 @@ export function SignInMethodsCard({ methods }: { methods: SignInMethods | undefi
       toast.success(t("passkeyRemoved"));
       void refresh();
     },
-    onError: (error) => (error instanceof ApiError && error.status === 422 ? toast.error(t("lastMethod")) : toastError(error, tc)),
+    onError: (error) =>
+      error instanceof ApiError && error.status === 422 ? toast.error(t("lastMethod")) : toastError(error, tc),
   });
 
   const connect = useConfirmedMutation({
@@ -102,7 +106,8 @@ export function SignInMethodsCard({ methods }: { methods: SignInMethods | undefi
       toast.success(t("disconnected", { provider: PROVIDER_NAMES[provider] }));
       void refresh();
     },
-    onError: (error) => (error instanceof ApiError && error.status === 422 ? toast.error(t("lastMethod")) : toastError(error, tc)),
+    onError: (error) =>
+      error instanceof ApiError && error.status === 422 ? toast.error(t("lastMethod")) : toastError(error, tc),
   });
 
   if (!methods) {
@@ -118,6 +123,8 @@ export function SignInMethodsCard({ methods }: { methods: SignInMethods | undefi
   }
 
   const last = isLastMethod(methods);
+  // The password is not removed from this card, so the note is for a lone passkey or provider.
+  const lastRemovable = last && !methods.has_password;
   const verified = methods.email_verified;
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium" });
 
@@ -126,7 +133,7 @@ export function SignInMethodsCard({ methods }: { methods: SignInMethods | undefi
       title={t("title")}
       description={t("description")}
       contentClassName="px-0"
-      footerNote={!verified ? t("verifyFirst") : last ? t("lastMethodNote") : undefined}
+      footerNote={!verified ? t("verifyFirst") : lastRemovable ? t("lastMethodNote") : undefined}
       footer={
         <>
           {!verified ? <ResendVerificationButton variant="outline" className="h-8" /> : null}
@@ -140,50 +147,56 @@ export function SignInMethodsCard({ methods }: { methods: SignInMethods | undefi
     >
       <ul className="divide-y border-t">
         <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3">
-          <div className="grid min-w-0 flex-1 basis-56">
-            <span className="text-sm font-medium">{t("password")}</span>
-            <span className="text-sm text-muted-foreground">
-              {methods.has_password ? t("passwordSet") : t("passwordNotSet")}
-            </span>
+          <div className="flex min-w-0 flex-1 basis-56 items-center gap-3">
+            <RectangleEllipsisIcon className={MARK} aria-hidden="true" />
+            <div className="grid min-w-0">
+              <span className="text-sm font-medium">{t("password")}</span>
+              <span className="text-sm text-muted-foreground">
+                {methods.has_password ? t("passwordSet") : t("passwordNotSet")}
+              </span>
+            </div>
           </div>
         </li>
 
         {methods.passkeys.map((passkey) => (
           <li key={passkey.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3">
-            <div className="grid min-w-0 flex-1 basis-56">
-              {editing?.id === passkey.id ? (
-                <form
-                  className="flex items-center gap-2"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    const name = editing.name.trim();
-                    if (name && name !== passkey.name) rename.mutate({ id: passkey.id, name });
-                    else setEditing(null);
-                  }}
-                >
-                  <Input
-                    aria-label={t("passkeyName")}
-                    value={editing.name}
-                    maxLength={100}
-                    autoFocus
-                    className="h-8"
-                    onChange={(event) => setEditing({ id: passkey.id, name: event.target.value })}
-                    onKeyDown={(event) => {
-                      if (event.key === "Escape") setEditing(null);
+            <div className="flex min-w-0 flex-1 basis-56 items-center gap-3">
+              <KeyRoundIcon className={MARK} aria-hidden="true" />
+              <div className="grid min-w-0 flex-1">
+                {editing?.id === passkey.id ? (
+                  <form
+                    className="flex items-center gap-2"
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      const name = editing.name.trim();
+                      if (name && name !== passkey.name) rename.mutate({ id: passkey.id, name });
+                      else setEditing(null);
                     }}
-                  />
-                  <Button type="submit" size="sm" variant="outline" disabled={rename.isPending}>
-                    {tc("actions.save")}
-                  </Button>
-                </form>
-              ) : (
-                <span className="truncate text-sm font-medium">{passkey.name}</span>
-              )}
-              <span className="text-sm text-muted-foreground">
-                {passkey.last_used_at
-                  ? t("passkeyUsed", { added: date(passkey.created_at), used: date(passkey.last_used_at) })
-                  : t("passkeyNeverUsed", { added: date(passkey.created_at) })}
-              </span>
+                  >
+                    <Input
+                      aria-label={t("passkeyName")}
+                      value={editing.name}
+                      maxLength={100}
+                      autoFocus
+                      className="h-8"
+                      onChange={(event) => setEditing({ id: passkey.id, name: event.target.value })}
+                      onKeyDown={(event) => {
+                        if (event.key === "Escape") setEditing(null);
+                      }}
+                    />
+                    <Button type="submit" size="sm" variant="outline" disabled={rename.isPending}>
+                      {tc("actions.save")}
+                    </Button>
+                  </form>
+                ) : (
+                  <span className="truncate text-sm font-medium">{passkey.name}</span>
+                )}
+                <span className="text-sm text-muted-foreground">
+                  {passkey.last_used_at
+                    ? t("passkeyUsed", { added: date(passkey.created_at), used: date(passkey.last_used_at) })
+                    : t("passkeyNeverUsed", { added: date(passkey.created_at) })}
+                </span>
+              </div>
             </div>
             {editing?.id === passkey.id ? null : (
               <div className="flex items-center gap-2">
@@ -211,7 +224,7 @@ export function SignInMethodsCard({ methods }: { methods: SignInMethods | undefi
           return (
             <li key={provider} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3">
               <div className="flex min-w-0 flex-1 basis-56 items-center gap-3">
-                <ProviderMark provider={provider} className="size-[18px] shrink-0" />
+                <ProviderMark provider={provider} className={MARK} />
                 <div className="grid min-w-0">
                   <span className="text-sm font-medium">{PROVIDER_NAMES[provider]}</span>
                   <span className="truncate text-sm text-muted-foreground">
