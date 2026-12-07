@@ -213,3 +213,88 @@
     cursor: pointer;
   }
 }
+
+/* The marketing header's sheet (SiteHeaderBar). It unrolls downwards from the
+   bar, takes the height of the menu it shows, and slides its content sideways
+   when moving between menus; the side a panel waits on is set by its order. */
+@layer components {
+  .site-menu-pop {
+    opacity: 0;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      opacity 0.14s linear,
+      clip-path 0.2s ease-in,
+      visibility 0s linear 0.2s;
+  }
+  .site-menu[data-open] .site-menu-pop {
+    opacity: 1;
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    transition:
+      opacity 0.1s linear,
+      clip-path 0.34s cubic-bezier(0.19, 1, 0.22, 1),
+      visibility 0s;
+  }
+  .site-menu-surface {
+    /* A rule like every other edge of the frame; no drop shadow, which on the dark theme reads as a glow. */
+    box-shadow: inset 0 -1px 0 var(--border);
+    transition: height 0.28s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .site-menu-panel {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.1s linear,
+      translate 0.2s,
+      visibility 0s linear 0.1s;
+  }
+  .site-menu-panel[data-side="before"] {
+    translate: -24px 0;
+  }
+  .site-menu-panel[data-side="after"] {
+    translate: 24px 0;
+  }
+  .site-menu-panel[data-active] {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition:
+      opacity 0.16s linear 0.08s,
+      translate 0.32s cubic-bezier(0.19, 1, 0.22, 1) 0.06s,
+      visibility 0s;
+  }
+  .site-menu-surface[data-instant],
+  .site-menu-surface[data-instant] .site-menu-panel {
+    transition: none;
+  }
+  .site-menu-mobile {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -8px;
+    transition:
+      opacity 0.2s,
+      translate 0.3s cubic-bezier(0.19, 1, 0.22, 1),
+      visibility 0s linear 0.2s;
+  }
+  .site-menu-mobile[data-open] {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition:
+      opacity 0.2s,
+      translate 0.3s cubic-bezier(0.19, 1, 0.22, 1),
+      visibility 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu-pop,
+    .site-menu[data-open] .site-menu-pop,
+    .site-menu-surface,
+    .site-menu-panel,
+    .site-menu-panel[data-active],
+    .site-menu-mobile,
+    .site-menu-mobile[data-open] {
+      transition: none;
+    }
+  }
+}
