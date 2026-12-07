@@ -3,12 +3,12 @@ import { getTranslations } from "next-intl/server";
 import { SampleBars, sampleDays } from "@/components/marketing/sample-bars";
 
 const COMPONENTS = [
-  { key: "website", days: sampleDays([47], [], 90) },
-  { key: "api", days: sampleDays([], [17], 90) },
-  { key: "dashboard", days: sampleDays([63, 64], [], 90) },
+  { key: "website", days: sampleDays([16]) },
+  { key: "api", days: sampleDays([], [6]) },
+  { key: "dashboard", days: sampleDays([21, 22]) },
 ] as const;
 
-/** A static picture of a public status page; none of it is live data. */
+/** A static picture of a public status page, 30 days like the real one; none of it is live data. */
 export async function StatusPagePreview() {
   const t = await getTranslations("marketing.statusPage.mock");
 

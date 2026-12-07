@@ -102,6 +102,24 @@ export function ArrowUpRight({ className }: { className?: string }) {
   );
 }
 
+/** Back to the page above this one. */
+export function ArrowLeft({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={cn("size-3 shrink-0", className)}
+    >
+      <path d="M9.5 6h-7M5.5 3 2.5 6l3 3" />
+    </svg>
+  );
+}
+
 export function Chevron({ className }: { className?: string }) {
   return (
     <svg

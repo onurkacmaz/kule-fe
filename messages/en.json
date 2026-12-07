@@ -2334,7 +2334,7 @@
           },
           "statusPages": {
             "title": "Status pages",
-            "description": "90 days of history, your logo"
+            "description": "30 days of history, your logo"
           },
           "brand": {
             "title": "Brand",
@@ -2439,7 +2439,7 @@
         },
         "statusPages": {
           "title": "Status pages",
-          "description": "Publish a fast public page with 90 days of uptime, your logo and your colors."
+          "description": "Publish a fast public page with 30 days of uptime, your logo and your colors."
         }
       }
     },
@@ -2467,7 +2467,7 @@
       "description": "Fewer support tickets during an outage, more trust the rest of the year. Every plan includes a public status page.",
       "points": {
         "live": "Updates the moment a monitor goes down or recovers",
-        "history": "90 days of daily uptime for every component",
+        "history": "30 days of daily uptime for every component",
         "branding": "Your logo, your color and your own address"
       },
       "mock": {
@@ -2480,7 +2480,7 @@
           "api": "API",
           "dashboard": "Dashboard"
         },
-        "past": "90 days ago",
+        "past": "30 days ago",
         "today": "Today"
       }
     },
@@ -2621,7 +2621,7 @@
           "points": {
             "public": "A public page on its own address, fast and always up to date",
             "components": "Pick and order the monitors it shows",
-            "uptime": "90 days of daily uptime for each component",
+            "uptime": "30 days of daily uptime for each component",
             "branding": "Your logo and brand color on paid plans",
             "customDomain": "Your own domain, such as status.example.com, on Pro"
           }
@@ -2697,6 +2697,526 @@
         "x": "X header, 1500×500 at 2x",
         "github": "GitHub social preview, 1280×640",
         "download": "Download"
+      }
+    },
+    "productPage": {
+      "allFeatures": "All features",
+      "planAll": "On every plan, including Free",
+      "planPro": "Part of the Pro plan",
+      "start": "Start monitoring for free",
+      "startPro": "Try Pro",
+      "seePricing": "See pricing",
+      "faqTitle": "Questions",
+      "relatedTitle": "Works well with",
+      "sample": "Example data"
+    },
+    "productPages": {
+      "http": {
+        "metaTitle": "HTTP checks",
+        "metaDescription": "Check any URL as often as every 30 seconds: status code, response time, JSON fields, headers and the TLS certificate, with outages confirmed before anyone is alerted.",
+        "title": "HTTP checks that read the whole response",
+        "lead": "Kule requests your URL on a schedule and checks what comes back: the status code, how long it took, fields in the JSON, headers and the certificate. An outage is only declared after as many failures in a row as you choose.",
+        "facts": {
+          "interval": {
+            "value": "30 s",
+            "label": "Shortest interval on Pro, 5 minutes on Free"
+          },
+          "timeout": {
+            "value": "1–30 s",
+            "label": "Timeout for each request"
+          },
+          "threshold": {
+            "value": "1–10",
+            "label": "Failed checks in a row before an outage"
+          },
+          "certificate": {
+            "value": "14 days",
+            "label": "Default warning before a certificate expires"
+          }
+        },
+        "artifact": {
+          "label": "An HTTP check with its assertions, passing and then failing",
+          "passing": "Passing check",
+          "failing": "Failing check",
+          "assertions": "Assertions",
+          "down": "Down after 2 failed checks in a row. An incident is opened and the team is alerted."
+        },
+        "sections": {
+          "request": {
+            "title": "Send the request your service expects",
+            "description": "Health endpoints are rarely a bare GET. Describe the request once and every check sends it the same way.",
+            "points": {
+              "method": "GET, HEAD, POST, PUT, PATCH or OPTIONS, with your own headers and body",
+              "auth": "Basic or bearer authentication, stored encrypted and never shown again",
+              "redirects": "Redirects reported as they are, or followed for up to five hops",
+              "agent": "Requests identify themselves as Kule, so they are easy to find in your logs"
+            }
+          },
+          "assertions": {
+            "title": "Decide what a healthy response looks like",
+            "description": "A 200 with an error inside is still an outage. Add conditions, and a check only passes when every one of them holds.",
+            "points": {
+              "status": "An expected status code, or anything below 400 when none is set",
+              "json": "JSON fields by path, such as $.data.items[0].status",
+              "comparisons": "Equals, contains, matches a regular expression, less than, greater than or exists",
+              "headers": "Response headers, the status code and the response time as conditions too",
+              "degraded": "A slowness threshold that marks the monitor degraded without calling it down"
+            }
+          },
+          "noise": {
+            "title": "Outages you can trust",
+            "description": "One dropped request should not wake anyone up. Kule waits for a pattern before it raises the alarm.",
+            "points": {
+              "confirm": "An outage starts after 1 to 10 failed checks in a row, as you choose",
+              "recover": "One good check ends it and records how long it lasted",
+              "evidence": "Failed checks keep the response headers and the first 4 KB of the body",
+              "dependencies": "Monitors behind a failing dependency stay quiet instead of alerting twice",
+              "flapping": "A monitor that keeps going up and down alerts once, not every time"
+            }
+          },
+          "expiry": {
+            "title": "Certificates and domains that never expire by surprise",
+            "description": "HTTPS monitors watch the TLS certificate too, and can watch the domain registration.",
+            "points": {
+              "certificate": "A warning 14 days before the certificate expires by default, then at 7, 3 and 1 days",
+              "domain": "Domain registration dates looked up once a day",
+              "channels": "Expiry warnings go to the same people and channels as outages"
+            }
+          }
+        },
+        "faq": {
+          "interval": {
+            "question": "How often can Kule check my site?",
+            "answer": "As often as every 30 seconds on Pro and every 5 minutes on Free, and as rarely as once a day. You set the interval for each monitor."
+          },
+          "single": {
+            "question": "Will one failed request send an alert?",
+            "answer": "Only if you want it to. Choose how many failed checks in a row confirm an outage, from 1 to 10. Until then a failure is recorded, but nobody is alerted."
+          },
+          "other": {
+            "question": "Can I check services that do not speak HTTP?",
+            "answer": "Yes. Monitors can also check TCP ports, DNS records, SMTP servers, UDP services and gRPC health, and on Pro run multi-step API flows and browser flows."
+          }
+        }
+      },
+      "keyword": {
+        "metaTitle": "Keyword checks",
+        "metaDescription": "Make sure a page or API response contains the text you expect, so a 200 that serves an error page still counts as an outage.",
+        "title": "Catch the outage that still answers 200",
+        "lead": "A maintenance page, an empty template or an error wrapped in JSON can all come back with a 200. A keyword check reads the response and fails when the text you expect is not in it.",
+        "facts": {
+          "exact": {
+            "value": "Exact",
+            "label": "Case-sensitive, so OK is not ok"
+          },
+          "length": {
+            "value": "255",
+            "label": "Characters a keyword can be"
+          },
+          "body": {
+            "value": "4 KB",
+            "label": "Of the failing response, kept for you to read"
+          },
+          "plan": {
+            "value": "Free",
+            "label": "Part of HTTP monitors on every plan"
+          }
+        },
+        "artifact": {
+          "label": "Two responses with status 200: one contains the keyword, one does not",
+          "keyword": "Keyword",
+          "passes": "Passes",
+          "fails": "Fails",
+          "error": "Keyword \"All systems go\" was not found in the response."
+        },
+        "sections": {
+          "how": {
+            "title": "One line of text, checked on every request",
+            "description": "Add a keyword to any HTTP monitor. Kule looks for it in the response body every time it checks.",
+            "points": {
+              "exact": "The body must contain the keyword exactly as written, capital letters and spaces included",
+              "anywhere": "It can sit anywhere in the body: HTML, JSON or plain text",
+              "pick": "Pick text that only appears when things work, such as \"status\":\"ok\"",
+              "message": "A failure names the missing keyword, so the alert explains itself"
+            }
+          },
+          "beyond": {
+            "title": "When one keyword is not enough",
+            "description": "Assertions take the same idea further, on the body, the JSON or the headers.",
+            "points": {
+              "notContains": "Fail when the body contains a word, such as Error or Maintenance",
+              "regex": "Match a regular expression for values that change, like a version or a date",
+              "json": "Compare one JSON field instead of searching the whole body",
+              "combine": "Combine conditions; the check passes only when all of them hold"
+            }
+          },
+          "where": {
+            "title": "Where keyword checks pay off",
+            "description": "Anywhere a server can fail politely.",
+            "points": {
+              "cdn": "Sites behind a CDN or CMS that serve a friendly error page with a 200",
+              "rendered": "Server-rendered pages that come back empty when an upstream call fails",
+              "api": "APIs that wrap their errors in a 200 response",
+              "login": "Pages that a proxy quietly redirects to a sign-in screen"
+            }
+          }
+        },
+        "faq": {
+          "case": {
+            "question": "Is the keyword case-sensitive?",
+            "answer": "Yes. The response must contain the keyword exactly as written, including capital letters and spaces. Use an assertion with a regular expression when you need more freedom."
+          },
+          "absent": {
+            "question": "Can I alert when a word appears instead?",
+            "answer": "Yes, with an assertion: choose the body, the comparison does not contain, and the word, such as Maintenance."
+          },
+          "cost": {
+            "question": "Do keyword checks cost extra?",
+            "answer": "No. They are part of HTTP monitors on every plan, including Free."
+          }
+        }
+      },
+      "heartbeat": {
+        "metaTitle": "Heartbeat monitoring for cron jobs",
+        "metaDescription": "Cron jobs, backups and workers ping a URL when they run. When a ping is late, Kule opens an incident and alerts your team.",
+        "title": "Know when a cron job quietly stops running",
+        "lead": "Scheduled jobs fail without a sound: a server is replaced, a crontab goes missing, a script hangs. Have the job request its own URL when it finishes, and Kule raises the alarm when a request does not arrive in time.",
+        "facts": {
+          "line": {
+            "value": "1 line",
+            "label": "Added to the end of your job"
+          },
+          "interval": {
+            "value": "30 s–24 h",
+            "label": "Expected time between pings"
+          },
+          "grace": {
+            "value": "0–24 h",
+            "label": "Grace period on top of the schedule"
+          },
+          "plan": {
+            "value": "Pro",
+            "label": "Heartbeat monitors are part of the Pro plan"
+          }
+        },
+        "artifact": {
+          "label": "A nightly job's pings over a week, the last one missing",
+          "received": "Ping received",
+          "grace": "Grace period",
+          "missed": "No ping: incident opened",
+          "days": {
+            "mon": "Mon",
+            "tue": "Tue",
+            "wed": "Wed",
+            "thu": "Thu",
+            "fri": "Fri",
+            "sat": "Sat",
+            "sun": "Sun"
+          }
+        },
+        "snippets": "Heartbeat examples",
+        "sections": {
+          "setup": {
+            "title": "One URL for every job",
+            "description": "Each heartbeat monitor has its own address. Request it with GET, POST or HEAD when the job is done.",
+            "points": {
+              "anywhere": "Works from curl, wget, any language or a CI step",
+              "schedule": "Set how often the job runs and how much grace to allow on top",
+              "ips": "Accept pings only from the addresses or CIDR ranges you list",
+              "nothing": "Nothing to install on your servers"
+            }
+          },
+          "runs": {
+            "title": "Follow the run, not just the finish",
+            "description": "Ping more than once and Kule can tell a slow job from a failed one.",
+            "points": {
+              "start": "Request …/start when the job begins, and every run is timed",
+              "fail": "Request …/fail, or add ?exit_code= at the end, and a failure is reported at once",
+              "duration": "Set a maximum duration, and a run that hangs past it marks the monitor down",
+              "last": "See when the last run started and ended, and how long it took"
+            }
+          },
+          "alerts": {
+            "title": "The same incidents and alerts as every other monitor",
+            "description": "A missed ping is an outage like any other.",
+            "points": {
+              "incident": "A late ping opens an incident and alerts the team and its channels",
+              "recover": "The next ping closes it again",
+              "status": "Heartbeat monitors can be shown on status pages",
+              "maintenance": "Maintenance windows hold them during planned work"
+            }
+          }
+        },
+        "faq": {
+          "late": {
+            "question": "What happens when a job runs late?",
+            "answer": "Kule waits for the interval plus the grace period you set. Only when that time passes without a ping does it open an incident."
+          },
+          "failure": {
+            "question": "Can the job report its own failure?",
+            "answer": "Yes. Request the monitor's URL with /fail at the end, or add ?exit_code= with the job's exit code. Anything but 0 is reported as a failure right away."
+          },
+          "plan": {
+            "question": "Which plan includes heartbeat monitors?",
+            "answer": "Heartbeat monitors are part of the Pro plan. HTTP, keyword and the other check types are on every plan."
+          }
+        }
+      },
+      "alerts": {
+        "metaTitle": "Uptime alerts",
+        "metaDescription": "Outage alerts by e-mail, Slack, Discord, Microsoft Teams, Google Chat and Telegram, with PagerDuty, Opsgenie, SMS, phone calls and signed webhooks on Pro.",
+        "title": "Alerts that reach someone who can fix it",
+        "lead": "When a monitor goes down, Kule tells your team where they already work, with the error and a way to take the incident from the message itself. When it recovers, Kule says so too.",
+        "facts": {
+          "acknowledge": {
+            "value": "0",
+            "label": "Sign-ins needed to acknowledge from the alert"
+          },
+          "escalation": {
+            "value": "5 steps",
+            "label": "In an escalation policy"
+          },
+          "retries": {
+            "value": "2",
+            "label": "Retries when a delivery fails"
+          }
+        },
+        "artifact": {
+          "label": "An outage alert and its recovery, and the channels alerts can go to",
+          "monitor": "Checkout API",
+          "down": "Checkout API is down",
+          "since": "Since 14:02, confirmed after 2 failed checks",
+          "error": "Connection timed out after 10 seconds.",
+          "acknowledge": "Acknowledge",
+          "open": "Open incident",
+          "up": "Checkout API is up again after 24 minutes",
+          "everyPlan": "On every plan",
+          "pro": "On Pro",
+          "channels": {
+            "email": "E-mail",
+            "slack": "Slack",
+            "discord": "Discord",
+            "teams": "Microsoft Teams",
+            "googleChat": "Google Chat",
+            "telegram": "Telegram",
+            "pagerduty": "PagerDuty",
+            "opsgenie": "Opsgenie",
+            "sms": "SMS",
+            "voice": "Phone calls",
+            "webhooks": "Signed webhooks"
+          }
+        },
+        "sections": {
+          "channels": {
+            "title": "Where your team already works",
+            "description": "Add channels once, then choose which monitors and events each one gets.",
+            "points": {
+              "team": "The team is e-mailed by default: owners, admins and members who manage incidents",
+              "defaults": "Monitors use your default channels unless you pick others",
+              "events": "Each channel can receive only the events you choose",
+              "test": "Send a test alert from any channel before you rely on it",
+              "webhooks": "Signed webhooks on Pro for outages, recoveries and acknowledgements, retried on failure"
+            }
+          },
+          "acknowledge": {
+            "title": "Take the incident from the alert",
+            "description": "Outage alerts carry an Acknowledge link, and a button in Slack, Telegram and Teams.",
+            "points": {
+              "signIn": "Acknowledging needs no sign-in; the link only works while the incident is open",
+              "escalation": "It stops the escalation, so nobody else is woken up",
+              "team": "The team sees who took the incident and when"
+            }
+          },
+          "escalation": {
+            "title": "Escalation and on-call",
+            "description": "When nobody answers, the alert moves on to the next person.",
+            "points": {
+              "policies": "Escalation policies with up to five steps, each after a delay you set",
+              "schedules": "On-call schedules that rotate daily or weekly",
+              "overrides": "Overrides for a day off or a swap",
+              "phone": "SMS and phone calls on Pro, sent through your own Twilio account"
+            }
+          },
+          "noise": {
+            "title": "Fewer, better alerts",
+            "description": "An alert should mean something every time it arrives.",
+            "points": {
+              "quiet": "Quiet hours hold back everything but outages and escalations",
+              "flapping": "A monitor that keeps flapping alerts once, then waits until it settles",
+              "dependencies": "Monitors behind a failing dependency stay quiet",
+              "slow": "Optional alerts when a monitor turns degraded or much slower than usual"
+            }
+          }
+        },
+        "faq": {
+          "free": {
+            "question": "Which channels are on the Free plan?",
+            "answer": "E-mail, Slack, Discord, Microsoft Teams, Google Chat and Telegram. PagerDuty, Opsgenie, SMS, phone calls and signed webhooks are part of Pro."
+          },
+          "twilio": {
+            "question": "Do I need a Twilio account for SMS and calls?",
+            "answer": "Yes. SMS and phone call channels send through your organization's own Twilio account, so they come from your number and Twilio bills you directly."
+          },
+          "night": {
+            "question": "Can I keep alerts quiet at night?",
+            "answer": "Set quiet hours on a channel. During them it only receives outages and escalations, so a slowdown at 3 a.m. can wait until the morning."
+          }
+        }
+      },
+      "incidents": {
+        "metaTitle": "Incident management",
+        "metaDescription": "Every outage becomes an incident with its timeline, duration, who took it and the updates your customers read, opened and closed by your monitors.",
+        "title": "Every outage, written down",
+        "lead": "When a monitor goes down, Kule opens an incident on its own. It records when it started, who took it, what the team told customers and how long it lasted, and closes it when the monitor comes back.",
+        "facts": {
+          "automatic": {
+            "value": "Automatic",
+            "label": "Opened by the monitor, closed when it recovers"
+          },
+          "statuses": {
+            "value": "4",
+            "label": "Update statuses, from investigating to resolved"
+          },
+          "length": {
+            "value": "5,000",
+            "label": "Characters in each update"
+          },
+          "sla": {
+            "value": "CSV",
+            "label": "Monthly SLA report for every monitor"
+          }
+        },
+        "artifact": {
+          "label": "The timeline of an incident, from the outage to the recovery",
+          "title": "Checkout API",
+          "duration": "Down for 24 minutes",
+          "events": {
+            "down": "Down: connection timed out after 10 seconds",
+            "acknowledged": "Acknowledged by Deniz",
+            "investigating": "We are looking into failed payments at checkout.",
+            "identified": "A database failover left the API with stale connections.",
+            "monitoring": "Connections were reset. Payments are going through again.",
+            "up": "Up again: the checks pass"
+          },
+          "statuses": {
+            "investigating": "Investigating",
+            "identified": "Identified",
+            "monitoring": "Monitoring",
+            "resolved": "Resolved"
+          }
+        },
+        "sections": {
+          "lifecycle": {
+            "title": "Opened and closed by the monitor",
+            "description": "Nobody has to remember to start or end an incident.",
+            "points": {
+              "open": "An incident opens when an outage is confirmed and closes on the first good check",
+              "duration": "Its cause and duration come from the checks themselves",
+              "title": "Give it a clearer title than the monitor's name",
+              "acknowledge": "Acknowledge it to show the team someone is on it",
+              "maintenance": "Maintenance windows pause checks during planned work, so they neither alert nor cost uptime"
+            }
+          },
+          "updates": {
+            "title": "Keep customers in the loop",
+            "description": "Post updates as you learn more. They appear on your status pages.",
+            "points": {
+              "statuses": "Investigating, identified, monitoring and resolved",
+              "edit": "Edit or delete an update if something in it was wrong",
+              "subscribers": "On Pro, status page subscribers get every update by e-mail",
+              "history": "Past incidents stay on the status page history"
+            }
+          },
+          "after": {
+            "title": "Learn from it afterwards",
+            "description": "The incident is the record you come back to.",
+            "points": {
+              "postmortem": "Write a postmortem in Markdown and publish it with the resolved incident",
+              "sla": "Monthly SLA reports for every monitor, downloadable as CSV",
+              "slo": "SLO targets with the error budget left over the last 30 days",
+              "audit": "Every change recorded in the audit log"
+            }
+          }
+        },
+        "faq": {
+          "manual": {
+            "question": "Can incidents come from other tools?",
+            "answer": "Yes. Add an incoming alert monitor and point Sentry, Grafana, Datadog or any tool that can send a webhook at it. Their alerts then open incidents in Kule, and resolve them when they clear."
+          },
+          "resolve": {
+            "question": "Does posting a resolved update close the incident?",
+            "answer": "No. Updates are what you tell your customers. The incident itself is resolved when the monitor's checks pass again."
+          },
+          "who": {
+            "question": "Who can acknowledge incidents and post updates?",
+            "answer": "Owners, admins and anyone whose role can manage incidents. You can give that permission to a custom role, such as On-call."
+          }
+        }
+      },
+      "statusPages": {
+        "metaTitle": "Status pages",
+        "metaDescription": "A public status page built from your monitors: current status, 30 days of uptime, incidents and maintenance, with your own domain and branding on Pro.",
+        "title": "A status page that keeps itself up to date",
+        "lead": "Pick the monitors your customers care about. Kule shows their status, 30 days of uptime and every incident with your team's updates, and changes the page the moment a monitor changes.",
+        "facts": {
+          "history": {
+            "value": "30 days",
+            "label": "Of daily uptime for each component"
+          },
+          "maintenance": {
+            "value": "7 days",
+            "label": "Notice before planned maintenance"
+          },
+          "badge": {
+            "value": "SVG",
+            "label": "Status badge for your site or README"
+          }
+        },
+        "sections": {
+          "content": {
+            "title": "What your customers see",
+            "description": "Enough to know what is going on, and nothing they should not see.",
+            "points": {
+              "components": "The monitors you choose, in your order, under headings if you group them",
+              "uptime": "The current status and 30 days of daily uptime for each",
+              "incidents": "Open and recent incidents with your team's updates",
+              "maintenance": "Planned maintenance announced 7 days ahead and shown while it runs",
+              "privacy": "Never your URLs, error messages or check details"
+            }
+          },
+          "brand": {
+            "title": "Yours, on Pro",
+            "description": "Make the page look and sit where your customers expect it.",
+            "points": {
+              "domain": "Your own subdomain, such as status.example.com, with its certificate issued for you",
+              "branding": "Your logo and brand color",
+              "password": "A password for pages meant only for your team or one client"
+            }
+          },
+          "follow": {
+            "title": "Let customers follow along",
+            "description": "The people who rely on you should not have to keep refreshing.",
+            "points": {
+              "subscribe": "Subscriptions by e-mail, Slack or webhook on Pro",
+              "history": "A history page with every past incident",
+              "badge": "An SVG badge of the overall status, one monitor's status or its uptime"
+            }
+          }
+        },
+        "faq": {
+          "domain": {
+            "question": "Can I use my own domain?",
+            "answer": "Yes, on Pro. Point a subdomain such as status.example.com at Kule with a CNAME record, prove it is yours with a TXT record, and the certificate is issued for you. A bare domain such as example.com cannot be used."
+          },
+          "private": {
+            "question": "Do visitors see my URLs or error messages?",
+            "answer": "No. The page shows each component's name, status and uptime and your incident updates. URLs, error messages and check identifiers stay in the app."
+          },
+          "auto": {
+            "question": "Does the page change on its own during an outage?",
+            "answer": "Yes. When a monitor goes down, its component and the page's overall status change right away and an incident appears. Your updates add the explanation."
+          }
+        }
       }
     }
   },

@@ -22,12 +22,12 @@ function renderHeader() {
         brandMenu={{ label: "Brand assets", download: "Download logo", kit: "Brand kit" }}
         navLabel="Main"
         menus={[
-          { key: "product", label: "Product", panel: <a href="/features#feature-monitoring">HTTP checks</a> },
-          { key: "company", label: "Company", panel: <a href="/contact">Contact</a> },
+          { key: "product", label: "Product", panel: <a href="#http-checks">HTTP checks</a> },
+          { key: "company", label: "Company", panel: <a href="#contact">Contact</a> },
         ]}
         links={[{ href: "/pricing", label: "Pricing" }]}
         actions={null}
-        mobile={<a href="/pricing">Pricing on mobile</a>}
+        mobile={<a href="#pricing">Pricing on mobile</a>}
         openMenuLabel="Open menu"
         closeMenuLabel="Close menu"
       />

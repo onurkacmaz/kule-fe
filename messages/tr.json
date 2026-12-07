@@ -2334,7 +2334,7 @@
           },
           "statusPages": {
             "title": "Durum sayfaları",
-            "description": "90 günlük geçmiş, sizin logonuz"
+            "description": "30 günlük geçmiş, sizin logonuz"
           },
           "brand": {
             "title": "Marka",
@@ -2439,7 +2439,7 @@
         },
         "statusPages": {
           "title": "Durum sayfaları",
-          "description": "90 günlük çalışırlık geçmişi, logonuz ve renklerinizle hızlı, herkese açık bir sayfa yayınlayın."
+          "description": "30 günlük çalışırlık geçmişi, logonuz ve renklerinizle hızlı, herkese açık bir sayfa yayınlayın."
         }
       }
     },
@@ -2467,7 +2467,7 @@
       "description": "Kesinti sırasında daha az destek talebi, yılın geri kalanında daha fazla güven. Her plan herkese açık bir durum sayfası içerir.",
       "points": {
         "live": "Bir izleyici çöktüğü ya da düzeldiği anda güncellenir",
-        "history": "Her bileşen için 90 günlük günlük çalışırlık",
+        "history": "Her bileşen için 30 günlük günlük çalışırlık",
         "branding": "Kendi logonuz, renginiz ve adresiniz"
       },
       "mock": {
@@ -2480,7 +2480,7 @@
           "api": "API",
           "dashboard": "Panel"
         },
-        "past": "90 gün önce",
+        "past": "30 gün önce",
         "today": "Bugün"
       }
     },
@@ -2621,7 +2621,7 @@
           "points": {
             "public": "Kendi adresinde, hızlı ve her zaman güncel herkese açık bir sayfa",
             "components": "Gösterilecek izleyicileri seçin ve sıralayın",
-            "uptime": "Her bileşen için 90 günlük günlük çalışırlık",
+            "uptime": "Her bileşen için 30 günlük günlük çalışırlık",
             "branding": "Ücretli planlarda logonuz ve marka renginiz",
             "customDomain": "Pro planda status.example.com gibi kendi alan adınız"
           }
@@ -2697,6 +2697,526 @@
         "x": "X kapak görseli, 1500×500, 2x",
         "github": "GitHub sosyal önizleme, 1280×640",
         "download": "İndir"
+      }
+    },
+    "productPage": {
+      "allFeatures": "Tüm özellikler",
+      "planAll": "Ücretsiz dahil her planda",
+      "planPro": "Pro planın parçası",
+      "start": "Ücretsiz izlemeye başla",
+      "startPro": "Pro'yu dene",
+      "seePricing": "Fiyatları gör",
+      "faqTitle": "Sorular",
+      "relatedTitle": "Birlikte iyi çalışır",
+      "sample": "Örnek veri"
+    },
+    "productPages": {
+      "http": {
+        "metaTitle": "HTTP kontrolleri",
+        "metaDescription": "Herhangi bir adresi 30 saniyeye kadar sık aralıklarla kontrol edin: durum kodu, yanıt süresi, JSON alanları, başlıklar ve TLS sertifikası. Kesinti, kimse uyarılmadan önce doğrulanır.",
+        "title": "Yanıtın tamamını okuyan HTTP kontrolleri",
+        "lead": "Kule adresinizi düzenli aralıklarla ister ve dönen yanıtı kontrol eder: durum kodu, ne kadar sürdüğü, JSON içindeki alanlar, başlıklar ve sertifika. Kesinti ancak sizin seçtiğiniz kadar ardışık hatadan sonra ilan edilir.",
+        "facts": {
+          "interval": {
+            "value": "30 sn",
+            "label": "Pro'da en kısa aralık, Free'de 5 dakika"
+          },
+          "timeout": {
+            "value": "1–30 sn",
+            "label": "Her istek için zaman aşımı"
+          },
+          "threshold": {
+            "value": "1–10",
+            "label": "Kesintiden önce ardışık başarısız kontrol"
+          },
+          "certificate": {
+            "value": "14 gün",
+            "label": "Sertifika bitmeden önceki varsayılan uyarı"
+          }
+        },
+        "artifact": {
+          "label": "Doğrulamalarıyla bir HTTP kontrolü, önce başarılı sonra başarısız",
+          "passing": "Başarılı kontrol",
+          "failing": "Başarısız kontrol",
+          "assertions": "Doğrulamalar",
+          "down": "Ardışık 2 başarısız kontrolden sonra kesinti. Bir olay açılır ve ekip uyarılır."
+        },
+        "sections": {
+          "request": {
+            "title": "Servisinizin beklediği isteği gönderin",
+            "description": "Sağlık uç noktaları nadiren sade bir GET'tir. İsteği bir kez tanımlayın, her kontrol onu aynı şekilde göndersin.",
+            "points": {
+              "method": "Kendi başlıklarınız ve gövdenizle GET, HEAD, POST, PUT, PATCH veya OPTIONS",
+              "auth": "Basic veya bearer kimlik doğrulaması; şifreli saklanır ve bir daha gösterilmez",
+              "redirects": "Yönlendirmeler olduğu gibi raporlanır ya da beş adıma kadar takip edilir",
+              "agent": "İstekler kendini Kule olarak tanıtır, böylece loglarınızda kolayca bulunur"
+            }
+          },
+          "assertions": {
+            "title": "Sağlıklı bir yanıtın neye benzediğine siz karar verin",
+            "description": "İçinde hata olan bir 200 de kesintidir. Koşullar ekleyin; kontrol ancak hepsi sağlandığında başarılı sayılır.",
+            "points": {
+              "status": "Beklenen bir durum kodu; belirtilmezse 400'ün altındaki her şey",
+              "json": "$.data.items[0].status gibi bir yolla JSON alanları",
+              "comparisons": "Eşittir, içerir, düzenli ifadeyle eşleşir, küçüktür, büyüktür veya vardır",
+              "headers": "Yanıt başlıkları, durum kodu ve yanıt süresi de koşul olabilir",
+              "degraded": "İzleyiciyi kesinti saymadan yavaş olarak işaretleyen bir eşik"
+            }
+          },
+          "noise": {
+            "title": "Güvenebileceğiniz kesintiler",
+            "description": "Tek bir düşen istek kimseyi uyandırmamalı. Kule alarm vermeden önce bir örüntü bekler.",
+            "points": {
+              "confirm": "Kesinti, seçtiğiniz gibi 1 ile 10 arası ardışık başarısız kontrolden sonra başlar",
+              "recover": "Tek bir başarılı kontrol kesintiyi bitirir ve ne kadar sürdüğünü kaydeder",
+              "evidence": "Başarısız kontroller yanıt başlıklarını ve gövdenin ilk 4 KB'ını saklar",
+              "dependencies": "Çöken bir bağımlılığın arkasındaki izleyiciler iki kez uyarmak yerine sessiz kalır",
+              "flapping": "Sürekli inip çıkan bir izleyici her seferinde değil, bir kez uyarır"
+            }
+          },
+          "expiry": {
+            "title": "Habersiz sona ermeyen sertifikalar ve alan adları",
+            "description": "HTTPS izleyicileri TLS sertifikasını da izler, isterseniz alan adı kaydını da.",
+            "points": {
+              "certificate": "Varsayılan olarak sertifika bitmeden 14 gün önce, sonra 7, 3 ve 1 gün kala uyarı",
+              "domain": "Alan adı kayıt tarihleri günde bir kez sorgulanır",
+              "channels": "Bitiş uyarıları kesintilerle aynı kişilere ve kanallara gider"
+            }
+          }
+        },
+        "faq": {
+          "interval": {
+            "question": "Kule sitemi ne sıklıkla kontrol edebilir?",
+            "answer": "Pro'da 30 saniyede bir, Free'de 5 dakikada bir sıklığa kadar, en seyrek de günde bir kez. Aralığı her izleyici için siz belirlersiniz."
+          },
+          "single": {
+            "question": "Tek bir başarısız istek uyarı gönderir mi?",
+            "answer": "Siz istemedikçe hayır. Kesintiyi kaç ardışık başarısız kontrolün doğrulayacağını 1 ile 10 arasında seçin. O zamana kadar hata kaydedilir ama kimse uyarılmaz."
+          },
+          "other": {
+            "question": "HTTP konuşmayan servisleri de kontrol edebilir miyim?",
+            "answer": "Evet. İzleyiciler TCP portlarını, DNS kayıtlarını, SMTP sunucularını, UDP servislerini ve gRPC sağlığını da kontrol edebilir; Pro'da çok adımlı API akışları ve tarayıcı akışları da çalıştırabilir."
+          }
+        }
+      },
+      "keyword": {
+        "metaTitle": "Anahtar kelime kontrolleri",
+        "metaDescription": "Bir sayfanın veya API yanıtının beklediğiniz metni içerdiğinden emin olun; hata sayfası gösteren bir 200 de kesinti sayılsın.",
+        "title": "Hâlâ 200 dönen kesintiyi yakalayın",
+        "lead": "Bir bakım sayfası, boş bir şablon ya da JSON'a sarılmış bir hata 200 ile dönebilir. Anahtar kelime kontrolü yanıtı okur ve beklediğiniz metin içinde yoksa başarısız olur.",
+        "facts": {
+          "exact": {
+            "value": "Birebir",
+            "label": "Büyük/küçük harfe duyarlı; OK ile ok aynı değil"
+          },
+          "length": {
+            "value": "255",
+            "label": "Bir anahtar kelimenin karakter sınırı"
+          },
+          "body": {
+            "value": "4 KB",
+            "label": "Başarısız yanıttan okumanız için saklanan kısım"
+          },
+          "plan": {
+            "value": "Free",
+            "label": "Her planda HTTP izleyicilerinin parçası"
+          }
+        },
+        "artifact": {
+          "label": "Durumu 200 olan iki yanıt: biri anahtar kelimeyi içeriyor, diğeri içermiyor",
+          "keyword": "Anahtar kelime",
+          "passes": "Başarılı",
+          "fails": "Başarısız",
+          "error": "Keyword \"All systems go\" was not found in the response."
+        },
+        "sections": {
+          "how": {
+            "title": "Tek satır metin, her istekte kontrol",
+            "description": "Herhangi bir HTTP izleyicisine bir anahtar kelime ekleyin. Kule her kontrolde onu yanıt gövdesinde arar.",
+            "points": {
+              "exact": "Gövde, anahtar kelimeyi büyük harfler ve boşluklar dahil tam yazıldığı gibi içermeli",
+              "anywhere": "Gövdenin herhangi bir yerinde olabilir: HTML, JSON veya düz metin",
+              "pick": "Yalnızca her şey çalışırken görünen bir metin seçin, örneğin \"status\":\"ok\"",
+              "message": "Hata, eksik anahtar kelimeyi adıyla söyler; uyarı kendini açıklar"
+            }
+          },
+          "beyond": {
+            "title": "Tek anahtar kelime yetmediğinde",
+            "description": "Doğrulamalar aynı fikri gövdede, JSON'da veya başlıklarda bir adım öteye taşır.",
+            "points": {
+              "notContains": "Gövde Error veya Maintenance gibi bir kelime içerdiğinde başarısız sayın",
+              "regex": "Sürüm veya tarih gibi değişen değerler için düzenli ifadeyle eşleştirin",
+              "json": "Tüm gövdeyi aramak yerine tek bir JSON alanını karşılaştırın",
+              "combine": "Koşulları birleştirin; kontrol ancak hepsi sağlandığında başarılı olur"
+            }
+          },
+          "where": {
+            "title": "Anahtar kelime kontrolleri nerede işe yarar",
+            "description": "Bir sunucunun kibarca çökebildiği her yerde.",
+            "points": {
+              "cdn": "200 ile şık bir hata sayfası sunan CDN veya CMS arkasındaki siteler",
+              "rendered": "Arkadaki bir çağrı başarısız olunca boş dönen sunucuda çizilen sayfalar",
+              "api": "Hatalarını 200 yanıtına saran API'ler",
+              "login": "Bir proxy'nin sessizce giriş ekranına yönlendirdiği sayfalar"
+            }
+          }
+        },
+        "faq": {
+          "case": {
+            "question": "Anahtar kelime büyük/küçük harfe duyarlı mı?",
+            "answer": "Evet. Yanıt, anahtar kelimeyi büyük harfler ve boşluklar dahil tam yazıldığı gibi içermelidir. Daha esnek bir eşleşme gerekiyorsa düzenli ifadeli bir doğrulama kullanın."
+          },
+          "absent": {
+            "question": "Bir kelime göründüğünde uyarı alabilir miyim?",
+            "answer": "Evet, bir doğrulamayla: kaynak olarak gövdeyi, karşılaştırma olarak içermez'i ve Maintenance gibi kelimeyi seçin."
+          },
+          "cost": {
+            "question": "Anahtar kelime kontrolleri ek ücretli mi?",
+            "answer": "Hayır. Free dahil her planda HTTP izleyicilerinin parçasıdır."
+          }
+        }
+      },
+      "heartbeat": {
+        "metaTitle": "Cron işleri için heartbeat izleme",
+        "metaDescription": "Cron işleri, yedeklemeler ve worker'lar çalıştıklarında bir adrese sinyal gönderir. Sinyal geciktiğinde Kule bir olay açar ve ekibinizi uyarır.",
+        "title": "Bir cron işi sessizce durduğunda haberiniz olsun",
+        "lead": "Zamanlanmış işler sessizce bozulur: bir sunucu değişir, bir crontab kaybolur, bir betik takılır. İş bittiğinde kendi adresini istesin; istek zamanında gelmediğinde Kule alarm verir.",
+        "facts": {
+          "line": {
+            "value": "1 satır",
+            "label": "İşinizin sonuna eklenir"
+          },
+          "interval": {
+            "value": "30 sn–24 sa",
+            "label": "Sinyaller arasında beklenen süre"
+          },
+          "grace": {
+            "value": "0–24 sa",
+            "label": "Zamanlamanın üstüne tolerans süresi"
+          },
+          "plan": {
+            "value": "Pro",
+            "label": "Heartbeat izleyicileri Pro planın parçası"
+          }
+        },
+        "artifact": {
+          "label": "Gece çalışan bir işin bir haftalık sinyalleri, sonuncusu eksik",
+          "received": "Sinyal geldi",
+          "grace": "Tolerans süresi",
+          "missed": "Sinyal yok: olay açıldı",
+          "days": {
+            "mon": "Pzt",
+            "tue": "Sal",
+            "wed": "Çar",
+            "thu": "Per",
+            "fri": "Cum",
+            "sat": "Cmt",
+            "sun": "Paz"
+          }
+        },
+        "snippets": "Heartbeat örnekleri",
+        "sections": {
+          "setup": {
+            "title": "Her iş için bir adres",
+            "description": "Her heartbeat izleyicisinin kendi adresi vardır. İş bittiğinde onu GET, POST veya HEAD ile isteyin.",
+            "points": {
+              "anywhere": "curl, wget, herhangi bir dil veya bir CI adımından çalışır",
+              "schedule": "İşin ne sıklıkla çalıştığını ve üstüne ne kadar tolerans tanınacağını belirleyin",
+              "ips": "Sinyalleri yalnızca listelediğiniz adreslerden veya CIDR aralıklarından kabul edin",
+              "nothing": "Sunucularınıza hiçbir şey kurmanız gerekmez"
+            }
+          },
+          "runs": {
+            "title": "Sadece bitişi değil, çalışmayı takip edin",
+            "description": "Birden fazla sinyal gönderin, Kule yavaş bir işi başarısız olandan ayırt etsin.",
+            "points": {
+              "start": "İş başlarken …/start isteyin, her çalışmanın süresi ölçülür",
+              "fail": "…/fail isteyin ya da sona ?exit_code= ekleyin, hata hemen bildirilir",
+              "duration": "En uzun süreyi belirleyin; bunu aşıp takılan bir çalışma izleyiciyi kesintiye düşürür",
+              "last": "Son çalışmanın ne zaman başlayıp bittiğini ve ne kadar sürdüğünü görün"
+            }
+          },
+          "alerts": {
+            "title": "Diğer her izleyiciyle aynı olaylar ve uyarılar",
+            "description": "Kaçan bir sinyal, diğerleri gibi bir kesintidir.",
+            "points": {
+              "incident": "Geciken bir sinyal bir olay açar, ekibi ve kanallarını uyarır",
+              "recover": "Bir sonraki sinyal olayı yeniden kapatır",
+              "status": "Heartbeat izleyicileri durum sayfalarında gösterilebilir",
+              "maintenance": "Bakım pencereleri planlı çalışmalar sırasında onları bekletir"
+            }
+          }
+        },
+        "faq": {
+          "late": {
+            "question": "Bir iş geç çalışırsa ne olur?",
+            "answer": "Kule aralığın üstüne belirlediğiniz tolerans süresi kadar bekler. Bu süre sinyal gelmeden geçtiğinde bir olay açar."
+          },
+          "failure": {
+            "question": "İş kendi hatasını bildirebilir mi?",
+            "answer": "Evet. İzleyicinin adresini sonuna /fail ekleyerek isteyin ya da işin çıkış koduyla ?exit_code= ekleyin. 0 dışındaki her değer hemen hata olarak bildirilir."
+          },
+          "plan": {
+            "question": "Heartbeat izleyicileri hangi planda?",
+            "answer": "Heartbeat izleyicileri Pro planın parçasıdır. HTTP, anahtar kelime ve diğer kontrol türleri her plandadır."
+          }
+        }
+      },
+      "alerts": {
+        "metaTitle": "Çalışırlık uyarıları",
+        "metaDescription": "E-posta, Slack, Discord, Microsoft Teams, Google Chat ve Telegram ile kesinti uyarıları; Pro'da PagerDuty, Opsgenie, SMS, telefon araması ve imzalı webhook'lar.",
+        "title": "Sorunu çözebilecek birine ulaşan uyarılar",
+        "lead": "Bir izleyici çöktüğünde Kule ekibinize zaten çalıştıkları yerde haber verir: hatayla birlikte ve olayı mesajın kendisinden üstlenme imkânıyla. Düzeldiğinde bunu da söyler.",
+        "facts": {
+          "acknowledge": {
+            "value": "0",
+            "label": "Uyarıdan üstlenmek için gereken giriş"
+          },
+          "escalation": {
+            "value": "5 adım",
+            "label": "Bir eskalasyon politikasında"
+          },
+          "retries": {
+            "value": "2",
+            "label": "Bir gönderim başarısız olursa yeniden deneme"
+          }
+        },
+        "artifact": {
+          "label": "Bir kesinti uyarısı, düzelme bildirimi ve uyarıların gidebileceği kanallar",
+          "monitor": "Checkout API",
+          "down": "Checkout API çöktü",
+          "since": "14:02'den beri, ardışık 2 başarısız kontrolle doğrulandı",
+          "error": "Bağlantı 10 saniye sonra zaman aşımına uğradı.",
+          "acknowledge": "Üstlen",
+          "open": "Olayı aç",
+          "up": "Checkout API 24 dakika sonra yeniden çalışıyor",
+          "everyPlan": "Her planda",
+          "pro": "Pro'da",
+          "channels": {
+            "email": "E-posta",
+            "slack": "Slack",
+            "discord": "Discord",
+            "teams": "Microsoft Teams",
+            "googleChat": "Google Chat",
+            "telegram": "Telegram",
+            "pagerduty": "PagerDuty",
+            "opsgenie": "Opsgenie",
+            "sms": "SMS",
+            "voice": "Telefon araması",
+            "webhooks": "İmzalı webhook'lar"
+          }
+        },
+        "sections": {
+          "channels": {
+            "title": "Ekibinizin zaten çalıştığı yerde",
+            "description": "Kanalları bir kez ekleyin, sonra her birinin hangi izleyicileri ve olayları alacağını seçin.",
+            "points": {
+              "team": "Ekibe varsayılan olarak e-posta gider: sahipler, yöneticiler ve olayları yöneten üyeler",
+              "defaults": "Başka seçmediğiniz sürece izleyiciler varsayılan kanallarınızı kullanır",
+              "events": "Her kanal yalnızca seçtiğiniz olayları alabilir",
+              "test": "Güvenmeden önce her kanaldan bir deneme uyarısı gönderin",
+              "webhooks": "Pro'da kesinti, düzelme ve üstlenme için imzalı webhook'lar; başarısız olursa yeniden denenir"
+            }
+          },
+          "acknowledge": {
+            "title": "Olayı uyarının içinden üstlenin",
+            "description": "Kesinti uyarıları bir Üstlen linki taşır; Slack, Telegram ve Teams'te bir buton.",
+            "points": {
+              "signIn": "Üstlenmek için giriş gerekmez; link yalnızca olay açıkken çalışır",
+              "escalation": "Eskalasyonu durdurur, böylece başka kimse uyandırılmaz",
+              "team": "Ekip olayı kimin ve ne zaman üstlendiğini görür"
+            }
+          },
+          "escalation": {
+            "title": "Eskalasyon ve nöbet",
+            "description": "Kimse yanıt vermezse uyarı sıradaki kişiye geçer.",
+            "points": {
+              "policies": "Her biri belirlediğiniz bir gecikmeden sonra çalışan, beş adıma kadar eskalasyon politikaları",
+              "schedules": "Günlük veya haftalık dönen nöbet çizelgeleri",
+              "overrides": "İzin günü veya nöbet değişimi için geçici atamalar",
+              "phone": "Pro'da kendi Twilio hesabınız üzerinden SMS ve telefon araması"
+            }
+          },
+          "noise": {
+            "title": "Daha az ama daha iyi uyarı",
+            "description": "Bir uyarı her geldiğinde bir anlam taşımalı.",
+            "points": {
+              "quiet": "Sessiz saatler, kesinti ve eskalasyon dışındaki her şeyi bekletir",
+              "flapping": "Sürekli inip çıkan bir izleyici bir kez uyarır, sonra durulmasını bekler",
+              "dependencies": "Çöken bir bağımlılığın arkasındaki izleyiciler sessiz kalır",
+              "slow": "İsteğe bağlı olarak, bir izleyici yavaşladığında veya her zamankinden çok yavaş olduğunda uyarı"
+            }
+          }
+        },
+        "faq": {
+          "free": {
+            "question": "Free planda hangi kanallar var?",
+            "answer": "E-posta, Slack, Discord, Microsoft Teams, Google Chat ve Telegram. PagerDuty, Opsgenie, SMS, telefon araması ve imzalı webhook'lar Pro'nun parçasıdır."
+          },
+          "twilio": {
+            "question": "SMS ve arama için Twilio hesabı gerekir mi?",
+            "answer": "Evet. SMS ve telefon araması kanalları kuruluşunuzun kendi Twilio hesabından gönderilir; mesajlar sizin numaranızdan gelir ve Twilio sizi doğrudan faturalandırır."
+          },
+          "night": {
+            "question": "Geceleri uyarıları susturabilir miyim?",
+            "answer": "Bir kanalda sessiz saatler belirleyin. Bu saatlerde kanal yalnızca kesintileri ve eskalasyonları alır; gece 3'teki bir yavaşlama sabahı bekleyebilir."
+          }
+        }
+      },
+      "incidents": {
+        "metaTitle": "Olay yönetimi",
+        "metaDescription": "Her kesinti; zaman çizelgesi, süresi, kimin üstlendiği ve müşterilerinizin okuduğu güncellemelerle bir olaya dönüşür. Olayları izleyicileriniz açar ve kapatır.",
+        "title": "Her kesinti, kayıt altında",
+        "lead": "Bir izleyici çöktüğünde Kule kendiliğinden bir olay açar. Ne zaman başladığını, kimin üstlendiğini, ekibin müşterilere ne söylediğini ve ne kadar sürdüğünü kaydeder; izleyici düzelince olayı kapatır.",
+        "facts": {
+          "automatic": {
+            "value": "Otomatik",
+            "label": "İzleyici açar, düzelince kapanır"
+          },
+          "statuses": {
+            "value": "4",
+            "label": "İncelemeden çözüme güncelleme durumu"
+          },
+          "length": {
+            "value": "5.000",
+            "label": "Her güncellemede karakter"
+          },
+          "sla": {
+            "value": "CSV",
+            "label": "Her izleyici için aylık SLA raporu"
+          }
+        },
+        "artifact": {
+          "label": "Bir olayın kesintiden düzelmeye zaman çizelgesi",
+          "title": "Checkout API",
+          "duration": "24 dakika kesinti",
+          "events": {
+            "down": "Kesinti: bağlantı 10 saniye sonra zaman aşımına uğradı",
+            "acknowledged": "Deniz üstlendi",
+            "investigating": "Ödeme adımındaki başarısız ödemeleri inceliyoruz.",
+            "identified": "Bir veritabanı geçişi API'de eskimiş bağlantılar bıraktı.",
+            "monitoring": "Bağlantılar yenilendi. Ödemeler yeniden geçiyor.",
+            "up": "Yeniden çalışıyor: kontroller başarılı"
+          },
+          "statuses": {
+            "investigating": "İnceleniyor",
+            "identified": "Tespit edildi",
+            "monitoring": "İzleniyor",
+            "resolved": "Çözüldü"
+          }
+        },
+        "sections": {
+          "lifecycle": {
+            "title": "İzleyici açar, izleyici kapatır",
+            "description": "Kimsenin bir olayı başlatmayı ya da bitirmeyi hatırlaması gerekmez.",
+            "points": {
+              "open": "Olay, kesinti doğrulandığında açılır ve ilk başarılı kontrolde kapanır",
+              "duration": "Nedeni ve süresi doğrudan kontrollerden gelir",
+              "title": "Olaya izleyicinin adından daha açık bir başlık verin",
+              "acknowledge": "Birinin ilgilendiğini ekibe göstermek için olayı üstlenin",
+              "maintenance": "Bakım pencereleri planlı çalışmada kontrolleri durdurur; ne uyarı gider ne çalışırlık düşer"
+            }
+          },
+          "updates": {
+            "title": "Müşterilerinizi bilgilendirin",
+            "description": "Öğrendikçe güncelleme paylaşın. Güncellemeler durum sayfalarınızda görünür.",
+            "points": {
+              "statuses": "İnceleniyor, tespit edildi, izleniyor ve çözüldü",
+              "edit": "İçinde yanlış bir şey varsa güncellemeyi düzenleyin veya silin",
+              "subscribers": "Pro'da durum sayfası aboneleri her güncellemeyi e-postayla alır",
+              "history": "Geçmiş olaylar durum sayfasının geçmişinde kalır"
+            }
+          },
+          "after": {
+            "title": "Sonrasında ders çıkarın",
+            "description": "Olay, geri döndüğünüz kayıttır.",
+            "points": {
+              "postmortem": "Markdown ile bir postmortem yazın ve çözülen olayla birlikte yayınlayın",
+              "sla": "Her izleyici için aylık SLA raporları, CSV olarak indirilebilir",
+              "slo": "Son 30 günde kalan hata bütçesiyle SLO hedefleri",
+              "audit": "Her değişiklik denetim kaydında"
+            }
+          }
+        },
+        "faq": {
+          "manual": {
+            "question": "Olaylar başka araçlardan gelebilir mi?",
+            "answer": "Evet. Bir gelen uyarı izleyicisi ekleyin ve Sentry, Grafana, Datadog ya da webhook gönderebilen herhangi bir aracı ona yönlendirin. Uyarıları Kule'de olay açar, temizlendiklerinde de çözer."
+          },
+          "resolve": {
+            "question": "Çözüldü güncellemesi paylaşmak olayı kapatır mı?",
+            "answer": "Hayır. Güncellemeler müşterilerinize söyledikleriniz. Olayın kendisi, izleyicinin kontrolleri yeniden başarılı olduğunda çözülür."
+          },
+          "who": {
+            "question": "Olayları kim üstlenebilir ve güncelleme paylaşabilir?",
+            "answer": "Sahipler, yöneticiler ve rolü olayları yönetebilen herkes. Bu yetkiyi Nöbetçi gibi özel bir role verebilirsiniz."
+          }
+        }
+      },
+      "statusPages": {
+        "metaTitle": "Durum sayfaları",
+        "metaDescription": "İzleyicilerinizden oluşan herkese açık bir durum sayfası: anlık durum, 30 günlük çalışırlık, olaylar ve bakımlar; Pro'da kendi alan adınız ve markanızla.",
+        "title": "Kendini güncel tutan bir durum sayfası",
+        "lead": "Müşterilerinizin önemsediği izleyicileri seçin. Kule onların durumunu, 30 günlük çalışırlığını ve ekibinizin güncellemeleriyle her olayı gösterir; bir izleyici değiştiği anda sayfa da değişir.",
+        "facts": {
+          "history": {
+            "value": "30 gün",
+            "label": "Her bileşen için günlük çalışırlık"
+          },
+          "maintenance": {
+            "value": "7 gün",
+            "label": "Planlı bakımdan önce duyuru"
+          },
+          "badge": {
+            "value": "SVG",
+            "label": "Siteniz veya README'niz için durum rozeti"
+          }
+        },
+        "sections": {
+          "content": {
+            "title": "Müşterilerinizin gördükleri",
+            "description": "Neler olduğunu anlamaya yetecek kadarı, görmemeleri gereken hiçbir şey.",
+            "points": {
+              "components": "Seçtiğiniz izleyiciler, sizin sıranızla, gruplarsanız başlıklar altında",
+              "uptime": "Her birinin anlık durumu ve 30 günlük günlük çalışırlığı",
+              "incidents": "Ekibinizin güncellemeleriyle açık ve yakın tarihli olaylar",
+              "maintenance": "7 gün önceden duyurulan ve sürerken gösterilen planlı bakımlar",
+              "privacy": "Adresleriniz, hata mesajlarınız veya kontrol ayrıntılarınız asla"
+            }
+          },
+          "brand": {
+            "title": "Pro'da tamamen sizin",
+            "description": "Sayfa müşterilerinizin beklediği gibi görünsün ve beklediği yerde dursun.",
+            "points": {
+              "domain": "status.example.com gibi kendi alt alan adınız, sertifikası sizin için alınır",
+              "branding": "Logonuz ve marka renginiz",
+              "password": "Yalnızca ekibiniz veya tek bir müşteri için olan sayfalara şifre"
+            }
+          },
+          "follow": {
+            "title": "Müşterileriniz takip edebilsin",
+            "description": "Size güvenen insanlar sayfayı sürekli yenilemek zorunda kalmamalı.",
+            "points": {
+              "subscribe": "Pro'da e-posta, Slack veya webhook ile abonelik",
+              "history": "Geçmişteki her olayı listeleyen bir geçmiş sayfası",
+              "badge": "Genel durumun, bir izleyicinin durumunun veya çalışırlığının SVG rozeti"
+            }
+          }
+        },
+        "faq": {
+          "domain": {
+            "question": "Kendi alan adımı kullanabilir miyim?",
+            "answer": "Evet, Pro'da. status.example.com gibi bir alt alan adını bir CNAME kaydıyla Kule'ye yönlendirin, bir TXT kaydıyla sizin olduğunu kanıtlayın; sertifika sizin için alınır. example.com gibi yalın bir alan adı kullanılamaz."
+          },
+          "private": {
+            "question": "Ziyaretçiler adreslerimi veya hata mesajlarımı görür mü?",
+            "answer": "Hayır. Sayfa her bileşenin adını, durumunu, çalışırlığını ve olay güncellemelerinizi gösterir. Adresler, hata mesajları ve kontrol kimlikleri uygulamada kalır."
+          },
+          "auto": {
+            "question": "Kesinti sırasında sayfa kendiliğinden değişir mi?",
+            "answer": "Evet. Bir izleyici çöktüğünde bileşeni ve sayfanın genel durumu hemen değişir, bir olay görünür. Güncellemeleriniz açıklamayı ekler."
+          }
+        }
       }
     }
   },

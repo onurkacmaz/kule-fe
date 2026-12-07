@@ -8,20 +8,16 @@ import { SampleBars, sampleDays } from "@/components/marketing/sample-bars";
 import { SiteHeaderBar } from "@/components/marketing/site-header-bar";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { Button } from "@/components/ui/button";
+import { PRODUCT_PAGES, productHref, productHrefFor } from "@/lib/product-pages";
 import { cn } from "@/lib/utils";
 
 type Item = { key: NavIconName; href: string };
 
-const MONITOR: Item[] = [
-  { key: "http", href: "/features#feature-monitoring" },
-  { key: "keyword", href: "/features#feature-monitoring" },
-  { key: "heartbeat", href: "/features#feature-monitoring" },
-];
-const RESPOND: Item[] = [
-  { key: "alerts", href: "/features#feature-alerting" },
-  { key: "incidents", href: "/features#feature-alerting" },
-  { key: "statusPages", href: "/features#feature-status" },
-];
+const productItems = (group: (typeof PRODUCT_PAGES)[number]["group"]): Item[] =>
+  PRODUCT_PAGES.filter((page) => page.group === group).map((page) => ({ key: page.key, href: productHref(page) }));
+
+const MONITOR = productItems("monitor");
+const RESPOND = productItems("respond");
 const COMPANY: Item[] = [
   { key: "brand", href: "/brand" },
   { key: "contact", href: "/contact" },
@@ -89,13 +85,13 @@ export async function SiteHeader({ signedIn }: { signedIn: boolean }) {
               {mock("operational")}
             </p>
           </div>
-          <SampleBars days={sampleDays([31], [], 45)} className="h-[22px] gap-[2px]" />
+          <SampleBars days={sampleDays([20])} className="h-[22px] gap-[2px]" />
           <div className="flex justify-between text-xs text-muted-foreground" aria-hidden="true">
             <span>{mock("past")}</span>
             <span>{mock("today")}</span>
           </div>
         </figure>
-        <Link href="/features#feature-status" className={cn(moreLink, "mt-auto self-start")}>
+        <Link href={productHrefFor("statusPages")} className={cn(moreLink, "mt-auto self-start")}>
           {t("menu.exploreStatusPages")}
           <ArrowUpRight className={moreArrow} />
         </Link>
