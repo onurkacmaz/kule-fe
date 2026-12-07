@@ -4,8 +4,12 @@ import { cookies } from "next/headers";
 import { getMessages, getTranslations } from "next-intl/server";
 
 import { CallToAction } from "@/components/marketing/call-to-action";
+import Link from "next/link";
+
 import { displayHeading, FrameSection } from "@/components/frame";
+import { ArrowUpRight, NavIcon } from "@/components/marketing/nav-icons";
 import { SESSION_COOKIE } from "@/lib/config";
+import { PRODUCT_PAGES, type ProductPageKey, productHref } from "@/lib/product-pages";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,8 +20,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const SECTIONS = ["monitoring", "alerting", "status", "team"] as const;
 
+/** The product pages each overview section leads to; team has none of its own. */
+const SECTION_PAGES: Record<(typeof SECTIONS)[number], ProductPageKey[]> = {
+  monitoring: ["http", "keyword", "heartbeat"],
+  alerting: ["alerts", "incidents"],
+  status: ["statusPages"],
+  team: [],
+};
+
 export default async function FeaturesPage() {
   const t = await getTranslations("marketing.featuresPage");
+  const nav = await getTranslations("marketing.nav.menu.items");
   const { sections } = (await getMessages()).marketing.featuresPage;
   const signedIn = (await cookies()).has(SESSION_COOKIE);
 
@@ -33,6 +46,7 @@ export default async function FeaturesPage() {
       {SECTIONS.map((key) => {
         // The points are listed in the order of the messages file.
         const points = Object.values(sections[key].points);
+        const pages = PRODUCT_PAGES.filter((page) => SECTION_PAGES[key].includes(page.key));
 
         return (
           <FrameSection key={key} aria-labelledby={`feature-${key}`}>
@@ -42,6 +56,22 @@ export default async function FeaturesPage() {
                   {t(`sections.${key}.title`)}
                 </h2>
                 <p className="max-w-md text-pretty text-muted-foreground">{t(`sections.${key}.description`)}</p>
+                {pages.length > 0 ? (
+                  <ul className="mt-4 grid justify-items-start gap-1">
+                    {pages.map((page) => (
+                      <li key={page.key}>
+                        <Link
+                          href={productHref(page)}
+                          className="group/page -mx-2 flex items-center gap-2.5 rounded-md px-2 py-1.5 font-medium transition-colors hover:bg-accent/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                        >
+                          <NavIcon name={page.key} />
+                          {nav(`${page.key}.title`)}
+                          <ArrowUpRight className="text-muted-foreground transition-transform duration-300 group-hover/page:translate-x-0.5 group-hover/page:-translate-y-0.5" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
               <ul className="grid content-start divide-y border-y">
                 {points.map((point) => (
