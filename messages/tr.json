@@ -2291,7 +2291,69 @@
       "getStarted": "Hemen başla",
       "dashboard": "Panele git",
       "openMenu": "Menüyü aç",
-      "home": "Ana sayfa"
+      "home": "Ana sayfa",
+      "product": "Ürün",
+      "company": "Şirket",
+      "closeMenu": "Menüyü kapat",
+      "brandMenu": {
+        "label": "Marka varlıkları",
+        "download": "Logoyu SVG olarak indir",
+        "kit": "Marka kiti"
+      },
+      "menu": {
+        "groups": {
+          "monitor": {
+            "title": "İzle",
+            "hint": "İlk siz görün"
+          },
+          "respond": {
+            "title": "Müdahale et",
+            "hint": "Herkesi haberdar edin"
+          }
+        },
+        "items": {
+          "http": {
+            "title": "HTTP kontrolleri",
+            "description": "30 saniyeye kadar sık aralıkla"
+          },
+          "keyword": {
+            "title": "Anahtar kelime kontrolleri",
+            "description": "Sayfa beklenen metni içeriyor mu"
+          },
+          "heartbeat": {
+            "title": "Heartbeat izleyicileri",
+            "description": "Cron ve worker'lar sinyal verir"
+          },
+          "alerts": {
+            "title": "Anında uyarılar",
+            "description": "E-posta ve imzalı webhook"
+          },
+          "incidents": {
+            "title": "Olaylar",
+            "description": "Zaman çizelgesi, süre ve sahiplik"
+          },
+          "statusPages": {
+            "title": "Durum sayfaları",
+            "description": "90 günlük geçmiş, sizin logonuz"
+          },
+          "brand": {
+            "title": "Marka",
+            "description": "Logo, renkler ve kullanım"
+          },
+          "contact": {
+            "title": "İletişim",
+            "description": "Sorular, destek ve satış"
+          },
+          "legal": {
+            "title": "Hukuki",
+            "description": "Şartlar, gizlilik, KVKK ve çerezler"
+          }
+        },
+        "statusExample": "Durum sayfası, örnek",
+        "exploreStatusPages": "Durum sayfalarını incele",
+        "allFeatures": "Tüm özellikler",
+        "freeNote": "Ücretsiz plan, kredi kartı gerekmez."
+      }
     },
     "footer": {
       "tagline": "Ürün çıkaran ekipler için çalışırlık kontrolleri, uyarılar ve durum sayfaları.",

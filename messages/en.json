@@ -2291,7 +2291,69 @@
       "getStarted": "Get started",
       "dashboard": "Open dashboard",
       "openMenu": "Open menu",
-      "home": "Home"
+      "home": "Home",
+      "product": "Product",
+      "company": "Company",
+      "closeMenu": "Close menu",
+      "brandMenu": {
+        "label": "Brand assets",
+        "download": "Download logo as SVG",
+        "kit": "Brand kit"
+      },
+      "menu": {
+        "groups": {
+          "monitor": {
+            "title": "Monitor",
+            "hint": "Catch it first"
+          },
+          "respond": {
+            "title": "Respond",
+            "hint": "Keep everyone posted"
+          }
+        },
+        "items": {
+          "http": {
+            "title": "HTTP checks",
+            "description": "As often as every 30 seconds"
+          },
+          "keyword": {
+            "title": "Keyword checks",
+            "description": "The page says what it should"
+          },
+          "heartbeat": {
+            "title": "Heartbeat monitors",
+            "description": "Cron jobs and workers check in"
+          },
+          "alerts": {
+            "title": "Instant alerts",
+            "description": "Email and signed webhooks"
+          },
+          "incidents": {
+            "title": "Incidents",
+            "description": "Timeline, duration and owner"
+          },
+          "statusPages": {
+            "title": "Status pages",
+            "description": "90 days of history, your logo"
+          },
+          "brand": {
+            "title": "Brand",
+            "description": "Logo, colors and usage"
+          },
+          "contact": {
+            "title": "Contact",
+            "description": "Questions, support and sales"
+          },
+          "legal": {
+            "title": "Legal",
+            "description": "Terms, privacy, KVKK and cookies"
+          }
+        },
+        "statusExample": "Status page, example",
+        "exploreStatusPages": "Explore status pages",
+        "allFeatures": "All features",
+        "freeNote": "Free plan, no credit card required."
+      }
     },
     "footer": {
       "tagline": "Uptime checks, alerts and status pages for teams that ship.",
