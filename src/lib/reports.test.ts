@@ -77,6 +77,14 @@ describe("address", () => {
     expect(readSearch(new URLSearchParams("range=2026-13"), TODAY).range).toBe("30d");
   });
 
+  it("leaves the address keys it does not own alone", () => {
+    const others = new URLSearchParams("tab=reports&range=7d&compare=0");
+
+    expect(writeSearch({ ...readSearch(others, TODAY), range: "90d", compare: true }, others)).toBe(
+      "tab=reports&range=90d",
+    );
+  });
+
   it("writes only what differs from the default, and reads it back", () => {
     expect(writeSearch({ range: "30d", from: "a", to: "b", tag: null, compare: true })).toBe("");
 

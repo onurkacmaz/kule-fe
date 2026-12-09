@@ -122,8 +122,15 @@ export function readSearch(params: URLSearchParams, today: string): ReportSearch
 }
 
 /** The address of a report: defaults left out, so the plain /reports is the 30-day view. */
-export function writeSearch(search: Pick<ReportSearch, "range" | "from" | "to" | "tag" | "compare">): string {
-  const params = new URLSearchParams();
+/** The address keys the report filters own; any other key (a tab, say) is left alone. */
+export const REPORT_KEYS = ["range", "from", "to", "tag", "compare"] as const;
+
+export function writeSearch(
+  search: Pick<ReportSearch, "range" | "from" | "to" | "tag" | "compare">,
+  others: URLSearchParams = new URLSearchParams(),
+): string {
+  const params = new URLSearchParams(others);
+  for (const key of REPORT_KEYS) params.delete(key);
 
   if (search.range !== DEFAULT_RANGE) params.set("range", search.range);
   if (search.range === "custom") {

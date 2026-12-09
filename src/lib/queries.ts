@@ -166,6 +166,8 @@ export interface ReportParams {
   from: string;
   to: string;
   tag?: string;
+  /** Narrows the report to one monitor. */
+  monitor?: string;
   compare: boolean;
 }
 
@@ -179,9 +181,17 @@ export function useReportOverview(params: ReportParams, options: { enabled?: boo
     queryFn: ({ signal }) =>
       api<Envelope<ReportOverview>>("/reports/overview", {
         signal,
-        query: { from: params.from, to: params.to, tag: params.tag, compare: params.compare ? 1 : 0 },
+        query: {
+          from: params.from,
+          to: params.to,
+          tag: params.tag,
+          monitor: params.monitor,
+          compare: params.compare ? 1 : 0,
+        },
       }).then((result) => result.data),
-    placeholderData: keepPreviousData,
+    // The last figures stay on screen while a filter changes, but never another monitor's.
+    placeholderData: (previous, query) =>
+      (query?.queryKey[4] as ReportParams | undefined)?.monitor === params.monitor ? previous : undefined,
     staleTime: 60_000,
   });
 }

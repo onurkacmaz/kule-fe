@@ -1,6 +1,7 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
+import type * as React from "react";
 import { useId } from "react";
 
 import { DatePicker } from "@/components/ui/date-picker";
@@ -30,11 +31,14 @@ export function ReportFilters({
   today,
   tags,
   onChange,
+  actions,
 }: {
   search: ReportSearch;
   today: string;
   tags: string[];
   onChange: (next: ReportSearch) => void;
+  /** Controls at the end of the row, such as an export menu where the page header has no room. */
+  actions?: React.ReactNode;
 }) {
   const t = useTranslations("reports.filters");
   const format = useFormatter();
@@ -152,6 +156,7 @@ export function ReportFilters({
         />
         {t("compare")}
       </label>
+      {actions}
     </div>
   );
 }

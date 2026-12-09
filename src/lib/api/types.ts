@@ -655,7 +655,8 @@ export interface ReportOverview {
     data_from: string | null;
   };
   previous: { from: string; to: string } | null;
-  filters: { tag: string | null; tags: string[] };
+  /** `monitor` when the report is narrowed to one monitor (`?monitor=`). */
+  filters: { tag: string | null; tags: string[]; monitor?: { id: Id; name: string } | null };
   totals: ReportTotals;
   previous_totals: ReportTotals | null;
   daily: ReportDay[];

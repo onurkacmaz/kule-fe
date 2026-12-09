@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useNow, useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -9,6 +10,7 @@ import { IncidentsTable } from "@/components/incidents/incidents-table";
 import { MonitorActions } from "@/components/monitors/monitor-actions";
 import { MonitorChecks } from "@/components/monitors/monitor-checks";
 import { MonitorConfiguration } from "@/components/monitors/monitor-configuration";
+import { MonitorReports } from "@/components/monitors/monitor-reports";
 import { MonitorSubtitle } from "@/components/monitors/monitors-view";
 import { PerformanceCard } from "@/components/monitors/performance-card";
 import { ResponseTimeChart } from "@/components/monitors/response-time-chart";
@@ -114,6 +116,9 @@ export function MonitorDetail({ id }: { id: string }) {
   const can = useCan();
   const monitor = useMonitor(id);
   const uptime = useMonitorUptime(id, 30);
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
 
   if (monitor.isError) {
     return (
@@ -143,6 +148,19 @@ export function MonitorDetail({ id }: { id: string }) {
   const stats = data.stats;
   const isHttp = data.type === "http" || data.type === "api_flow";
   const isBrowser = data.type === "browser";
+
+  // The open tab lives in the address, so a monitor's report can be linked and its filters reload in place.
+  const tabs = [...(isHttp || isBrowser ? ["checks"] : []), "incidents", "reports", "configuration"];
+  const defaultTab = isHttp || isBrowser ? "checks" : "configuration";
+  const requested = params.get("tab");
+  const tab = requested && tabs.includes(requested) ? requested : defaultTab;
+  const openTab = (value: string) => {
+    const next = new URLSearchParams(params.toString());
+    if (value === defaultTab) next.delete("tab");
+    else next.set("tab", value);
+    const query = next.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  };
 
   return (
     <>
@@ -211,10 +229,11 @@ export function MonitorDetail({ id }: { id: string }) {
           <PerformanceCard monitorId={data.id} timeZone={uptime.data?.timezone ?? "UTC"} />
         ) : null}
 
-        <Tabs defaultValue={isHttp || isBrowser ? "checks" : "configuration"} className="gap-4">
+        <Tabs value={tab} onValueChange={openTab} className="gap-4">
           <TabsList variant="line">
             {isHttp || isBrowser ? <TabsTrigger value="checks">{t("detail.checks")}</TabsTrigger> : null}
             <TabsTrigger value="incidents">{t("detail.incidents")}</TabsTrigger>
+            <TabsTrigger value="reports">{t("detail.reports")}</TabsTrigger>
             <TabsTrigger value="configuration">{t("detail.configuration")}</TabsTrigger>
           </TabsList>
           {isHttp || isBrowser ? (
@@ -224,6 +243,9 @@ export function MonitorDetail({ id }: { id: string }) {
           ) : null}
           <TabsContent value="incidents">
             <MonitorIncidents monitorId={data.id} />
+          </TabsContent>
+          <TabsContent value="reports">
+            <MonitorReports monitorId={data.id} />
           </TabsContent>
           <TabsContent value="configuration">
             <Card className="py-2">
