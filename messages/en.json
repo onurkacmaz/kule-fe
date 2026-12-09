@@ -1126,32 +1126,186 @@
   },
   "reports": {
     "title": "Reports",
-    "description": "Monthly availability of every monitor, from its checks and incidents.",
-    "month": "Month",
-    "print": "Print or save as PDF",
-    "empty": "No monitors existed during this month.",
+    "description": "Availability, response times and incidents of your monitors, over any range of days.",
+    "print": "Print",
+    "empty": "No monitors existed during this range.",
+    "emptyTag": "No monitor carries this tag in this range.",
     "met": "{target}% met",
     "missed": "{target}% missed",
-    "totals": {
+    "freshness": "Figures refresh every 10 minutes. Days are calendar days in {timezone}.",
+    "retention": "Your plan keeps checks for {days} days, so uptime and response times start on {date}.",
+    "filters": {
+      "range": "Range",
+      "presets": {
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "90d": "Last 90 days",
+        "this-month": "This month",
+        "last-month": "Last month",
+        "custom": "Custom range"
+      },
+      "months": "Months",
+      "from": "From",
+      "to": "To",
+      "tag": "Monitors",
+      "allMonitors": "All monitors",
+      "taggedWith": "Tagged {tag}",
+      "compare": "Compare with the previous period"
+    },
+    "export": {
+      "label": "Export",
+      "csv": "Monitor table as CSV",
+      "pdf": "Report as PDF",
+      "print": "Print this page"
+    },
+    "kpi": {
       "uptime": "Uptime",
-      "monitors": "Monitors",
       "incidents": "Incidents",
-      "downtime": "Downtime"
+      "downtime": "Downtime",
+      "mtta": "Time to acknowledge",
+      "mttr": "Time to recover",
+      "p95": "p95 response time",
+      "acknowledged": "Acknowledged",
+      "scope": "{monitors, plural, one {# monitor} other {# monitors}} · {checks, plural, one {# check} other {# checks}}",
+      "against": "against {from} to {to}",
+      "points": "{value} pts",
+      "same": "No change",
+      "better": "Better than the previous period",
+      "worse": "Worse than the previous period"
+    },
+    "uptime": {
+      "title": "Daily uptime",
+      "description": "Share of successful checks of all monitors, day by day.",
+      "target": "{target}% target",
+      "maintenance": "Maintenance",
+      "noData": "No checks in this range yet."
+    },
+    "response": {
+      "title": "Response time",
+      "description": "Percentiles of successful checks, day by day."
+    },
+    "failures": {
+      "title": "Failed checks",
+      "description": "What failing checks answered, day by day.",
+      "kinds": {
+        "http_5xx": "HTTP 5xx",
+        "http_4xx": "HTTP 4xx",
+        "no_response": "No response",
+        "other": "Other failure"
+      },
+      "none": "No check failed in this range."
+    },
+    "budgets": {
+      "title": "Error budgets",
+      "description": "The downtime each SLO allows over this range, and how fast it went.",
+      "left": "{time} left",
+      "over": "{time} over budget",
+      "used": "{percent} of {time} used",
+      "even": "Even spend",
+      "remaining": "Remaining",
+      "none": "No monitor in this range has an SLO target. Set one on a monitor to track its budget here."
+    },
+    "heatmap": {
+      "title": "When incidents start",
+      "description": "By weekday and hour, in {timezone}.",
+      "fewer": "Fewer",
+      "more": "More",
+      "cell": "{day} {hour}: {count, plural, =0 {no incidents} one {# incident} other {# incidents}}",
+      "hint": "Point at a cell to read it.",
+      "none": "No incident started in this range."
+    },
+    "causes": {
+      "title": "Causes",
+      "description": "Incidents grouped by what failed.",
+      "categories": {
+        "timeout": "Timeout",
+        "dns": "DNS",
+        "tls": "TLS / certificate",
+        "connection": "Connection",
+        "http_5xx": "HTTP 5xx",
+        "http_4xx": "HTTP 4xx",
+        "assertion": "Content / assertion",
+        "heartbeat": "Missed heartbeat",
+        "browser": "Browser step",
+        "other": "Other"
+      },
+      "none": "No incidents to group."
+    },
+    "noisiest": {
+      "title": "Most incidents",
+      "description": "The monitors that went down most often.",
+      "downtime": "{time} down",
+      "none": "No monitor had an incident."
+    },
+    "responders": {
+      "title": "Who responded",
+      "description": "Acknowledged incidents. After hours is outside Monday to Friday, 9:00 to 18:00.",
+      "name": "Member",
+      "acknowledged": "Acknowledged",
+      "afterHours": "After hours",
+      "mtta": "Mean time",
+      "former": "Former member",
+      "none": "No incident was acknowledged in this range."
+    },
+    "regions": {
+      "title": "Regions",
+      "description": "p95 response time from each checking region.",
+      "uptime": "{uptime} uptime"
+    },
+    "table": {
+      "show": "Show as table",
+      "date": "Date",
+      "value": "Value",
+      "total": "Total",
+      "share": "Share",
+      "cause": "Cause",
+      "region": "Region",
+      "when": "When",
+      "used": "Used",
+      "monitor": "Monitor",
+      "incidents": "Incidents",
+      "downtime": "Downtime",
+      "uptime": "Uptime"
+    },
+    "monitors": {
+      "title": "Monitors",
+      "daily": "Daily",
+      "deleted": "Deleted",
+      "sort": "Sort by {column}",
+      "legend": {
+        "great": "99.9% or more",
+        "good": "98% or more",
+        "fair": "95% or more",
+        "poor": "Below 95%",
+        "none": "No checks"
+      }
     },
     "columns": {
       "monitor": "Monitor",
       "uptime": "Uptime",
       "incidents": "Incidents",
       "downtime": "Downtime",
-      "mttr": "Mean time to recovery",
+      "mtta": "To acknowledge",
+      "mttr": "To recover",
+      "p95": "p95",
       "response": "Avg. response",
       "slo": "SLO"
+    },
+    "emails": {
+      "title": "Report e-mails",
+      "description": "Sent to the team members who handle incidents."
     },
     "weekly": {
       "label": "Weekly summary e-mail",
       "help": "Every Monday at 8:00 in your organization's time zone, the team members who handle incidents get last week's uptime and incidents.",
       "on": "The weekly summary is on.",
       "off": "The weekly summary is off."
+    },
+    "monthly": {
+      "label": "Monthly report e-mail",
+      "help": "On the first of each month at 8:00, last month's report as PDF, with the monitor table as CSV.",
+      "on": "The monthly report is on.",
+      "off": "The monthly report is off."
     }
   },
   "publicStatus": {

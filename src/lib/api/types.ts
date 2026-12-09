@@ -582,6 +582,106 @@ export interface PublicStatusPage {
   generated_at: string;
 }
 
+export interface ReportTotals {
+  monitors: number;
+  checks: number;
+  uptime_percentage: number | null;
+  incidents: number;
+  downtime_seconds: number;
+  mtta_seconds: number | null;
+  mttr_seconds: number | null;
+  acknowledged_percentage: number | null;
+  p95_ms: number | null;
+}
+
+export type FailureKind = "http_5xx" | "http_4xx" | "no_response" | "other";
+
+export type CauseCategory =
+  "timeout" | "dns" | "tls" | "connection" | "http_5xx" | "http_4xx" | "assertion" | "heartbeat" | "browser" | "other";
+
+export interface ReportDay {
+  date: string;
+  checks: number;
+  failed: number;
+  uptime_percentage: number | null;
+  incidents: number;
+  downtime_seconds: number;
+  p50: number | null;
+  p95: number | null;
+  p99: number | null;
+  failures: Record<FailureKind, number>;
+}
+
+export interface ReportErrorBudget {
+  monitor_id: Id;
+  name: string;
+  target: number;
+  allowed_seconds: number;
+  downtime_seconds: number;
+  remaining_seconds: number;
+  used_percentage: number;
+  met: boolean;
+  burn: { date: string; remaining_seconds: number }[];
+}
+
+export interface ReportMonitorRow {
+  monitor_id: Id;
+  name: string;
+  target: string | null;
+  deleted: boolean;
+  uptime_percentage: number | null;
+  checks: number;
+  failed_checks: number;
+  avg_response_time_ms: number | null;
+  p95_ms: number | null;
+  incidents: number;
+  downtime_seconds: number;
+  mtta_seconds: number | null;
+  mttr_seconds: number | null;
+  slo_target: number | null;
+  slo_met: boolean | null;
+  /** Uptime of each day of the range, oldest first; null without checks. */
+  daily: (number | null)[];
+}
+
+/** GET /reports/overview: every figure of the reports page for one range. */
+export interface ReportOverview {
+  range: {
+    from: string;
+    to: string;
+    days: number;
+    timezone: string;
+    retention_days: number | null;
+    data_from: string | null;
+  };
+  previous: { from: string; to: string } | null;
+  filters: { tag: string | null; tags: string[] };
+  totals: ReportTotals;
+  previous_totals: ReportTotals | null;
+  daily: ReportDay[];
+  maintenance: { id: Id; title: string; starts_at: string; ends_at: string }[];
+  error_budgets: ReportErrorBudget[];
+  /** Incidents by weekday (Monday first) and local hour. */
+  heatmap: number[][];
+  causes: { category: CauseCategory; incidents: number }[];
+  noisiest: { monitor_id: Id; name: string; incidents: number; downtime_seconds: number }[];
+  responders: {
+    user_id: Id;
+    name: string | null;
+    acknowledged: number;
+    after_hours: number;
+    mtta_seconds: number | null;
+  }[];
+  regions: { region: string; name: string; checks: number; uptime_percentage: number | null; p95_ms: number | null }[];
+  monitors: ReportMonitorRow[];
+  pdf_available: boolean;
+}
+
+export interface MonitoringSettings {
+  weekly_report: boolean;
+  monthly_report: boolean;
+}
+
 export interface SlaReport {
   month: string;
   timezone: string;
