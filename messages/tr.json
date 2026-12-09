@@ -1126,32 +1126,186 @@
   },
   "reports": {
     "title": "Raporlar",
-    "description": "Her monitörün kontrol ve olaylarına göre aylık erişilebilirliği.",
-    "month": "Ay",
-    "print": "Yazdır veya PDF olarak kaydet",
-    "empty": "Bu ay hiç monitör yoktu.",
+    "description": "Monitörlerinizin çalışırlığı, yanıt süreleri ve olayları, istediğiniz gün aralığında.",
+    "print": "Yazdır",
+    "empty": "Bu aralıkta hiç monitör yoktu.",
+    "emptyTag": "Bu aralıkta bu etiketi taşıyan monitör yok.",
     "met": "%{target} sağlandı",
     "missed": "%{target} sağlanamadı",
-    "totals": {
+    "freshness": "Rakamlar 10 dakikada bir yenilenir. Günler {timezone} saat dilimine göredir.",
+    "retention": "Planınız kontrolleri {days} gün saklıyor; çalışırlık ve yanıt süreleri {date} tarihinden başlıyor.",
+    "filters": {
+      "range": "Aralık",
+      "presets": {
+        "7d": "Son 7 gün",
+        "30d": "Son 30 gün",
+        "90d": "Son 90 gün",
+        "this-month": "Bu ay",
+        "last-month": "Geçen ay",
+        "custom": "Özel aralık"
+      },
+      "months": "Aylar",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "tag": "Monitörler",
+      "allMonitors": "Tüm monitörler",
+      "taggedWith": "{tag} etiketli",
+      "compare": "Önceki dönemle karşılaştır"
+    },
+    "export": {
+      "label": "Dışa aktar",
+      "csv": "Monitör tablosu (CSV)",
+      "pdf": "Rapor (PDF)",
+      "print": "Bu sayfayı yazdır"
+    },
+    "kpi": {
       "uptime": "Çalışırlık",
-      "monitors": "Monitörler",
       "incidents": "Olaylar",
-      "downtime": "Kesinti"
+      "downtime": "Kesinti",
+      "mtta": "Fark edilme süresi",
+      "mttr": "Düzelme süresi",
+      "p95": "p95 yanıt süresi",
+      "acknowledged": "Üstlenilen",
+      "scope": "{monitors} monitör · {checks} kontrol",
+      "against": "{from} – {to} dönemine göre",
+      "points": "{value} puan",
+      "same": "Değişmedi",
+      "better": "Önceki döneme göre daha iyi",
+      "worse": "Önceki döneme göre daha kötü"
+    },
+    "uptime": {
+      "title": "Günlük çalışırlık",
+      "description": "Tüm monitörlerin başarılı kontrol oranı, gün gün.",
+      "target": "%{target} hedef",
+      "maintenance": "Bakım",
+      "noData": "Bu aralıkta henüz kontrol yok."
+    },
+    "response": {
+      "title": "Yanıt süresi",
+      "description": "Başarılı kontrollerin yüzdelikleri, gün gün."
+    },
+    "failures": {
+      "title": "Başarısız kontroller",
+      "description": "Başarısız kontrollerin aldığı yanıt, gün gün.",
+      "kinds": {
+        "http_5xx": "HTTP 5xx",
+        "http_4xx": "HTTP 4xx",
+        "no_response": "Yanıt yok",
+        "other": "Diğer hata"
+      },
+      "none": "Bu aralıkta hiçbir kontrol başarısız olmadı."
+    },
+    "budgets": {
+      "title": "Hata bütçeleri",
+      "description": "Her SLO'nun bu aralıkta izin verdiği kesinti ve ne hızla harcandığı.",
+      "left": "{time} kaldı",
+      "over": "Bütçe {time} aşıldı",
+      "used": "{time} bütçenin {percent} kadarı kullanıldı",
+      "even": "Eşit harcama",
+      "remaining": "Kalan",
+      "none": "Bu aralıkta SLO hedefi olan monitör yok. Bütçesini burada izlemek için bir monitöre hedef belirleyin."
+    },
+    "heatmap": {
+      "title": "Olaylar ne zaman başlıyor",
+      "description": "Haftanın günü ve saate göre, {timezone} saat diliminde.",
+      "fewer": "Az",
+      "more": "Çok",
+      "cell": "{day} {hour}: {count, plural, =0 {olay yok} other {# olay}}",
+      "hint": "Değerini görmek için bir hücrenin üzerine gelin.",
+      "none": "Bu aralıkta hiç olay başlamadı."
+    },
+    "causes": {
+      "title": "Nedenler",
+      "description": "Neyin bozulduğuna göre gruplanmış olaylar.",
+      "categories": {
+        "timeout": "Zaman aşımı",
+        "dns": "DNS",
+        "tls": "TLS / sertifika",
+        "connection": "Bağlantı",
+        "http_5xx": "HTTP 5xx",
+        "http_4xx": "HTTP 4xx",
+        "assertion": "İçerik / doğrulama",
+        "heartbeat": "Kaçırılan heartbeat",
+        "browser": "Tarayıcı adımı",
+        "other": "Diğer"
+      },
+      "none": "Gruplanacak olay yok."
+    },
+    "noisiest": {
+      "title": "En çok olay",
+      "description": "En sık kesintiye uğrayan monitörler.",
+      "downtime": "{time} kesinti",
+      "none": "Hiçbir monitörde olay olmadı."
+    },
+    "responders": {
+      "title": "Kim müdahale etti",
+      "description": "Üstlenilen olaylar. Mesai dışı: pazartesi–cuma 9:00–18:00 dışı.",
+      "name": "Üye",
+      "acknowledged": "Üstlenilen",
+      "afterHours": "Mesai dışı",
+      "mtta": "Ort. süre",
+      "former": "Eski üye",
+      "none": "Bu aralıkta üstlenilen olay yok."
+    },
+    "regions": {
+      "title": "Bölgeler",
+      "description": "Her kontrol bölgesinden p95 yanıt süresi.",
+      "uptime": "{uptime} çalışırlık"
+    },
+    "table": {
+      "show": "Tablo olarak göster",
+      "date": "Tarih",
+      "value": "Değer",
+      "total": "Toplam",
+      "share": "Pay",
+      "cause": "Neden",
+      "region": "Bölge",
+      "when": "Zaman",
+      "used": "Kullanılan",
+      "monitor": "Monitör",
+      "incidents": "Olaylar",
+      "downtime": "Kesinti",
+      "uptime": "Çalışırlık"
+    },
+    "monitors": {
+      "title": "Monitörler",
+      "daily": "Günlük",
+      "deleted": "Silindi",
+      "sort": "{column} sütununa göre sırala",
+      "legend": {
+        "great": "%99,9 ve üstü",
+        "good": "%98 ve üstü",
+        "fair": "%95 ve üstü",
+        "poor": "%95 altı",
+        "none": "Kontrol yok"
+      }
     },
     "columns": {
       "monitor": "Monitör",
       "uptime": "Çalışırlık",
       "incidents": "Olaylar",
       "downtime": "Kesinti",
-      "mttr": "Ortalama düzelme süresi",
+      "mtta": "Fark edilme",
+      "mttr": "Düzelme",
+      "p95": "p95",
       "response": "Ort. yanıt",
       "slo": "SLO"
+    },
+    "emails": {
+      "title": "Rapor e-postaları",
+      "description": "Olaylarla ilgilenen ekip üyelerine gönderilir."
     },
     "weekly": {
       "label": "Haftalık özet e-postası",
       "help": "Her pazartesi saat 8:00'de (organizasyonunuzun saat dilimiyle) olaylarla ilgilenen ekip üyeleri geçen haftanın çalışırlık oranını ve olaylarını alır.",
       "on": "Haftalık özet açık.",
       "off": "Haftalık özet kapalı."
+    },
+    "monthly": {
+      "label": "Aylık rapor e-postası",
+      "help": "Her ayın birinde saat 8:00'de geçen ayın raporu PDF olarak, monitör tablosu da CSV olarak gönderilir.",
+      "on": "Aylık rapor açık.",
+      "off": "Aylık rapor kapalı."
     }
   },
   "publicStatus": {

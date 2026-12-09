@@ -16,6 +16,7 @@ import type {
   Monitor,
   MonitorCheck,
   MonitorPerformance,
+  MonitoringSettings,
   MonitoringUsage,
   MonitorStatus,
   MonitorType,
@@ -26,6 +27,7 @@ import type {
   Paginated,
   Permission,
   Plan,
+  ReportOverview,
   PushConfig,
   Role,
   StatusPage,
@@ -45,6 +47,8 @@ export const keys = {
   monitor: (org: string, id: string) => ["org", org, "monitors", "detail", id] as const,
   monitorChecks: (org: string, id: string, filters: object) =>
     ["org", org, "monitors", "detail", id, "checks", filters] as const,
+  reportOverview: (org: string, params: object) => ["org", org, "reports", "overview", params] as const,
+  monitoringSettings: (org: string) => ["org", org, "monitoring-settings"] as const,
   monitorPerformance: (org: string, id: string, period: string) =>
     ["org", org, "monitors", id, "performance", period] as const,
   monitorUptime: (org: string, id: string, days: number) =>
@@ -155,6 +159,40 @@ export function useMonitorPerformance(id: string, period: MonitorPerformance["pe
         (result) => result.data,
       ),
     staleTime: 5 * 60_000,
+  });
+}
+
+export interface ReportParams {
+  from: string;
+  to: string;
+  tag?: string;
+  compare: boolean;
+}
+
+/** The whole reports page for one range: the previous render stays on screen while the next loads. */
+export function useReportOverview(params: ReportParams, options: { enabled?: boolean } = {}) {
+  const org = useOrg();
+
+  return useQuery<ReportOverview>({
+    enabled: options.enabled ?? true,
+    queryKey: keys.reportOverview(org, params),
+    queryFn: ({ signal }) =>
+      api<Envelope<ReportOverview>>("/reports/overview", {
+        signal,
+        query: { from: params.from, to: params.to, tag: params.tag, compare: params.compare ? 1 : 0 },
+      }).then((result) => result.data),
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
+  });
+}
+
+export function useMonitoringSettings() {
+  const org = useOrg();
+
+  return useQuery({
+    queryKey: keys.monitoringSettings(org),
+    queryFn: ({ signal }) =>
+      api<Envelope<MonitoringSettings>>("/monitoring/settings", { signal }).then((result) => result.data),
   });
 }
 
