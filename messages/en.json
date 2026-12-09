@@ -486,7 +486,8 @@
             "3": "Include a detail field if you want it on the incident. If a secret is saved, send it as X-Kule-Secret or basic auth password."
           }
         }
-      }
+      },
+      "reports": "Reports"
     },
     "actions": {
       "pause": "Pause",
@@ -1156,7 +1157,8 @@
       "label": "Export",
       "csv": "Monitor table as CSV",
       "pdf": "Report as PDF",
-      "print": "Print this page"
+      "print": "Print this page",
+      "csvMonitor": "Summary as CSV"
     },
     "kpi": {
       "uptime": "Uptime",
@@ -1171,7 +1173,8 @@
       "points": "{value} pts",
       "same": "No change",
       "better": "Better than the previous period",
-      "worse": "Worse than the previous period"
+      "worse": "Worse than the previous period",
+      "checks": "{checks, plural, one {# check} other {# checks}}"
     },
     "uptime": {
       "title": "Daily uptime",
@@ -1306,7 +1309,8 @@
       "help": "On the first of each month at 8:00, last month's report as PDF, with the monitor table as CSV.",
       "on": "The monthly report is on.",
       "off": "The monthly report is off."
-    }
+    },
+    "monitorEmpty": "This monitor did not exist during this range."
   },
   "publicStatus": {
     "overall": {

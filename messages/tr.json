@@ -486,7 +486,8 @@
             "3": "Olayda görünmesini istiyorsanız bir detail alanı ekleyin. Sır kayıtlıysa X-Kule-Secret başlığı veya temel kimlik doğrulama şifresi olarak gönderin."
           }
         }
-      }
+      },
+      "reports": "Raporlar"
     },
     "actions": {
       "pause": "Duraklat",
@@ -1156,7 +1157,8 @@
       "label": "Dışa aktar",
       "csv": "Monitör tablosu (CSV)",
       "pdf": "Rapor (PDF)",
-      "print": "Bu sayfayı yazdır"
+      "print": "Bu sayfayı yazdır",
+      "csvMonitor": "Özet (CSV)"
     },
     "kpi": {
       "uptime": "Çalışırlık",
@@ -1171,7 +1173,8 @@
       "points": "{value} puan",
       "same": "Değişmedi",
       "better": "Önceki döneme göre daha iyi",
-      "worse": "Önceki döneme göre daha kötü"
+      "worse": "Önceki döneme göre daha kötü",
+      "checks": "{checks} kontrol"
     },
     "uptime": {
       "title": "Günlük çalışırlık",
@@ -1306,7 +1309,8 @@
       "help": "Her ayın birinde saat 8:00'de geçen ayın raporu PDF olarak, monitör tablosu da CSV olarak gönderilir.",
       "on": "Aylık rapor açık.",
       "off": "Aylık rapor kapalı."
-    }
+    },
+    "monitorEmpty": "Bu monitör bu aralıkta henüz yoktu."
   },
   "publicStatus": {
     "overall": {
