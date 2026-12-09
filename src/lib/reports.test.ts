@@ -71,6 +71,9 @@ describe("address", () => {
     expect(readSearch(new URLSearchParams("range=custom&from=2026-12-05&to=2026-12-01"), TODAY).range).toBe("30d");
     expect(readSearch(new URLSearchParams("range=custom&from=2024-01-01&to=2026-12-01"), TODAY).range).toBe("30d");
     expect(readSearch(new URLSearchParams("range=custom&from=2026-02-31&to=x"), TODAY).range).toBe("30d");
+    // A day that does not exist rolls over in Date.parse; it must not slip through.
+    expect(readSearch(new URLSearchParams("range=custom&from=2026-02-31&to=2026-03-02"), TODAY).range).toBe("30d");
+    expect(readSearch(new URLSearchParams("range=custom&from=2026-04-30&to=2026-04-31"), TODAY).range).toBe("30d");
     expect(readSearch(new URLSearchParams("range=2026-13"), TODAY).range).toBe("30d");
   });
 
