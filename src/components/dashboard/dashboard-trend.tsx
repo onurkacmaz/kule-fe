@@ -16,10 +16,11 @@ import { useDashboardReport } from "./use-dashboard-report";
 /** One figure of the trend card: a label, the value and its change against the 30 days before. */
 function Figure({ label, value, delta }: { label: string; value: string; delta: React.ReactNode }) {
   return (
-    <div className="grid content-start gap-1">
-      <p className="text-sm text-muted-foreground">{label}</p>
+    // Rows from the parent grid: a label that wraps never pushes its value below its neighbours'.
+    <div className="row-span-3 grid grid-rows-subgrid gap-y-1">
+      <p className="self-end text-sm text-muted-foreground">{label}</p>
       <p className="text-2xl font-semibold tracking-[-0.02em] tabular-nums">{value}</p>
-      {delta}
+      <div>{delta}</div>
     </div>
   );
 }

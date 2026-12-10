@@ -875,10 +875,6 @@
     "spark": {
       "checks": "Son 30 günde günlük kontrol sayısı",
       "incidents": "Son 30 günde günlük olay sayısı"
-    },
-    "quota": {
-      "label": "Planın izin verdiği monitörlerden kullanılan",
-      "used": "{current} / {limit} monitör"
     }
   },
   "incidents": {

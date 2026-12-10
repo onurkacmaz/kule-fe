@@ -875,10 +875,6 @@
     "spark": {
       "checks": "Checks per day over the last 30 days",
       "incidents": "Incidents per day over the last 30 days"
-    },
-    "quota": {
-      "label": "Monitors used of the plan's allowance",
-      "used": "{current} of {limit} monitors"
     }
   },
   "incidents": {

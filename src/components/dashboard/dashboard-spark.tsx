@@ -37,7 +37,9 @@ export function DashboardSpark({ metric }: { metric: "checks" | "incidents" }) {
     return report.isError ? null : <Skeleton className="h-6 w-full" />;
   }
 
-  const values = daily.map((day) => day[metric]);
+  // Today is still filling up: its count would read as a sudden drop at the end of the line.
+  const days = metric === "checks" ? daily.slice(0, -1) : daily;
+  const values = days.map((day) => day[metric]);
   const label = t(metric);
 
   if (metric === "checks") {
@@ -82,7 +84,7 @@ export function DashboardSpark({ metric }: { metric: "checks" | "incidents" }) {
 
         return (
           <rect
-            key={daily[index].date}
+            key={days[index].date}
             x={index * slot + (slot - bar) / 2}
             y={HEIGHT - height}
             width={bar}
