@@ -15,14 +15,30 @@ import { RelativeTime } from "@/components/relative-time";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Monitor } from "@/lib/api/types";
+import type { Monitor, QuotaSummary } from "@/lib/api/types";
 import { useIncidents, useMonitoringUsage, useMonitors, useOpenIncidentCount } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+
+import { DashboardInsights } from "./dashboard-insights";
+import { DashboardSpark } from "./dashboard-spark";
+import { DashboardTrend } from "./dashboard-trend";
+import { DashboardUpcoming } from "./dashboard-upcoming";
 
 const ORDER: Record<string, number> = { down: 0, pending: 1, up: 2, paused: 3 };
 
 /** One cell of the stats strip: a label and a large number. */
-function Stat({ label, value, tone }: { label: string; value: React.ReactNode; tone?: "up" | "down" | "paused" }) {
+function Stat({
+  label,
+  value,
+  tone,
+  footer,
+}: {
+  label: string;
+  value: React.ReactNode;
+  tone?: "up" | "down" | "paused";
+  /** Under the number: a sparkline or a quota meter. */
+  footer?: React.ReactNode;
+}) {
   return (
     <div className="grid content-start gap-1.5 bg-background px-5 py-4">
       <span className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -35,12 +51,47 @@ function Stat({ label, value, tone }: { label: string; value: React.ReactNode; t
         {label}
       </span>
       <span className="text-3xl font-semibold tracking-[-0.03em] tabular-nums">{value}</span>
+      {footer ? <div className="mt-1">{footer}</div> : null}
+    </div>
+  );
+}
+
+/** Monitors used against the plan's allowance, as a thin meter and its words; nothing when unlimited. */
+function Quota({ quota }: { quota: QuotaSummary | undefined }) {
+  const t = useTranslations("dashboard");
+  const format = useFormatter();
+
+  if (!quota || quota.limit <= 0) {
+    return null;
+  }
+
+  const used = Math.min(100, (quota.current / quota.limit) * 100);
+  const full = quota.remaining <= 0;
+
+  return (
+    <div className="grid gap-1.5">
+      <div
+        className="h-1 overflow-hidden rounded-full bg-muted"
+        role="meter"
+        aria-valuemin={0}
+        aria-valuemax={quota.limit}
+        aria-valuenow={quota.current}
+        aria-label={t("quota.label")}
+      >
+        <div
+          className={cn("h-full rounded-full", full ? "bg-down" : "bg-muted-foreground/50")}
+          style={{ width: `${used}%` }}
+        />
+      </div>
+      <p className={cn("text-xs", full ? "text-down" : "text-muted-foreground")}>
+        {t("quota.used", { current: format.number(quota.current), limit: format.number(quota.limit) })}
+      </p>
     </div>
   );
 }
 
 /** The verdict across all monitors, as the stats block's first row: a dot and a sentence. */
-function Summary({ monitors }: { monitors: Monitor[] }) {
+function Summary({ monitors, quota }: { monitors: Monitor[]; quota: QuotaSummary | undefined }) {
   const t = useTranslations("dashboard");
   const active = monitors.filter((monitor) => !monitor.is_paused);
   const down = active.filter((monitor) => monitor.status === "down").length;
@@ -50,16 +101,20 @@ function Summary({ monitors }: { monitors: Monitor[] }) {
   }
 
   return (
-    <div className="flex items-start gap-3 bg-background px-5 py-4">
-      <span className={cn("mt-2 size-2 shrink-0 rounded-full", down > 0 ? "bg-down" : "bg-up")} aria-hidden="true" />
-      <div className="grid gap-0.5">
-        <p className={cn("font-medium", down > 0 && "text-down")}>
-          {down > 0 ? t("someDown", { count: down }) : t("allOperational")}
-        </p>
-        <p className="text-sm text-muted-foreground">
-          {down > 0 ? t("someDownDescription") : t("allOperationalDescription", { count: active.length })}
-        </p>
+    // Four columns like the stats under it, so the quota sits right above the last cell.
+    <div className="grid items-center gap-x-10 gap-y-4 bg-background px-5 py-4 lg:grid-cols-4">
+      <div className="flex items-start gap-3 lg:col-span-3">
+        <span className={cn("mt-2 size-2 shrink-0 rounded-full", down > 0 ? "bg-down" : "bg-up")} aria-hidden="true" />
+        <div className="grid gap-0.5">
+          <p className={cn("font-medium", down > 0 && "text-down")}>
+            {down > 0 ? t("someDown", { count: down }) : t("allOperational")}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {down > 0 ? t("someDownDescription") : t("allOperationalDescription", { count: active.length })}
+          </p>
+        </div>
       </div>
+      <Quota quota={quota} />
     </div>
   );
 }
@@ -140,7 +195,11 @@ export function DashboardView() {
       <div className="grid gap-6">
         {/* The verdict and the counts as one block of cells. */}
         <div className="grid gap-px overflow-hidden rounded-lg border bg-border bg-clip-padding">
-          {monitors.isPending ? <Skeleton className="h-[74px] rounded-none" /> : <Summary monitors={list} />}
+          {monitors.isPending ? (
+            <Skeleton className="h-[74px] rounded-none" />
+          ) : (
+            <Summary monitors={list} quota={usage.data?.monitors} />
+          )}
           <div className="grid grid-cols-2 gap-px lg:grid-cols-4">
             <Stat
               label={t("stats.up")}
@@ -155,14 +214,22 @@ export function DashboardView() {
             <Stat
               label={t("stats.openIncidents")}
               value={openIncidents.isPending ? <Skeleton className="h-8 w-10" /> : (openIncidents.data ?? 0)}
+              footer={<DashboardSpark metric="incidents" />}
             />
             <Stat
               label={t("stats.checksThisMonth")}
               value={
                 usage.isPending ? <Skeleton className="h-8 w-16" /> : format.number(usage.data?.checks_this_month ?? 0)
               }
+              footer={<DashboardSpark metric="checks" />}
             />
           </div>
+        </div>
+
+        {/* The same 3:2 split as the row under it, so both rows share one vertical line. */}
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <DashboardTrend />
+          <DashboardUpcoming monitors={list} />
         </div>
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -247,6 +314,8 @@ export function DashboardView() {
             </CardContent>
           </Card>
         </div>
+
+        <DashboardInsights />
       </div>
     </>
   );

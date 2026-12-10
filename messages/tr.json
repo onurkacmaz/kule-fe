@@ -840,6 +840,45 @@
       "title": "Bir dakikada izlemeye başlayın",
       "description": "Web sitenizin ya da API'nizin URL'sini ekleyin. Bundan sonra kontrol eder, yanıt vermeyi bıraktığı anda size e-posta göndeririz.",
       "action": "Monitör oluştur"
+    },
+    "trend": {
+      "title": "Son 30 gün",
+      "description": "Tüm monitörler, önceki 30 güne göre",
+      "chart": "Grafik",
+      "uptime": "Çalışırlık",
+      "response": "Yanıt süresi",
+      "noData": "Son 30 günde henüz kontrol yok.",
+      "openReport": "Raporun tamamını aç"
+    },
+    "upcoming": {
+      "title": "Yaklaşanlar",
+      "description": "Nöbetçi, planlı bakımlar ve süresi dolmak üzere olanlar",
+      "onCall": "Nöbette",
+      "until": "{time} kadar",
+      "nobody": "Nöbetçi yok",
+      "former": "Eski üye",
+      "maintenance": "Bakım",
+      "running": "Sürüyor, {time} biter",
+      "expiring": "Süresi doluyor",
+      "certificate": "TLS sertifikası",
+      "domain": "Alan adı",
+      "daysLeft": "{count, plural, =0 {bugün} other {# gün sonra}}",
+      "expired": "Süresi doldu",
+      "empty": "Yaklaşan bir şey yok",
+      "emptyDescription": "Planlı bakım yok ve önümüzdeki {days} gün içinde süresi dolan bir şey yok."
+    },
+    "budgets": {
+      "title": "Hata bütçeleri",
+      "description": "Son 30 günde her SLO'dan kalan bütçe",
+      "meter": "{name}, {target} hedef: kullanılan bütçe"
+    },
+    "spark": {
+      "checks": "Son 30 günde günlük kontrol sayısı",
+      "incidents": "Son 30 günde günlük olay sayısı"
+    },
+    "quota": {
+      "label": "Planın izin verdiği monitörlerden kullanılan",
+      "used": "{current} / {limit} monitör"
     }
   },
   "incidents": {

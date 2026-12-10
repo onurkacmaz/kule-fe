@@ -102,7 +102,7 @@ export function retentionCut(data: ReportOverview, today: string): string | null
 type Kind = "points" | "count" | "duration" | "ms";
 
 /** A total's change against the previous period, read with whether higher is better. */
-function TotalDelta({
+export function TotalDelta({
   data,
   fmt,
   metric,
@@ -351,7 +351,7 @@ function CausesCard({ data, fmt }: { data: ReportOverview; fmt: ReportFormat }) 
   );
 }
 
-function NoisiestCard({ data, fmt }: { data: ReportOverview; fmt: ReportFormat }) {
+export function NoisiestCard({ data, fmt }: { data: ReportOverview; fmt: ReportFormat }) {
   const t = useTranslations("reports.noisiest");
   const tt = useTranslations("reports.table");
   const max = Math.max(1, ...data.noisiest.map((row) => row.incidents));
@@ -419,7 +419,7 @@ function RespondersCard({ data, fmt }: { data: ReportOverview; fmt: ReportFormat
   );
 }
 
-function RegionsCard({ data, fmt }: { data: ReportOverview; fmt: ReportFormat }) {
+export function RegionsCard({ data, fmt }: { data: ReportOverview; fmt: ReportFormat }) {
   const t = useTranslations("reports.regions");
   const tt = useTranslations("reports.table");
   const slowest = Math.max(1, ...data.regions.map((region) => region.p95_ms ?? 0));

@@ -11,7 +11,7 @@ import { EmptyLine, Legend, LegendItem, ReportCard } from "./report-parts";
 import type { ReportFormat } from "./use-report-format";
 
 /** The meter's fill carries severity: calm under 75% used, a warning up to 100%, then over. */
-function severity(used: number): string {
+export function severity(used: number): string {
   if (used >= 100) return "var(--down)";
   if (used >= 75) return "var(--degraded)";
   return "var(--series-2)";
