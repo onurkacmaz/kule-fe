@@ -301,6 +301,7 @@
       "up": "Çalışıyor",
       "down": "Çalışmıyor",
       "pending": "Bekliyor",
+      "listening": "Dinlemede",
       "paused": "Duraklatıldı",
       "degraded": "Yavaş",
       "unknown": "Bilinmiyor"
@@ -341,6 +342,7 @@
       "notCheckedYet": "Henüz kontrol edilmedi",
       "lastPing": "Son sinyal {time}",
       "noPingYet": "Henüz sinyal yok",
+      "noAlertYet": "Henüz alarm yok",
       "emptyTitle": "İlk monitörünüzü oluşturun",
       "emptyDescription": "Birkaç dakikada bir kontrol edilmesi için bir URL ekleyin ya da zamanlanmış bir işi izlemek için heartbeat oluşturun. Bir şey çöktüğü anda e-posta alırsınız.",
       "noResults": "Bu filtrelere uyan monitör yok."

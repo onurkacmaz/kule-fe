@@ -341,7 +341,7 @@ export function MonitorsView() {
                               </div>
                             </TableCell>
                             <TableCell>
-                              <MonitorStatusBadge state={monitorStatus} />
+                              <MonitorStatusBadge state={monitorStatus} type={monitor.type} />
                             </TableCell>
                             <TableCell className="hidden md:table-cell">
                               <MonitorRowUptime uptime={monitor.uptime} />
@@ -351,7 +351,11 @@ export function MonitorsView() {
                                 <RelativeTime value={lastActivity} />
                               ) : (
                                 <span>
-                                  {monitor.type === "heartbeat" ? t("list.noPingYet") : t("list.notCheckedYet")}
+                                  {monitor.type === "heartbeat"
+                                    ? t("list.noPingYet")
+                                    : monitor.type === "inbound"
+                                      ? t("list.noAlertYet")
+                                      : t("list.notCheckedYet")}
                                 </span>
                               )}
                             </TableCell>

@@ -69,7 +69,7 @@ function StatusMeta({ monitor }: { monitor: Monitor }) {
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-      <MonitorStatusBadge state={state} />
+      <MonitorStatusBadge state={state} type={monitor.type} />
       <span className="flex max-w-full min-w-0">
         <MonitorSubtitle monitor={monitor} />
       </span>

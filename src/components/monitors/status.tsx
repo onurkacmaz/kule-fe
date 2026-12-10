@@ -35,14 +35,25 @@ const labelTone: Record<MonitorState, string> = {
   paused: "text-muted-foreground",
 };
 
-/** The state as a dot and a word, not a tinted pill. */
-export function MonitorStatusBadge({ state, className }: { state: MonitorState; className?: string }) {
+/**
+ * The state as a dot and a word, not a tinted pill. An incoming-alerts monitor stays pending
+ * until a tool posts to it, which is the healthy case, so it reads "Listening" instead.
+ */
+export function MonitorStatusBadge({
+  state,
+  type,
+  className,
+}: {
+  state: MonitorState;
+  type?: Monitor["type"];
+  className?: string;
+}) {
   const t = useTranslations("monitors.status");
 
   return (
     <span className={cn("inline-flex items-center gap-2 text-sm whitespace-nowrap", labelTone[state], className)}>
       <span className={cn("size-2 shrink-0 rounded-full", dotColor[state])} aria-hidden="true" />
-      {t(state)}
+      {state === "pending" && type === "inbound" ? t("listening") : t(state)}
     </span>
   );
 }

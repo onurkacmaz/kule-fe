@@ -301,6 +301,7 @@
       "up": "Up",
       "down": "Down",
       "pending": "Pending",
+      "listening": "Listening",
       "paused": "Paused",
       "degraded": "Degraded",
       "unknown": "Unknown"
@@ -341,6 +342,7 @@
       "notCheckedYet": "Not checked yet",
       "lastPing": "Last ping {time}",
       "noPingYet": "No ping yet",
+      "noAlertYet": "No alerts yet",
       "emptyTitle": "Create your first monitor",
       "emptyDescription": "Add a URL to check it every few minutes, or a heartbeat to watch a scheduled job. You will get an e-mail the moment something goes down.",
       "noResults": "No monitors match these filters."
