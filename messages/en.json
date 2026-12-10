@@ -840,6 +840,42 @@
       "title": "Start monitoring in a minute",
       "description": "Add the URL of your website or API. We check it from now on and e-mail you as soon as it stops responding.",
       "action": "Create a monitor"
+    },
+    "trend": {
+      "title": "Last 30 days",
+      "description": "All monitors, against the 30 days before",
+      "chart": "Chart",
+      "uptime": "Uptime",
+      "response": "Response time",
+      "noData": "No checks in the last 30 days yet.",
+      "openReport": "Open the full report"
+    },
+    "upcoming": {
+      "title": "Coming up",
+      "description": "Who is on call, planned maintenance and what expires soon",
+      "onCall": "On call",
+      "until": "until {time}",
+      "nobody": "Nobody on call",
+      "former": "Former member",
+      "maintenance": "Maintenance",
+      "running": "Running, ends {time}",
+      "expiring": "Expiring",
+      "certificate": "TLS certificate",
+      "domain": "Domain",
+      "daysLeft": "{count, plural, =0 {today} one {in # day} other {in # days}}",
+      "expired": "Expired",
+      "empty": "Nothing coming up",
+      "emptyDescription": "No maintenance is planned and nothing expires in the next {days} days.",
+      "checkFailed": "Check failed"
+    },
+    "budgets": {
+      "title": "Error budgets",
+      "description": "What is left of each SLO over the last 30 days",
+      "meter": "{name}, {target} target: budget used"
+    },
+    "spark": {
+      "checks": "Checks per day over the last 30 days",
+      "incidents": "Incidents per day over the last 30 days"
     }
   },
   "incidents": {

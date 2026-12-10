@@ -19,13 +19,30 @@ import type { Monitor } from "@/lib/api/types";
 import { useIncidents, useMonitoringUsage, useMonitors, useOpenIncidentCount } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
+import { DashboardInsights } from "./dashboard-insights";
+import { DashboardSpark } from "./dashboard-spark";
+import { DashboardTrend } from "./dashboard-trend";
+import { DashboardUpcoming } from "./dashboard-upcoming";
+
 const ORDER: Record<string, number> = { down: 0, pending: 1, up: 2, paused: 3 };
 
 /** One cell of the stats strip: a label and a large number. */
-function Stat({ label, value, tone }: { label: string; value: React.ReactNode; tone?: "up" | "down" | "paused" }) {
+function Stat({
+  label,
+  value,
+  tone,
+  footer,
+}: {
+  label: string;
+  value: React.ReactNode;
+  tone?: "up" | "down" | "paused";
+  /** Under the number: a sparkline of the last 30 days. */
+  footer?: React.ReactNode;
+}) {
   return (
-    <div className="grid content-start gap-1.5 bg-background px-5 py-4">
-      <span className="flex items-center gap-2 text-sm text-muted-foreground">
+    // Rows from the parent grid, so a wrapped label never knocks its number out of line.
+    <div className="row-span-3 grid grid-rows-subgrid gap-y-1.5 bg-background px-5 py-4">
+      <span className="flex items-center gap-2 self-end text-sm text-muted-foreground">
         {tone ? (
           <span
             className={cn("size-2 rounded-full", tone === "up" ? "bg-up" : tone === "down" ? "bg-down" : "bg-paused")}
@@ -35,6 +52,7 @@ function Stat({ label, value, tone }: { label: string; value: React.ReactNode; t
         {label}
       </span>
       <span className="text-3xl font-semibold tracking-[-0.03em] tabular-nums">{value}</span>
+      <div className="mt-1">{footer}</div>
     </div>
   );
 }
@@ -155,14 +173,22 @@ export function DashboardView() {
             <Stat
               label={t("stats.openIncidents")}
               value={openIncidents.isPending ? <Skeleton className="h-8 w-10" /> : (openIncidents.data ?? 0)}
+              footer={<DashboardSpark metric="incidents" />}
             />
             <Stat
               label={t("stats.checksThisMonth")}
               value={
                 usage.isPending ? <Skeleton className="h-8 w-16" /> : format.number(usage.data?.checks_this_month ?? 0)
               }
+              footer={<DashboardSpark metric="checks" />}
             />
           </div>
+        </div>
+
+        {/* The same 3:2 split as the row under it, so both rows share one vertical line. */}
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <DashboardTrend />
+          <DashboardUpcoming monitors={list} />
         </div>
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -247,6 +273,8 @@ export function DashboardView() {
             </CardContent>
           </Card>
         </div>
+
+        <DashboardInsights />
       </div>
     </>
   );
