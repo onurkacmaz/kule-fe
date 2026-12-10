@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 
+import { QueryError } from "@/components/query-error";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ExpirationInfo, MaintenanceWindow, Monitor, OnCallSchedule } from "@/lib/api/types";
@@ -20,6 +21,8 @@ interface Expiry {
   daysLeft: number;
   /** Inside the monitor's own alert window, or already past. */
   urgent: boolean;
+  /** The last check failed: the date is the last one known and may be stale. */
+  failed: boolean;
 }
 
 /** Certificates and domains that expire soon, the expired first, then by days left. */
@@ -40,7 +43,9 @@ export function expiriesOf(monitors: Monitor[]): Expiry[] {
         monitor: { id: monitor.id, name: monitor.name },
         what,
         daysLeft: info.days_left,
-        urgent: info.days_left <= window,
+        // A stale date is shown as a failed check, never as an alarm.
+        urgent: info.error === null && info.days_left <= window,
+        failed: info.error !== null,
       });
     }
   }
@@ -127,7 +132,9 @@ export function DashboardUpcoming({ monitors }: { monitors: Monitor[] }) {
   const onCall = onCallNow(schedules.data ?? [], now);
   const maintenance = upcomingWindows(windows.data ?? []).slice(0, MAX_ROWS);
   const expiries = expiriesOf(monitors);
-  const empty = onCall.length === 0 && maintenance.length === 0 && expiries.length === 0;
+  // A failed request is not an empty one: say so instead of an all-clear.
+  const failed = [schedules, windows].filter((query) => query.isError);
+  const empty = failed.length === 0 && onCall.length === 0 && maintenance.length === 0 && expiries.length === 0;
 
   const at = (value: string) =>
     format.dateTime(new Date(value), { weekday: "short", hour: "numeric", minute: "2-digit" });
@@ -145,7 +152,15 @@ export function DashboardUpcoming({ monitors }: { monitors: Monitor[] }) {
               <Skeleton key={index} className="h-8" />
             ))}
           </div>
-        ) : empty ? (
+        ) : null}
+        {!pending && failed.length > 0 ? (
+          <QueryError
+            error={failed[0].error}
+            onRetry={() => failed.forEach((query) => query.refetch())}
+            className="border-0 py-4"
+          />
+        ) : null}
+        {pending ? null : empty ? (
           <div className="grid gap-1 px-2 py-6 text-center">
             <p className="text-sm font-medium">{t("empty")}</p>
             <p className="text-sm text-muted-foreground">{t("emptyDescription", { days: EXPIRY_HORIZON_DAYS })}</p>
@@ -207,7 +222,13 @@ export function DashboardUpcoming({ monitors }: { monitors: Monitor[] }) {
                         <span className="font-normal text-muted-foreground"> · {t(row.what)}</span>
                       </>
                     }
-                    when={row.daysLeft < 0 ? t("expired") : t("daysLeft", { count: row.daysLeft })}
+                    when={
+                      row.failed
+                        ? t("checkFailed")
+                        : row.daysLeft < 0
+                          ? t("expired")
+                          : t("daysLeft", { count: row.daysLeft })
+                    }
                     urgent={row.urgent}
                   />
                 ))}

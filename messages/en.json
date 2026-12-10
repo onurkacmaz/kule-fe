@@ -865,7 +865,8 @@
       "daysLeft": "{count, plural, =0 {today} one {in # day} other {in # days}}",
       "expired": "Expired",
       "empty": "Nothing coming up",
-      "emptyDescription": "No maintenance is planned and nothing expires in the next {days} days."
+      "emptyDescription": "No maintenance is planned and nothing expires in the next {days} days.",
+      "checkFailed": "Check failed"
     },
     "budgets": {
       "title": "Error budgets",

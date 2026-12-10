@@ -46,6 +46,13 @@ describe("expiriesOf", () => {
     expect(outside.urgent).toBe(false);
   });
 
+  it("never raises an alarm on the stale date of a failed check", () => {
+    const [row] = expiriesOf([monitor("a", { ...info(3), error: "Could not connect" })]);
+
+    expect(row.failed).toBe(true);
+    expect(row.urgent).toBe(false);
+  });
+
   it("follows an alert window longer than the default horizon", () => {
     expect(expiriesOf([monitor("a", info(45, 60))])).toHaveLength(1);
   });

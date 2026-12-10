@@ -865,7 +865,8 @@
       "daysLeft": "{count, plural, =0 {bugün} other {# gün sonra}}",
       "expired": "Süresi doldu",
       "empty": "Yaklaşan bir şey yok",
-      "emptyDescription": "Planlı bakım yok ve önümüzdeki {days} gün içinde süresi dolan bir şey yok."
+      "emptyDescription": "Planlı bakım yok ve önümüzdeki {days} gün içinde süresi dolan bir şey yok.",
+      "checkFailed": "Kontrol edilemedi"
     },
     "budgets": {
       "title": "Hata bütçeleri",
