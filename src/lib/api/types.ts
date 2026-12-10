@@ -628,7 +628,6 @@ export interface ReportMonitorRow {
   monitor_id: Id;
   name: string;
   target: string | null;
-  deleted: boolean;
   uptime_percentage: number | null;
   checks: number;
   failed_checks: number;
