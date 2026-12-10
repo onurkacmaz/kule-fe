@@ -7,11 +7,13 @@ import { QueryError } from "@/components/query-error";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ExpirationInfo, MaintenanceWindow, Monitor, OnCallSchedule } from "@/lib/api/types";
-import { useMaintenanceWindows, useOnCallSchedules } from "@/lib/queries";
+import { useMaintenanceWindows, useMonitors, useOnCallSchedules } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 /** How far ahead an expiry is shown when the monitor has no alert window of its own. */
 const EXPIRY_HORIZON_DAYS = 30;
+/** The longest alert window a monitor can have (domains): the server returns every candidate within it. */
+const LONGEST_ALERT_DAYS = 120;
 const MAX_ROWS = 4;
 
 interface Expiry {
@@ -121,19 +123,21 @@ function Row({
 }
 
 /** What needs someone soon: who is on call, maintenance ahead, certificates and domains about to expire. */
-export function DashboardUpcoming({ monitors }: { monitors: Monitor[] }) {
+export function DashboardUpcoming() {
   const t = useTranslations("dashboard.upcoming");
   const format = useFormatter();
   const now = useNow({ updateInterval: 60_000 });
   const schedules = useOnCallSchedules();
   const windows = useMaintenanceWindows();
+  // Every monitor with something expiring, however many monitors there are; dates move slowly.
+  const expiring = useMonitors({ expiring_within: LONGEST_ALERT_DAYS, per_page: 100 }, { refetchInterval: 5 * 60_000 });
 
-  const pending = schedules.isPending || windows.isPending;
+  const pending = schedules.isPending || windows.isPending || expiring.isPending;
   const onCall = onCallNow(schedules.data ?? [], now);
   const maintenance = upcomingWindows(windows.data ?? []).slice(0, MAX_ROWS);
-  const expiries = expiriesOf(monitors);
+  const expiries = expiriesOf(expiring.data?.data ?? []);
   // A failed request is not an empty one: say so instead of an all-clear.
-  const failed = [schedules, windows].filter((query) => query.isError);
+  const failed = [schedules, windows, expiring].filter((query) => query.isError);
   const empty = failed.length === 0 && onCall.length === 0 && maintenance.length === 0 && expiries.length === 0;
 
   const at = (value: string) =>

@@ -98,6 +98,8 @@ export interface MonitorFilters {
   per_page?: number;
   /** Adds each monitor's 30-day uptime, instead of one request per row. */
   include?: "uptime";
+  /** Only monitors whose TLS certificate or domain expires within this many days (1–120), or has expired. */
+  expiring_within?: number;
 }
 
 export function useMonitors(filters: MonitorFilters = {}, options: { refetchInterval?: number } = {}) {
