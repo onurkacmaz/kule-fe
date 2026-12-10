@@ -188,7 +188,7 @@ export function DashboardView() {
         {/* The same 3:2 split as the row under it, so both rows share one vertical line. */}
         <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <DashboardTrend />
-          <DashboardUpcoming monitors={list} />
+          <DashboardUpcoming />
         </div>
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
