@@ -160,7 +160,7 @@ function Overview({ data, fmt, scope }: { data: ReportOverview; fmt: ReportForma
             <h2 className="leading-none font-semibold">{t("uptime.title")}</h2>
             <Legend>
               {target !== null ? (
-                <LegendItem color="var(--muted-foreground)" shape="dashed">
+                <LegendItem color="color-mix(in oklab, var(--foreground) 60%, transparent)" shape="dashed">
                   {t("uptime.target", { target })}
                 </LegendItem>
               ) : null}

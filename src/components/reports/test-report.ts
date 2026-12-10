@@ -69,7 +69,6 @@ export function row(overrides: Partial<ReportOverview["monitors"][number]>): Rep
     monitor_id: "m",
     name: "M",
     target: "https://example.com",
-    deleted: false,
     uptime_percentage: 99.9,
     checks: 2000,
     failed_checks: 2,

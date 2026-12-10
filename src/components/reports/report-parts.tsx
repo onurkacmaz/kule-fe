@@ -216,15 +216,28 @@ function Cell({
   );
 }
 
+/** The dash of a chart's reference lines, shared with their legend mark so both read the same. */
+export const TARGET_DASH = "4 3";
+
 function Mark({ color, shape = "swatch" }: { color: string; shape?: "swatch" | "line" | "dashed" }) {
-  return shape === "swatch" ? (
-    <span className="size-2.5 shrink-0 rounded-[2px]" style={{ backgroundColor: color }} aria-hidden />
-  ) : (
-    <span
-      className="h-0 w-3.5 shrink-0 rounded-full border-t-2"
-      style={{ borderColor: color, borderTopStyle: shape === "dashed" ? "dashed" : "solid" }}
-      aria-hidden
-    />
+  if (shape === "swatch") {
+    return <span className="size-2.5 shrink-0 rounded-[2px]" style={{ backgroundColor: color }} aria-hidden />;
+  }
+
+  // An SVG stroke, not a CSS dashed border: a 14px border renders its dashes as a solid bar.
+  return (
+    <svg className="h-2 w-4 shrink-0" viewBox="0 0 16 8" aria-hidden>
+      <line
+        x1="1"
+        y1="4"
+        x2="15"
+        y2="4"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap={shape === "dashed" ? "butt" : "round"}
+        strokeDasharray={shape === "dashed" ? TARGET_DASH : undefined}
+      />
+    </svg>
   );
 }
 
@@ -240,15 +253,7 @@ export function LegendItem({
 }) {
   return (
     <li className="flex items-center gap-1.5">
-      {shape === "swatch" ? (
-        <span className="size-2.5 shrink-0 rounded-[2px]" style={{ backgroundColor: color }} aria-hidden />
-      ) : (
-        <span
-          className="h-0 w-3.5 shrink-0 rounded-full border-t-2"
-          style={{ borderColor: color, borderTopStyle: shape === "dashed" ? "dashed" : "solid" }}
-          aria-hidden
-        />
-      )}
+      <Mark color={color} shape={shape} />
       {children}
     </li>
   );

@@ -1311,7 +1311,6 @@
     "monitors": {
       "title": "Monitörler",
       "daily": "Günlük",
-      "deleted": "Silindi",
       "sort": "{column} sütununa göre sırala",
       "legend": {
         "great": "%99,9 ve üstü",

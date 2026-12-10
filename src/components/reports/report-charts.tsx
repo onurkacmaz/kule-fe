@@ -19,6 +19,7 @@ import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } f
 import type { FailureKind, ReportDay, ReportErrorBudget, ReportOverview } from "@/lib/api/types";
 import { budgetPercent } from "@/lib/reports";
 
+import { TARGET_DASH } from "./report-parts";
 import type { ReportFormat } from "./use-report-format";
 
 /* Shared chrome: solid hairline grid, quiet axes, no animation (marks are there on first paint). */
@@ -118,7 +119,15 @@ export function UptimeChart({
           tickFormatter={(value: number) => fmt.uptime(value)}
         />
         {target !== null ? (
-          <ReferenceLine y={target} stroke="var(--muted-foreground)" strokeDasharray="4 3" ifOverflow="extendDomain" />
+          // Brighter and heavier than the grid: a 99.9%+ target sits a few pixels under the 100% grid line.
+          <ReferenceLine
+            y={target}
+            stroke="var(--foreground)"
+            strokeOpacity={0.6}
+            strokeWidth={1.5}
+            strokeDasharray={TARGET_DASH}
+            ifOverflow="extendDomain"
+          />
         ) : null}
         <ChartTooltip
           cursor={{ stroke: "var(--border)" }}
@@ -138,8 +147,9 @@ export function UptimeChart({
           stroke="var(--color-uptime)"
           strokeWidth={2}
           fill="var(--color-uptime)"
-          fillOpacity={0.1}
-          baseValue={ticks[0]}
+          fillOpacity={0.2}
+          // Shade from the line up to 100%: only lost uptime is coloured, a perfect day has none.
+          baseValue={100}
           dot={
             data.length <= 2
               ? { r: 4, fill: "var(--color-uptime)", stroke: "var(--background)", strokeWidth: 2 }

@@ -123,18 +123,12 @@ export function MonitorReportTable({
             return (
               <TableRow key={row.monitor_id}>
                 <TableCell className="max-w-0 pl-4">
-                  {row.deleted ? (
-                    <span className="block truncate font-medium text-muted-foreground">
-                      {row.name} <span className="font-normal">· {t("monitors.deleted")}</span>
-                    </span>
-                  ) : (
-                    <Link
-                      href={`/monitors/${row.monitor_id}`}
-                      className="block truncate rounded-sm font-medium transition-colors outline-none hover:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                    >
-                      {row.name}
-                    </Link>
-                  )}
+                  <Link
+                    href={`/monitors/${row.monitor_id}`}
+                    className="block truncate rounded-sm font-medium transition-colors outline-none hover:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  >
+                    {row.name}
+                  </Link>
                   {row.target ? (
                     <span className="block truncate font-mono text-xs text-muted-foreground">{row.target}</span>
                   ) : null}

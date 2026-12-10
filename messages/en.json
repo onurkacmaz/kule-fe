@@ -1311,7 +1311,6 @@
     "monitors": {
       "title": "Monitors",
       "daily": "Daily",
-      "deleted": "Deleted",
       "sort": "Sort by {column}",
       "legend": {
         "great": "99.9% or more",
