@@ -51,11 +51,6 @@ export function proxy(request: NextRequest) {
 
   const signedIn = request.cookies.has(SESSION_COOKIE);
 
-  // Signed-out visitors see the landing page; signed-in ones go straight to work.
-  if (pathname === "/" && signedIn) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
-
   if (!signedIn && matches(pathname, PROTECTED)) {
     const login = new URL("/login", request.url);
     login.searchParams.set("next", pathname + search);
