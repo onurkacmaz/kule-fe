@@ -484,7 +484,7 @@
           },
           "generic": {
             "1": "Aracınız tetiklendiğinde ve düzeldiğinde bu adrese JSON POST isteği gönderin.",
-            "2": "Olay açmak için '{\\\"status\\\":\\\"firing\\\",\\\"title\\\":\\\"...\\\"}', kapatmak için '{\\\"status\\\":\\\"resolved\\\",\\\"title\\\":\\\"...\\\"}' gönderin.",
+            "2": "Olay açmak için '{\"status\":\"firing\",\"title\":\"...\"}', kapatmak için '{\"status\":\"resolved\",\"title\":\"...\"}' gönderin.",
             "3": "Olayda görünmesini istiyorsanız bir detail alanı ekleyin. Sır kayıtlıysa X-Kule-Secret başlığı veya temel kimlik doğrulama şifresi olarak gönderin."
           }
         }

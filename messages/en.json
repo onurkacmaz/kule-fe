@@ -484,7 +484,7 @@
           },
           "generic": {
             "1": "Send a JSON POST request to this URL whenever your tool fires and recovers.",
-            "2": "Use '{\\\"status\\\":\\\"firing\\\",\\\"title\\\":\\\"...\\\"}' to open an incident and '{\\\"status\\\":\\\"resolved\\\",\\\"title\\\":\\\"...\\\"}' to clear it.",
+            "2": "Use '{\"status\":\"firing\",\"title\":\"...\"}' to open an incident and '{\"status\":\"resolved\",\"title\":\"...\"}' to clear it.",
             "3": "Include a detail field if you want it on the incident. If a secret is saved, send it as X-Kule-Secret or basic auth password."
           }
         }
