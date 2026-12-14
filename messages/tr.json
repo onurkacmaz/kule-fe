@@ -385,7 +385,7 @@
       "allowedIps": "İzin verilen IP'ler",
       "anyIp": "Herhangi bir adres",
       "lastPing": "Son sinyal",
-      "lastCheck": "Son uyarı",
+      "lastCheck": "Son istek",
       "noChecks": "Henüz kontrol yok. İlk kontrol bir dakika içinde yapılır.",
       "failedOnly": "Yalnızca başarısızlar",
       "checkColumns": {

@@ -385,7 +385,7 @@
       "allowedIps": "Allowed IPs",
       "anyIp": "Any address",
       "lastPing": "Last ping",
-      "lastCheck": "Last alert",
+      "lastCheck": "Last received",
       "noChecks": "No checks yet. The first check runs within a minute.",
       "failedOnly": "Failed only",
       "checkColumns": {
