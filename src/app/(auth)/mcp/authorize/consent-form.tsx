@@ -112,7 +112,7 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
               ref={selectAllRef}
               type="checkbox"
               checked={allPermissionsState === true}
-              aria-checked={allPermissionsState}
+              aria-checked={allPermissionsState === "indeterminate" ? "mixed" : allPermissionsState}
               onChange={() => {
                 setGrants((current) => ({
                   ...current,
