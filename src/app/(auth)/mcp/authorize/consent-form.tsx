@@ -31,19 +31,6 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
   const organization = details.organizations.find((candidate) => candidate.id === organizationId);
   const [grants, setGrants] = useState<Record<string, string[]>>({});
 
-  if (result.status === "ready") {
-    return (
-      <form action={result.completeUrl} method="post" className="grid gap-3" aria-describedby="mcp-handoff">
-        <input type="hidden" name="transaction" value={transaction} />
-        <input type="hidden" name="ticket" value={result.ticket} />
-        <p id="mcp-handoff" aria-live="polite" className="text-sm text-muted-foreground">
-          {consent(result.decision === "approve" ? "approved" : "denied")}
-        </p>
-        <Button type="submit">{consent("continue")}</Button>
-      </form>
-    );
-  }
-
   const selected = organization ? (grants[organization.id] ?? defaultGrants(organization)) : [];
   const availablePermissions = organization?.permissions ?? [];
   const selectedPermissionCount = availablePermissions.filter((permission) => selected.includes(permission)).length;
@@ -61,6 +48,19 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
   useEffect(() => {
     if (selectAllRef.current) selectAllRef.current.indeterminate = allPermissionsState === "indeterminate";
   }, [allPermissionsState]);
+
+  if (result.status === "ready") {
+    return (
+      <form action={result.completeUrl} method="post" className="grid gap-3" aria-describedby="mcp-handoff">
+        <input type="hidden" name="transaction" value={transaction} />
+        <input type="hidden" name="ticket" value={result.ticket} />
+        <p id="mcp-handoff" aria-live="polite" className="text-sm text-muted-foreground">
+          {consent(result.decision === "approve" ? "approved" : "denied")}
+        </p>
+        <Button type="submit">{consent("continue")}</Button>
+      </form>
+    );
+  }
 
   function toggle(permission: string, checked: boolean) {
     if (!organization) return;
