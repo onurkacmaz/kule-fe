@@ -75,6 +75,7 @@ export function PlanFeatures({ plan, className }: { plan: Plan; className?: stri
     { label: t("heartbeat"), included: plan.features.includes("heartbeat-monitors") },
     { label: t("branding"), included: plan.features.includes("status-page-branding") },
     { label: t("customDomain"), included: plan.features.includes("status-page-custom-domain") },
+    { label: t("mcp"), included: plan.features.includes("mcp-access") },
     { label: t("prioritySupport"), included: plan.features.includes("priority-support") },
   ];
 

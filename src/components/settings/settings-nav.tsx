@@ -25,6 +25,7 @@ export function SettingsNav() {
         { href: "/settings/members", label: t("members") },
         { href: "/settings/notifications", label: t("notifications") },
         { href: "/settings/on-call", label: t("onCall") },
+        { href: "/settings/mcp", label: t("mcp") },
         ...(session.isAdmin
           ? [
               { href: "/settings/roles", label: t("roles") },
