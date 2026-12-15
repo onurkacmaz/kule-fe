@@ -1448,7 +1448,7 @@
   "mcp": {
     "title": "AI & MCP",
     "description": "Let an AI assistant analyze your reports and act in this organization with the permissions you choose.",
-    "paymentRequired": "MCP is available on paid plans after the first successful payment. Access is closed during the free trial.",
+    "paymentRequired": "MCP requires an eligible paid plan. Plans assigned by Kule qualify immediately. Provider-billed plans qualify after the first successful payment.",
     "unavailable": "New assistant connections are currently unavailable.",
     "serverUrl": "MCP server URL",
     "copyServerUrl": "Copy MCP server URL",
@@ -1478,7 +1478,7 @@
       "description": "{client} is requesting access to Kule. Choose one organization and review what the application can do.",
       "organization": "Organization",
       "chooseOrganization": "Choose an organization",
-      "noEligibleOrganizations": "None of your organizations can connect yet. MCP is available on paid plans after the first successful payment.",
+      "noEligibleOrganizations": "None of your organizations has MCP access yet. Paid plans assigned by Kule qualify immediately. Provider-billed plans qualify after the first successful payment.",
       "permissions": "Application permissions",
       "permissionsDescription": "Choose the access to grant. Your organization role still applies.",
       "module": "Module",
@@ -1875,7 +1875,7 @@
       "heartbeat": "Heartbeat monitors for cron jobs",
       "branding": "Your logo and color on status pages",
       "customDomain": "Your own domain for status pages",
-      "mcp": "AI & MCP after the first payment",
+      "mcp": "AI & MCP",
       "prioritySupport": "Priority support",
       "notIncluded": "not included"
     },
@@ -2814,7 +2814,7 @@
     "mcp": {
       "title": "Ask your assistant what changed",
       "description": "Kule is a remote MCP server. Connect ChatGPT, Claude, Cursor or Codex with OAuth, pick the permissions in Kule, and let your assistant read reports, trace incidents and prepare fixes without pasting dashboards into chat.",
-      "availability": "AI & MCP is available on paid plans after the first successful payment. It is not included during the free trial or on the Free plan.",
+      "availability": "AI & MCP is included in eligible paid plans. Plans assigned by Kule qualify immediately. Provider-billed plans qualify after the first successful payment.",
       "examplesLabel": "Example requests",
       "examples": {
         "report": {
@@ -3067,7 +3067,7 @@
     "pricingPage": {
       "title": "Pricing",
       "description": "Start for free. Upgrade when you need more monitors, faster checks or your own branding.",
-      "mcpNote": "AI & MCP is available on paid plans after the first successful payment. It is not included during the free trial or on the Free plan."
+      "mcpNote": "AI & MCP is included in eligible paid plans. Plans assigned by Kule qualify immediately. Provider-billed plans qualify after the first successful payment."
     },
     "checkout": {
       "title": "{app} checkout",

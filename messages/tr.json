@@ -1448,7 +1448,7 @@
   "mcp": {
     "title": "Yapay Zekâ ve MCP",
     "description": "Bir yapay zekâ asistanı raporlarını analiz etsin ve seçtiğin izinlerle bu organizasyonda işlem yapabilsin.",
-    "paymentRequired": "MCP, ücretli planlarda ilk başarılı ödemeden sonra açılır. Ücretsiz deneme süresince kullanılamaz.",
+    "paymentRequired": "MCP, uygun ücretli planlarda kullanılabilir. Kule’nin atadığı planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir.",
     "unavailable": "Şu anda yeni asistan bağlantısı kurulamıyor.",
     "serverUrl": "MCP sunucu adresi",
     "copyServerUrl": "MCP sunucu adresini kopyala",
@@ -1478,7 +1478,7 @@
       "description": "{client}, Kule’ye erişim istiyor. Bir organizasyon seç ve uygulamanın neler yapabileceğini incele.",
       "organization": "Organizasyon",
       "chooseOrganization": "Bir organizasyon seç",
-      "noEligibleOrganizations": "Şu anda organizasyonlarından hiçbiri bağlanamıyor. MCP, ücretli planlarda ilk başarılı ödemeden sonra kullanılabilir.",
+      "noEligibleOrganizations": "Şu anda hiçbir organizasyonunun MCP erişimi yok. Kule’nin atadığı ücretli planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir.",
       "permissions": "Uygulama izinleri",
       "permissionsDescription": "Vermek istediğin izinleri seç. Organizasyondaki rolünün izinleri geçerli olmaya devam eder.",
       "module": "Modül",
@@ -1875,7 +1875,7 @@
       "heartbeat": "Zamanlanmış görevler için heartbeat monitörleri",
       "branding": "Durum sayfalarında logonuz ve renginiz",
       "customDomain": "Durum sayfaları için kendi alan adınız",
-      "mcp": "İlk ödemeden sonra Yapay Zekâ ve MCP",
+      "mcp": "Yapay Zekâ ve MCP",
       "prioritySupport": "Öncelikli destek",
       "notIncluded": "dahil değil"
     },
@@ -2814,7 +2814,7 @@
     "mcp": {
       "title": "Asistanınıza neyin değiştiğini sorun",
       "description": "Kule uzak bir MCP sunucusudur. ChatGPT, Claude, Cursor veya Codex'i OAuth ile bağlayın, izinleri Kule'de seçin; asistanınız panoları sohbete yapıştırmadan raporları okusun, olayları izlesin ve düzeltme hazırlasın.",
-      "availability": "Yapay Zekâ ve MCP, ücretli planlarda ilk başarılı ödemeden sonra açılır. Ücretsiz planda ve ücretsiz deneme süresince dahil değildir.",
+      "availability": "Yapay Zekâ ve MCP, uygun ücretli planlara dahildir. Kule’nin atadığı planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir.",
       "examplesLabel": "Örnek istekler",
       "examples": {
         "report": {
@@ -3067,7 +3067,7 @@
     "pricingPage": {
       "title": "Fiyatlar",
       "description": "Ücretsiz başlayın. Daha fazla izleyiciye, daha sık kontrole ya da kendi markanıza ihtiyaç duyduğunuzda yükseltin.",
-      "mcpNote": "Yapay Zekâ ve MCP, ücretli planlarda ilk başarılı ödemeden sonra açılır. Ücretsiz planda ve ücretsiz deneme süresince dahil değildir."
+      "mcpNote": "Yapay Zekâ ve MCP, uygun ücretli planlara dahildir. Kule’nin atadığı planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir."
     },
     "checkout": {
       "title": "{app} ödeme",
