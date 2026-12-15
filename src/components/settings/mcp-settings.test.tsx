@@ -10,9 +10,10 @@ import en from "../../../messages/en.json";
 import { McpApprovalReview } from "./mcp-approvals";
 import { McpSettings } from "./mcp-settings";
 
-const { api } = vi.hoisted(() => ({ api: vi.fn() }));
+const { api, switchOrganization } = vi.hoisted(() => ({ api: vi.fn(), switchOrganization: vi.fn() }));
 
 vi.mock("@/lib/api/client", () => ({ api }));
+vi.mock("@/lib/session-client", () => ({ switchOrganization }));
 vi.mock("@/components/app/session-provider", () => ({
   useSession: () => ({ organization: { id: "org-1" }, user: { id: "user-1" } }),
 }));
@@ -60,6 +61,7 @@ function renderSettings(child: ReactNode) {
 
 beforeEach(() => {
   api.mockReset();
+  switchOrganization.mockReset();
 });
 
 it("keeps existing connection management available when new connections are unavailable", async () => {
@@ -162,7 +164,7 @@ it("shows a generic approval preview and a same-origin billing step after confir
       : billing,
   }));
 
-  renderSettings(<McpApprovalReview id={billing.id} />);
+  renderSettings(<McpApprovalReview id={billing.id} organizationId="org-2" organizationName="Second organization" />);
   expect(await screen.findByRole("heading", { name: t.approvals.operations.request_plan_change })).toBeInTheDocument();
   expect(screen.getByText("plan-1")).toBeInTheDocument();
   expect(screen.getByText(t.approvals.fields.plan_id)).toBeInTheDocument();
@@ -172,7 +174,18 @@ it("shows a generic approval preview and a same-origin billing step after confir
   await user.click(screen.getByRole("button", { name: t.approvals.approveAction }));
   await user.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: t.approvals.approveAction }));
 
-  expect(await screen.findByRole("link", { name: t.approvals.continueInKule })).toHaveAttribute("href", "/plans");
+  let failSwitch!: (error: Error) => void;
+  switchOrganization.mockReturnValue(
+    new Promise<void>((_, reject) => {
+      failSwitch = reject;
+    }),
+  );
+  const continueButton = await screen.findByRole("button", { name: t.approvals.continueInKule });
+  await user.click(continueButton);
+  expect(switchOrganization).toHaveBeenCalledWith("org-2");
+  expect(continueButton).toBeDisabled();
+  failSwitch(new Error("Cannot switch organizations"));
+  await waitFor(() => expect(continueButton).toBeEnabled());
 });
 
 it.each(["https://other.example/plans", "/dashboard", "/plans?next=/settings/security"])(
@@ -190,6 +203,6 @@ it.each(["https://other.example/plans", "/dashboard", "/plans?next=/settings/sec
 
     renderSettings(<McpApprovalReview id={approval.id} />);
     expect(await screen.findByText(t.approvals.status.completed)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: t.approvals.continueInKule })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: t.approvals.continueInKule })).not.toBeInTheDocument();
   },
 );

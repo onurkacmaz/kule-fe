@@ -13,10 +13,7 @@ export function McpExampleList({ label, examples }: { label: string; examples: M
   return (
     <ul aria-label={label} className="divide-y border-y">
       {examples.map((example) => (
-        <li
-          key={example.prompt}
-          className="grid gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-10"
-        >
+        <li key={example.prompt} className="grid gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-10">
           <p className="max-w-md text-pretty">{example.prompt}</p>
           <div className="grid content-start gap-1.5">
             <p className="font-mono text-[13px] leading-6 text-foreground/80">{example.tools}</p>

@@ -19,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Envelope, PaginationMeta } from "@/lib/api/types";
+import { switchOrganization } from "@/lib/session-client";
 import { toastError } from "@/lib/toast-error";
 
 interface Approval {
@@ -124,6 +125,14 @@ function McpApprovalDetail({
     queryFn: async ({ signal }) => (await api<Envelope<Approval>>(path, { organizationId, signal })).data,
     refetchInterval: ({ state }) => (state.data?.status === "pending_approval" ? 30_000 : false),
   });
+  const continueToBilling = useMutation({
+    mutationFn: async (path: string) => {
+      await switchOrganization(organizationId);
+      window.location.assign(path);
+    },
+    onError: (error) => toastError(error, common),
+  });
+
   const decision = useMutation({
     mutationFn: async (action: "approve" | "reject") =>
       (await api<Envelope<Approval>>(`${path}/${action}`, { method: "POST", organizationId })).data,
@@ -175,6 +184,8 @@ function McpApprovalDetail({
             confirm={confirm}
             setConfirm={setConfirm}
             processing={decision.isPending}
+            continuing={continueToBilling.isPending}
+            continueInOrganization={(path) => continueToBilling.mutate(path)}
             reject={() => decision.mutate("reject")}
             approve={() => decision.mutateAsync("approve")}
           />
@@ -202,6 +213,8 @@ function ApprovalContents({
   confirm,
   setConfirm,
   processing,
+  continuing,
+  continueInOrganization,
   approve,
   reject,
 }: {
@@ -209,6 +222,8 @@ function ApprovalContents({
   confirm: boolean;
   setConfirm: (open: boolean) => void;
   processing: boolean;
+  continuing: boolean;
+  continueInOrganization: (path: string) => void;
   approve: () => Promise<Approval>;
   reject: () => void;
 }) {
@@ -282,8 +297,8 @@ function ApprovalContents({
       {nextStep ? (
         <div className="grid gap-3 border-t pt-4">
           <p className="text-sm text-muted-foreground">{t("continueDescription")}</p>
-          <Button asChild className="w-fit">
-            <Link href={nextStep}>{t("continueInKule")}</Link>
+          <Button className="w-fit" disabled={continuing} onClick={() => continueInOrganization(nextStep)}>
+            {t("continueInKule")}
           </Button>
         </div>
       ) : null}

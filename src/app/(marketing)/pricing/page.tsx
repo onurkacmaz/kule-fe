@@ -38,7 +38,9 @@ export default async function PricingPage() {
             {t("pricing.unavailable")}
           </p>
         )}
-        <p className="border-t px-5 py-5 text-sm text-pretty text-muted-foreground sm:px-10">{t("pricingPage.mcpNote")}</p>
+        <p className="border-t px-5 py-5 text-sm text-pretty text-muted-foreground sm:px-10">
+          {t("pricingPage.mcpNote")}
+        </p>
         <p className="border-t px-5 py-5 text-xs text-pretty text-muted-foreground sm:px-10">{t("pricing.note")}</p>
       </FrameSection>
       <Faq />
