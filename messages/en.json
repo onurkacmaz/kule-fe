@@ -1481,6 +1481,7 @@
       "noEligibleOrganizations": "None of your organizations has MCP access yet. Paid plans assigned by Kule qualify immediately. Provider-billed plans qualify after the first successful payment.",
       "permissions": "Application permissions",
       "permissionsDescription": "Choose the access to grant. Your organization role still applies.",
+      "selectAllPermissions": "Select all available permissions",
       "module": "Module",
       "permissionUnavailable": "Permission unavailable",
       "approve": "Authorize",

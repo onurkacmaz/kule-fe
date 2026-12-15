@@ -1,7 +1,7 @@
 "use client";
 
 import { type Messages, useTranslations } from "next-intl";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 
 import { FormError } from "@/components/form/field";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,24 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
   const organization = details.organizations.find((candidate) => candidate.id === organizationId);
   const [grants, setGrants] = useState<Record<string, string[]>>({});
 
+  const selected = organization ? (grants[organization.id] ?? defaultGrants(organization)) : [];
+  const availablePermissions = organization?.permissions ?? [];
+  const selectedPermissionCount = availablePermissions.filter((permission) => selected.includes(permission)).length;
+  const allPermissionsState =
+    availablePermissions.length > 0 && selectedPermissionCount === availablePermissions.length
+      ? true
+      : selectedPermissionCount > 0
+        ? "indeterminate"
+        : false;
+  const selectAllRef = useRef<HTMLInputElement>(null);
+  const modules = organization
+    ? Array.from(new Set(organization.permissions.map((grant) => grant.split(".")[0] as Module)))
+    : [];
+
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = allPermissionsState === "indeterminate";
+  }, [allPermissionsState]);
+
   if (result.status === "ready") {
     return (
       <form action={result.completeUrl} method="post" className="grid gap-3" aria-describedby="mcp-handoff">
@@ -43,11 +61,6 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
       </form>
     );
   }
-
-  const selected = organization ? (grants[organization.id] ?? defaultGrants(organization)) : [];
-  const modules = organization
-    ? Array.from(new Set(organization.permissions.map((grant) => grant.split(".")[0] as Module)))
-    : [];
 
   function toggle(permission: string, checked: boolean) {
     if (!organization) return;
@@ -94,6 +107,22 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
         <fieldset className="grid gap-2" disabled={pending}>
           <legend className="mb-2 text-sm font-medium">{consent("permissions")}</legend>
           <p className="text-sm text-muted-foreground">{consent("permissionsDescription")}</p>
+          <label className="flex cursor-pointer items-center gap-2 text-sm">
+            <input
+              ref={selectAllRef}
+              type="checkbox"
+              checked={allPermissionsState === true}
+              aria-checked={allPermissionsState === "indeterminate" ? "mixed" : allPermissionsState}
+              onChange={() => {
+                setGrants((current) => ({
+                  ...current,
+                  [organization.id]: allPermissionsState === true ? [] : availablePermissions,
+                }));
+              }}
+              className="size-4 accent-primary"
+            />
+            <span>{consent("selectAllPermissions")}</span>
+          </label>
           <table className="w-full border-collapse text-sm">
             <thead className="border-b text-xs text-muted-foreground">
               <tr>

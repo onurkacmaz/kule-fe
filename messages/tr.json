@@ -1481,6 +1481,7 @@
       "noEligibleOrganizations": "Şu anda hiçbir organizasyonunun MCP erişimi yok. Kule’nin atadığı ücretli planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir.",
       "permissions": "Uygulama izinleri",
       "permissionsDescription": "Vermek istediğin izinleri seç. Organizasyondaki rolünün izinleri geçerli olmaya devam eder.",
+      "selectAllPermissions": "Kullanılabilir tüm izinleri seç",
       "module": "Modül",
       "permissionUnavailable": "İzin kullanılamıyor",
       "approve": "Yetkilendir",
