@@ -7,6 +7,7 @@ import { CallToAction } from "@/components/marketing/call-to-action";
 import Link from "next/link";
 
 import { displayHeading, FrameSection } from "@/components/frame";
+import { McpExamples } from "@/components/marketing/mcp-examples";
 import { ArrowUpRight, NavIcon } from "@/components/marketing/nav-icons";
 import { SESSION_COOKIE } from "@/lib/config";
 import { PRODUCT_PAGES, type ProductPageKey, productHref } from "@/lib/product-pages";
@@ -31,6 +32,7 @@ const SECTION_PAGES: Record<(typeof SECTIONS)[number], ProductPageKey[]> = {
 export default async function FeaturesPage() {
   const t = await getTranslations("marketing.featuresPage");
   const nav = await getTranslations("marketing.nav.menu.items");
+  const mcp = await getTranslations("marketing.mcp");
   const { sections } = (await getMessages()).marketing.featuresPage;
   const signedIn = (await cookies()).has(SESSION_COOKIE);
 
@@ -85,6 +87,19 @@ export default async function FeaturesPage() {
           </FrameSection>
         );
       })}
+
+      <FrameSection aria-labelledby="feature-mcp">
+        <div className="grid gap-8 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="grid content-start gap-4">
+            <h2 id="feature-mcp" className={cn(displayHeading, "lg:text-[2.5rem]")}>
+              {t("sections.mcp.title")}
+            </h2>
+            <p className="max-w-md text-pretty text-muted-foreground">{t("sections.mcp.description")}</p>
+            <p className="max-w-md text-sm text-pretty text-muted-foreground">{mcp("availability")}</p>
+          </div>
+          <McpExamples />
+        </div>
+      </FrameSection>
 
       <CallToAction signedIn={signedIn} />
     </>

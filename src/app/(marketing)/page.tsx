@@ -10,6 +10,7 @@ import { Faq } from "@/components/marketing/faq";
 import { displayHeading, FrameMarks, FrameSection, pillButton } from "@/components/frame";
 import { hasLocaleChoice } from "@/i18n/config";
 import { HeartbeatSnippets } from "@/components/marketing/heartbeat-snippets";
+import { McpExamples } from "@/components/marketing/mcp-examples";
 import { TowerDiagram } from "@/components/marketing/kule-tower";
 import { PricingTable } from "@/components/marketing/pricing-table";
 import { SampleBars, sampleDays } from "@/components/marketing/sample-bars";
@@ -171,6 +172,22 @@ export default async function LandingPage() {
             </p>
           </div>
           <HeartbeatSnippets label={t("heartbeat.label")} />
+        </div>
+      </FrameSection>
+
+      {/* MCP: what an assistant can ask Kule, in the same list form as the data above. */}
+      <FrameSection aria-labelledby="mcp">
+        <div className="grid gap-6 px-5 py-14 sm:px-10 sm:py-20 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end md:gap-16">
+          <h2 id="mcp" className={displayHeading}>
+            {t("mcp.title")}
+          </h2>
+          <div className="grid max-w-md gap-3">
+            <p className="text-pretty text-muted-foreground">{t("mcp.description")}</p>
+            <p className="text-sm text-pretty text-muted-foreground">{t("mcp.availability")}</p>
+          </div>
+        </div>
+        <div className="px-5 pb-14 sm:px-10 sm:pb-20">
+          <McpExamples />
         </div>
       </FrameSection>
 
