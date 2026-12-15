@@ -1,11 +1,10 @@
 "use client";
 
 import { type Messages, useTranslations } from "next-intl";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 
 import { FormError } from "@/components/form/field";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   DEFAULT_MCP_READ_PERMISSIONS,
   mcpConsentPath,
@@ -54,9 +53,14 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
       : selectedPermissionCount > 0
         ? "indeterminate"
         : false;
+  const selectAllRef = useRef<HTMLInputElement>(null);
   const modules = organization
     ? Array.from(new Set(organization.permissions.map((grant) => grant.split(".")[0] as Module)))
     : [];
+
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = allPermissionsState === "indeterminate";
+  }, [allPermissionsState]);
 
   function toggle(permission: string, checked: boolean) {
     if (!organization) return;
@@ -104,14 +108,18 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
           <legend className="mb-2 text-sm font-medium">{consent("permissions")}</legend>
           <p className="text-sm text-muted-foreground">{consent("permissionsDescription")}</p>
           <label className="flex cursor-pointer items-center gap-2 text-sm">
-            <Checkbox
-              checked={allPermissionsState}
-              onCheckedChange={() => {
+            <input
+              ref={selectAllRef}
+              type="checkbox"
+              checked={allPermissionsState === true}
+              aria-checked={allPermissionsState}
+              onChange={() => {
                 setGrants((current) => ({
                   ...current,
                   [organization.id]: allPermissionsState === true ? [] : availablePermissions,
                 }));
               }}
+              className="size-4 accent-primary"
             />
             <span>{consent("selectAllPermissions")}</span>
           </label>
