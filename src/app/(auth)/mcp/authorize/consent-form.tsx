@@ -5,6 +5,7 @@ import { useActionState, useState } from "react";
 
 import { FormError } from "@/components/form/field";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   DEFAULT_MCP_READ_PERMISSIONS,
   mcpConsentPath,
@@ -45,6 +46,14 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
   }
 
   const selected = organization ? (grants[organization.id] ?? defaultGrants(organization)) : [];
+  const availablePermissions = organization?.permissions ?? [];
+  const selectedPermissionCount = availablePermissions.filter((permission) => selected.includes(permission)).length;
+  const allPermissionsState =
+    availablePermissions.length > 0 && selectedPermissionCount === availablePermissions.length
+      ? true
+      : selectedPermissionCount > 0
+        ? "indeterminate"
+        : false;
   const modules = organization
     ? Array.from(new Set(organization.permissions.map((grant) => grant.split(".")[0] as Module)))
     : [];
@@ -94,6 +103,18 @@ export function ConsentForm({ transaction, details }: { transaction: string; det
         <fieldset className="grid gap-2" disabled={pending}>
           <legend className="mb-2 text-sm font-medium">{consent("permissions")}</legend>
           <p className="text-sm text-muted-foreground">{consent("permissionsDescription")}</p>
+          <label className="flex cursor-pointer items-center gap-2 text-sm">
+            <Checkbox
+              checked={allPermissionsState}
+              onCheckedChange={() => {
+                setGrants((current) => ({
+                  ...current,
+                  [organization.id]: allPermissionsState === true ? [] : availablePermissions,
+                }));
+              }}
+            />
+            <span>{consent("selectAllPermissions")}</span>
+          </label>
           <table className="w-full border-collapse text-sm">
             <thead className="border-b text-xs text-muted-foreground">
               <tr>
