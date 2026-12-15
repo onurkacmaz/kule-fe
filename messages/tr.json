@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 50322)
-Total output lines: 4017
-
 {
   "common": {
     "appDescription": "Web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi izleyin, durum sayfaları yayınlayın.",
@@ -843,7 +840,2545 @@ Total output lines: 4017
     "noIncidents": "Henüz olay yok.",
     "getStarted": {
       "title": "Bir dakikada izlemeye başlayın",
-      "description": "Web sitenizin ya da API'nizin URL'sini…30322 tokens truncated…en geçtiğinde bir olay açar."
+      "description": "Web sitenizin ya da API'nizin URL'sini ekleyin. Bundan sonra kontrol eder, yanıt vermeyi bıraktığı anda size e-posta göndeririz.",
+      "action": "Monitör oluştur"
+    },
+    "trend": {
+      "title": "Son 30 gün",
+      "description": "Tüm monitörler, önceki 30 güne göre",
+      "chart": "Grafik",
+      "uptime": "Çalışırlık",
+      "response": "Yanıt süresi",
+      "noData": "Son 30 günde henüz kontrol yok.",
+      "openReport": "Raporun tamamını aç"
+    },
+    "upcoming": {
+      "title": "Yaklaşanlar",
+      "description": "Nöbetçi, planlı bakımlar ve süresi dolmak üzere olanlar",
+      "onCall": "Nöbette",
+      "until": "{time} kadar",
+      "nobody": "Nöbetçi yok",
+      "former": "Eski üye",
+      "maintenance": "Bakım",
+      "running": "Sürüyor, {time} biter",
+      "expiring": "Süresi doluyor",
+      "certificate": "TLS sertifikası",
+      "domain": "Alan adı",
+      "daysLeft": "{count, plural, =0 {bugün} other {# gün sonra}}",
+      "expired": "Süresi doldu",
+      "empty": "Yaklaşan bir şey yok",
+      "emptyDescription": "Planlı bakım yok ve önümüzdeki {days} gün içinde süresi dolan bir şey yok.",
+      "checkFailed": "Kontrol edilemedi"
+    },
+    "budgets": {
+      "title": "Hata bütçeleri",
+      "description": "Son 30 günde her SLO'dan kalan bütçe",
+      "meter": "{name}, {target} hedef: kullanılan bütçe"
+    },
+    "spark": {
+      "checks": "Son 30 günde günlük kontrol sayısı",
+      "incidents": "Son 30 günde günlük olay sayısı"
+    }
+  },
+  "incidents": {
+    "title": "Olaylar",
+    "description": "Monitörlerinizin tespit ettiği kesintiler, ilk başarısız kontrolden düzelmeye kadar.",
+    "status": {
+      "open": "Devam ediyor",
+      "resolved": "Çözüldü"
+    },
+    "updateStatus": {
+      "investigating": "İnceleniyor",
+      "identified": "Sorun bulundu",
+      "monitoring": "İzleniyor",
+      "resolved": "Çözüldü"
+    },
+    "filters": {
+      "all": "Tüm olaylar",
+      "open": "Devam edenler",
+      "resolved": "Çözülenler",
+      "showDeleted": "Silinmiş monitörlerin olaylarını da göster"
+    },
+    "columns": {
+      "status": "Durum",
+      "cause": "Neden",
+      "started": "Başlangıç",
+      "duration": "Süre",
+      "incident": "Olay"
+    },
+    "ongoingFor": "{duration} sürüyor",
+    "lasted": "{duration} sürdü",
+    "acknowledged": "Üstlenildi",
+    "emptyTitle": "Olay yok",
+    "emptyDescription": "Bir monitör çöktüğünde kesinti, nedeni ve süresiyle burada görünür.",
+    "noResults": "Bu filtreye uyan olay yok.",
+    "detail": {
+      "title": "Olay",
+      "timeline": "Zaman çizelgesi",
+      "started": "Çöktü",
+      "resolved": "Düzeldi",
+      "acknowledgedBy": "Üstlenildi",
+      "stillDown": "Hâlâ çalışmıyor. Kontroller {interval} devam ediyor.",
+      "cause": "Neden",
+      "duration": "Süre",
+      "monitor": "Monitör",
+      "note": "Not",
+      "noNote": "Not yok.",
+      "viewMonitor": "Monitörü gör",
+      "escalation": "Eskalasyon",
+      "escalatedSteps": "{count, plural, other {# adım bildirildi}}",
+      "alerts": "Uyarılar",
+      "suppressedDependency": "Gönderilmedi: bağlı olduğu bir monitör çalışmıyordu.",
+      "suppressedFlapping": "Gönderilmedi: monitör dalgalanıyordu.",
+      "viewCause": "O monitörü görüntüle"
+    },
+    "acknowledge": {
+      "action": "Üstlen",
+      "title": "Olayı üstlen",
+      "description": "Ekibinize birinin ilgilendiğini bildirin. Webhook'lar incident.acknowledged olayını alır.",
+      "note": "Not",
+      "notePlaceholder": "Veritabanı bağlantı havuzunu inceliyoruz.",
+      "noteHelp": "İsteğe bağlı. Yalnızca ekibiniz görür.",
+      "submit": "Üstlen",
+      "submitting": "Kaydediliyor…",
+      "done": "Olay üstlenildi"
+    },
+    "rename": {
+      "action": "Yeniden adlandır",
+      "title": "Olayı yeniden adlandır",
+      "description": "Uygulamada ve durum sayfalarınızda monitörün adı yerine gösterilir.",
+      "label": "Başlık",
+      "placeholder": "Ödemeler başarısız oluyor",
+      "help": "Monitörün adını kullanmak için boş bırakın.",
+      "submitting": "Kaydediliyor…",
+      "done": "Olay yeniden adlandırıldı"
+    },
+    "updates": {
+      "title": "Güncellemeler",
+      "description": "Müşterilerinize neler olduğunu anlatın. Güncellemeler {monitor} monitörünü içeren durum sayfalarında görünür.",
+      "status": "Durum",
+      "message": "Mesaj",
+      "messagePlaceholder": "Başarısız ödemeleri inceliyoruz, 30 dakika içinde yeni bir güncelleme paylaşacağız.",
+      "post": "Güncelleme yayımla",
+      "posting": "Yayımlanıyor…",
+      "posted": "Güncelleme yayımlandı",
+      "edited": "Güncelleme kaydedildi",
+      "deleted": "Güncelleme silindi",
+      "empty": "Henüz güncelleme yok.",
+      "emptyReadOnly": "Bu olay için güncelleme yayımlanmadı.",
+      "by": "{name} tarafından",
+      "editedAt": "düzenlendi",
+      "deleteTitle": "Bu güncelleme silinsin mi?",
+      "deleteDescription": "Uygulamadan ve durum sayfalarınızdan kaldırılır.",
+      "statusHelp": "Kontrollerin ölçtüğü değil, sizin söylediğiniz durum: olay yine monitör düzeldiğinde kapanır."
+    },
+    "postmortem": {
+      "title": "Postmortem",
+      "description": "Olaya neyin yol açtığı ve tekrarlanmaması için neler yapıldığı.",
+      "placeholder": "Kök neden, etki, zaman çizelgesi, takip aksiyonları…",
+      "publish": "Durum sayfalarında göster",
+      "publishAfterResolved": "Olay çözüldükten sonra yayımlanabilir",
+      "publicBadge": "Herkese açık",
+      "saved": "Postmortem kaydedildi.",
+      "published": "Postmortem yayımlandı.",
+      "draftWithAi": "AI ile taslak oluştur",
+      "drafting": "Taslak oluşturuluyor…",
+      "draftNote": "AI taslağı, bilgileri kontrol edin",
+      "overwriteTitle": "Postmortem değiştirilsin mi?",
+      "overwriteConfirm": "Mevcut postmortem AI taslağıyla değiştirilsin mi?",
+      "rateLimited": "Günlük taslak sınırına ulaştınız.",
+      "draftFailed": "Taslak oluşturulamadı. Tekrar deneyin."
+    }
+  },
+  "statusPages": {
+    "title": "Durum sayfaları",
+    "description": "Müşterilerinize servislerinizin çalışıp çalışmadığını gösteren herkese açık sayfalar.",
+    "new": "Yeni durum sayfası",
+    "public": "Herkese açık",
+    "private": "Gizli",
+    "monitorCount": "{count, plural, =0 {Monitör yok} other {# monitör}}",
+    "open": "Sayfayı aç",
+    "quota": "{limit} durum sayfasından {current} tanesi kullanılıyor",
+    "emptyTitle": "Bir durum sayfası yayınlayın",
+    "emptyDescription": "Müşterilerinizin önemsediği monitörleri seçin. Sayfa, URL'leri ya da hata ayrıntılarını göstermeden durumlarını, 30 günlük erişilebilirliklerini ve son olayları gösterir.",
+    "form": {
+      "createTitle": "Yeni durum sayfası",
+      "editTitle": "Durum sayfasını düzenle",
+      "general": "Genel",
+      "title": "Başlık",
+      "titlePlaceholder": "Acme Durum",
+      "slug": "Adres",
+      "slugHelp": "Küçük harf, rakam ve tire.",
+      "descriptionLabel": "Açıklama",
+      "descriptionPlaceholder": "Web sitemizin ve API'mizin anlık durumu.",
+      "visibility": "Görünürlük",
+      "publicLabel": "Bu sayfayı yayınla",
+      "publicHelp": "Herkese açık bir sayfayı bağlantıya sahip herkes görebilir. Gizli sayfalar \"bulunamadı\" yanıtı verir.",
+      "monitors": "Monitörler",
+      "monitorsHelp": "Bu sırayla gösterilir. Sıralamak için sürükleyin.",
+      "addMonitor": "Monitör ekle",
+      "searchMonitors": "Monitör ara…",
+      "noMonitorsLeft": "Tüm monitörler bu sayfada.",
+      "noMonitorsFound": "Monitör bulunamadı.",
+      "remove": "{name} kaldır",
+      "reorder": "{name} sırasını değiştir",
+      "noMonitorsSelected": "Henüz monitör yok. Müşterilerinizin görmesi gerekenleri ekleyin.",
+      "branding": "Marka",
+      "brandingHelp": "Herkese açık sayfada logonuz ve renginiz.",
+      "brandingNeedsPro": "Özel marka Pro planına dahildir.",
+      "brandingFlagOff": "Marka ayarları kaydedilir, ancak bir yönetici organizasyon ayarlarından \"Özel marka\" özelliğini açınca görünür.",
+      "logoUrl": "Logo URL'si",
+      "logoUrlHelp": "https:// ile başlayan, yaklaşık 160 × 40 piksel bir görsel.",
+      "accentColor": "Vurgu rengi",
+      "create": "Durum sayfası oluştur",
+      "creating": "Oluşturuluyor…",
+      "save": "Değişiklikleri kaydet",
+      "saving": "Kaydediliyor…",
+      "created": "Durum sayfası oluşturuldu",
+      "saved": "Durum sayfası güncellendi",
+      "delete": "Durum sayfasını sil",
+      "deleteTitle": "{title} silinsin mi?",
+      "deleteDescription": "Sayfa hemen çalışmayı durdurur. Adresi ayrılmış kalır ve tekrar kullanılamaz.",
+      "deleted": "Durum sayfası silindi",
+      "limitReached": "Planınızdaki {limit} durum sayfasının tamamını kullandınız. Daha fazlası için planınızı yükseltin.",
+      "validation": {
+        "titleRequired": "Bir başlık girin.",
+        "slugInvalid": "Küçük harf, rakam ve tek tire kullanın.",
+        "slugTaken": "Bu adres zaten kullanılıyor.",
+        "logoInvalid": "https:// ile başlayan bir URL girin.",
+        "colorInvalid": "#2563eb gibi bir hex renk kullanın."
+      },
+      "groups": "Gruplar",
+      "groupsHelp": "“Web sitesi” veya “API” gibi isteğe bağlı başlıklar. Aynı adı taşıyan ardışık monitörler tek başlık altında gösterilir; sıralamayı yukarıdan değiştirin.",
+      "groupsEmpty": "Önce monitör ekleyin.",
+      "groupOf": "{monitor} grubu",
+      "groupPlaceholder": "Grup yok",
+      "password": "Parola",
+      "passwordHelp": "Sayfayı yalnızca parolayı bilen ziyaretçiler görebilir. Rozetler kapatılır.",
+      "passwordNeedsPro": "Parolayla korunan sayfalar Pro plana dahildir.",
+      "protect": "Parolayla koru",
+      "passwordKept": "Ayarlı; değiştirmek için yenisini yazın",
+      "passwordPlaceholder": "En az 6 karakter",
+      "language": "Dil",
+      "languageHelp": "Sayfanın ve abonelerine giden mesajların dili. Başka bir dil seçen ziyaretçiler kendi seçimlerini korur.",
+      "languageOrganization": "Organizasyonun dili"
+    },
+    "domain": {
+      "title": "Özel alan adı",
+      "description": "Bu sayfayı status.example.com gibi kendi alan adınızda yayınlayın.",
+      "needsPro": "Özel alan adları Pro planına dahildir.",
+      "domain": "Alan adı",
+      "domainHelp": "Size ait bir alt alan adı kullanın. Ardından DNS sağlayıcınıza iki kayıt ekleyeceksiniz.",
+      "required": "Bir alan adı girin.",
+      "add": "Alan adı ekle",
+      "adding": "Ekleniyor…",
+      "saved": "Alan adı eklendi. Şimdi DNS kayıtlarını oluşturun.",
+      "open": "Aç",
+      "check": "Şimdi kontrol et",
+      "checking": "Kontrol ediliyor…",
+      "activated": "Alan adınız yayında.",
+      "notYet": "DNS kayıtları henüz tamamlanmadı. Birkaç dakikada bir kontrol etmeye devam ediyoruz.",
+      "remove": "Alan adını kaldır",
+      "removeTitle": "{domain} kaldırılsın mı?",
+      "removeDescription": "Sayfa bu alan adında hemen yanıt vermeyi bırakır. Kendi adresinde açık kalır; DNS kayıtlarını silebilirsiniz.",
+      "removed": "Alan adı kaldırıldı",
+      "instructions": "Bu kayıtları DNS sağlayıcınızda oluşturun. Kayıtları bulduğumuzda ve sertifika verildiğinde sayfa bu alan adında yayına girer.",
+      "recordType": "Tür",
+      "recordName": "Ad",
+      "recordValue": "Değer",
+      "purpose": {
+        "ownership": "Alan adının size ait olduğunu kanıtlar",
+        "routing": "Alan adını sayfanıza yönlendirir",
+        "provider": "Barındırma sağlayıcımızın istediği kayıt"
+      },
+      "propagation": "DNS değişikliklerinin görünmesi birkaç dakika, bazen saatler sürebilir. Birkaç dakikada bir kontrol ediyoruz.",
+      "lastChecked": "Son kontrol: <time></time>. Birkaç dakikada bir kontrol ediyoruz.",
+      "activeHelp": "HTTPS ile yayında. <time></time> doğrulandı.",
+      "suspended": "Planınız artık özel alan adlarını içermiyor; sayfa bu alan adında yayınlanmıyor. Geri getirmek için planınızı yükseltin.",
+      "status": {
+        "pending": "DNS bekleniyor",
+        "provisioning": "Kuruluyor",
+        "active": "Etkin",
+        "failed": "Başarısız",
+        "suspended": "Askıya alındı"
+      }
+    },
+    "extras": {
+      "title": "Paylaş ve abone ol",
+      "description": "Durumu README dosyanıza veya web sitenize ekleyin ya da bir akış okuyucudan takip edin.",
+      "badge": "Durum rozeti",
+      "copyMarkdown": "Markdown'u kopyala",
+      "badgeHelp": "Bir monitörün çalışırlık oranı için ?monitor=MONITOR_ID&metric=uptime ekleyin.",
+      "feed": "Atom akışı",
+      "feedHelp": "Bu adresi bir akış okuyucuya veya sohbet entegrasyonuna ekleyin.",
+      "subscribers": "E-posta aboneleri",
+      "subscribersCount": "{count, plural, =0 {Henüz abone yok. Ziyaretçiler sayfadan abone olabilir.} other {# abone}}",
+      "subscribersNeedPro": "Pro planda ziyaretçiler e-postayla abone olabilir.",
+      "privateNoBadge": "Sayfa parolayla korunduğu sürece rozetler ve akış kapalıdır.",
+      "widget": "Durum widget'ı",
+      "widgetHelp": "Bu kodu sitenizdeki gövde etiketinin kapanışından önce yapıştırın. Yalnızca güncel durumu ve sayfaya bağlantıyı gösterir, olay ayrıntılarını göstermez.",
+      "copyCode": "Kodu kopyala",
+      "history": "Olay geçmişi"
+    }
+  },
+  "maintenance": {
+    "title": "Bakım",
+    "description": "Servislerinizdeki çalışmaları planlayın: monitörleri kontrol edilmez, uyarı vermez ve durum sayfalarınız bunu duyurur.",
+    "create": "Bakım planla",
+    "ended": "Bakım sona erdi. Kontroller yeniden başlıyor.",
+    "endNow": "Şimdi bitir",
+    "status": {
+      "scheduled": "Planlandı",
+      "in_progress": "Devam ediyor",
+      "completed": "Tamamlandı"
+    },
+    "empty": {
+      "title": "Planlanmış bakım yok",
+      "description": "Planlı kesintiler kimseyi uyandırmasın ve çalışırlık oranınızı düşürmesin diye bir dağıtım ya da yükseltme öncesinde bakım planlayın."
+    },
+    "delete": {
+      "title": "{title} silinsin mi?",
+      "description": "Monitörleri yeniden her zamanki gibi kontrol edilir ve durum sayfaları bu bakımı duyurmaz.",
+      "done": "Bakım silindi."
+    },
+    "form": {
+      "createTitle": "Bakım planla",
+      "editTitle": "Bakımı düzenle",
+      "description": "Saatler tarayıcınızın saat dilimindedir. Durum sayfaları bakımı bir hafta önceden duyurur.",
+      "title": "Başlık",
+      "titlePlaceholder": "Veritabanı yükseltmesi",
+      "startsAt": "Başlangıç",
+      "endsAt": "Bitiş",
+      "descriptionLabel": "Ziyaretçiler için ayrıntılar",
+      "descriptionHelp": "İsteğe bağlı. Durum sayfalarınızda gösterilir.",
+      "monitors": "Etkilenen monitörler",
+      "submit": "Planla",
+      "saved": "Bakım kaydedildi.",
+      "created": "Bakım planlandı.",
+      "validation": {
+        "title": "Bir başlık girin.",
+        "date": "Bir tarih ve saat girin.",
+        "endAfterStart": "Başladıktan sonra bitmelidir.",
+        "monitors": "En az bir monitör seçin."
+      }
+    }
+  },
+  "reports": {
+    "title": "Raporlar",
+    "description": "Monitörlerinizin çalışırlığı, yanıt süreleri ve olayları, istediğiniz gün aralığında.",
+    "print": "Yazdır",
+    "empty": "Bu aralıkta hiç monitör yoktu.",
+    "emptyTag": "Bu aralıkta bu etiketi taşıyan monitör yok.",
+    "met": "%{target} sağlandı",
+    "missed": "%{target} sağlanamadı",
+    "freshness": "Rakamlar 10 dakikada bir yenilenir. Günler {timezone} saat dilimine göredir.",
+    "retention": "Planınız kontrolleri {days} gün saklıyor; çalışırlık ve yanıt süreleri {date} tarihinden başlıyor.",
+    "filters": {
+      "range": "Aralık",
+      "presets": {
+        "7d": "Son 7 gün",
+        "30d": "Son 30 gün",
+        "90d": "Son 90 gün",
+        "this-month": "Bu ay",
+        "last-month": "Geçen ay",
+        "custom": "Özel aralık"
+      },
+      "months": "Aylar",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "tag": "Monitörler",
+      "allMonitors": "Tüm monitörler",
+      "taggedWith": "{tag} etiketli",
+      "compare": "Önceki dönemle karşılaştır"
+    },
+    "export": {
+      "label": "Dışa aktar",
+      "csv": "Monitör tablosu (CSV)",
+      "pdf": "Rapor (PDF)",
+      "print": "Bu sayfayı yazdır",
+      "csvMonitor": "Özet (CSV)"
+    },
+    "kpi": {
+      "uptime": "Çalışırlık",
+      "incidents": "Olaylar",
+      "downtime": "Kesinti",
+      "mtta": "Fark edilme süresi",
+      "mttr": "Düzelme süresi",
+      "p95": "p95 yanıt süresi",
+      "acknowledged": "Üstlenilen",
+      "scope": "{monitors} monitör · {checks} kontrol",
+      "against": "{from} – {to} dönemine göre",
+      "points": "{value} puan",
+      "same": "Değişmedi",
+      "better": "Önceki döneme göre daha iyi",
+      "worse": "Önceki döneme göre daha kötü",
+      "checks": "{checks} kontrol"
+    },
+    "uptime": {
+      "title": "Günlük çalışırlık",
+      "description": "Tüm monitörlerin başarılı kontrol oranı, gün gün.",
+      "target": "%{target} hedef",
+      "maintenance": "Bakım",
+      "noData": "Bu aralıkta henüz kontrol yok."
+    },
+    "response": {
+      "title": "Yanıt süresi",
+      "description": "Başarılı kontrollerin yüzdelikleri, gün gün."
+    },
+    "failures": {
+      "title": "Başarısız kontroller",
+      "description": "Başarısız kontrollerin aldığı yanıt, gün gün.",
+      "kinds": {
+        "http_5xx": "HTTP 5xx",
+        "http_4xx": "HTTP 4xx",
+        "no_response": "Yanıt yok",
+        "other": "Diğer hata"
+      },
+      "none": "Bu aralıkta hiçbir kontrol başarısız olmadı."
+    },
+    "budgets": {
+      "title": "Hata bütçeleri",
+      "description": "Her SLO'nun bu aralıkta izin verdiği kesinti ve ne hızla harcandığı.",
+      "left": "{time} kaldı",
+      "over": "Bütçe {time} aşıldı",
+      "used": "{time} bütçenin {percent} kadarı kullanıldı",
+      "even": "Eşit harcama",
+      "remaining": "Kalan",
+      "none": "Bu aralıkta SLO hedefi olan monitör yok. Bütçesini burada izlemek için bir monitöre hedef belirleyin."
+    },
+    "heatmap": {
+      "title": "Olaylar ne zaman başlıyor",
+      "description": "Haftanın günü ve saate göre, {timezone} saat diliminde.",
+      "fewer": "Az",
+      "more": "Çok",
+      "cell": "{day} {hour}: {count, plural, =0 {olay yok} other {# olay}}",
+      "hint": "Değerini görmek için bir hücrenin üzerine gelin.",
+      "none": "Bu aralıkta hiç olay başlamadı."
+    },
+    "causes": {
+      "title": "Nedenler",
+      "description": "Neyin bozulduğuna göre gruplanmış olaylar.",
+      "categories": {
+        "timeout": "Zaman aşımı",
+        "dns": "DNS",
+        "tls": "TLS / sertifika",
+        "connection": "Bağlantı",
+        "http_5xx": "HTTP 5xx",
+        "http_4xx": "HTTP 4xx",
+        "assertion": "İçerik / doğrulama",
+        "heartbeat": "Kaçırılan heartbeat",
+        "browser": "Tarayıcı adımı",
+        "other": "Diğer"
+      },
+      "none": "Gruplanacak olay yok."
+    },
+    "noisiest": {
+      "title": "En çok olay",
+      "description": "En sık kesintiye uğrayan monitörler.",
+      "downtime": "{time} kesinti",
+      "none": "Hiçbir monitörde olay olmadı."
+    },
+    "responders": {
+      "title": "Kim müdahale etti",
+      "description": "Üstlenilen olaylar. Mesai dışı: pazartesi–cuma 9:00–18:00 dışı.",
+      "name": "Üye",
+      "acknowledged": "Üstlenilen",
+      "afterHours": "Mesai dışı",
+      "mtta": "Ort. süre",
+      "former": "Eski üye",
+      "none": "Bu aralıkta üstlenilen olay yok."
+    },
+    "regions": {
+      "title": "Bölgeler",
+      "description": "Her kontrol bölgesinden p95 yanıt süresi.",
+      "uptime": "{uptime} çalışırlık"
+    },
+    "table": {
+      "show": "Tablo olarak göster",
+      "date": "Tarih",
+      "value": "Değer",
+      "total": "Toplam",
+      "share": "Pay",
+      "cause": "Neden",
+      "region": "Bölge",
+      "when": "Zaman",
+      "used": "Kullanılan",
+      "monitor": "Monitör",
+      "incidents": "Olaylar",
+      "downtime": "Kesinti",
+      "uptime": "Çalışırlık"
+    },
+    "monitors": {
+      "title": "Monitörler",
+      "daily": "Günlük",
+      "sort": "{column} sütununa göre sırala",
+      "legend": {
+        "great": "%99,9 ve üstü",
+        "good": "%98 ve üstü",
+        "fair": "%95 ve üstü",
+        "poor": "%95 altı",
+        "none": "Kontrol yok"
+      }
+    },
+    "columns": {
+      "monitor": "Monitör",
+      "uptime": "Çalışırlık",
+      "incidents": "Olaylar",
+      "downtime": "Kesinti",
+      "mtta": "Fark edilme",
+      "mttr": "Düzelme",
+      "p95": "p95",
+      "response": "Ort. yanıt",
+      "slo": "SLO"
+    },
+    "emails": {
+      "title": "Rapor e-postaları",
+      "description": "Olaylarla ilgilenen ekip üyelerine gönderilir."
+    },
+    "weekly": {
+      "label": "Haftalık özet e-postası",
+      "help": "Her pazartesi saat 8:00'de (organizasyonunuzun saat dilimiyle) olaylarla ilgilenen ekip üyeleri geçen haftanın çalışırlık oranını ve olaylarını alır.",
+      "on": "Haftalık özet açık.",
+      "off": "Haftalık özet kapalı."
+    },
+    "monthly": {
+      "label": "Aylık rapor e-postası",
+      "help": "Her ayın birinde saat 8:00'de geçen ayın raporu PDF olarak, monitör tablosu da CSV olarak gönderilir.",
+      "on": "Aylık rapor açık.",
+      "off": "Aylık rapor kapalı."
+    },
+    "monitorEmpty": "Bu monitör bu aralıkta henüz yoktu."
+  },
+  "publicStatus": {
+    "overall": {
+      "operational": "Tüm sistemler çalışıyor",
+      "partial_outage": "Kısmi kesinti",
+      "major_outage": "Büyük kesinti",
+      "unknown": "Durum henüz belli değil",
+      "degraded_performance": "Performans düşük",
+      "maintenance": "Bakım çalışması sürüyor"
+    },
+    "monitor": {
+      "operational": "Çalışıyor",
+      "outage": "Kesinti",
+      "unknown": "Veri yok",
+      "degraded": "Yavaş",
+      "maintenance": "Bakımda"
+    },
+    "uptime": "{value} erişilebilirlik",
+    "daysAgo": "{count} gün önce",
+    "today": "Bugün",
+    "incidents": "Olaylar",
+    "noIncidents": "Son 7 günde olay yok.",
+    "ongoing": "Devam ediyor",
+    "resolved": "Çözüldü",
+    "lasted": "{duration} sürdü",
+    "updated": "{time} itibarıyla",
+    "timezone": "Saatler {timezone} saat dilimine göre",
+    "poweredBy": "{app} ile çalışır",
+    "notFoundTitle": "Durum sayfası bulunamadı",
+    "notFoundDescription": "Bu durum sayfası yok ya da herkese açık değil.",
+    "incidentTitle": "{monitor} kesintisi",
+    "startedAgo": "{duration} önce başladı",
+    "updateStatus": {
+      "investigating": "İnceleniyor",
+      "identified": "Sorun bulundu",
+      "monitoring": "İzleniyor",
+      "resolved": "Çözüldü"
+    },
+    "affects": "Etkilenen: {monitor}",
+    "earlierUpdates": "{count, plural, other {# önceki güncellemeyi göster}}",
+    "maintenance": {
+      "title": "Planlı bakım",
+      "scheduled": "Planlandı",
+      "in_progress": "Devam ediyor",
+      "affects": "Etkilenenler: {monitors}"
+    },
+    "postmortem": "Postmortem",
+    "password": {
+      "description": "Bu durum sayfası özeldir. Görmek için parolasını girin.",
+      "label": "Parola",
+      "submit": "Durum sayfasını görüntüle",
+      "wrong": "Parola doğru değil.",
+      "failed": "Bir şeyler ters gitti. Tekrar deneyin."
+    },
+    "subscribe": {
+      "label": "Güncellemeleri al",
+      "placeholder": "siz@ornek.com",
+      "submit": "Abone ol",
+      "sent": "Gelen kutunuzu kontrol edin: aboneliği onaylamanız için bir bağlantı gönderdik.",
+      "failed": "Abonelik kaydedilemedi. Tekrar deneyin.",
+      "channel": "Kanal",
+      "channels": {
+        "email": "E-posta",
+        "slack": "Slack",
+        "webhook": "Webhook"
+      },
+      "webhookSent": "Abone olundu: güncellemeler webhook'a gönderilecek.",
+      "notice": "E-posta adresiniz yalnızca bu sayfanın güncellemelerini göndermek için kullanılır; her e-postada abonelikten çıkma bağlantısı bulunur. <privacy>Gizlilik Politikası</privacy>"
+    },
+    "subscriptions": {
+      "back": "Durum sayfasına dön",
+      "confirm": {
+        "title": "Abonelik onaylandı",
+        "description": "Bir olay veya bakım duyurulduğunda e-posta alacaksınız."
+      },
+      "unsubscribe": {
+        "title": "Abonelikten çıkıldı",
+        "description": "Bu durum sayfasından artık e-posta almayacaksınız."
+      },
+      "invalid": {
+        "title": "Bu bağlantı çalışmıyor",
+        "description": "Daha önce kullanılmış ya da abonelik kaldırılmış olabilir."
+      }
+    },
+    "history": {
+      "link": "Geçmiş",
+      "title": "Olay geçmişi",
+      "empty": "Şimdiye kadar olay yok.",
+      "pages": "Sayfalar",
+      "newer": "Daha yeni",
+      "older": "Daha eski",
+      "page": "Sayfa {page} / {total}"
+    },
+    "embed": {
+      "unavailable": "Durum bilgisi yok"
+    }
+  },
+  "mcp": {
+    "title": "Yapay Zekâ ve MCP",
+    "description": "Bir yapay zekâ asistanı raporlarını analiz etsin ve seçtiğin izinlerle bu organizasyonda işlem yapabilsin.",
+    "paymentRequired": "MCP, uygun ücretli planlarda kullanılabilir. Kule’nin atadığı planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir.",
+    "unavailable": "Şu anda yeni asistan bağlantısı kurulamıyor.",
+    "serverUrl": "MCP sunucu adresi",
+    "copyServerUrl": "MCP sunucu adresini kopyala",
+    "setup": "Bu adresi asistanına uzak MCP sunucusu olarak ekle. Organizasyonu seçmek ve izinleri onaylamak için Kule’de devam et.",
+    "connectionsTitle": "Bağlı uygulamalar",
+    "connectionsDescription": "Bu organizasyonda kendi asistan bağlantılarını yönet.",
+    "emptyTitle": "Henüz bağlantı yok",
+    "emptyDescription": "Kule’de erişim izni verdiğin asistanlar burada görünür.",
+    "permissionCount": "{count, plural, =0 {İzin yok} other {# izin}}",
+    "lastUsed": "Son kullanım",
+    "revoked": "İptal edildi",
+    "manage": "Erişimi yönet",
+    "manageTitle": "{client} erişimini yönet",
+    "manageDescription": "Kaldırmak istediğin izinlerin seçimini kaldır. Daha fazla izin vermek için uygulamayı Kule’de yeniden yetkilendir.",
+    "permissions": "Verilen izinler",
+    "noPermissions": "Bu bağlantıya verilen izin yok.",
+    "read": "Okuma",
+    "write": "Yazma",
+    "modulePermission": "{module} · {access}",
+    "saved": "Bağlantı izinleri güncellendi.",
+    "revoke": "İptal et",
+    "revokeTitle": "{client} erişimi iptal edilsin mi?",
+    "revokeDescription": "Bu uygulama organizasyona erişimini kaybedecek. Tekrar kullanmak için yeni bir bağlantı yetkilendir.",
+    "revokedToast": "Bağlantı iptal edildi.",
+    "consent": {
+      "title": "Yapay zekâ asistanı bağla",
+      "description": "{client}, Kule’ye erişim istiyor. Bir organizasyon seç ve uygulamanın neler yapabileceğini incele.",
+      "organization": "Organizasyon",
+      "chooseOrganization": "Bir organizasyon seç",
+      "noEligibleOrganizations": "Şu anda hiçbir organizasyonunun MCP erişimi yok. Kule’nin atadığı ücretli planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir.",
+      "permissions": "Uygulama izinleri",
+      "permissionsDescription": "Vermek istediğin izinleri seç. Organizasyondaki rolünün izinleri geçerli olmaya devam eder.",
+      "selectAllPermissions": "Kullanılabilir tüm izinleri seç",
+      "module": "Modül",
+      "permissionUnavailable": "İzin kullanılamıyor",
+      "approve": "Yetkilendir",
+      "deny": "Erişimi reddet",
+      "approved": "İzin seçimlerin hazır. Uygulama bağlantısını tamamlamak için devam et.",
+      "denied": "Erişim isteğini reddettin. Uygulamaya dönmek için devam et.",
+      "continue": "Devam et",
+      "errors": {
+        "invalid": "Seçtiğin organizasyonu ve izinleri kontrol et. Erişimin değişmiş olabilir.",
+        "expired": "Bu isteğin süresi doldu veya istek daha önce kullanıldı. Asistanında yeni bir bağlantı başlat.",
+        "unavailable": "Bağlantı isteği işlenemedi. Asistanından tekrar dene."
+      }
+    },
+    "approvals": {
+      "title": "İşlem onayları",
+      "description": "Asistanlarının başlattığı kritik işlemleri gözden geçir.",
+      "emptyTitle": "Henüz işlem onayı yok",
+      "emptyDescription": "Onay gerektiren işlemler burada görünür.",
+      "review": "İncele",
+      "reviewTitle": "İşlemi incele",
+      "reviewDescription": "Karar vermeden önce işlemin hangi kaynağı etkileyeceğini kontrol et.",
+      "back": "Yapay Zekâ ve MCP",
+      "client": "İsteyen uygulama",
+      "targetId": "İzleyici kimliği",
+      "expiresAt": "Onay süresi",
+      "deleteMonitor": "{name} izleyicisini sil",
+      "deleteDescription": "Bu işlem izleyiciyi siler ve kontrollerini durdurur.",
+      "approve": "Silmeyi onayla",
+      "reject": "Reddet",
+      "approvedToast": "İşlem onaylandı ve izleyici silindi.",
+      "rejectedToast": "İşlem reddedildi.",
+      "conflict": "İşlem değişti veya onay süresi sona erdi. Gerekirse asistanından yeni bir istek göndermesini iste.",
+      "notFound": "İşlem bulunamadı",
+      "notFoundDescription": "Erişimi, bağlantıyı kuran hesabın ve doğru organizasyonun seçili olduğunu kontrol et.",
+      "resourceId": "Kaynak kimliği",
+      "requestAction": "İstenen işlem · {action}",
+      "details": "İstenen değişiklikler",
+      "approveAction": "İşlemi onayla",
+      "confirmDescription": "Bu sayfada gösterilen ayrıntılarla işlemi onayla.",
+      "approvedActionToast": "İşlem onaylandı.",
+      "continueToast": "İstek onaylandı. Tamamlamak için Kule’de devam et.",
+      "continueDescription": "İstenen değişikliği Kule hesabında tamamla.",
+      "continueInKule": "Kule’de devam et",
+      "yes": "Evet",
+      "no": "Hayır",
+      "operations": {
+        "delete_organization": "Organizasyonu sil",
+        "add_member": "Organizasyona üye ekle",
+        "update_member_role": "Üye rolünü değiştir",
+        "remove_member": "Organizasyon üyesini çıkar",
+        "invite_member": "Organizasyona üye davet et",
+        "cancel_invitation": "Daveti iptal et",
+        "create_role": "Organizasyon rolü oluştur",
+        "update_role": "Organizasyon rolünü güncelle",
+        "delete_role": "Organizasyon rolünü sil",
+        "attach_role_permission": "Role izin ver",
+        "detach_role_permission": "Rol iznini kaldır",
+        "request_plan_change": "Abonelik planını değiştir",
+        "request_subscription_cancellation": "Aboneliği iptal et",
+        "create_webhook": "Webhook oluştur",
+        "update_webhook_target": "Webhook hedefini değiştir",
+        "update_webhook_delivery": "Webhook gönderim ayarlarını değiştir",
+        "delete_webhook": "Webhook sil",
+        "set_monitor_alert_routing": "Monitör uyarı yönlendirmesini değiştir",
+        "delete_monitor": "Monitörü sil",
+        "bulk_update_monitors": "Seçili monitörleri güncelle",
+        "import_monitors": "Monitörleri içe aktar",
+        "rename_incident": "Olayı yeniden adlandır",
+        "reset_incident_title": "Olay başlığını sıfırla",
+        "post_incident_update": "Olay güncellemesi gönder",
+        "edit_incident_update": "Olay güncellemesini düzenle",
+        "delete_incident_update": "Olay güncellemesini sil",
+        "publish_postmortem": "Olay değerlendirmesini yayımla",
+        "save_unpublished_postmortem": "Olay değerlendirmesi taslağını kaydet",
+        "delete_postmortem": "Olay değerlendirmesini sil",
+        "create_maintenance_window": "Bakım planla",
+        "update_maintenance_window": "Bakım penceresini güncelle",
+        "delete_maintenance_window": "Bakım penceresini sil",
+        "create_status_page": "Durum sayfası oluştur",
+        "update_status_page": "Durum sayfasını güncelle",
+        "delete_status_page": "Durum sayfasını sil",
+        "set_status_page_domain": "Durum sayfası alan adını belirle",
+        "verify_status_page_domain": "Durum sayfası alan adını doğrula",
+        "remove_status_page_domain": "Durum sayfası alan adını kaldır",
+        "delete_status_page_subscriber": "Durum sayfası abonesini kaldır",
+        "create_notification_channel": "Bildirim kanalı oluştur",
+        "update_notification_channel": "Bildirim kanalını güncelle",
+        "delete_notification_channel": "Bildirim kanalını sil",
+        "test_notification_channel": "Test bildirimi gönder",
+        "create_on_call_schedule": "Nöbet çizelgesi oluştur",
+        "update_on_call_schedule": "Nöbet çizelgesini güncelle",
+        "delete_on_call_schedule": "Nöbet çizelgesini sil",
+        "create_on_call_override": "Geçici nöbetçi değişikliği planla",
+        "delete_on_call_override": "Geçici nöbetçi değişikliğini kaldır",
+        "create_escalation_policy": "Eskalasyon kuralı oluştur",
+        "update_escalation_policy": "Eskalasyon kuralını güncelle",
+        "delete_escalation_policy": "Eskalasyon kuralını sil"
+      },
+      "fields": {
+        "channel_name": "Bildirim kanalı",
+        "email_recipients": "E-posta alıcıları",
+        "phone_recipients": "Telefon alıcıları",
+        "push_recipients": "Anlık bildirim alıcı kimlikleri",
+        "webhook_host": "Webhook adresinin alan adı",
+        "webhook_destination_id": "Webhook hedef kimliği",
+        "chat_id": "Telegram sohbeti",
+        "name": "Ad",
+        "title": "Başlık",
+        "description": "Açıklama",
+        "body": "Mesaj",
+        "content": "İçerik",
+        "reason": "Neden",
+        "action": "İşlem",
+        "is_active": "Etkin",
+        "is_public": "Herkese açık",
+        "role_id": "Rol kimliği",
+        "user_id": "Kullanıcı kimliği",
+        "permission_id": "İzin kimliği",
+        "invitation_id": "Davet kimliği",
+        "plan_id": "Plan kimliği",
+        "webhook_id": "Webhook kimliği",
+        "monitor_id": "Monitör kimliği",
+        "monitor_ids": "Seçili monitörler",
+        "incident_id": "Olay kimliği",
+        "incident_update_id": "Olay güncellemesi kimliği",
+        "maintenance_window_id": "Bakım penceresi kimliği",
+        "status_page_id": "Durum sayfası kimliği",
+        "subscriber_id": "Abone kimliği",
+        "schedule_id": "Çizelge kimliği",
+        "override_id": "Nöbetçi değişikliği kimliği",
+        "policy_id": "Kural kimliği",
+        "channel_id": "Kanal kimliği",
+        "url": "Hedef",
+        "domain": "Alan adı",
+        "email": "E-posta",
+        "events": "Seçili olaylar",
+        "start_at": "Başlangıç",
+        "end_at": "Bitiş",
+        "starts_at": "Başlangıç",
+        "ends_at": "Bitiş"
+      },
+      "status": {
+        "pending_approval": "Onay bekliyor",
+        "completed": "Tamamlandı",
+        "expired": "Süresi doldu",
+        "rejected": "Reddedildi"
+      }
+    },
+    "modules": {
+      "monitors": "İzleyiciler",
+      "reports": "Raporlar",
+      "incidents": "Olaylar",
+      "maintenance": "Bakım",
+      "notifications": "Bildirimler",
+      "on_call": "Nöbet",
+      "escalation": "Yükseltme politikaları",
+      "status_pages": "Durum sayfaları",
+      "organization": "Organizasyon",
+      "members": "Üyeler",
+      "roles": "Roller",
+      "billing": "Faturalama",
+      "webhooks": "Webhook’lar",
+      "audit": "Denetim kaydı",
+      "account": "Hesap"
+    }
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "description": "Organizasyonunuz, ekibiniz ve hesabınız.",
+    "nav": {
+      "label": "Ayarlar",
+      "organization": "Organizasyon",
+      "account": "Hesap",
+      "general": "Genel",
+      "members": "Üyeler",
+      "roles": "Roller",
+      "billing": "Faturalama",
+      "webhooks": "Webhooklar",
+      "auditLog": "Denetim kaydı",
+      "security": "Güvenlik",
+      "privacy": "Gizlilik",
+      "notifications": "Bildirim kanalları",
+      "onCall": "Nöbet",
+      "mcp": "Yapay Zekâ ve MCP"
+    },
+    "general": {
+      "organization": {
+        "title": "Organizasyon",
+        "description": "Ekibinizin uygulamada ve e-postalarda gördüğü ad.",
+        "name": "Ad",
+        "nameRequired": "Bir ad girin.",
+        "about": "Açıklama",
+        "aboutHelp": "İsteğe bağlı. Yalnızca üyeler görür.",
+        "saved": "Organizasyon kaydedildi.",
+        "adminOnly": "Bunu yalnızca yöneticiler değiştirebilir."
+      },
+      "alerts": {
+        "title": "Uyarılar ve saat",
+        "description": "Uyarı e-postalarının nasıl gönderileceği ve saatleri nasıl göstereceği.",
+        "email": "E-posta uyarıları",
+        "emailHelp": "Bir monitör çöktüğünde ya da düzeldiğinde olaylarla ilgilenen herkese e-posta gönderilir.",
+        "timezone": "Saat dilimi",
+        "timezoneHelp": "Uyarı e-postalarında, günlük erişilebilirlik çubuklarında ve durum sayfalarında kullanılır.",
+        "dateFormat": "Tarih biçimi",
+        "timeFormat": "Saat biçimi",
+        "preview": "Uyarı e-postalarında saatler <sample></sample> şeklinde görünür.",
+        "saved": "Uyarı ayarları kaydedildi.",
+        "adminOnly": "Bunu yalnızca yöneticiler değiştirebilir."
+      },
+      "timezone": {
+        "search": "Saat dilimi ara",
+        "empty": "Saat dilimi bulunamadı."
+      },
+      "branding": {
+        "title": "Özel marka",
+        "description": "Herkese açık durum sayfalarında logonuzu ve marka renginizi gösterin. Her sayfa kendi logosunu ve rengini belirler.",
+        "enabled": "Özel marka açıldı.",
+        "disabled": "Özel marka kapatıldı.",
+        "notIncluded": "Planınız durum sayfası markalamayı içermiyor; sayfalar varsayılan görünümde kalır."
+      },
+      "delete": {
+        "title": "Organizasyonu sil",
+        "description": "Monitörleri, olayları, durum sayfalarını ve webhookları siler, aboneliği iptal eder. Geri alınamaz.",
+        "action": "Organizasyonu sil",
+        "confirmTitle": "{name} silinsin mi?",
+        "confirmDescription": "Tüm üyelerin erişimi hemen kalkar. İzleme durur, herkese açık durum sayfaları yayından kalkar.",
+        "typeName": "Onaylamak için <name></name> yazın"
+      }
+    },
+    "adminOnly": {
+      "title": "Bunu yalnızca yöneticiler görebilir",
+      "description": "Burada bir değişiklik gerekiyorsa organizasyonun sahibine ya da bir yöneticiye başvurun."
+    },
+    "permissionOnly": {
+      "title": "Bu sayfayı açamazsınız",
+      "description": "Gereken izin için organizasyonun sahibine veya bir yöneticisine başvurun."
+    }
+  },
+  "members": {
+    "title": "Üyeler",
+    "description": "Bu organizasyondaki kişiler ve yapabildikleri.",
+    "you": "Siz",
+    "joined": "{date} tarihinde katıldı",
+    "roleOf": "{name} kişisinin rolü",
+    "roleChanged": "{name} kişisinin rolü artık {role}.",
+    "remove": {
+      "action": "{name} kişisini çıkar",
+      "tooltip": "Organizasyondan çıkar",
+      "title": "{name} çıkarılsın mı?",
+      "description": "Bu organizasyona erişimi hemen kalkar. Hesabı silinmez, tekrar davet edebilirsiniz.",
+      "confirm": "Üyeyi çıkar",
+      "done": "{name} çıkarıldı."
+    },
+    "invite": {
+      "action": "Üye davet et",
+      "title": "Üye davet edin",
+      "description": "7 gün geçerli bir bağlantı e-postayla gönderilir. Hesabı yoksa bu bağlantıyla kaydolabilir.",
+      "email": "E-posta",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "role": "Rol",
+      "roleRequired": "Bir rol seçin.",
+      "submit": "Davet gönder",
+      "sent": "Davet {email} adresine gönderildi."
+    },
+    "invitations": {
+      "title": "Bekleyen davetler",
+      "description": "Henüz kabul edilmemiş davetler.",
+      "empty": "Bekleyen davet yok.",
+      "invitedBy": "davet eden: {name}",
+      "expires": "süresi {time} doluyor",
+      "cancel": "Daveti iptal et",
+      "cancelTitle": "{email} adresine giden davet iptal edilsin mi?",
+      "cancelDescription": "E-postadaki bağlantı artık çalışmaz.",
+      "canceled": "{email} adresine giden davet iptal edildi."
+    }
+  },
+  "roles": {
+    "title": "Roller",
+    "description": "Her rolün neler yapabildiği. Yerleşik roller değiştirilemez; belirli izinler vermek için yeni bir rol oluşturun.",
+    "create": "Rol oluştur",
+    "builtIn": "Yerleşik",
+    "memberCount": "{count, plural, =0 {üye yok} other {# üye}}",
+    "noDescription": "Açıklama yok.",
+    "noPermissions": "Yalnızca görüntüleme",
+    "actions": "{name} işlemleri",
+    "system": {
+      "owner": "Faturalama ve organizasyonu silme dahil her şey. Her organizasyonun bir sahibi olur.",
+      "admin": "Organizasyonu silmek dışında her şey: üyeler, roller, faturalama, webhooklar ve denetim kaydı.",
+      "member": "Monitörleri, olayları ve durum sayfalarını görür ama değiştiremez."
+    },
+    "permissions": {
+      "monitorsManage": {
+        "name": "Monitörleri yönetme",
+        "description": "Monitör ekleme, düzenleme, duraklatma ve silme."
+      },
+      "incidentsManage": {
+        "name": "Olaylarla ilgilenme",
+        "description": "Olayları üstlenme, yeniden adlandırma ve durum sayfalarında güncelleme yayımlama."
+      },
+      "statusPagesManage": {
+        "name": "Durum sayfalarını yönetme",
+        "description": "Durum sayfası ekleme, düzenleme, yayınlama ve silme."
+      },
+      "alertingManage": {
+        "name": "Uyarıları yönetme",
+        "description": "Bildirim kanalı ekleme, düzenleme ve silme."
+      }
+    },
+    "form": {
+      "createTitle": "Rol oluştur",
+      "editTitle": "Rolü düzenle",
+      "description": "Bu roldeki üyeler her şeyi görebilir ve aşağıda izin verdiklerinizi yapabilir.",
+      "name": "Ad",
+      "namePlaceholder": "Nöbetçi mühendis",
+      "nameRequired": "Bir ad girin.",
+      "nameTaken": "Bu adla bir rol zaten var.",
+      "about": "Açıklama",
+      "permissions": "İzinler",
+      "viewNote": "Üyeler, faturalama, webhooklar ve denetim kaydı sahip ve yöneticilerde kalır.",
+      "submit": "Rol oluştur",
+      "created": "{name} oluşturuldu.",
+      "updated": "{name} kaydedildi."
+    },
+    "delete": {
+      "title": "{name} silinsin mi?",
+      "description": "Rol kalıcı olarak silinir.",
+      "confirm": "Rolü sil",
+      "inUse": "Bu rol hâlâ üyelerde ya da bekleyen davetlerde kullanılıyor. Önce onlara başka bir rol verin.",
+      "done": "{name} silindi."
+    }
+  },
+  "billing": {
+    "per": {
+      "monthly": "/ ay",
+      "yearly": "/ yıl"
+    },
+    "status": {
+      "active": "Etkin",
+      "trialing": "Deneme",
+      "past_due": "Ödeme bekliyor",
+      "canceled": "İptal edildi",
+      "expired": "Süresi doldu",
+      "ending": "Sona eriyor"
+    },
+    "plan": {
+      "title": "Plan",
+      "description": "Planınız kaç monitör ve durum sayfanız olabileceğini ve ne sıklıkla kontrol edileceklerini belirler.",
+      "since": "{date} tarihinden beri etkin.",
+      "ends": "{date} tarihinde sona eriyor. O güne kadar plan sizde kalır.",
+      "trialEnds": "Deneme süresi {date} tarihinde bitiyor.",
+      "pastDue": "Son ödeme alınamadı. Planı korumak için Faturalandırmayı yönet bölümünden kartınızı güncelleyin.",
+      "pastDueGrace": "Son ödeme alınamadı. Planı korumak için {date} tarihinden önce Faturalandırmayı yönet bölümünden kartınızı güncelleyin.",
+      "pastDueLapsed": "Ödeme alınamadığı için ücretsiz planın sınırları geçerli. Kontrol geçmişiniz korunuyor: Faturalandırmayı yönet bölümünden kartınızı güncelleyin, ödeme alınınca plan geri gelir.",
+      "none": "Etkin plan yok.",
+      "noneHelp": "Bu organizasyonun etkin bir planı yok. İzlemeye devam etmek için bir plan seçin.",
+      "change": "Planı değiştir",
+      "upgrade": "Yükselt",
+      "granted": "Ödemeler açılana kadar elle tanımlandı. Değiştirmek için bize yazın."
+    },
+    "cancel": {
+      "action": "Aboneliği iptal et",
+      "title": "Abonelik iptal edilsin mi?",
+      "description": "Ödediğiniz dönemin sonuna kadar etkin kalır; istediğiniz zaman yeniden bir plan seçebilirsiniz.",
+      "confirm": "Aboneliği iptal et",
+      "done": "Abonelik iptal edildi. Dönem sonuna kadar etkin kalacak."
+    },
+    "portal": {
+      "action": "Faturalandırmayı yönet",
+      "opening": "Açılıyor…",
+      "none": "Henüz bir fatura hesabı yok. Önce ücretli bir plan seçin.",
+      "failed": "Fatura portalı açılamadı. Birkaç dakika sonra tekrar deneyin."
+    },
+    "usage": {
+      "title": "Kullanım",
+      "description": "Bu organizasyonun planından ne kadar kullandığı.",
+      "monitors": "Monitörler",
+      "statusPages": "Durum sayfaları",
+      "members": "Üyeler",
+      "checks": "Bu ay yapılan kontroller",
+      "of": "{current} / {limit}",
+      "unlimited": "{current}, sınırsız"
+    },
+    "features": {
+      "monitors": "{count} monitör",
+      "monitorsUnlimited": "Sınırsız monitör",
+      "statusPages": "{count} durum sayfası",
+      "statusPagesUnlimited": "Sınırsız durum sayfası",
+      "interval": "En sık {interval} aralıkla kontrol",
+      "retention": "{count} günlük kontrol geçmişi",
+      "members": "{count} üye",
+      "membersUnlimited": "Sınırsız üye",
+      "heartbeat": "Zamanlanmış görevler için heartbeat monitörleri",
+      "branding": "Durum sayfalarında logonuz ve renginiz",
+      "customDomain": "Durum sayfaları için kendi alan adınız",
+      "mcp": "Yapay Zekâ ve MCP",
+      "prioritySupport": "Öncelikli destek",
+      "notIncluded": "dahil değil"
+    },
+    "plans": {
+      "title": "Planlar",
+      "description": "Planınızı istediğiniz zaman değiştirebilirsiniz. Ücretli planlar Polar üzerinden faturalanır.",
+      "back": "Faturalama",
+      "monthly": "Aylık",
+      "yearly": "Yıllık",
+      "current": "Mevcut plan",
+      "choose": "{plan} planına geç",
+      "redirecting": "Ödeme sayfası açılıyor…",
+      "checkoutFailed": "Ödeme sayfası açılamadı. Birkaç dakika sonra tekrar deneyin.",
+      "adminOnly": "Planı yalnızca sahip ve yöneticiler değiştirebilir.",
+      "downgradeTitle": "{plan} planına geçilsin mi?",
+      "downgradeDescription": "Yeni planın sınırlarını aşan monitörler en yeniden başlayarak duraklatılır, alt sınırın altındaki kontrol aralıkları yükseltilir. Hiçbir şey silinmez; eski plana dönünce yeniden başlatabilirsiniz.",
+      "downgradeConfirm": "Planı değiştir",
+      "changeTitle": "{plan} planına geçilsin mi?",
+      "changeChargeDescription": "Planınız hemen {plan} ({price}) olarak değişir. Ödeme, ödeme sayfası açılmadan kayıtlı ödeme yönteminizden alınır.",
+      "changeTrialDescription": "Planınız hemen {plan} ({price}) olarak değişir. Deneme süresi boyunca ödeme alınmaz; yeni fiyat deneme bitince faturalanır.",
+      "changeChargeNote": "Aradaki fark kayıtlı ödeme yönteminizle hemen kapatılır.",
+      "changeChargeConfirm": "Geç ve öde",
+      "chargeNoneTrial": "Deneme süresi boyunca ödeme alınmaz. Yeni fiyat deneme bitince faturalanır.",
+      "chargeNoneNextInvoice": "Şimdi ödeme alınmaz. Aradaki fark bir sonraki faturanıza eklenir.",
+      "chargeCovered": "Şimdi ödeme alınmaz: mevcut planınızın kullanılmayan süresinin kredisi bunu karşılıyor.",
+      "chargeNowNote": "Kayıtlı ödeme yönteminizden, vergiler dahil; mevcut planınızın kullanılmayan süresi düşülmüştür.",
+      "chargeNow": "Şimdi çekilecek",
+      "chargeLoading": "Tutar hesaplanıyor…",
+      "scheduled": "Ödediğiniz dönemin sonuna kadar planınız sürer, ardından Ücretsiz plana geçersiniz.",
+      "downgradeScheduled": "Ödediğiniz dönemin sonuna kadar planınız sürer. Ardından ücretsiz planın sınırlarını aşan monitörler en yeniden başlayarak duraklatılır ve en kısa aralığın altındaki kontrol aralıkları yükseltilir. Hiçbir şey silinmez; yeniden yükselttiğinizde devam ederler.",
+      "comingSoon": "Yakında",
+      "earlyAccess": "Erken erişim",
+      "request": "{plan} planını e-postayla iste",
+      "requestNote": "Ödemeler henüz açık değil. E-postayı gönderin, bu organizasyonu plana elle geçirelim.",
+      "requestSubject": "{organization} için {plan}",
+      "requestBody": "Merhaba,\n\nOrganizasyonumuzu {plan} planına geçirmek istiyoruz.\n\nOrganizasyon: {organization}\nOrganizasyon ID: {id}\n\nTeşekkürler!",
+      "legalNote": "Ücretli planlar peşin faturalanır ve siz iptal edene kadar her dönemin sonunda otomatik olarak yenilenir. Plan seçerek <terms>Kullanım Koşulları</terms>'nı ve <refunds>İade ve İptal Politikası</refunds>'nı kabul etmiş olursunuz."
+    },
+    "checkout": {
+      "successTitle": "Plan güncellendi",
+      "successDescription": "Bu organizasyon artık {plan} planında.",
+      "successPending": "Ödemeniz alındı.",
+      "successNote": "Yeni sınırlar henüz görünmüyorsa Polar ödemeyi onaylıyordur. Birkaç saniye sürer.",
+      "cancelTitle": "Ödeme iptal edildi",
+      "cancelDescription": "Ücret alınmadı ve planınız değişmedi.",
+      "billing": "Faturalama",
+      "dashboard": "Panel",
+      "plans": "Planları gör"
+    }
+  },
+  "webhooks": {
+    "title": "Webhooklar",
+    "description": "Olayları sohbet botu ya da nöbet aracı gibi kendi sistemlerinize imzalı HTTP istekleri olarak gönderin.",
+    "create": "Webhook ekle",
+    "active": "Etkin",
+    "paused": "Duraklatıldı",
+    "pause": "Duraklat",
+    "resume": "Devam ettir",
+    "resumed": "Webhook yeniden etkin.",
+    "pausedToast": "Webhook duraklatıldı. Devam ettirene kadar olay gönderilmez.",
+    "moreActions": "Diğer işlemler",
+    "moreEvents": "+{count}",
+    "neverTriggered": "Hiç gönderilmedi",
+    "empty": {
+      "title": "Henüz webhook yok",
+      "description": "Bir monitör çöktüğünde ya da düzeldiğinde adresinize istek gelmesi için bir webhook ekleyin."
+    },
+    "tabs": {
+      "deliveries": "Gönderimler",
+      "settings": "Ayarlar"
+    },
+    "delete": {
+      "action": "Webhooku sil",
+      "title": "{name} silinsin mi?",
+      "description": "Olay gönderimi durur ve gönderim geçmişi silinir.",
+      "done": "{name} silindi."
+    },
+    "events": {
+      "all": "Tüm olaylar",
+      "allInGroup": "{group}: tüm olaylar",
+      "groups": {
+        "monitor": "Monitörler",
+        "incident": "Olaylar",
+        "member": "Üyeler",
+        "invitation": "Davetler",
+        "organization": "Organizasyon",
+        "subscription": "Abonelik",
+        "payment": "Ödemeler",
+        "certificate": "Sertifikalar",
+        "domain": "Alan adları"
+      },
+      "names": {
+        "monitorDown": "Monitör çöktü",
+        "monitorUp": "Monitör düzeldi",
+        "incidentAcknowledged": "Olay üstlenildi",
+        "memberAdded": "Üye eklendi",
+        "memberRemoved": "Üye çıkarıldı",
+        "memberRoleUpdated": "Üyenin rolü değişti",
+        "invitationSent": "Davet gönderildi",
+        "invitationAccepted": "Davet kabul edildi",
+        "invitationRejected": "Davet reddedildi",
+        "invitationCanceled": "Davet iptal edildi",
+        "organizationUpdated": "Organizasyon güncellendi",
+        "organizationDeleted": "Organizasyon silindi",
+        "subscriptionCreated": "Abonelik başladı",
+        "subscriptionUpdated": "Abonelik değişti",
+        "subscriptionCanceled": "Abonelik iptal edildi",
+        "paymentSucceeded": "Ödeme alındı",
+        "paymentFailed": "Ödeme başarısız",
+        "monitorDegraded": "Monitör yavaş",
+        "monitorPerformanceRestored": "Monitör yeniden hızlı",
+        "certificateExpiring": "Sertifikanın süresi doluyor",
+        "domainExpiring": "Alan adının süresi doluyor"
+      }
+    },
+    "form": {
+      "createTitle": "Webhook ekle",
+      "editTitle": "Webhook ayarları",
+      "description": "Seçtiğiniz her olay için bu adrese JSON gövdeli bir POST isteği gönderilir.",
+      "name": "Ad",
+      "namePlaceholder": "Slack uyarıları",
+      "url": "Uç nokta adresi",
+      "urlHelp": "İnternetten erişilebilir olmalı. Yönlendirmeler izlenmez.",
+      "events": "Olaylar",
+      "eventsHelp": "Bir grubun tamamını seçerseniz gruba sonradan eklenen olaylar da gönderilir.",
+      "allEvents": "Tüm olaylar",
+      "active": "Etkin",
+      "activeHelp": "Duraklatılan webhooklar ayarlarını korur ama hiçbir şey göndermez.",
+      "advanced": "Gelişmiş",
+      "timeout": "Zaman aşımı (saniye)",
+      "timeoutHelp": "1 ile 60 arasında.",
+      "retries": "Yeniden deneme",
+      "retriesHelp": "Başarısız gönderimler en fazla bu kadar yeniden denenir.",
+      "headers": "Özel başlıklar",
+      "headersHelp": "Her istekle gönderilir; örneğin uç noktanızda kimlik doğrulamak için.",
+      "headerName": "Başlık adı",
+      "headerValue": "Başlık değeri",
+      "addHeader": "Başlık ekle",
+      "removeHeader": "Başlığı kaldır",
+      "submit": "Webhook ekle",
+      "saved": "Webhook kaydedildi.",
+      "createdTitle": "Webhook eklendi",
+      "createdDescription": "Bu, imzalama anahtarı. Şimdi kopyalayın ve uç noktanızın ayarlarında saklayın.",
+      "copySecret": "Anahtarı kopyala",
+      "verifyTitle": "Her isteği doğrulayın",
+      "verifyDescription": "X-Webhook-Timestamp başlığı, bir nokta ve ham gövdeden bu anahtarla HMAC-SHA256 hesaplayıp X-Webhook-Signature ile karşılaştırın.",
+      "done": "Tamam",
+      "validation": {
+        "nameRequired": "Bir ad girin.",
+        "urlInvalid": "https:// ya da http:// ile başlayan tam bir adres girin.",
+        "urlNotPublic": "Bu adres özel ya da iç ağda. İnternetten erişilebilen bir adres kullanın.",
+        "eventsRequired": "En az bir olay seçin.",
+        "timeout": "1 ile 60 arasında bir sayı girin.",
+        "retries": "0 ile 10 arasında bir sayı girin.",
+        "headerName": "Yalnızca harf, rakam ve tire kullanın.",
+        "headerValue": "Satır sonu kullanılamaz."
+      }
+    },
+    "secret": {
+      "title": "İmzalama anahtarı",
+      "description": "Her istek <code>X-Webhook-Signature</code> taşır: <code>X-Webhook-Timestamp</code>, bir nokta ve gövdeden bu anahtarla üretilen HMAC-SHA256.",
+      "show": "Anahtarı göster",
+      "hide": "Anahtarı gizle",
+      "copy": "Anahtarı kopyala",
+      "rotate": "Anahtarı yenile",
+      "rotateTitle": "İmzalama anahtarı yenilensin mi?",
+      "rotateDescription": "Hemen yeni bir anahtar üretilir. Uç noktanız yeni anahtarı kullanana kadar istekler doğrulamadan geçemez.",
+      "rotated": "Yeni anahtar üretildi. Uç noktanızı güncelleyin.",
+      "ownerOnly": "Anahtarı yalnızca organizasyon sahibi görebilir ve yenileyebilir."
+    },
+    "deliveries": {
+      "title": "Gönderimler",
+      "description": "Bu webhooka gönderilen tüm istekler, en yenisi üstte.",
+      "filter": {
+        "all": "Tümü",
+        "failed": "Başarısız"
+      },
+      "empty": "Henüz bir şey gönderilmedi",
+      "emptyHelp": "Seçilen olaylardan biri gerçekleşince gönderimler burada görünür.",
+      "emptyFailed": "Başarısız gönderim yok",
+      "event": "Olay",
+      "result": "Sonuç",
+      "response": "Yanıt",
+      "attempt": "Deneme",
+      "time": "Gönderildi",
+      "deliveryId": "Gönderim kimliği",
+      "error": "Hata",
+      "payload": "Gövde",
+      "copyPayload": "Gövdeyi kopyala",
+      "responseBody": "Yanıt gövdesi",
+      "status": {
+        "success": "İletildi",
+        "failed": "Başarısız",
+        "pending": "Bekliyor"
+      }
+    }
+  },
+  "notificationChannels": {
+    "title": "Bildirim kanalları",
+    "description": "Ekibe giden e-postaların yanında uyarıların gönderildiği yerler: sohbet uygulamaları, olay yönetim araçları, SMS veya başka gelen kutuları.",
+    "create": "Kanal ekle",
+    "quota": "Planınızdaki {limit} kanaldan {current} tanesi kullanılıyor",
+    "default": "Varsayılan",
+    "off": "Kapalı",
+    "disabledByPlan": "Planınızda yok",
+    "monitorCount": "{count, plural, other {# monitör}}",
+    "lastDelivered": "Son uyarı",
+    "lastFailed": "Son uyarı iletilemedi",
+    "neverUsed": "Henüz uyarı yok",
+    "moreActions": "Diğer işlemler",
+    "readOnly": "Bu kanalı yalnızca uyarıları yönetme izni olan kişiler değiştirebilir.",
+    "lastErrorTitle": "Son uyarı iletilemedi",
+    "disabledByPlanTitle": "Bu kanal kapalı",
+    "disabledByPlanDescription": "Planınız bu kanal türünü içermiyor. Planınızı yükselttiğinizde yeniden açılır.",
+    "empty": {
+      "title": "Henüz bildirim kanalı yok",
+      "description": "Kesintilerden ekibinizin zaten bulunduğu yerde haberdar olmak için Slack, Discord, Teams, Telegram, PagerDuty veya SMS ekleyin."
+    },
+    "types": {
+      "email": {
+        "name": "E-posta",
+        "namePlaceholder": "Operasyon gelen kutusu",
+        "help": "Uyarılar, olaylarla ilgilenen ekip üyelerine ek olarak bu adreslere e-postayla gönderilir."
+      },
+      "slack": {
+        "name": "Slack",
+        "namePlaceholder": "#uyarilar",
+        "help": "Slack'te uyarıları alacak kanal için gelen webhook'u olan bir uygulama oluşturun ve adresini yapıştırın."
+      },
+      "discord": {
+        "name": "Discord",
+        "namePlaceholder": "#durum",
+        "help": "Discord kanal ayarlarında Entegrasyonlar › Webhook'lar bölümünü açın, bir webhook oluşturun ve adresini kopyalayın."
+      },
+      "teams": {
+        "name": "Microsoft Teams",
+        "namePlaceholder": "Operasyon ekibi",
+        "help": "Teams'te kanala “Webhook isteği alındığında kanala gönder” iş akışını ekleyin ve adresini kopyalayın."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "namePlaceholder": "Operasyon alanı",
+        "help": "Google Chat alanında Uygulamalar ve entegrasyonlar › Webhook'lar bölümünü açın, bir webhook ekleyin ve adresini kopyalayın."
+      },
+      "telegram": {
+        "name": "Telegram",
+        "namePlaceholder": "Nöbet grubu",
+        "help": "@BotFather ile bir bot oluşturun, onu grubunuza veya kanalınıza ekleyin, ardından token'ını ve sohbet kimliğini girin."
+      },
+      "pagerduty": {
+        "name": "PagerDuty",
+        "namePlaceholder": "Canlı servis",
+        "help": "Bir PagerDuty servisine Events API v2 entegrasyonu ekleyin ve entegrasyon anahtarını yapıştırın. Kesintiler olay açar, düzelmeler olayı çözer."
+      },
+      "opsgenie": {
+        "name": "Opsgenie",
+        "namePlaceholder": "Operasyon ekibi",
+        "help": "Opsgenie'de bir API entegrasyonu oluşturun ve anahtarını yapıştırın. Kesintiler uyarı oluşturur, düzelmeler uyarıyı kapatır."
+      },
+      "sms": {
+        "name": "SMS (Twilio)",
+        "namePlaceholder": "Nöbet telefonları",
+        "help": "Kısa mesajlar kendi Twilio hesabınız üzerinden gönderilir ve Twilio tarafından ücretlendirilir."
+      },
+      "voice": {
+        "name": "Sesli arama (Twilio)",
+        "namePlaceholder": "Nöbet telefonları",
+        "help": "Kesinti ve eskalasyonlarda bu numaralar kendi Twilio hesabınız üzerinden aranır ve uyarı sesli okunur; uyarılar ve düzelmeler arama yapmaz. Gönderen numara bir Twilio telefon numarası olmalıdır. Aramalar Twilio tarafından ücretlendirilir."
+      },
+      "push": {
+        "name": "Web push",
+        "namePlaceholder": "Telefonlar ve bilgisayarlar",
+        "help": "Uyarıları açmış telefonların ve tarayıcıların yerel bildirimleri. Uygulamayı kurun, sonra her cihazda uyarıları ayrıca açın."
+      }
+    },
+    "fields": {
+      "webhook_url": {
+        "label": "Webhook adresi",
+        "help": "Gizli tutulur: kaydedildikten sonra yalnızca kısaltılmış olarak gösterilir."
+      },
+      "addresses": {
+        "label": "E-posta adresleri",
+        "help": "Her satıra bir tane, en fazla 10."
+      },
+      "bot_token": {
+        "label": "Bot token'ı",
+        "help": "@BotFather'ın verdiği token."
+      },
+      "chat_id": {
+        "label": "Sohbet kimliği",
+        "help": "-1001234567890 gibi bir sayı ya da herkese açık kanallar için @kanaladi."
+      },
+      "routing_key": {
+        "label": "Entegrasyon anahtarı",
+        "help": "32 karakterlik Events API v2 anahtarı."
+      },
+      "api_key": {
+        "label": "API anahtarı",
+        "help": "Opsgenie API entegrasyonunun anahtarı."
+      },
+      "region": {
+        "label": "Bölge",
+        "help": "Opsgenie hesabınızın barındırıldığı yer.",
+        "options": {
+          "us": "Amerika Birleşik Devletleri",
+          "eu": "Avrupa"
+        }
+      },
+      "account_sid": {
+        "label": "Account SID",
+        "help": "AC ile başlar, Twilio konsolunuzda bulunur."
+      },
+      "auth_token": {
+        "label": "Auth token",
+        "help": "Twilio konsolunuzda, Account SID'nin yanında bulunur."
+      },
+      "from": {
+        "label": "Gönderen",
+        "help": "Uluslararası biçimde bir Twilio telefon numarası ya da alfanümerik gönderen adı."
+      },
+      "to": {
+        "label": "Telefon numaraları",
+        "help": "+905551112233 gibi uluslararası biçimde. Her satıra bir tane, en fazla 5."
+      }
+    },
+    "events": {
+      "monitorDown": "Monitör çalışmıyor",
+      "monitorUp": "Monitör düzeldi",
+      "monitorDegraded": "Monitör yavaş",
+      "monitorPerformanceRestored": "Monitör yeniden hızlı",
+      "certificateExpiring": "Sertifikanın süresi doluyor",
+      "domainExpiring": "Alan adının süresi doluyor",
+      "incidentEscalated": "Olay eskalasyonu",
+      "monitorFlapping": "Monitör dalgalanıyor",
+      "monitorStable": "Monitör yeniden kararlı",
+      "monitorSlowdown": "Monitör normalden yavaş"
+    },
+    "form": {
+      "createTitle": "Bildirim kanalı ekle",
+      "editTitle": "Kanal ayarları",
+      "description": "Uyarılar organizasyonunuzun dilinde yazılır.",
+      "type": "Kanal türü",
+      "pro": "Pro",
+      "name": "Ad",
+      "events": "Uyarılar",
+      "eventsHelp": "Bu kanalın alacağı uyarılar.",
+      "allEvents": "Yeni türler dahil tüm uyarılar",
+      "default": "Varsayılan kanal",
+      "defaultHelp": "Kendi kanallarını seçmeyen tüm monitörlerin uyarılarını alır.",
+      "enabled": "Açık",
+      "enabledHelp": "Kapalı bir kanal ayarlarını korur ama hiçbir şey almaz.",
+      "secretKept": "Kayıtlı. Korumak için boş bırakın, değiştirmek için yenisini yazın.",
+      "submit": "Kanal ekle",
+      "saved": "Kanal kaydedildi.",
+      "created": "Kanal eklendi. Çalıştığını görmek için bir test gönderin.",
+      "needsPro": "Bu kanal türü Pro plana dahildir.",
+      "limitReached": "Planınızın izin verdiği kanal sayısına ulaştınız.",
+      "validation": {
+        "nameRequired": "Bir ad girin.",
+        "required": "Bu alan zorunludur.",
+        "httpsUrl": "https:// ile başlayan bir adres girin.",
+        "eventsRequired": "En az bir uyarı seçin.",
+        "quietHours": "Başlangıç ve bitiş farklı olmalıdır."
+      },
+      "quietHours": "Sessiz saatler",
+      "quietHoursHelp": "Bu saatlerde yalnızca kritik uyarılar (kesintiler ve eskalasyonlar) gönderilir.",
+      "quietFrom": "Başlangıç",
+      "quietUntil": "Bitiş",
+      "quietTimezone": "Saatler {timezone} saat dilimindedir.",
+      "organizationTimezone": "organizasyonunuzun"
+    },
+    "test": {
+      "action": "Test gönder",
+      "sending": "Gönderiliyor…",
+      "sent": "Test gönderildi. Ulaştığını kontrol edin."
+    },
+    "delete": {
+      "action": "Kanalı sil",
+      "title": "{name} silinsin mi?",
+      "description": "Bu kanala uyarı gönderilmez. Yalnızca bu kanalı kullanan monitörler varsayılan kanallara döner.",
+      "done": "{name} silindi."
+    },
+    "device": {
+      "title": "Bu cihazda uyarılar",
+      "description": "Push, uygulamanın uyarılarını yerel bildirimlere çevirir. Kullandığınız her telefon ve tarayıcıda ayrı ayrı açılır.",
+      "toggle": "Kule bildirimleri",
+      "toggleHelp": "Bu tarayıcı, kesinti, düzelme ve eskalasyon uyarılarını yerel bildirim olarak alır.",
+      "needsInstall": "Önce uygulamayı ana ekrana ekleyin: iOS bildirimleri yalnızca kurulu uygulamaya gönderir.",
+      "denied": "Bu site için bildirimler bu tarayıcıda engelli. Site ayarlarından izin verip yeniden açın.",
+      "unsupported": "Bu tarayıcı push bildirimleri alamıyor.",
+      "turnedOn": "Bu cihaz artık uyarıları alıyor.",
+      "turnedOff": "Bu cihaz artık uyarıları almıyor."
+    }
+  },
+  "onCall": {
+    "rotation": {
+      "daily": "Günlük",
+      "weekly": "Haftalık"
+    },
+    "fields": {
+      "name": "Ad",
+      "rotation": "Nöbet süresi",
+      "firstShift": "İlk nöbetin başlangıcı",
+      "timezone": "Saat dilimi",
+      "participants": "Katılımcılar",
+      "delay": "Olay başladıktan sonraki dakika",
+      "channels": "Kanallar",
+      "people": "Kişiler",
+      "schedules": "Nöbetçi"
+    },
+    "validation": {
+      "name": "Bir ad girin.",
+      "date": "Bir tarih ve saat girin.",
+      "participants": "En az bir kişi seçin.",
+      "person": "Bir kişi seçin.",
+      "endAfterStart": "Bitiş, başlangıçtan sonra olmalıdır."
+    },
+    "schedules": {
+      "title": "Nöbet takvimleri",
+      "description": "Ekip üyeleri sırayla nöbet tutar. Eskalasyon politikaları o an nöbetçi olan kişiye bildirim gönderebilir.",
+      "create": "Takvim ekle",
+      "editTitle": "Takvimi düzenle",
+      "formDescription": "Nöbetler, kişilerin seçildiği sırayla ilk nöbetten itibaren birbirini izler.",
+      "namePlaceholder": "Birincil",
+      "participantsHelp": "Sıra düzeninde: numara her kişinin sırasını gösterir.",
+      "empty": "Henüz takvim yok.",
+      "onCallNow": "Nöbetçi: {name}",
+      "until": "{time} saatine kadar",
+      "next": "Sıradakiler: {names}",
+      "saved": "Takvim kaydedildi.",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteDescription": "Bu takvime bildirim gönderen eskalasyon adımları artık kimseye ulaşmaz."
+    },
+    "calendar": {
+      "subscribe": "Takvime abone ol",
+      "help": "Bu bağlantıyı Google Calendar, Apple Calendar veya Outlook'a yapıştırın.",
+      "open": "Takvim uygulamasında aç",
+      "copy": "Abonelik bağlantısını kopyala",
+      "reset": "Bağlantıyı sıfırla",
+      "resetTitle": "Takvim bağlantısı sıfırlansın mı?",
+      "resetDescription": "Sıfırlamak mevcut abonelikleri bozar.",
+      "resetConfirm": "Abonelik bağlantısını sıfırla",
+      "created": "Takvim abonelik bağlantısı hazır."
+    },
+    "overrides": {
+      "create": "Nöbet devri ekle",
+      "title": "{name} için nöbet devri",
+      "formDescription": "Bu süre boyunca nöbeti başka biri tutar; örneğin izin günü ya da nöbet değişimi. Eskalasyonlar rotasyon yerine bu kişiye bildirim gönderir.",
+      "badge": "Devir",
+      "range": "{from} – {to}",
+      "person": "Nöbetçi",
+      "personPlaceholder": "Bir kişi seçin",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "note": "Not",
+      "notePlaceholder": "İzin, değişim…",
+      "saved": "Nöbet devri kaydedildi.",
+      "remove": "Nöbet devrini kaldır",
+      "removeTitle": "{name} için nöbet devri kaldırılsın mı?",
+      "removeDescription": "Bu süre için rotasyon yeniden geçerli olur."
+    },
+    "policies": {
+      "title": "Eskalasyon politikaları",
+      "description": "Bir olay üstlenilmediği sürece kime bildirim gönderileceği. Her monitörde bir politika seçin; olayı üstlenmek eskalasyonu durdurur.",
+      "create": "Politika ekle",
+      "editTitle": "Politikayı düzenle",
+      "formDescription": "Olay üstlenilmediyse her adım, süresi dolduğunda kendi kanallarına ve kişilerine bildirim gönderir.",
+      "namePlaceholder": "Canlı ortam",
+      "step": "{number}. adım",
+      "removeStep": "Adımı kaldır",
+      "addStep": "Adım ekle",
+      "delayHelp": "0 hemen bildirir.",
+      "none": "Henüz yok.",
+      "summary": "{steps, plural, other {# adım}} · {monitors, plural, other {# monitör}}",
+      "saved": "Politika kaydedildi.",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteDescription": "Bu politikayı kullanan monitörler artık eskalasyon yapmaz.",
+      "empty": "Henüz politika yok."
+    }
+  },
+  "audit": {
+    "title": "Denetim kaydı",
+    "description": "Bu organizasyonda kimin neyi ne zaman değiştirdiği.",
+    "system": "Sistem",
+    "empty": "Henüz kayıt yok",
+    "emptyHelp": "Monitörlerde, üyelerde, faturalamada ve ayarlarda yapılan değişiklikler burada görünür.",
+    "emptyFiltered": "Bu filtrelere uyan kayıt yok",
+    "filters": {
+      "event": "İşlem",
+      "allEvents": "Tüm işlemler",
+      "user": "Üye",
+      "everyone": "Herkes",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "reset": "Filtreleri temizle"
+    },
+    "columns": {
+      "action": "İşlem",
+      "user": "Yapan",
+      "ip": "IP adresi",
+      "time": "Zaman"
+    },
+    "detail": {
+      "user": "Yapan",
+      "system": "Sistem",
+      "event": "Olay",
+      "ip": "IP adresi",
+      "target": "Hedef",
+      "copyId": "Kimliği kopyala",
+      "userAgent": "Tarayıcı ya da istemci",
+      "changes": "Değişiklikler",
+      "field": "Alan",
+      "before": "Önce",
+      "after": "Sonra",
+      "metadata": "Ayrıntılar"
+    },
+    "events": {
+      "monitorDown": "Monitör çöktü",
+      "monitorUp": "Monitör düzeldi",
+      "monitorPausedByPlan": "Monitör plan değişikliğiyle duraklatıldı",
+      "monitorCreated": "Monitör eklendi",
+      "monitorUpdated": "Monitör güncellendi",
+      "monitorDeleted": "Monitör silindi",
+      "monitorPaused": "Monitör duraklatıldı",
+      "monitorResumed": "Monitör devam ettirildi",
+      "monitorsBulkUpdated": "Monitörler toplu güncellendi",
+      "monitorsImported": "Monitörler içe aktarıldı",
+      "monitoringSettingsUpdated": "İzleme ayarları güncellendi",
+      "incidentAcknowledged": "Olay üstlenildi",
+      "incidentRenamed": "Olay yeniden adlandırıldı",
+      "incidentUpdatePosted": "Olay güncellemesi yayımlandı",
+      "incidentUpdateEdited": "Olay güncellemesi düzenlendi",
+      "incidentUpdateDeleted": "Olay güncellemesi silindi",
+      "postmortemPublished": "Postmortem yayımlandı",
+      "maintenanceCreated": "Bakım planlandı",
+      "maintenanceUpdated": "Bakım güncellendi",
+      "maintenanceDeleted": "Bakım silindi",
+      "notificationChannelCreated": "Bildirim kanalı eklendi",
+      "notificationChannelUpdated": "Bildirim kanalı güncellendi",
+      "notificationChannelDeleted": "Bildirim kanalı silindi",
+      "notificationChannelTested": "Test bildirimi gönderildi",
+      "escalationPolicyCreated": "Eskalasyon politikası eklendi",
+      "escalationPolicyUpdated": "Eskalasyon politikası güncellendi",
+      "escalationPolicyDeleted": "Eskalasyon politikası silindi",
+      "onCallScheduleCreated": "Nöbet takvimi eklendi",
+      "onCallScheduleUpdated": "Nöbet takvimi güncellendi",
+      "onCallScheduleDeleted": "Nöbet takvimi silindi",
+      "onCallOverrideCreated": "Nöbet devri eklendi",
+      "onCallOverrideDeleted": "Nöbet devri silindi",
+      "statusPageCreated": "Durum sayfası eklendi",
+      "statusPageUpdated": "Durum sayfası güncellendi",
+      "statusPageDeleted": "Durum sayfası silindi",
+      "statusPageSubscriberRemoved": "Durum sayfası abonesi çıkarıldı",
+      "customDomainSet": "Özel alan adı ayarlandı",
+      "customDomainChecked": "Özel alan adı kontrol edildi",
+      "customDomainRemoved": "Özel alan adı kaldırıldı",
+      "organizationUpdated": "Organizasyon güncellendi",
+      "organizationCreated": "Organizasyon oluşturuldu",
+      "organizationDeleted": "Organizasyon silindi",
+      "settingsUpdated": "Ayarlar güncellendi",
+      "memberAdded": "Üye eklendi",
+      "memberRemoved": "Üye çıkarıldı",
+      "memberRoleChanged": "Üyenin rolü değişti",
+      "invitationSent": "Davet gönderildi",
+      "invitationCanceled": "Davet iptal edildi",
+      "invitationAccepted": "Davet kabul edildi",
+      "invitationDeclined": "Davet reddedildi",
+      "roleCreated": "Rol oluşturuldu",
+      "roleUpdated": "Rol güncellendi",
+      "roleDeleted": "Rol silindi",
+      "permissionCreated": "İzin oluşturuldu",
+      "permissionUpdated": "İzin güncellendi",
+      "permissionDeleted": "İzin silindi",
+      "permissionGranted": "Bir role izin verildi",
+      "permissionRevoked": "Bir rolden izin kaldırıldı",
+      "roleAssigned": "Rol atandı",
+      "roleUnassigned": "Rol kaldırıldı",
+      "planChanged": "Plan değişti",
+      "subscriptionCanceled": "Abonelik iptal edildi",
+      "planGranted": "Plan tanımlandı",
+      "billingPortalOpened": "Fatura portalı açıldı",
+      "webhookCreated": "Webhook eklendi",
+      "webhookUpdated": "Webhook güncellendi",
+      "webhookDeleted": "Webhook silindi",
+      "twoFactorStarted": "İki adımlı doğrulama kurulumu başladı",
+      "twoFactorEnabled": "İki adımlı doğrulama açıldı",
+      "twoFactorDisabled": "İki adımlı doğrulama kapatıldı",
+      "recoveryCodesRegenerated": "Kurtarma kodları yenilendi",
+      "passwordChanged": "Şifre değiştirildi",
+      "profileUpdated": "Profil güncellendi",
+      "verificationEmailSent": "Doğrulama e-postası gönderildi",
+      "signedOut": "Çıkış yapıldı",
+      "accountDeletionRequested": "Hesap silme talep edildi",
+      "accountDeletionCanceled": "Hesap silme talebi iptal edildi",
+      "accountDeleted": "Hesap silindi"
+    }
+  },
+  "security": {
+    "account": {
+      "title": "Hesap",
+      "description": "Adınız ve oturum açtığınız e-posta adresi.",
+      "verified": "Doğrulandı",
+      "unverified": "Doğrulanmadı",
+      "unverifiedHelp": "Uyarıların size ulaşması için e-posta adresinizi doğrulayın.",
+      "since": "{date} tarihinden beri üye",
+      "name": "Ad",
+      "email": "E-posta adresi",
+      "emailChangeHelp": "Yeni adrese bir doğrulama bağlantısı gönderilir ve mevcut adres bilgilendirilir.",
+      "password": "Mevcut şifre",
+      "passwordHelp": "E-posta adresinizi değiştirmek için gerekli.",
+      "nameRequired": "Adınızı girin.",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "passwordRequired": "Mevcut şifrenizi girin.",
+      "passwordWrong": "Bu sizin mevcut şifreniz değil."
+    },
+    "password": {
+      "title": "Şifre",
+      "description": "Giriş yaparken kullandığınız şifreyi değiştirin.",
+      "current": "Mevcut şifre",
+      "new": "Yeni şifre",
+      "confirm": "Yeni şifre (tekrar)",
+      "rules": "En az 8 karakter.",
+      "currentRequired": "Mevcut şifrenizi girin.",
+      "tooShort": "En az 8 karakter kullanın.",
+      "mismatch": "Şifreler eşleşmiyor.",
+      "same": "Mevcut şifrenizden farklı bir şifre seçin.",
+      "wrong": "Mevcut şifreniz bu değil.",
+      "note": "Değiştirdiğinizde diğer cihazlardaki oturumlar kapanır.",
+      "submit": "Şifreyi değiştir",
+      "changed": "Şifre değiştirildi. Diğer cihazlardaki oturumlar kapatıldı.",
+      "set": "Şifre belirlendi. Artık onunla da giriş yapabilirsiniz.",
+      "setTitle": "Şifre belirleyin",
+      "setDescription": "Hesabınızın henüz bir şifresi yok. E-posta adresinizle de giriş yapabilmek için bir şifre belirleyin.",
+      "setSubmit": "Şifreyi belirle"
+    },
+    "twoFactor": {
+      "title": "İki adımlı doğrulama",
+      "description": "Girişte bir doğrulama uygulamasındaki kodu da isteyin. Passkey ile girişte kod gerekmez.",
+      "on": "Açık",
+      "off": "Kapalı",
+      "onHelp": "Kurtarma kodlarınızı güvenli bir yerde saklayın.",
+      "offHelp": "1Password, Google Authenticator ve Authy gibi uygulamalarla çalışır.",
+      "enable": "Aç",
+      "disable": "Kapat",
+      "showCodes": "Kurtarma kodları",
+      "codesTitle": "Kurtarma kodları",
+      "codesDescription": "Telefonunuzu kaybederseniz her kod bir kez giriş yapmanızı sağlar.",
+      "regenerate": "Yeni kodlar üret",
+      "regenerateTitle": "Yeni kurtarma kodları üretilsin mi?",
+      "regenerateDescription": "Mevcut kodlarınız hemen geçersiz olur.",
+      "regenerated": "Yeni kurtarma kodları üretildi.",
+      "setup": {
+        "title": "İki adımlı doğrulamayı açın",
+        "description": "Kodu doğrulama uygulamanızla okutun, sonra uygulamanın gösterdiği 6 haneli kodu girin.",
+        "qr": "Doğrulama uygulaması için QR kodu",
+        "manual": "Ya da bu anahtarı uygulamaya girin",
+        "copyKey": "Anahtarı kopyala",
+        "code": "Uygulamadaki kod",
+        "incomplete": "6 hanenin tamamını girin.",
+        "invalid": "Bu kod çalışmadı. Telefonunuzun saatini kontrol edip bir sonraki kodu deneyin.",
+        "submit": "Aç",
+        "doneTitle": "İki adımlı doğrulama açık",
+        "doneDescription": "Bu kurtarma kodlarını şimdi kaydedin. Telefonunuzu kaybederseniz birine ihtiyacınız olacak.",
+        "saved": "Kaydettim"
+      },
+      "codes": {
+        "help": "Her kod bir kez çalışır. Bir şifre yöneticisinde saklayın.",
+        "copy": "Kopyala",
+        "download": "İndir",
+        "copied": "Kurtarma kodları kopyalandı.",
+        "copyFailed": "Kopyalanamadı. Kodları seçip kopyalayın."
+      },
+      "disableDialog": {
+        "title": "İki adımlı doğrulama kapatılsın mı?",
+        "description": "Giriş için yalnızca şifreniz yeterli olur. Onaylamak için şifrenizi girin.",
+        "password": "Şifre",
+        "required": "Şifrenizi girin.",
+        "wrong": "Şifreniz bu değil.",
+        "submit": "Kapat",
+        "done": "İki adımlı doğrulama kapatıldı.",
+        "descriptionNoPassword": "Girişte artık kod sorulmaz. Kimliğinizi doğrulamanız istenebilir."
+      },
+      "verifyFirst": "Bunu açmadan önce e-posta adresinizi doğrulayın."
+    },
+    "sessions": {
+      "title": "Oturumlar",
+      "description": "Bu cihaz dahil tüm tarayıcı ve cihazlardan çıkış yapın. Bir cihazı kaybettiyseniz ya da ortak bir yerde giriş yaptıysanız kullanın.",
+      "action": "Her yerden çıkış yap",
+      "confirmTitle": "Her yerden çıkış yapılsın mı?",
+      "confirmDescription": "Bu cihaz dahil tüm cihazlardaki oturumlar kapanır. Yeniden giriş yapmanız gerekir."
+    },
+    "signInMethods": {
+      "title": "Giriş yöntemleri",
+      "description": "Hesabınıza girebileceğiniz tüm yollar. Birini kaybettiğinizde dışarıda kalmamak için en az iki tane tutun.",
+      "password": "Şifre",
+      "passwordSet": "Kullanımda",
+      "passwordNotSet": "Belirlenmedi. Aşağıdan belirleyebilirsiniz.",
+      "passkeyName": "Passkey adı",
+      "passkeyUsed": "{added} tarihinde eklendi, en son {used} tarihinde kullanıldı",
+      "passkeyNeverUsed": "{added} tarihinde eklendi, henüz kullanılmadı",
+      "rename": "Yeniden adlandır",
+      "remove": "Kaldır",
+      "addPasskey": "Passkey ekle",
+      "addingPasskey": "Passkey bekleniyor…",
+      "passkeyAdded": "Passkey eklendi.",
+      "passkeyNotAdded": "Bu passkey eklenemedi. Lütfen tekrar deneyin.",
+      "passkeyRemoved": "Passkey kaldırıldı.",
+      "connectedAs": "{email}, {date} tarihinde bağlandı",
+      "notConnected": "Bağlı değil",
+      "connect": "Bağla",
+      "disconnect": "Bağlantıyı kes",
+      "connected": "{provider} bağlandı. Artık onunla giriş yapabilirsiniz.",
+      "disconnected": "{provider} bağlantısı kesildi.",
+      "lastMethod": "Bu, hesabınıza girmenin son yolu. Kaldırmadan önce başka bir yöntem ekleyin.",
+      "lastMethodNote": "Hesabınıza girmenin tek yolu bu, bu yüzden kaldırılamaz. Önce başka bir yöntem ekleyin.",
+      "verifyFirst": "Yeni bir giriş yöntemi eklemeden önce e-posta adresinizi doğrulayın.",
+      "renameTitle": "Passkey'i yeniden adlandırın",
+      "renameDescription": "Tanıyacağınız bir ad, örneğin bulunduğu cihazın adı.",
+      "nameRequired": "Bir ad girin.",
+      "renamed": "Passkey'in adı değiştirildi.",
+      "passkeyPressAgain": "Onaylandı. Bitirmek için Passkey ekle'ye bir kez daha basın."
+    }
+  },
+  "privacy": {
+    "export": {
+      "title": "Verileriniz",
+      "description": "Hakkınızda sakladığımız her şeyi bir JSON dosyası olarak indirin.",
+      "note": "Dosya indirdiğiniz anda hazırlanır.",
+      "action": "Verilerimi indir",
+      "includes": {
+        "profile": "Profil ve giriş bilgileri",
+        "organizations": "Organizasyonlar ve roller",
+        "subscriptions": "Organizasyonlarınızın abonelikleri",
+        "monitoring": "Görebildiğiniz monitörler ve olaylar",
+        "activity": "Denetim kaydındaki işlemleriniz",
+        "tokens": "Hesabınızla giriş yapılmış cihazlar"
+      }
+    },
+    "delete": {
+      "title": "Hesabı sil",
+      "description": "Hesabınızı ve kişisel verilerinizi kaldırın. Fikrinizi değiştirebileceğiniz bir bekleme süresi için silme talebinde bulunun ya da hemen silin.",
+      "schedule": "Silme talep et",
+      "now": "Hemen sil",
+      "cancel": "Hesabımı koru",
+      "canceled": "Silme iptal edildi. Hesabınız duruyor.",
+      "effects": {
+        "organizations": "Sahibi olduğunuz organizasyonlar başka bir yöneticiye geçer; yönetici yoksa monitörleriyle birlikte silinir.",
+        "memberships": "Üyesi olduğunuz tüm organizasyonlardan ayrılırsınız.",
+        "signOut": "Her yerden çıkış yapılır ve kişisel verileriniz silinir."
+      },
+      "scheduleTitle": "Hesap silme talep edilsin mi?",
+      "scheduleDescription": "Hesabınız bekleme süresi boyunca kullanılabilir kalır, sonra silinir. O zamana kadar iptal edebilirsiniz.",
+      "scheduledTitle": "Hesabınız {date} tarihinde silinecek",
+      "scheduledHelp": "O güne kadar her şey her zamanki gibi çalışır. İptal etmek için \"Hesabımı koru\"yu seçin.",
+      "requestedTitle": "Hesap silme talep edildi",
+      "requestedHelp": "Hesabınızın silinmesini {date} tarihinde talep ettiniz. Hesabı korumazsanız bekleme süresi bitince silinir.",
+      "nowDialog": {
+        "title": "Hesabınız şimdi silinsin mi?",
+        "description": "Bu işlem geri alınamaz. Onaylamak için şifrenizi girin.",
+        "password": "Şifre",
+        "required": "Şifrenizi girin.",
+        "wrong": "Şifreniz bu değil.",
+        "submit": "Hesabımı sil",
+        "descriptionNoPassword": "Bu işlem geri alınamaz. Kimliğinizi doğrulamanız istenebilir."
+      }
+    }
+  },
+  "organizations": {
+    "form": {
+      "name": "Organizasyon adı",
+      "nameHelp": "Genellikle şirketinizin ya da ekibinizin adı. Sonra değiştirebilirsiniz.",
+      "namePlaceholder": "Acme A.Ş.",
+      "nameRequired": "Bir ad girin.",
+      "about": "Açıklama",
+      "aboutHelp": "İsteğe bağlı.",
+      "aboutPlaceholder": "Bu organizasyon ne için?",
+      "submit": "Organizasyon oluştur"
+    },
+    "new": {
+      "title": "Yeni organizasyon",
+      "description": "Müşterileri, ürünleri veya ekipleri birbirinden ayrı tutun.",
+      "back": "Panel",
+      "footerNote": "Ücretsiz planla başlar.",
+      "asideTitle": "Her organizasyonun kendine ait",
+      "monitorsTitle": "Monitörleri ve durum sayfaları",
+      "monitorsDescription": "Kontroller, olaylar, uyarılar ve herkese açık sayfalar organizasyonun içinde kalır.",
+      "membersTitle": "Üyeleri ve rolleri",
+      "membersDescription": "Oluşturduktan sonra ekibinizi davet edin. Bir hesap birden fazla organizasyona üye olabilir.",
+      "planTitle": "Planı ve faturası",
+      "planDescription": "Her organizasyonun kendi aboneliği ve limitleri vardır.",
+      "switchHint": "Organizasyonlar arasında üst çubukta logonun yanındaki menüden geçiş yapabilirsiniz."
+    },
+    "onboarding": {
+      "title": "Hoş geldiniz, {name}",
+      "description": "İzlemeye başlamak için bir organizasyon oluşturun. Ücretsiz planla başlar.",
+      "invited": "Bir ekip arkadaşınız sizi davet etti mi? Onun e-postasındaki bağlantıyı açın.",
+      "signedInAs": "{email} olarak giriş yapıldı.",
+      "signOut": "Çıkış yap",
+      "pageTitle": "Başlayın"
+    }
+  },
+  "marketing": {
+    "meta": {
+      "title": "{app} — durum sayfalarıyla web sitesi ve API izleme",
+      "description": "Web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol edin, bir şey bozulduğu anda haberdar olun, müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirin."
+    },
+    "nav": {
+      "label": "Ana menü",
+      "features": "Özellikler",
+      "pricing": "Fiyatlar",
+      "signIn": "Giriş yap",
+      "getStarted": "Hemen başla",
+      "dashboard": "Panele git",
+      "openMenu": "Menüyü aç",
+      "home": "Ana sayfa",
+      "product": "Ürün",
+      "company": "Şirket",
+      "closeMenu": "Menüyü kapat",
+      "brandMenu": {
+        "label": "Marka varlıkları",
+        "download": "Logoyu SVG olarak indir",
+        "kit": "Marka kiti"
+      },
+      "menu": {
+        "groups": {
+          "monitor": {
+            "title": "İzle",
+            "hint": "İlk siz görün"
+          },
+          "respond": {
+            "title": "Müdahale et",
+            "hint": "Herkesi haberdar edin"
+          }
+        },
+        "items": {
+          "http": {
+            "title": "HTTP kontrolleri",
+            "description": "30 saniyeye kadar sık aralıkla"
+          },
+          "keyword": {
+            "title": "Anahtar kelime kontrolleri",
+            "description": "Sayfa beklenen metni içeriyor mu"
+          },
+          "heartbeat": {
+            "title": "Heartbeat izleyicileri",
+            "description": "Cron ve worker'lar sinyal verir"
+          },
+          "alerts": {
+            "title": "Anında uyarılar",
+            "description": "E-posta ve imzalı webhook"
+          },
+          "incidents": {
+            "title": "Olaylar",
+            "description": "Zaman çizelgesi, süre ve sahiplik"
+          },
+          "statusPages": {
+            "title": "Durum sayfaları",
+            "description": "30 günlük geçmiş, sizin logonuz"
+          },
+          "brand": {
+            "title": "Marka",
+            "description": "Logo, renkler ve kullanım"
+          },
+          "contact": {
+            "title": "İletişim",
+            "description": "Sorular, destek ve satış"
+          },
+          "legal": {
+            "title": "Hukuki",
+            "description": "Şartlar, gizlilik, KVKK ve çerezler"
+          }
+        },
+        "statusExample": "Durum sayfası, örnek",
+        "exploreStatusPages": "Durum sayfalarını incele",
+        "allFeatures": "Tüm özellikler",
+        "freeNote": "Ücretsiz plan, kredi kartı gerekmez."
+      }
+    },
+    "footer": {
+      "tagline": "Ürün çıkaran ekipler için çalışırlık kontrolleri, uyarılar ve durum sayfaları.",
+      "product": "Ürün",
+      "account": "Hesap",
+      "createAccount": "Hesap oluştur",
+      "rights": "© {year} {app}. Tüm hakları saklıdır.",
+      "legal": "Yasal",
+      "terms": "Kullanım Koşulları",
+      "privacy": "Gizlilik Politikası",
+      "kvkk": "KVKK Aydınlatma Metni",
+      "cookies": "Çerez Politikası",
+      "refunds": "İade ve İptal",
+      "contact": "İletişim",
+      "brand": "Marka"
+    },
+    "hero": {
+      "badge": "Her planda herkese açık durum sayfası",
+      "title": "Siteniz çöktüğünde müşterilerinizden önce siz bilin.",
+      "description": "{app}, web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol eder, bir şey bozulduğu anda ekibinizi uyarır ve müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirir.",
+      "primary": "Ücretsiz izlemeye başla",
+      "secondary": "Fiyatları gör",
+      "note": "Ücretsiz plan, kredi kartı gerekmez. Bir dakikada kurulur."
+    },
+    "tower": {
+      "label": "Kontrollerden bir kule: her kare bir kontrol, her kat bir izleyici",
+      "caption": "Her kare bir kontrol. Her kat bir izleyici; en üstteki, müşterilerinizin gördüğü durum sayfası.",
+      "legend": {
+        "up": "Çalışıyor",
+        "slow": "Yavaş",
+        "down": "Başarısız"
+      },
+      "monitors": {
+        "status": {
+          "name": "Durum sayfası",
+          "meta": "Tüm sistemler çalışıyor"
+        },
+        "api": {
+          "name": "Herkese açık API",
+          "meta": "HTTP · 30 saniyede bir"
+        },
+        "checkout": {
+          "name": "Ödeme sayfası",
+          "meta": "Anahtar kelime · dakikada bir",
+          "incident": "{time} · {count} başarısız kontrol · ekip uyarıldı"
+        },
+        "backup": {
+          "name": "Gece yedeği",
+          "meta": "Heartbeat · günde bir"
+        }
+      }
+    },
+    "heartbeat": {
+      "title": "Zamanlanmış işinizin sonuna tek satır",
+      "description": "Yedeklemeler, içe aktarmalar ve worker'lar sessizce bozulur. İş bittiğinde bir heartbeat izleyicisine sinyal göndersin; sinyal zamanında gelmezse olay açalım.",
+      "note": "Her heartbeat izleyicisinin kendi adresi vardır. Örneklerde <code>KULE_HEARTBEAT_URL</code> yazan yere onu koyun.",
+      "label": "Heartbeat örnekleri"
+    },
+    "mcp": {
+      "title": "Asistanınıza neyin değiştiğini sorun",
+      "description": "Kule uzak bir MCP sunucusudur. ChatGPT, Claude, Cursor veya Codex'i OAuth ile bağlayın, izinleri Kule'de seçin; asistanınız panoları sohbete yapıştırmadan raporları okusun, olayları izlesin ve düzeltme hazırlasın.",
+      "availability": "Yapay Zekâ ve MCP, uygun ücretli planlara dahildir. Kule’nin atadığı planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir.",
+      "examplesLabel": "Örnek istekler",
+      "examples": {
+        "report": {
+          "prompt": "Bu hafta hangi monitörler kötüleşti ve sebebi ne?",
+          "tools": "get_report_overview · get_worst_performing_monitors",
+          "note": "Dönemi okur ve geride kalan monitörleri sıralar."
+        },
+        "incident": {
+          "prompt": "Açık ödeme kesintisini özetle ve olay sonrası rapor taslağı hazırla.",
+          "tools": "list_incidents · get_incident · draft_postmortem",
+          "note": "Okuma sonuçları hemen gelir. Kritik değişiklikler Kule'de onayınızı bekler."
+        },
+        "deploy": {
+          "prompt": "Ödeme API'si dağıtım yapmak için yeterince sağlıklı mı?",
+          "tools": "get_monitor_uptime · get_monitor_performance",
+          "note": "Sürüm çıkmadan önce çalışırlığı ve yanıt süresini kontrol eder."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "İzleme",
+      "title": "Kesintilerin önüne geçmek için gereken her şey",
+      "description": "Kontroller, uyarılar, olaylar ve işler ters gittiğinde müşterilerinizin baktığı sayfa tek bir yerde.",
+      "items": {
+        "http": {
+          "title": "HTTP kontrolleri",
+          "description": "Herhangi bir adresi 30 saniyeye kadar sık aralıklarla isteyin; durum kodunu, yanıt süresini ve zaman aşımını kontrol edin."
+        },
+        "keyword": {
+          "title": "Anahtar kelime kontrolleri",
+          "description": "200 dönmesi her şeyin yolunda olduğu anlamına gelmez. Sayfanın beklediğiniz metni içerdiğinden emin olun."
+        },
+        "heartbeat": {
+          "title": "Heartbeat izleyicileri",
+          "description": "Zamanlanmış işler ve worker'lar çalıştıklarında bir adrese sinyal gönderir. Tolerans süresi aşılırsa olay açılır."
+        },
+        "alerts": {
+          "title": "Anında uyarılar",
+          "description": "İlk doğrulanmış hatada e-posta ve imzalı webhook gider; düzeldiğinde yeniden haber verilir."
+        },
+        "incidents": {
+          "title": "Olaylar",
+          "description": "Her kesinti; zaman çizelgesi, süresi ve kimin üstlendiği bilgisiyle bir olaya dönüşür."
+        },
+        "statusPages": {
+          "title": "Durum sayfaları",
+          "description": "30 günlük çalışırlık geçmişi, logonuz ve renklerinizle hızlı, herkese açık bir sayfa yayınlayın."
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Nasıl çalışır",
+      "title": "Kayıttan ilk uyarıya dakikalar içinde",
+      "items": {
+        "add": {
+          "title": "İzleyici ekleyin",
+          "description": "Bir adres yapıştırın ya da zamanlanmış bir iş için heartbeat oluşturun. Ne sıklıkla kontrol edileceğini ve neyin çalışıyor sayılacağını seçin."
+        },
+        "alert": {
+          "title": "Uyarı alın",
+          "description": "Seçtiğiniz sayıda başarısız kontrolden sonra ekibinize e-posta, araçlarınıza webhook gider."
+        },
+        "share": {
+          "title": "Müşterilerinizi bilgilendirin",
+          "description": "İzleyicileri bir durum sayfasına ekleyip bağlantısını paylaşın. Bir şey değiştiği anda kendiliğinden güncellenir."
+        }
+      }
+    },
+    "statusPage": {
+      "eyebrow": "Durum sayfaları",
+      "title": "\"Sorun bende mi?\" sorusunu yanıtlayan bir durum sayfası",
+      "description": "Kesinti sırasında daha az destek talebi, yılın geri kalanında daha fazla güven. Her plan herkese açık bir durum sayfası içerir.",
+      "points": {
+        "live": "Bir izleyici çöktüğü ya da düzeldiği anda güncellenir",
+        "history": "Her bileşen için 30 günlük günlük çalışırlık",
+        "branding": "Kendi logonuz, renginiz ve adresiniz"
+      },
+      "mock": {
+        "label": "Herkese açık bir durum sayfasının önizlemesi",
+        "company": "Acme A.Ş.",
+        "operational": "Tüm sistemler çalışıyor",
+        "updated": "Birkaç saniye önce güncellendi",
+        "components": {
+          "website": "Web sitesi",
+          "api": "API",
+          "dashboard": "Panel"
+        },
+        "past": "30 gün önce",
+        "today": "Bugün"
+      }
+    },
+    "customers": {
+      "eyebrow": "Canlıda",
+      "title": "{app} ile çalışan ürünler",
+      "description": "Servislerini izlemek ve bir şey bozulduğunda müşterilerine haber vermek için {app} kullanan ekipler.",
+      "statusPage": "{name} durum sayfası",
+      "items": {
+        "togul": {
+          "tagline": "Feature flag ve uzaktan yapılandırma platformu",
+          "description": "Togul, API'sini ve panelini {app} ile izliyor; müşterilerinin kesinti sırasında baktığı durum sayfası da bir {app} durum sayfası. Bu iş iki yönlü: {app} de kendi özelliklerini Togul flag'leriyle yayına alıyor."
+        }
+      }
+    },
+    "security": {
+      "eyebrow": "Ekipler için",
+      "title": "Sadece nöbetçi mühendis için değil, bütün ekip için",
+      "description": "Çalışma arkadaşlarınızı davet edin, doğru yetkileri verin ve kimin neyi değiştirdiğini görün.",
+      "items": {
+        "roles": {
+          "title": "Roller ve yetkiler",
+          "description": "Sahip, yönetici, üye ya da tam ihtiyaç duyulan yetkilere sahip özel roller."
+        },
+        "organizations": {
+          "title": "Organizasyonlar",
+          "description": "Müşterileri ya da ürünleri ayrı tutun; her birinin kendi izleyicileri, üyeleri ve planı olsun."
+        },
+        "twoFactor": {
+          "title": "İki adımlı giriş",
+          "description": "Her hesabı doğrulama uygulaması ve kurtarma kodlarıyla koruyun."
+        },
+        "audit": {
+          "title": "Denetim kaydı",
+          "description": "Her değişiklik; kimin yaptığı, ne zaman ve nereden yapıldığıyla birlikte."
+        },
+        "privacy": {
+          "title": "Verileriniz sizin kontrolünüzde",
+          "description": "Hakkınızda tuttuğumuz her şeyi dışa aktarın ya da hesabınızı istediğiniz zaman silin."
+        },
+        "languages": {
+          "title": "Türkçe ve İngilizce",
+          "description": "Uygulama, e-postalar ve durum sayfaları ekibinizin dilini konuşur."
+        },
+        "signIn": {
+          "title": "Passkey, Google ve GitHub",
+          "description": "Passkey ya da Google veya GitHub hesabıyla giriş; açıksa iki adımlı doğrulama da üstüne eklenir."
+        }
+      }
+    },
+    "pricing": {
+      "eyebrow": "Fiyatlar",
+      "title": "Sizinle birlikte büyüyen sade fiyatlar",
+      "description": "Ücretsiz başlayın; daha fazla izleyiciye, daha sık kontrole ya da kendi markanıza ihtiyaç duyduğunuzda yükseltin.",
+      "monthly": "Aylık",
+      "yearly": "Yıllık",
+      "popular": "En çok tercih edilen",
+      "freeTagline": "Yan projeler ve denemek için.",
+      "paidTagline": "Canlı servis işleten ekipler için.",
+      "free": "Her zaman ücretsiz",
+      "trial": "{days} gün ücretsiz deneme",
+      "start": "Ücretsiz başla",
+      "startTrial": "Ücretsiz denemeyi başlat",
+      "choose": "Plan seç",
+      "unavailable": "Fiyatlar şu anda yüklenemedi. Yine de hesap oluşturup ücretsiz planla başlayabilirsiniz.",
+      "note": "Fiyatlara vergiler dahil değildir, ödeme sırasında eklenir. Ücretli planların satışını ve faturalamasını satıcımız (Merchant of Record) Polar yapar; istediğiniz zaman iptal edebilirsiniz.",
+      "seeAll": "Tüm planları karşılaştır",
+      "comingSoon": "Yakında",
+      "comingSoonNote": "Ödemeler çok yakında açılıyor",
+      "earlyAccess": "Erken erişim",
+      "earlyAccessNote": "Ödemeler açılana kadar e-postayla talep üzerine tanımlanıyor",
+      "requestAccess": "Erişim iste",
+      "interval": "Faturalama dönemi"
+    },
+    "faq": {
+      "title": "Sıkça sorulan sorular",
+      "items": {
+        "card": {
+          "question": "Başlamak için kredi kartı gerekiyor mu?",
+          "answer": "Hayır. Her yeni hesap ücretsiz planla başlar; ödeme bilgilerini yalnızca ücretli bir plan seçtiğinizde girersiniz."
+        },
+        "interval": {
+          "question": "Sitelerim ne sıklıkla kontrol ediliyor?",
+          "answer": "Planınızın izin verdiği sıklıkta: ücretsiz planda 5 dakikada bir, ücretli planlarda 30 saniyeye kadar. Her izleyici için daha uzun bir aralık da seçebilirsiniz."
+        },
+        "falseAlarms": {
+          "question": "Yanlış alarmları nasıl önlüyorsunuz?",
+          "answer": "Bir kesintiyi kaç başarısız kontrolün art arda doğrulayacağını siz seçersiniz; tek bir yavaş yanıt kimseyi uyandırmaz."
+        },
+        "change": {
+          "question": "Planımı sonradan değiştirebilir ya da iptal edebilir miyim?",
+          "answer": "Evet, istediğiniz zaman. İptal edilen plan, ödediğiniz dönemin sonuna kadar etkin kalır. Daha küçük bir plana geçerseniz sınırı aşan izleyiciler duraklatılır, asla silinmez."
+        },
+        "heartbeat": {
+          "question": "Heartbeat izleyicisi nedir?",
+          "answer": "Servisinizi biz çağırmak yerine, zamanlanmış işiniz ya da worker'ınız her çalıştığında size özel bir adresi çağırır. Çağrı zamanında gelmezse olay açarız."
+        },
+        "team": {
+          "question": "Bütün ekibim tek bir hesabı kullanabilir mi?",
+          "answer": "Evet. Üyeleri organizasyonunuza davet edip her birine bir rol verin. Bir organizasyonun kaç üyesi olabileceğini plan belirler."
+        }
+      }
+    },
+    "cta": {
+      "title": "Bir dakikadan kısa sürede izlemeye başlayın",
+      "description": "Ücretsiz bir hesap oluşturun, ilk adresinizi ekleyin; çöktüğü anda size haber verelim.",
+      "primary": "Ücretsiz hesap oluştur",
+      "secondary": "Tüm özellikleri keşfet"
+    },
+    "featuresPage": {
+      "title": "Özellikler",
+      "description": "Kontroller, uyarılar, olaylar, durum sayfaları ve ekip araçları tek bir yerde.",
+      "sections": {
+        "monitoring": {
+          "title": "Servislerinizin bozulma şekline uyan izleme",
+          "description": "Her kesinti bir zaman aşımı değildir. Her servis için önemli olanı kontrol edin.",
+          "points": {
+            "status": "İzleyici başına beklenen durum kodu, zaman aşımı ve anahtar kelime",
+            "interval": "30 saniyeden 24 saate kadar kontrol aralıkları",
+            "threshold": "Kesintiyi art arda 1 ile 10 başarısız kontrolle doğrulama",
+            "heartbeat": "Tolerans süresi ve izin verilen IP listesiyle heartbeat izleyicileri",
+            "history": "Her izleyici için yanıt süreleri ve günlük çalışırlık"
+          }
+        },
+        "alerting": {
+          "title": "Doğru kişilere ulaşan uyarılar",
+          "description": "Bir izleyici çöktüğünde ekibiniz de araçlarınız da bunu bilir.",
+          "points": {
+            "email": "Kesinti ve düzelme için e-posta uyarıları",
+            "webhooks": "Slack, PagerDuty ya da kendi araçlarınız için imzalı webhook'lar",
+            "events": "Her webhook'un hangi olayları alacağını seçin",
+            "acknowledge": "Olayları üstlenin, ekip birinin ilgilendiğini bilsin"
+          }
+        },
+        "status": {
+          "title": "Müşterilerinizin gerçekten baktığı durum sayfaları",
+          "description": "Kesintileri bir destek talebi selinden bir güven anına dönüştürün.",
+          "points": {
+            "public": "Kendi adresinde, hızlı ve her zaman güncel herkese açık bir sayfa",
+            "components": "Gösterilecek izleyicileri seçin ve sıralayın",
+            "uptime": "Her bileşen için 30 günlük günlük çalışırlık",
+            "branding": "Ücretli planlarda logonuz ve marka renginiz",
+            "customDomain": "Pro planda status.example.com gibi kendi alan adınız"
+          }
+        },
+        "team": {
+          "title": "Ekiplere ve şirketlere hazır",
+          "description": "Bütün ekibi güvenle dahil etmek için gereken her şey.",
+          "points": {
+            "organizations": "Her birinin kendi planı olan birden fazla organizasyon",
+            "roles": "Ayrıntılı yetkilere sahip hazır ve özel roller",
+            "security": "İki adımlı giriş ve eksiksiz denetim kaydı",
+            "privacy": "İstek üzerine veri dışa aktarma ve hesap silme"
+          }
+        },
+        "mcp": {
+          "title": "Kullandığınız araçlarda yapay zekâ ve MCP",
+          "description": "ChatGPT, Claude, Cursor veya Codex'i OAuth ile bağlayın, modül başına okuma ya da yazma izni seçin. Hazır şablonlar günlük kontrolleri, olay incelemelerini ve SLA raporlarını kapsar; kritik değişiklikler Kule'de onayınızı bekler."
+        }
+      }
+    },
+    "pricingPage": {
+      "title": "Fiyatlar",
+      "description": "Ücretsiz başlayın. Daha fazla izleyiciye, daha sık kontrole ya da kendi markanıza ihtiyaç duyduğunuzda yükseltin.",
+      "mcpNote": "Yapay Zekâ ve MCP, uygun ücretli planlara dahildir. Kule’nin atadığı planlarda erişim hemen açılır. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir."
+    },
+    "checkout": {
+      "title": "{app} ödeme",
+      "description": "{app}; web siteleri, API'ler ve zamanlanmış görevler için çalışırlık izleme, uyarılar ve herkese açık durum sayfaları sunar.",
+      "opening": "Güvenli ödeme sayfanız burada açılıyor. Ödemeler, satıcımız (Merchant of Record) Paddle.com tarafından alınır.",
+      "unavailable": "Burada açılacak bir ödeme yok. Başlatmak için planlar sayfasından bir plan seçin.",
+      "noscript": "Ödeme için JavaScript gerekiyor. Açıp sayfayı yenileyin.",
+      "loadFailed": "Ödeme yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.",
+      "back": "Planlara dön"
+    },
+    "brandPage": {
+      "title": "Marka",
+      "description": "{app} logosu, renkleri ve yazı karakteri, indirmeye hazır. Olduğu gibi kullanın.",
+      "construction": {
+        "label": "İşaret nasıl kuruldu",
+        "caption": "1:2:3:4 oranında dört uptime çubuğu; en üstteki yeşil, çünkü servis ayakta. Kule kutusunun merkezinde değil, optik merkezinde durur: kutu merkezinden ağırlık merkezine doğru üçte bir yukarıda. Bu yüzden hiçbir zaman batıyormuş gibi görünmez.",
+        "boxCentre": "kutu merkezi",
+        "opticalCentre": "optik merkez"
+      },
+      "logos": {
+        "title": "Logolar",
+        "lockupInk": "Logo, açık zeminler için",
+        "lockupWhite": "Logo, koyu zeminler için",
+        "markInk": "İşaret, koyu",
+        "markWhite": "İşaret, beyaz",
+        "tileDark": "Uygulama ikonu",
+        "tileLight": "Koyu tema ikonu",
+        "svg": "SVG",
+        "png": "PNG"
+      },
+      "colors": {
+        "title": "Renkler",
+        "ink": "Mürekkep",
+        "paper": "Kâğıt",
+        "night": "Gece",
+        "up": "Çalışıyor",
+        "upDark": "Çalışıyor, koyu zeminde",
+        "copy": "{hex} kopyala"
+      },
+      "type": {
+        "title": "Yazı",
+        "body": "İsim Geist SemiBold ile, küçük harfle, %4 sıkıştırılmış harf aralığıyla yazılır ve her zaman yeşil bir noktayla biter."
+      },
+      "rules": {
+        "title": "Birkaç kural",
+        "space": "İşaretin çevresinde en az bir çubuk yüksekliği kadar boşluk bırakın.",
+        "green": "Yeşil yalnızca en üstteki çubuğa ve noktaya aittir, logonun başka hiçbir yerinde kullanılmaz.",
+        "effects": "Logoyu esnetmeyin, döndürmeyin, kontur eklemeyin, rengini değiştirmeyin, efekt eklemeyin.",
+        "contrast": "Açık zeminlerde koyu logoyu, koyu zeminlerde beyaz logoyu kullanın."
+      },
+      "banners": {
+        "title": "Banner'lar",
+        "og": "Link önizlemesi, 1200×630",
+        "x": "X kapak görseli, 1500×500, 2x",
+        "github": "GitHub sosyal önizleme, 1280×640",
+        "download": "İndir"
+      }
+    },
+    "productPage": {
+      "allFeatures": "Tüm özellikler",
+      "planAll": "Ücretsiz dahil her planda",
+      "planPro": "Pro planın parçası",
+      "start": "Ücretsiz izlemeye başla",
+      "startPro": "Pro'yu dene",
+      "seePricing": "Fiyatları gör",
+      "faqTitle": "Sorular",
+      "relatedTitle": "Birlikte iyi çalışır",
+      "sample": "Örnek veri"
+    },
+    "productPages": {
+      "http": {
+        "metaTitle": "HTTP kontrolleri",
+        "metaDescription": "Herhangi bir adresi 30 saniyeye kadar sık aralıklarla kontrol edin: durum kodu, yanıt süresi, JSON alanları, başlıklar ve TLS sertifikası. Kesinti, kimse uyarılmadan önce doğrulanır.",
+        "title": "Yanıtın tamamını okuyan HTTP kontrolleri",
+        "lead": "Kule adresinizi düzenli aralıklarla ister ve dönen yanıtı kontrol eder: durum kodu, ne kadar sürdüğü, JSON içindeki alanlar, başlıklar ve sertifika. Kesinti ancak sizin seçtiğiniz kadar ardışık hatadan sonra ilan edilir.",
+        "facts": {
+          "interval": {
+            "value": "30 sn",
+            "label": "Pro'da en kısa aralık, Free'de 5 dakika"
+          },
+          "timeout": {
+            "value": "1–30 sn",
+            "label": "Her istek için zaman aşımı"
+          },
+          "threshold": {
+            "value": "1–10",
+            "label": "Kesintiden önce ardışık başarısız kontrol"
+          },
+          "certificate": {
+            "value": "14 gün",
+            "label": "Sertifika bitmeden önceki varsayılan uyarı"
+          }
+        },
+        "artifact": {
+          "label": "Doğrulamalarıyla bir HTTP kontrolü, önce başarılı sonra başarısız",
+          "passing": "Başarılı kontrol",
+          "failing": "Başarısız kontrol",
+          "assertions": "Doğrulamalar",
+          "down": "Ardışık 2 başarısız kontrolden sonra kesinti. Bir olay açılır ve ekip uyarılır."
+        },
+        "sections": {
+          "request": {
+            "title": "Servisinizin beklediği isteği gönderin",
+            "description": "Sağlık uç noktaları nadiren sade bir GET'tir. İsteği bir kez tanımlayın, her kontrol onu aynı şekilde göndersin.",
+            "points": {
+              "method": "Kendi başlıklarınız ve gövdenizle GET, HEAD, POST, PUT, PATCH veya OPTIONS",
+              "auth": "Basic veya bearer kimlik doğrulaması; şifreli saklanır ve bir daha gösterilmez",
+              "redirects": "Yönlendirmeler olduğu gibi raporlanır ya da beş adıma kadar takip edilir",
+              "agent": "İstekler kendini Kule olarak tanıtır, böylece loglarınızda kolayca bulunur"
+            }
+          },
+          "assertions": {
+            "title": "Sağlıklı bir yanıtın neye benzediğine siz karar verin",
+            "description": "İçinde hata olan bir 200 de kesintidir. Koşullar ekleyin; kontrol ancak hepsi sağlandığında başarılı sayılır.",
+            "points": {
+              "status": "Beklenen bir durum kodu; belirtilmezse 400'ün altındaki her şey",
+              "json": "$.data.items[0].status gibi bir yolla JSON alanları",
+              "comparisons": "Eşittir, içerir, düzenli ifadeyle eşleşir, küçüktür, büyüktür veya vardır",
+              "headers": "Yanıt başlıkları, durum kodu ve yanıt süresi de koşul olabilir",
+              "degraded": "İzleyiciyi kesinti saymadan yavaş olarak işaretleyen bir eşik"
+            }
+          },
+          "noise": {
+            "title": "Güvenebileceğiniz kesintiler",
+            "description": "Tek bir düşen istek kimseyi uyandırmamalı. Kule alarm vermeden önce bir örüntü bekler.",
+            "points": {
+              "confirm": "Kesinti, seçtiğiniz gibi 1 ile 10 arası ardışık başarısız kontrolden sonra başlar",
+              "recover": "Tek bir başarılı kontrol kesintiyi bitirir ve ne kadar sürdüğünü kaydeder",
+              "evidence": "Başarısız kontroller yanıt başlıklarını ve gövdenin ilk 4 KB'ını saklar",
+              "dependencies": "Çöken bir bağımlılığın arkasındaki izleyiciler iki kez uyarmak yerine sessiz kalır",
+              "flapping": "Sürekli inip çıkan bir izleyici her seferinde değil, bir kez uyarır"
+            }
+          },
+          "expiry": {
+            "title": "Habersiz sona ermeyen sertifikalar ve alan adları",
+            "description": "HTTPS izleyicileri TLS sertifikasını da izler, isterseniz alan adı kaydını da.",
+            "points": {
+              "certificate": "Varsayılan olarak sertifika bitmeden 14 gün önce, sonra 7, 3 ve 1 gün kala uyarı",
+              "domain": "Alan adı kayıt tarihleri günde bir kez sorgulanır",
+              "channels": "Bitiş uyarıları kesintilerle aynı kişilere ve kanallara gider"
+            }
+          }
+        },
+        "faq": {
+          "interval": {
+            "question": "Kule sitemi ne sıklıkla kontrol edebilir?",
+            "answer": "Pro'da 30 saniyede bir, Free'de 5 dakikada bir sıklığa kadar, en seyrek de günde bir kez. Aralığı her izleyici için siz belirlersiniz."
+          },
+          "single": {
+            "question": "Tek bir başarısız istek uyarı gönderir mi?",
+            "answer": "Siz istemedikçe hayır. Kesintiyi kaç ardışık başarısız kontrolün doğrulayacağını 1 ile 10 arasında seçin. O zamana kadar hata kaydedilir ama kimse uyarılmaz."
+          },
+          "other": {
+            "question": "HTTP konuşmayan servisleri de kontrol edebilir miyim?",
+            "answer": "Evet. İzleyiciler TCP portlarını, DNS kayıtlarını, SMTP sunucularını, UDP servislerini ve gRPC sağlığını da kontrol edebilir; Pro'da çok adımlı API akışları ve tarayıcı akışları da çalıştırabilir."
+          }
+        }
+      },
+      "keyword": {
+        "metaTitle": "Anahtar kelime kontrolleri",
+        "metaDescription": "Bir sayfanın veya API yanıtının beklediğiniz metni içerdiğinden emin olun; hata sayfası gösteren bir 200 de kesinti sayılsın.",
+        "title": "Hâlâ 200 dönen kesintiyi yakalayın",
+        "lead": "Bir bakım sayfası, boş bir şablon ya da JSON'a sarılmış bir hata 200 ile dönebilir. Anahtar kelime kontrolü yanıtı okur ve beklediğiniz metin içinde yoksa başarısız olur.",
+        "facts": {
+          "exact": {
+            "value": "Birebir",
+            "label": "Büyük/küçük harfe duyarlı; OK ile ok aynı değil"
+          },
+          "length": {
+            "value": "255",
+            "label": "Bir anahtar kelimenin karakter sınırı"
+          },
+          "body": {
+            "value": "4 KB",
+            "label": "Başarısız yanıttan okumanız için saklanan kısım"
+          },
+          "plan": {
+            "value": "Free",
+            "label": "Her planda HTTP izleyicilerinin parçası"
+          }
+        },
+        "artifact": {
+          "label": "Durumu 200 olan iki yanıt: biri anahtar kelimeyi içeriyor, diğeri içermiyor",
+          "keyword": "Anahtar kelime",
+          "passes": "Başarılı",
+          "fails": "Başarısız",
+          "error": "Keyword \"All systems go\" was not found in the response."
+        },
+        "sections": {
+          "how": {
+            "title": "Tek satır metin, her istekte kontrol",
+            "description": "Herhangi bir HTTP izleyicisine bir anahtar kelime ekleyin. Kule her kontrolde onu yanıt gövdesinde arar.",
+            "points": {
+              "exact": "Gövde, anahtar kelimeyi büyük harfler ve boşluklar dahil tam yazıldığı gibi içermeli",
+              "anywhere": "Gövdenin herhangi bir yerinde olabilir: HTML, JSON veya düz metin",
+              "pick": "Yalnızca her şey çalışırken görünen bir metin seçin, örneğin \"status\":\"ok\"",
+              "message": "Hata, eksik anahtar kelimeyi adıyla söyler; uyarı kendini açıklar"
+            }
+          },
+          "beyond": {
+            "title": "Tek anahtar kelime yetmediğinde",
+            "description": "Doğrulamalar aynı fikri gövdede, JSON'da veya başlıklarda bir adım öteye taşır.",
+            "points": {
+              "notContains": "Gövde Error veya Maintenance gibi bir kelime içerdiğinde başarısız sayın",
+              "regex": "Sürüm veya tarih gibi değişen değerler için düzenli ifadeyle eşleştirin",
+              "json": "Tüm gövdeyi aramak yerine tek bir JSON alanını karşılaştırın",
+              "combine": "Koşulları birleştirin; kontrol ancak hepsi sağlandığında başarılı olur"
+            }
+          },
+          "where": {
+            "title": "Anahtar kelime kontrolleri nerede işe yarar",
+            "description": "Bir sunucunun kibarca çökebildiği her yerde.",
+            "points": {
+              "cdn": "200 ile şık bir hata sayfası sunan CDN veya CMS arkasındaki siteler",
+              "rendered": "Arkadaki bir çağrı başarısız olunca boş dönen sunucuda çizilen sayfalar",
+              "api": "Hatalarını 200 yanıtına saran API'ler",
+              "login": "Bir proxy'nin sessizce giriş ekranına yönlendirdiği sayfalar"
+            }
+          }
+        },
+        "faq": {
+          "case": {
+            "question": "Anahtar kelime büyük/küçük harfe duyarlı mı?",
+            "answer": "Evet. Yanıt, anahtar kelimeyi büyük harfler ve boşluklar dahil tam yazıldığı gibi içermelidir. Daha esnek bir eşleşme gerekiyorsa düzenli ifadeli bir doğrulama kullanın."
+          },
+          "absent": {
+            "question": "Bir kelime göründüğünde uyarı alabilir miyim?",
+            "answer": "Evet, bir doğrulamayla: kaynak olarak gövdeyi, karşılaştırma olarak içermez'i ve Maintenance gibi kelimeyi seçin."
+          },
+          "cost": {
+            "question": "Anahtar kelime kontrolleri ek ücretli mi?",
+            "answer": "Hayır. Free dahil her planda HTTP izleyicilerinin parçasıdır."
+          }
+        }
+      },
+      "heartbeat": {
+        "metaTitle": "Cron işleri için heartbeat izleme",
+        "metaDescription": "Cron işleri, yedeklemeler ve worker'lar çalıştıklarında bir adrese sinyal gönderir. Sinyal geciktiğinde Kule bir olay açar ve ekibinizi uyarır.",
+        "title": "Bir cron işi sessizce durduğunda haberiniz olsun",
+        "lead": "Zamanlanmış işler sessizce bozulur: bir sunucu değişir, bir crontab kaybolur, bir betik takılır. İş bittiğinde kendi adresini istesin; istek zamanında gelmediğinde Kule alarm verir.",
+        "facts": {
+          "line": {
+            "value": "1 satır",
+            "label": "İşinizin sonuna eklenir"
+          },
+          "interval": {
+            "value": "30 sn–24 sa",
+            "label": "Sinyaller arasında beklenen süre"
+          },
+          "grace": {
+            "value": "0–24 sa",
+            "label": "Zamanlamanın üstüne tolerans süresi"
+          },
+          "plan": {
+            "value": "Pro",
+            "label": "Heartbeat izleyicileri Pro planın parçası"
+          }
+        },
+        "artifact": {
+          "label": "Gece çalışan bir işin bir haftalık sinyalleri, sonuncusu eksik",
+          "received": "Sinyal geldi",
+          "grace": "Tolerans süresi",
+          "missed": "Sinyal yok: olay açıldı",
+          "days": {
+            "mon": "Pzt",
+            "tue": "Sal",
+            "wed": "Çar",
+            "thu": "Per",
+            "fri": "Cum",
+            "sat": "Cmt",
+            "sun": "Paz"
+          }
+        },
+        "snippets": "Heartbeat örnekleri",
+        "sections": {
+          "setup": {
+            "title": "Her iş için bir adres",
+            "description": "Her heartbeat izleyicisinin kendi adresi vardır. İş bittiğinde onu GET, POST veya HEAD ile isteyin.",
+            "points": {
+              "anywhere": "curl, wget, herhangi bir dil veya bir CI adımından çalışır",
+              "schedule": "İşin ne sıklıkla çalıştığını ve üstüne ne kadar tolerans tanınacağını belirleyin",
+              "ips": "Sinyalleri yalnızca listelediğiniz adreslerden veya CIDR aralıklarından kabul edin",
+              "nothing": "Sunucularınıza hiçbir şey kurmanız gerekmez"
+            }
+          },
+          "runs": {
+            "title": "Sadece bitişi değil, çalışmayı takip edin",
+            "description": "Birden fazla sinyal gönderin, Kule yavaş bir işi başarısız olandan ayırt etsin.",
+            "points": {
+              "start": "İş başlarken …/start isteyin, her çalışmanın süresi ölçülür",
+              "fail": "…/fail isteyin ya da sona ?exit_code= ekleyin, hata hemen bildirilir",
+              "duration": "En uzun süreyi belirleyin; bunu aşıp takılan bir çalışma izleyiciyi kesintiye düşürür",
+              "last": "Son çalışmanın ne zaman başlayıp bittiğini ve ne kadar sürdüğünü görün"
+            }
+          },
+          "alerts": {
+            "title": "Diğer her izleyiciyle aynı olaylar ve uyarılar",
+            "description": "Kaçan bir sinyal, diğerleri gibi bir kesintidir.",
+            "points": {
+              "incident": "Geciken bir sinyal bir olay açar, ekibi ve kanallarını uyarır",
+              "recover": "Bir sonraki sinyal olayı yeniden kapatır",
+              "status": "Heartbeat izleyicileri durum sayfalarında gösterilebilir",
+              "maintenance": "Bakım pencereleri planlı çalışmalar sırasında onları bekletir"
+            }
+          }
+        },
+        "faq": {
+          "late": {
+            "question": "Bir iş geç çalışırsa ne olur?",
+            "answer": "Kule aralığın üstüne belirlediğiniz tolerans süresi kadar bekler. Bu süre sinyal gelmeden geçtiğinde bir olay açar."
           },
           "failure": {
             "question": "İş kendi hatasını bildirebilir mi?",
