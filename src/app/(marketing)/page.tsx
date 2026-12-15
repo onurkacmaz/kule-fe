@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { ArrowRight, CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
@@ -116,6 +116,26 @@ export default async function LandingPage() {
           <h1 className="max-w-[20ch] text-[2rem] leading-[1.04] font-semibold tracking-[-0.045em] text-balance min-[420px]:text-[2.5rem] sm:text-6xl lg:text-[4.75rem]">
             {t("hero.title")}
           </h1>
+          <div className="grid gap-5 border-y border-up/30 bg-up/5 px-5 py-5 sm:grid-cols-[minmax(0,1.2fr)_minmax(15rem,0.8fr)] sm:items-center sm:px-6">
+            <div className="grid gap-2">
+              <p className="flex items-center gap-2 text-xs font-medium tracking-[0.12em] text-up">
+                <span aria-hidden="true" className="size-2 rounded-full bg-up" />
+                {t("hero.mcpEyebrow")}
+              </p>
+              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{t("hero.mcpTitle")}</h2>
+              <p className="max-w-2xl text-sm text-pretty text-muted-foreground">{t("hero.mcpDescription")}</p>
+            </div>
+            <div className="grid gap-3 border-t pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
+              <p className="font-mono text-sm leading-relaxed text-foreground">“{t("hero.mcpPrompt")}”</p>
+              <Link
+                href="#mcp"
+                className="inline-flex w-fit items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+              >
+                {t("hero.mcpLink")}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
           <div className="grid gap-8 md:grid-cols-[minmax(0,34rem)_1fr] md:items-end">
             <p className="text-lg text-pretty text-muted-foreground">{t("hero.description", { app: APP_NAME })}</p>
             <div className="grid justify-items-start gap-3 md:justify-items-end">
