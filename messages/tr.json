@@ -2772,6 +2772,11 @@
     "hero": {
       "badge": "Her planda herkese açık durum sayfası",
       "title": "Siteniz çöktüğünde müşterilerinizden önce siz bilin.",
+      "mcpEyebrow": "AI & MCP · ASİSTANINI BAĞLA",
+      "mcpTitle": "Asistanına sor. Kule'de harekete geç.",
+      "mcpDescription": "ChatGPT, Claude, Cursor veya Codex'i bağla; raporları analiz et, Kule işlemlerini rolün ve onay kuralları çerçevesinde yaptır.",
+      "mcpPrompt": "Bu hafta hangi monitörlere bakmalıyım?",
+      "mcpLink": "Asistanının yapabileceklerini gör",
       "description": "{app}, web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol eder, bir şey bozulduğu anda ekibinizi uyarır ve müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirir.",
       "primary": "Ücretsiz izlemeye başla",
       "secondary": "Fiyatları gör",
