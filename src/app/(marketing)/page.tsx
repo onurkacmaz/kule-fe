@@ -131,11 +131,11 @@ export default async function LandingPage() {
             </div>
           </div>
         </div>
-        <McpSpotlight />
-        <div className="relative flex flex-1 flex-col border-t">
+        <div className="relative flex flex-1 flex-col border-t lg:pb-10">
           <FrameMarks />
           <TowerDiagram />
         </div>
+        <McpSpotlight />
       </FrameSection>
 
       {/* What it checks: one cell per feature, each with the data it deals in. */}
