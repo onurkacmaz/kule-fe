@@ -2838,7 +2838,7 @@
     "mcp": {
       "title": "Ask your assistant what changed",
       "description": "Kule is a remote MCP server. Connect ChatGPT, Claude, Cursor or Codex with OAuth, pick the permissions in Kule, and let your assistant read reports, trace incidents and prepare fixes without pasting dashboards into chat.",
-      "availability": "AI & MCP is included in eligible paid plans. Plans assigned by Kule qualify immediately. Provider-billed plans qualify after the first successful payment.",
+      "availability": "AI & MCP is included in eligible paid plans. Provider-billed plans qualify after the first successful payment.",
       "examplesLabel": "Example requests",
       "examples": {
         "report": {
@@ -3091,7 +3091,7 @@
     "pricingPage": {
       "title": "Pricing",
       "description": "Start for free. Upgrade when you need more monitors, faster checks or your own branding.",
-      "mcpNote": "AI & MCP is included in eligible paid plans. Plans assigned by Kule qualify immediately. Provider-billed plans qualify after the first successful payment."
+      "mcpNote": "AI & MCP is included in eligible paid plans. Provider-billed plans qualify after the first successful payment."
     },
     "checkout": {
       "title": "{app} checkout",
