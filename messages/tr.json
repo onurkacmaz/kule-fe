@@ -2773,11 +2773,29 @@
     "hero": {
       "badge": "Her planda herkese açık durum sayfası",
       "title": "Siteniz çöktüğünde müşterilerinizden önce siz bilin.",
-      "mcpEyebrow": "AI & MCP · ASİSTANINI BAĞLA",
-      "mcpTitle": "Asistanına sor. Kule'de harekete geç.",
-      "mcpDescription": "ChatGPT, Claude, Cursor veya Codex'i bağla; raporları analiz et, Kule işlemlerini rolün ve onay kuralları çerçevesinde yaptır.",
-      "mcpPrompt": "Bu hafta hangi monitörlere bakmalıyım?",
-      "mcpLink": "Asistanının yapabileceklerini gör",
+      "mcp": {
+        "label": "Yapay zekâ entegrasyonu · MCP",
+        "title": "Sorundan önce ne değişti?",
+        "description": "ChatGPT, Claude, Cursor veya Codex’i bağlayın ve Kule verileriyle olayları inceleyin.",
+        "link": "MCP örneklerini inceleyin",
+        "example": "Örnek olay incelemesi",
+        "prompt": "“Ödeme hataları başlamadan önce ne değişti?”",
+        "events": {
+          "healthy": {
+            "title": "Ödeme sistemi çalışıyor",
+            "detail": "Hata oranı %0,2"
+          },
+          "deployed": {
+            "title": "Yeni sürüm yayında",
+            "detail": "Sürüm 2.18.0"
+          },
+          "incident": {
+            "title": "Ödeme hataları arttı",
+            "detail": "Hata oranı %3,8’e çıktı"
+          }
+        },
+        "summary": "Hatalar yeni sürüm yayına girdikten iki dakika sonra arttı."
+      },
       "description": "{app}, web sitelerinizi, API'lerinizi ve zamanlanmış işlerinizi günün her saati kontrol eder, bir şey bozulduğu anda ekibinizi uyarır ve müşterilerinizi herkese açık bir durum sayfasıyla bilgilendirir.",
       "primary": "Ücretsiz izlemeye başla",
       "secondary": "Fiyatları gör",

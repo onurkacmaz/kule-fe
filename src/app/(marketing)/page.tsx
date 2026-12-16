@@ -1,4 +1,4 @@
-import { ArrowRight, CheckIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
@@ -10,6 +10,7 @@ import { Faq } from "@/components/marketing/faq";
 import { displayHeading, FrameMarks, FrameSection, pillButton } from "@/components/frame";
 import { hasLocaleChoice } from "@/i18n/config";
 import { HeartbeatSnippets } from "@/components/marketing/heartbeat-snippets";
+import { McpSpotlight } from "@/components/marketing/mcp-spotlight";
 import { McpExamples } from "@/components/marketing/mcp-examples";
 import { TowerDiagram } from "@/components/marketing/kule-tower";
 import { PricingTable } from "@/components/marketing/pricing-table";
@@ -112,33 +113,15 @@ export default async function LandingPage() {
       {/* Hero: the headline across the frame, the action beneath it, the tower standing on the rail. */}
       {/* It fills the first screen, up to a height past which the space above the tower would only be empty. */}
       <FrameSection marks={false} className="flex min-h-[min(calc(100svh-4rem),52rem)] flex-col border-t-0">
-        <div className="grid gap-10 px-5 pt-14 pb-10 sm:px-10 sm:pt-16">
-          <h1 className="max-w-[20ch] text-[2rem] leading-[1.04] font-semibold tracking-[-0.045em] text-balance min-[420px]:text-[2.5rem] sm:text-6xl lg:text-[4.75rem]">
+        <div className="grid gap-[1.8rem] px-[clamp(1.25rem,3.4vw,2.5rem)] pt-[clamp(2rem,4vw,3rem)] pb-10">
+          <h1 className="max-w-[20ch] text-[clamp(2.2rem,6.2vw,4.75rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">
             {t("hero.title")}
           </h1>
-          <div className="grid gap-5 border-y border-up/30 bg-up/5 px-5 py-5 sm:grid-cols-[minmax(0,1.2fr)_minmax(15rem,0.8fr)] sm:items-center sm:px-6">
-            <div className="grid gap-2">
-              <p className="flex items-center gap-2 text-xs font-medium tracking-[0.12em] text-up">
-                <span aria-hidden="true" className="size-2 rounded-full bg-up" />
-                {t("hero.mcpEyebrow")}
-              </p>
-              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{t("hero.mcpTitle")}</h2>
-              <p className="max-w-2xl text-sm text-pretty text-muted-foreground">{t("hero.mcpDescription")}</p>
-            </div>
-            <div className="grid gap-3 border-t pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
-              <p className="font-mono text-sm leading-relaxed text-foreground">“{t("hero.mcpPrompt")}”</p>
-              <Link
-                href="#mcp"
-                className="inline-flex w-fit items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
-              >
-                {t("hero.mcpLink")}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <div className="grid gap-8 md:grid-cols-[minmax(0,34rem)_1fr] md:items-end">
-            <p className="text-lg text-pretty text-muted-foreground">{t("hero.description", { app: APP_NAME })}</p>
-            <div className="grid justify-items-start gap-3 md:justify-items-end">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-4">
+            <p className="max-w-[34rem] text-[1.08rem] leading-normal text-pretty text-muted-foreground">
+              {t("hero.description", { app: APP_NAME })}
+            </p>
+            <div className="grid justify-items-start gap-2.5 md:justify-items-end md:text-right">
               <Button size="lg" asChild className={pillButton}>
                 <Link href={signedIn ? "/dashboard" : "/register"}>
                   {signedIn ? t("nav.dashboard") : t("hero.primary")}
@@ -148,6 +131,7 @@ export default async function LandingPage() {
             </div>
           </div>
         </div>
+        <McpSpotlight />
         <div className="relative flex flex-1 flex-col border-t">
           <FrameMarks />
           <TowerDiagram />

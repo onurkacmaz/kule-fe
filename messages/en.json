@@ -2773,11 +2773,29 @@
     "hero": {
       "badge": "Public status pages included on every plan",
       "title": "Know it's down before your customers do.",
-      "mcpEyebrow": "AI & MCP · CONNECT YOUR ASSISTANT",
-      "mcpTitle": "Ask your assistant. Put Kule to work.",
-      "mcpDescription": "Connect ChatGPT, Claude, Cursor or Codex to analyze reports and carry out Kule actions within your role and approval rules.",
-      "mcpPrompt": "Which monitors need attention this week?",
-      "mcpLink": "See what your assistant can do",
+      "mcp": {
+        "label": "AI integration · MCP",
+        "title": "See what changed before it broke.",
+        "description": "Connect ChatGPT, Claude, Cursor or Codex to investigate incidents with your Kule data.",
+        "link": "Explore MCP examples",
+        "example": "Example investigation",
+        "prompt": "“What changed before checkout started failing?”",
+        "events": {
+          "healthy": {
+            "title": "Checkout healthy",
+            "detail": "Error rate at 0.2%"
+          },
+          "deployed": {
+            "title": "Checkout deployed",
+            "detail": "Version 2.18.0"
+          },
+          "incident": {
+            "title": "Checkout errors spike",
+            "detail": "Error rate rises to 3.8%"
+          }
+        },
+        "summary": "The error spike began two minutes after the deploy."
+      },
       "description": "{app} checks your websites, APIs and cron jobs around the clock, alerts your team the moment something breaks, and keeps customers in the loop with a public status page.",
       "primary": "Start monitoring for free",
       "secondary": "See pricing",
