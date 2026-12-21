@@ -7,6 +7,11 @@ describe("safeNext", () => {
     expect(safeNext("/monitors/1?tab=checks")).toBe("/monitors/1?tab=checks");
   });
 
+  it("keeps an encoded tab, which stays a path on this site", () => {
+    // Only a raw tab is dropped by the URL parser; %09 is a path segment here.
+    expect(safeNext("/%09/evil.example")).toBe("/%09/evil.example");
+  });
+
   it.each([
     "https://evil.example",
     "//evil.example",
@@ -15,7 +20,6 @@ describe("safeNext", () => {
     "/\t/evil.example",
     "/\n/evil.example",
     "/\r/evil.example",
-    "/%09/evil.example".replace("%09", "\t"),
     "monitors",
     "",
     null,
