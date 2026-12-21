@@ -19,7 +19,7 @@
     "@dnd-kit/utilities": "3.2.2",
     "@hookform/resolvers": "5.9.2",
     "@simplewebauthn/browser": "^13.3.0",
-    "@tanstack/react-query": "5.104.5",
+    "@tanstack/react-query": "5.108.9",
     "@togul/js": "0.6.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
