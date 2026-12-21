@@ -8,6 +8,7 @@ import { ORGANIZATION_COOKIE } from "@/lib/config";
 import { ApiError } from "@/lib/api/errors";
 import { backend } from "@/lib/api/server";
 import type { Envelope, Organization, Paginated, Role, User } from "@/lib/api/types";
+import { isSelfHosted } from "@/lib/self-hosted";
 
 export interface Session {
   user: User;
@@ -20,6 +21,8 @@ export interface Session {
   permissions: string[];
   isOwner: boolean;
   isAdmin: boolean;
+  /** A self-hosted instance: no billing, no plans to buy. */
+  selfHosted?: boolean;
 }
 
 /**
@@ -72,5 +75,6 @@ export const getSession = cache(async (returnTo = "/dashboard"): Promise<Session
     permissions: (role?.permissions ?? []).map((permission) => permission.slug),
     isOwner,
     isAdmin,
+    selfHosted: isSelfHosted(),
   };
 });

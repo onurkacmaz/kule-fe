@@ -1415,7 +1415,8 @@
         "webhook": "Webhook"
       },
       "webhookSent": "Subscribed: updates will be posted to the webhook.",
-      "notice": "Your e-mail address is used only to send this page's updates, and every e-mail has a link to unsubscribe. <privacy>Privacy Policy</privacy>"
+      "notice": "Your e-mail address is used only to send this page's updates, and every e-mail has a link to unsubscribe. <privacy>Privacy Policy</privacy>",
+      "noticeNoPolicy": "Your e-mail address is used only to send this page's updates, and every e-mail has a link to unsubscribe."
     },
     "subscriptions": {
       "back": "Back to the status page",

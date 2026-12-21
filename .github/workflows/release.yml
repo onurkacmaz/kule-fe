@@ -1,0 +1,101 @@
+name: Release image
+
+# A version tag (v1.2.3) publishes the multi-arch image for self-hosting:
+#   ghcr.io/onurkacmaz/kule-web:v1.2.3 and :stable
+# Each architecture builds on its own native runner (Next.js under QEMU can die with SIGILL),
+# then one manifest joins them. Nothing is deployed: production follows main.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/onurkacmaz/kule-web
+
+jobs:
+  build:
+    if: github.repository == 'onurkacmaz/kule-fe'
+    strategy:
+      fail-fast: true
+      matrix:
+        platform:
+          - { arch: amd64, runner: ubuntu-latest }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/${{ matrix.platform.arch }}
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+          # Read at build time by Next.js; set it as a repository variable.
+          build-args: |
+            NEXT_PUBLIC_APP_NAME=${{ vars.NEXT_PUBLIC_APP_NAME || 'Kule' }}
+          cache-from: type=gha,scope=release-${{ matrix.platform.arch }}
+          cache-to: type=gha,mode=max,scope=release-${{ matrix.platform.arch }}
+
+      - name: Keep the digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          mkdir -p digests
+          touch "digests/${DIGEST#sha256:}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.platform.arch }}
+          path: digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  manifest:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: digest-*
+          merge-multiple: true
+          path: digests
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag the multi-arch image
+        working-directory: digests
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          refs=()
+          for digest in *; do refs+=("$IMAGE@sha256:$digest"); done
+          tags=(-t "$IMAGE:$VERSION")
+          # A pre-release (v1.2.0-rc.1) gets its own tag only; stable moves on final releases.
+          if [[ "$VERSION" != *-* ]]; then tags+=(-t "$IMAGE:stable"); fi
+          docker buildx imagetools create "${tags[@]}" "${refs[@]}"
+          docker buildx imagetools inspect "$IMAGE:$VERSION"

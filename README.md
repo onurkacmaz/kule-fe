@@ -1,4 +1,4 @@
-# Kule — web app
+# Kule: web app
 
 The web interface of [kule](https://github.com/onurkacmaz/kule): the public landing,
 features and pricing pages, and the app itself: monitors, incidents, public status pages, team and billing
@@ -23,7 +23,8 @@ You need Node.js 22 and a running Kule API.
    npm run dev
    ```
 
-3. Open http://localhost:3000 and create an account. Every new account gets an organization on the Free plan.
+3. Open http://localhost:3000 and create an account. Every new account gets an organization on the Free plan
+   (on the Self-hosted plan when the API runs with `KULE_SELF_HOSTED=true`).
 
 ## Scripts
 
@@ -116,3 +117,14 @@ environment's deploy hook once lint, typecheck, tests and the build passed; a re
 
 - Set `TRUSTED_PROXIES` on the API to the address of this app's server, so the `X-Forwarded-For` it sends
   becomes the request IP in sign-in records and the audit log.
+
+## Self-hosting, issues and license
+
+To run Kule on your own server, follow [docs/SELF_HOSTING.md](https://github.com/onurkacmaz/kule/blob/main/docs/SELF_HOSTING.md)
+in the main repository; it uses the published image of this app. With `KULE_SELF_HOSTED=true` the app hides the
+marketing site, plans and billing.
+
+Report bugs and ideas in [onurkacmaz/kule](https://github.com/onurkacmaz/kule/issues), and security problems
+privately as described in its [SECURITY.md](https://github.com/onurkacmaz/kule/blob/main/SECURITY.md).
+
+Released under the [GNU AGPL-3.0](LICENSE).

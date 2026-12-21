@@ -12,6 +12,7 @@ import { SubscribeForm } from "@/components/public-status/subscribe-form";
 import type { PublicStatusPage } from "@/lib/api/types";
 import { APP_NAME } from "@/lib/config";
 import { appOrigin } from "@/lib/custom-domain";
+import { isSelfHosted } from "@/lib/self-hosted";
 import { formatUptime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -183,7 +184,7 @@ export async function PublicStatusView({ page, historyHref }: { page: PublicStat
 
           {page.subscriptions_enabled ? (
             // Absolute: a customer's domain serves the status page only, not the app's legal pages.
-            <SubscribeForm slug={page.slug} privacyHref={`${appOrigin() ?? ""}/privacy`} />
+            <SubscribeForm slug={page.slug} privacyHref={isSelfHosted() ? undefined : `${appOrigin() ?? ""}/privacy`} />
           ) : null}
 
           <section className="grid gap-3">

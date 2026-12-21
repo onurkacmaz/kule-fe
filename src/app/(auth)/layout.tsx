@@ -9,6 +9,7 @@ import { LocaleSwitcher, ThemeSwitcher } from "@/components/preferences";
 import { FlagsProvider } from "@/components/providers/flags-provider";
 import { APP_NAME } from "@/lib/config";
 import { getFlags } from "@/lib/flags-server";
+import { isSelfHosted } from "@/lib/self-hosted";
 
 const quietLink =
   "rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50";
@@ -76,14 +77,17 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
             </main>
             <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-5 text-xs text-muted-foreground sm:px-10">
               <p>{t("footer.rights", { year: new Date().getFullYear(), app: APP_NAME })}</p>
-              <nav className="flex gap-4" aria-label={t("footer.legal")}>
-                <Link href="/terms" className={quietLink}>
-                  {t("footer.terms")}
-                </Link>
-                <Link href="/privacy" className={quietLink}>
-                  {t("footer.privacy")}
-                </Link>
-              </nav>
+              {/* Kule's own legal pages; a self-hosted instance has none of them. */}
+              {isSelfHosted() ? null : (
+                <nav className="flex gap-4" aria-label={t("footer.legal")}>
+                  <Link href="/terms" className={quietLink}>
+                    {t("footer.terms")}
+                  </Link>
+                  <Link href="/privacy" className={quietLink}>
+                    {t("footer.privacy")}
+                  </Link>
+                </nav>
+              )}
             </footer>
           </div>
         </div>
