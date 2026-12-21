@@ -29,7 +29,7 @@ export function SettingsNav() {
         ...(session.isAdmin
           ? [
               { href: "/settings/roles", label: t("roles") },
-              { href: "/settings/billing", label: t("billing") },
+              ...(session.selfHosted ? [] : [{ href: "/settings/billing", label: t("billing") }]),
               { href: "/settings/webhooks", label: t("webhooks") },
               { href: "/settings/audit-log", label: t("auditLog") },
             ]

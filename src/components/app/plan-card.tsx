@@ -153,7 +153,7 @@ function useHoverPopover() {
  */
 export function PlanMeter() {
   const t = useTranslations("shell.plan");
-  const { isAdmin } = useSession();
+  const { isAdmin, selfHosted } = useSession();
   const subscription = useSubscription();
   const usage = useMonitoringUsage();
   const popover = useHoverPopover();
@@ -186,7 +186,8 @@ export function PlanMeter() {
 
   const className = "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs text-muted-foreground";
 
-  if (!isAdmin) return <span className={className}>{content}</span>;
+  // A self-hosted plan has nothing to upgrade or manage.
+  if (!isAdmin || selfHosted) return <span className={className}>{content}</span>;
 
   return (
     <Popover open={popover.open} onOpenChange={popover.onOpenChange}>
