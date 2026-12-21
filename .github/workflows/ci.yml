@@ -91,7 +91,8 @@ jobs:
     name: Deploy to the Hetzner VPS
     needs: publish
     # Never from a branch: a manual branch run only builds an image.
-    if: github.ref == 'refs/heads/main'
+    # And only in the upstream repository: a fork has neither the server nor its secrets.
+    if: github.repository == 'onurkacmaz/kule-fe' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
