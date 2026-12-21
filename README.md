@@ -1,5 +1,8 @@
 # Kule: web app
 
+[![GitHub stars](https://img.shields.io/github/stars/onurkacmaz/kule-fe?style=flat)](https://github.com/onurkacmaz/kule-fe/stargazers)
+[![License: AGPL-3.0](https://img.shields.io/github/license/onurkacmaz/kule-fe)](LICENSE)
+
 The web interface of [kule](https://github.com/onurkacmaz/kule): the public landing,
 features and pricing pages, and the app itself: monitors, incidents, public status pages, team and billing
 settings. It is a Next.js app that talks to the Kule API.

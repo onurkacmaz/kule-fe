@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a bug or suggest a feature
+    url: https://github.com/onurkacmaz/kule/issues/new/choose
+    about: Issues for the web app and the API are tracked in the kule repository.
+  - name: Report a security vulnerability
+    url: https://github.com/onurkacmaz/kule-fe/security/advisories/new
+    about: Please report security issues privately.
