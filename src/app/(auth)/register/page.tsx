@@ -6,6 +6,7 @@ import { AlternativeSignIn } from "@/components/auth/alternative-sign-in";
 import { AuthCard } from "@/components/auth/auth-card";
 import { RegisterForm } from "@/components/auth/register-form";
 import { enabledProviders } from "@/lib/auth-providers";
+import { isSelfHosted } from "@/lib/self-hosted";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("auth.register");
@@ -37,7 +38,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
       <div className="grid gap-6">
         {/* Sign-up offers Google and GitHub only: a passkey belongs to an account that exists. */}
         <AlternativeSignIn providers={providers} next={next} passkey={false} />
-        <RegisterForm next={next} />
+        <RegisterForm next={next} agreement={!isSelfHosted()} />
       </div>
     </AuthCard>
   );

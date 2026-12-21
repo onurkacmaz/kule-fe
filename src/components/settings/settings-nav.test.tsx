@@ -31,4 +31,14 @@ describe("SettingsNav", () => {
     expect(screen.queryByRole("link", { name: "Billing" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Webhooks" })).toBeInTheDocument();
   });
+
+  it("has no MCP link on a self-hosted instance, which does not serve MCP", () => {
+    renderNav(true);
+    expect(screen.queryByRole("link", { name: "AI & MCP" })).not.toBeInTheDocument();
+  });
+
+  it("links to MCP on the hosted service", () => {
+    renderNav(false);
+    expect(screen.getByRole("link", { name: "AI & MCP" })).toHaveAttribute("href", "/settings/mcp");
+  });
 });

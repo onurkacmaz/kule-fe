@@ -16,7 +16,8 @@ import { ApiError } from "@/lib/api/errors";
 import { authRequest } from "@/lib/auth-client";
 import { safeNext } from "@/lib/navigation";
 
-export function RegisterForm({ next }: { next?: string }) {
+/** `agreement`: ask to accept Kule's terms (the hosted service); off on a self-hosted instance. */
+export function RegisterForm({ next, agreement = true }: { next?: string; agreement?: boolean }) {
   const t = useTranslations("auth");
   const tc = useTranslations("common");
   const router = useRouter();
@@ -88,25 +89,27 @@ export function RegisterForm({ next }: { next?: string }) {
       <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? t("register.submitting") : t("register.submit")}
       </Button>
-      <p className="text-xs text-pretty text-muted-foreground">
-        {t.rich("register.agreement", {
-          terms: (chunks) => (
-            <Link href="/terms" className="underline underline-offset-4 hover:text-foreground">
-              {chunks}
-            </Link>
-          ),
-          privacy: (chunks) => (
-            <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">
-              {chunks}
-            </Link>
-          ),
-          kvkk: (chunks) => (
-            <Link href="/kvkk" className="underline underline-offset-4 hover:text-foreground">
-              {chunks}
-            </Link>
-          ),
-        })}
-      </p>
+      {agreement ? (
+        <p className="text-xs text-pretty text-muted-foreground">
+          {t.rich("register.agreement", {
+            terms: (chunks) => (
+              <Link href="/terms" className="underline underline-offset-4 hover:text-foreground">
+                {chunks}
+              </Link>
+            ),
+            privacy: (chunks) => (
+              <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">
+                {chunks}
+              </Link>
+            ),
+            kvkk: (chunks) => (
+              <Link href="/kvkk" className="underline underline-offset-4 hover:text-foreground">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
+      ) : null}
     </form>
   );
 }
