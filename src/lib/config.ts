@@ -29,3 +29,7 @@ export const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
 /** Kule's own account on X, linked from the marketing footer and named in share cards. */
 export const X_HANDLE = "@kulewatch";
 export const X_URL = "https://x.com/kulewatch";
+
+/** Kule's source: the API, workers and browser runner, and this web app. Linked from the marketing site. */
+export const GITHUB_URL = "https://github.com/onurkacmaz/kule";
+export const GITHUB_WEB_URL = "https://github.com/onurkacmaz/kule-fe";

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { CallToAction } from "@/components/marketing/call-to-action";
@@ -40,6 +41,18 @@ export default async function PricingPage() {
         )}
         <p className="border-t px-5 py-5 text-sm text-pretty text-muted-foreground sm:px-10">
           {t("pricingPage.mcpNote")}
+        </p>
+        <p className="border-t px-5 py-5 text-sm text-pretty text-muted-foreground sm:px-10">
+          {t.rich("pricingPage.openSourceNote", {
+            link: (chunks) => (
+              <Link
+                href="/open-source"
+                className="font-medium text-foreground transition-colors hover:text-muted-foreground"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
         </p>
         <p className="border-t px-5 py-5 text-xs text-pretty text-muted-foreground sm:px-10">{t("pricing.note")}</p>
       </FrameSection>

@@ -2713,6 +2713,10 @@
           }
         },
         "items": {
+          "openSource": {
+            "title": "Açık kaynak",
+            "description": "Kendin kur, kodu incele"
+          },
           "http": {
             "title": "HTTP kontrolleri",
             "description": "30 saniyeye kadar sık aralıkla"
@@ -2769,7 +2773,8 @@
       "cookies": "Çerez Politikası",
       "refunds": "İade ve İptal",
       "contact": "İletişim",
-      "brand": "Marka"
+      "brand": "Marka",
+      "openSource": "Açık kaynak"
     },
     "hero": {
       "badge": "Her planda herkese açık durum sayfası",
@@ -3092,7 +3097,93 @@
     "pricingPage": {
       "title": "Fiyatlar",
       "description": "Ücretsiz başlayın. Daha fazla izleyiciye, daha sık kontrole ya da kendi markanıza ihtiyaç duyduğunuzda yükseltin.",
-      "mcpNote": "Yapay Zekâ ve MCP, uygun ücretli planlara dahildir. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir."
+      "mcpNote": "Yapay Zekâ ve MCP, uygun ücretli planlara dahildir. Ödeme sağlayıcısından alınan planlarda ilk başarılı ödeme gerekir.",
+      "openSourceNote": "Kendi sunucunu mu tercih ediyorsun? Kule açık kaynak ve self-host etmek ücretsiz. <link>Nasıl olduğunu gör</link>"
+    },
+    "openSourcePage": {
+      "title": "Kule açık kaynak",
+      "description": "Ürünün tamamı AGPL-3.0 lisansıyla GitHub'da: API ve worker'ları, tarayıcı kontrolcüsü ve bu web uygulaması. Kendi sunucunda çalıştır ya da burada, kule.watch'ta kullan.",
+      "github": "GitHub'da incele",
+      "selfHost": {
+        "title": "Kendi sunucunda çalıştır",
+        "description": "Tek bir Docker Compose stack'i API'yi ve worker'larını, web uygulamasını, PostgreSQL'i ve otomatik HTTPS ile Caddy'yi başlatır. Üzerindeki her organizasyon Self-hosted planı alır, satın alınacak bir şey yoktur.",
+        "requirements": {
+          "server": "Docker ve Compose eklentisi kurulu bir Linux sunucu. Başlamak için 2 GB bellek, tarayıcı kontrolleri için 1 GB daha.",
+          "domain": "DNS kaydı sunucuyu gösteren bir alan adı ya da alt alan adı.",
+          "ports": "Let's Encrypt sertifikası için açık 80 ve 443 portları."
+        },
+        "guide": "Self-host rehberini oku",
+        "snippetLabel": "Kurulum komutları",
+        "steps": {
+          "get": "Stack'i ve ayar dosyasını al",
+          "start": ".env içinde KULE_DOMAIN, ACME_EMAIL, APP_KEY ve DB_PASSWORD'ü doldur, sonra başlat"
+        }
+      },
+      "compare": {
+        "title": "Hosted ya da kendi sunucunda",
+        "description": "İki yerde de aynı yazılım. Değişen, onu kimin çalıştırdığı ve planın neye izin verdiği.",
+        "hosted": "kule.watch",
+        "selfHosted": "Self-hosted",
+        "rows": {
+          "limits": {
+            "label": "Monitör, üye ve durum sayfası",
+            "hosted": "Planına göre",
+            "selfHosted": "Sınırsız"
+          },
+          "interval": {
+            "label": "Kontrol aralığı",
+            "hosted": "Ücretsiz planda 5 dakikada bir, ücretli planlarda 30 saniyeye kadar",
+            "selfHosted": "30 saniyeye kadar"
+          },
+          "history": {
+            "label": "Kontrol geçmişi",
+            "hosted": "Planına göre",
+            "selfHosted": "Bir yıl"
+          },
+          "domains": {
+            "label": "Kendi alan adında durum sayfası",
+            "hosted": "Pro planda",
+            "selfHosted": "Sunucunun alan adında yayınlanır"
+          },
+          "mcp": {
+            "label": "AI asistanları için MCP sunucusu",
+            "hosted": "Uygun ücretli planlarda",
+            "selfHosted": "Dahil değil"
+          },
+          "sms": {
+            "label": "SMS ve sesli uyarılar",
+            "hosted": "Var",
+            "selfHosted": "Kendi sağlayıcı bilgilerini gerektirir"
+          },
+          "upkeep": {
+            "label": "Güncellemeler ve yedekler",
+            "hosted": "Senin yerine yapılır",
+            "selfHosted": "Sende, ikisi için de rehber var"
+          },
+          "price": {
+            "label": "Fiyat",
+            "hosted": "Ücretsiz plan, daha fazlası için ücretli planlar",
+            "selfHosted": "Ücretsiz. Sunucunun parasını ödersin."
+          }
+        }
+      },
+      "code": {
+        "title": "Kod",
+        "description": "Tek lisans altında iki repo. İkisinin issue'ları da kule reposunda takip ediliyor.",
+        "repositories": {
+          "api": "API, kontrol worker'ları ve tarayıcı kontrolcüsü. PHP 8.4 üzerinde Laravel.",
+          "web": "Bu web uygulaması: site, panel ve durum sayfaları. Next.js ve TypeScript."
+        },
+        "involved": {
+          "title": "Katkıda bulun",
+          "links": {
+            "issues": "Hata bildir ya da özellik öner",
+            "contributing": "Nasıl katkıda bulunulur",
+            "security": "Güvenlik açığını gizli bildir",
+            "license": "Lisans: GNU AGPL-3.0"
+          }
+        }
+      }
     },
     "checkout": {
       "title": "{app} ödeme",

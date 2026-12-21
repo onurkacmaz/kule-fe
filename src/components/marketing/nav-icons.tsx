@@ -42,6 +42,12 @@ const ICONS = {
       <path d="M6.5 9.5h7M5 13h10M3.5 16.5h13" />
     </>
   ),
+  openSource: (
+    <>
+      <path d="M6 3.5v13M6 13c0-3.6 2.4-5.5 6-5.5" />
+      <circle cx="14.5" cy="7.5" r="2" className="fill-up stroke-none" />
+    </>
+  ),
   brand: (
     <>
       <rect x="3.5" y="3.5" width="13" height="13" rx="3.5" />
