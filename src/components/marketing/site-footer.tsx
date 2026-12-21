@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { GithubMark } from "@/components/auth/provider-marks";
 import { Brand } from "@/components/brand";
 import { FrameSection, Rails } from "@/components/frame";
-import { APP_NAME, X_HANDLE, X_URL } from "@/lib/config";
+import { APP_NAME, GITHUB_URL, X_HANDLE, X_URL } from "@/lib/config";
 
 /** The X logo as X publishes it, in the current text color. */
 function XLogo({ className }: { className?: string }) {
@@ -30,6 +31,7 @@ export async function SiteFooter() {
       links: [
         { href: "/features", label: t("nav.features") },
         { href: "/pricing", label: t("nav.pricing") },
+        { href: "/open-source", label: t("footer.openSource") },
         { href: "/brand", label: t("footer.brand") },
       ],
     },
@@ -65,15 +67,26 @@ export async function SiteFooter() {
               <Brand />
             </Link>
             <p className="max-w-xs text-sm text-pretty text-muted-foreground">{t("footer.tagline")}</p>
-            <a
-              href={X_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <XLogo className="size-3.5" />
-              {X_HANDLE}
-            </a>
+            <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href={X_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <XLogo className="size-3.5" />
+                {X_HANDLE}
+              </a>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <GithubMark className="size-3.5" />
+                GitHub
+              </a>
+            </div>
           </div>
           {columns.map((column) => (
             <div key={column.title} className="grid content-start gap-3">

@@ -2713,6 +2713,10 @@
           }
         },
         "items": {
+          "openSource": {
+            "title": "Open source",
+            "description": "Self-host it, read the code"
+          },
           "http": {
             "title": "HTTP checks",
             "description": "As often as every 30 seconds"
@@ -2769,7 +2773,8 @@
       "cookies": "Cookie Policy",
       "refunds": "Refunds and cancellation",
       "contact": "Contact",
-      "brand": "Brand"
+      "brand": "Brand",
+      "openSource": "Open source"
     },
     "hero": {
       "badge": "Public status pages included on every plan",
@@ -3092,7 +3097,93 @@
     "pricingPage": {
       "title": "Pricing",
       "description": "Start for free. Upgrade when you need more monitors, faster checks or your own branding.",
-      "mcpNote": "AI & MCP is included in eligible paid plans. Provider-billed plans qualify after the first successful payment."
+      "mcpNote": "AI & MCP is included in eligible paid plans. Provider-billed plans qualify after the first successful payment.",
+      "openSourceNote": "Prefer your own server? Kule is open source and free to self-host. <link>See how</link>"
+    },
+    "openSourcePage": {
+      "title": "Kule is open source",
+      "description": "The whole product is on GitHub under the AGPL-3.0: the API and its workers, the browser runner and this web app. Run it on your own server, or use it here on kule.watch.",
+      "github": "View on GitHub",
+      "selfHost": {
+        "title": "Run it on your own server",
+        "description": "One Docker Compose stack starts the API and its workers, the web app, PostgreSQL, and Caddy with automatic HTTPS. Every organization on it gets the Self-hosted plan, with nothing to buy.",
+        "requirements": {
+          "server": "A Linux server with Docker and the Compose plugin. 2 GB of memory to start, 1 GB more for browser checks.",
+          "domain": "A domain or subdomain whose DNS points at the server.",
+          "ports": "Ports 80 and 443 open, for the Let's Encrypt certificate."
+        },
+        "guide": "Read the self-hosting guide",
+        "snippetLabel": "Install commands",
+        "steps": {
+          "get": "Get the stack and its settings file",
+          "start": "Set KULE_DOMAIN, ACME_EMAIL, APP_KEY and DB_PASSWORD in .env, then start it"
+        }
+      },
+      "compare": {
+        "title": "Hosted or on your own server",
+        "description": "The same software in both places. What changes is who runs it and what the plan allows.",
+        "hosted": "kule.watch",
+        "selfHosted": "Self-hosted",
+        "rows": {
+          "limits": {
+            "label": "Monitors, members and status pages",
+            "hosted": "Set by your plan",
+            "selfHosted": "No limit"
+          },
+          "interval": {
+            "label": "Check interval",
+            "hosted": "Every 5 minutes on the free plan, down to 30 seconds on paid plans",
+            "selfHosted": "Down to 30 seconds"
+          },
+          "history": {
+            "label": "Check history",
+            "hosted": "Set by your plan",
+            "selfHosted": "One year"
+          },
+          "domains": {
+            "label": "Status pages on your own domain",
+            "hosted": "On the Pro plan",
+            "selfHosted": "Served on the instance's domain"
+          },
+          "mcp": {
+            "label": "MCP server for AI assistants",
+            "hosted": "On eligible paid plans",
+            "selfHosted": "Not included"
+          },
+          "sms": {
+            "label": "SMS and voice alerts",
+            "hosted": "Available",
+            "selfHosted": "Needs your own provider credentials"
+          },
+          "upkeep": {
+            "label": "Updates and backups",
+            "hosted": "Handled for you",
+            "selfHosted": "Yours to run, with a guide for both"
+          },
+          "price": {
+            "label": "Price",
+            "hosted": "Free plan, paid plans for more",
+            "selfHosted": "Free. You pay for the server."
+          }
+        }
+      },
+      "code": {
+        "title": "The code",
+        "description": "Two repositories under one license. Issues for both are tracked in kule.",
+        "repositories": {
+          "api": "The API, the check workers and the browser runner. Laravel on PHP 8.4.",
+          "web": "This web app: the site, the dashboard and the status pages. Next.js and TypeScript."
+        },
+        "involved": {
+          "title": "Get involved",
+          "links": {
+            "issues": "Report a bug or suggest a feature",
+            "contributing": "How to contribute",
+            "security": "Report a security issue privately",
+            "license": "License: GNU AGPL-3.0"
+          }
+        }
+      }
     },
     "checkout": {
       "title": "{app} checkout",

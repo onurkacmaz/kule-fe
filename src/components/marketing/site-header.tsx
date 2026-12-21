@@ -19,6 +19,7 @@ const productItems = (group: (typeof PRODUCT_PAGES)[number]["group"]): Item[] =>
 const MONITOR = productItems("monitor");
 const RESPOND = productItems("respond");
 const COMPANY: Item[] = [
+  { key: "openSource", href: "/open-source" },
   { key: "brand", href: "/brand" },
   { key: "contact", href: "/contact" },
   { key: "legal", href: "/terms" },
@@ -106,7 +107,7 @@ export async function SiteHeader({ signedIn }: { signedIn: boolean }) {
     </div>
   );
 
-  const company = <div className="grid grid-cols-3 gap-2 px-5 py-6">{COMPANY.map(item)}</div>;
+  const company = <div className="grid grid-cols-4 gap-2 px-5 py-6">{COMPANY.map(item)}</div>;
 
   const mobileGroup = (label: string, items: Item[]) => (
     <details className="group/details border-b">
