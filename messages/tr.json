@@ -1415,7 +1415,8 @@
         "webhook": "Webhook"
       },
       "webhookSent": "Abone olundu: güncellemeler webhook'a gönderilecek.",
-      "notice": "E-posta adresiniz yalnızca bu sayfanın güncellemelerini göndermek için kullanılır; her e-postada abonelikten çıkma bağlantısı bulunur. <privacy>Gizlilik Politikası</privacy>"
+      "notice": "E-posta adresiniz yalnızca bu sayfanın güncellemelerini göndermek için kullanılır; her e-postada abonelikten çıkma bağlantısı bulunur. <privacy>Gizlilik Politikası</privacy>",
+      "noticeNoPolicy": "E-posta adresiniz yalnızca bu sayfanın güncellemelerini göndermek için kullanılır; her e-postada abonelikten çıkma bağlantısı bulunur."
     },
     "subscriptions": {
       "back": "Durum sayfasına dön",

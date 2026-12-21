@@ -15,7 +15,8 @@ type Channel = "email" | "slack" | "webhook";
  * first), or with a Slack or generic webhook, subscribed at once. An e-mail
  * subscription says what the address is used for, with the privacy policy.
  */
-export function SubscribeForm({ slug, privacyHref }: { slug: string; privacyHref: string }) {
+/** `privacyHref`: the policy linked from the e-mail note; none on a self-hosted instance. */
+export function SubscribeForm({ slug, privacyHref }: { slug: string; privacyHref?: string }) {
   const t = useTranslations("publicStatus.subscribe");
   const [channel, setChannel] = useState<Channel>("email");
   const [value, setValue] = useState("");
@@ -87,18 +88,20 @@ export function SubscribeForm({ slug, privacyHref }: { slug: string; privacyHref
       {state === "error" ? <p className="text-sm text-destructive sm:basis-full">{t("failed")}</p> : null}
       {channel === "email" ? (
         <p className="text-xs text-pretty text-muted-foreground sm:basis-full">
-          {t.rich("notice", {
-            privacy: (chunks) => (
-              <a
-                href={privacyHref}
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-4 hover:text-foreground"
-              >
-                {chunks}
-              </a>
-            ),
-          })}
+          {privacyHref
+            ? t.rich("notice", {
+                privacy: (chunks) => (
+                  <a
+                    href={privacyHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })
+            : t("noticeNoPolicy")}
         </p>
       ) : null}
     </form>
